@@ -228,6 +228,7 @@ dialog .row .no{border:1px solid var(--line)}
   .utag{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px}
   .utag b{font-size:12px}
   .utag:hover,.utag.hot,.utag:focus-visible{z-index:8}
+  #flrStage:has(.utag:hover) .utag:not(:hover),#flrStage:has(.utag:hover) .itag{opacity:.25}.utag,.itag{transition:opacity .15s}
   .utag .uc{display:block;position:absolute;right:calc(100% + 10px);top:50%;width:214px;transform:translateY(-50%) translateX(6px);padding:8px;border-radius:13px;background:rgba(14,14,16,.92);border:1px solid var(--line);color:#fff;text-decoration:none;text-align:start;white-space:normal;opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;box-shadow:0 14px 40px rgba(0,0,0,.5)}
   .utag.lt .uc{right:auto;left:calc(100% + 10px);transform:translateY(-50%) translateX(-6px)}
   .utag.up .uc{top:auto;bottom:-8px;transform:translateX(6px)}.utag.up.lt .uc{transform:translateX(-6px)}
@@ -259,7 +260,7 @@ body.ph .side .kp,body.ph .side .kpn,body.ph #aptSide h5:last-of-type{display:no
   .tabs{grid-row:2;grid-column:1/-1;justify-self:center}
   .tabs button{padding:8px 13px;font-size:9px}
   .cta{padding:9px 14px;font-size:9px}
-  .brand b{font-size:11.5px}
+  .brand b{font-size:11.5px}.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58vw}
   .note{left:16px;bottom:8px}
   .pill,.panel{right:16px;top:108px;width:230px}.pill{font-size:12px}.pill b{font-size:11.5px}.grp>button{font-size:13px;padding:11px}.grp li button{font-size:12px;padding:10px 11px}.grp li button b{font-size:12px;min-width:46px}.grp li button span{font-size:11px}
   .utag b{font-size:14px}.utag span,.utag em{font-size:11px}.itag{font-size:10px}.edge{font-size:10.5px}
@@ -284,7 +285,8 @@ body.ph .side .kp,body.ph .side .kpn,body.ph #aptSide h5:last-of-type{display:no
   .pill{width:200px}.panel{width:262px}
   body[data-s=flr] header::before,body[data-s=apt] header::before{content:"";position:fixed;left:0;right:0;top:0;height:164px;background:#121214;z-index:-1}
   body[data-s=flr] .note,body[data-s=apt] .note{display:none}
-  #flr.on::after,#apt.on::after{content:"";position:fixed;left:0;right:0;bottom:0;height:86px;background:linear-gradient(rgba(18,18,20,0),#121214 40%);z-index:40;pointer-events:none}
+  #flr.on::after,#apt.on::after{content:"";position:fixed;left:0;right:0;bottom:0;height:74px;background:#121214;border-top:1px solid rgba(255,255,255,.12);z-index:40;pointer-events:none}
+  body[data-s=flr] .dn,body[data-s=apt] .dn{left:50%;transform:translateX(-50%);bottom:16px}
 }
 /* phone: fewer labels on the small picture */
 @media (orientation:portrait){.pill{z-index:31}.panel{z-index:32}#flrStage .itag:not(.main){display:none}#flrStage .itag.main{font-size:7.5px;padding:2px 6px}}
@@ -521,7 +523,7 @@ function startFly(f){if(busy)return;
   clearTimeout(busyT);busyT=setTimeout(()=>{busy=0;$('homeStage').classList.remove('in')},3200);
   const bk=band(f);getFly(bk);
   if(!flyB[bk]){diveTo(f);return}
-  const old=bk==='top';fv.src=flyB[bk];fv.defaultPlaybackRate=fv.playbackRate=old?RATE:1;
+  const old=false;fv.src=flyB[bk];fv.defaultPlaybackRate=fv.playbackRate=old?RATE:1;
   const hs=$('homeStage');if(old)hs.classList.add('in');let ready=0,zoomed=0;
   const cut=()=>{if(!ready||!zoomed)return;if(where!=='home'){hs.classList.remove('in');busy=0;return}$('home').classList.add('snap');show('fly');const p=fv.play();if(p&&p.catch)p.catch(()=>openFloor());setTimeout(()=>{$('home').classList.remove('snap');hs.classList.remove('in')},400)};
   setTimeout(()=>{zoomed=1;cut()},old?460:0);
