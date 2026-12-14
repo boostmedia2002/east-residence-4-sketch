@@ -29,6 +29,8 @@ jobs:
           ONLY: ${{ inputs.only }}
         run: |
           set -euo pipefail
+          set -f
+          num(){ case "$1" in ""|*[!0-9]*) return 1;; esac; }
           n=0
           while IFS=$'\t' read -r dest url mode; do
             [ -z "${dest:-}" ] && continue
@@ -38,23 +40,31 @@ jobs:
             case "$dest" in *..*) echo "skip: $dest"; continue;; esac
             case "$url" in https://*) ;; *) echo "skip (not https): $dest"; continue;; esac
             tmp="$(mktemp)"
-            curl -fsSL --retry 3 --max-time 300 -o "$tmp" -- "$url"
+            curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 --max-time 300 -o "$tmp" -- "$url"
             mkdir -p "$(dirname "$dest")"
             kind="${mode%%:*}"
             if [ "$kind" = "jpg" ]; then
               w="$(echo "$mode" | cut -d: -f2)"; q="$(echo "$mode" | cut -d: -f3)"
+              num "$w" && num "$q" || { echo "skip (bad mode): $dest"; continue; }
+              case "$dest" in *.jpg) ;; *) echo "skip (not jpg): $dest"; continue;; esac
               convert "$tmp" -resize "${w}x>" -strip -interlace Plane -sampling-factor 4:2:0 -quality "$q" "$dest"
             elif [ "$kind" = "fly" ]; then
               # flight film: home picture, the clip at 1.8x speed, then a soft fade into the floor picture
               final="$(echo "$mode" | cut -d: -f2)"
-              case "$final" in img/*) ;; *) echo "skip (bad final): $dest"; continue;; esac
+              case "$final" in *..*) echo "skip (bad final): $dest"; continue;; img/*.jpg) ;; *) echo "skip (bad final): $dest"; continue;; esac
+              case "$dest" in *.mp4) ;; *) echo "skip (not mp4): $dest"; continue;; esac
               d="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$tmp" </dev/null)"
-              off="$(python3 -c "print(round(0.1+$d/1.8-0.3,3))")"
+              off="$(D="$d" python3 -c "import os;print(round(0.1+float(os.environ['D'])/1.8-0.3,3))")"
               ffmpeg -nostdin -loglevel error -y -loop 1 -t 0.1 -i img/home.jpg -i "$tmp" -loop 1 -t 0.6 -i "$final" -filter_complex "[0:v]scale=1920:1080,fps=24,setsar=1,format=yuv420p[a];[1:v]setpts=PTS/1.8,fps=24,scale=1920:1080,setsar=1,format=yuv420p[b];[2:v]scale=1920:1080,fps=24,setsar=1,format=yuv420p,settb=AVTB[c];[a][b]concat=n=2:v=1,fps=24,settb=AVTB[ab];[ab][c]xfade=transition=fade:duration=0.3:offset=${off}[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart "$dest"
+              # smaller copy for phones
+              ffmpeg -nostdin -loglevel error -y -i "$dest" -an -vf scale=1280:720 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart "${dest%.mp4}_m.mp4"
             elif [ "$kind" = "mp4" ]; then
               w="$(echo "$mode" | cut -d: -f2)"; c="$(echo "$mode" | cut -d: -f3)"
+              num "$w" && num "$c" || { echo "skip (bad mode): $dest"; continue; }
+              case "$dest" in *.mp4) ;; *) echo "skip (not mp4): $dest"; continue;; esac
               ffmpeg -nostdin -loglevel error -y -i "$tmp" -an -vf "scale=${w}:-2" -c:v libx264 -preset slow -crf "$c" -pix_fmt yuv420p -movflags +faststart "$dest"
             else
+              case "$dest" in *.jpg|*.png|*.mp4) ;; *) echo "skip (file type): $dest"; continue;; esac
               cp "$tmp" "$dest"
             fi
             rm -f "$tmp"
