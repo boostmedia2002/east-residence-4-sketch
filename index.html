@@ -539,8 +539,8 @@ fv.onerror=()=>{$('homeStage').classList.remove('in');if(where==='fly'||where===
 
 /* ---------- whole floor: 8 residences (2 penthouses on floor 20) around the core ---------- */
 const tagEls={},doorEls={};
-$('flrStage').insertAdjacentHTML('beforeend','<svg class="zone noph" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="27,40.5 55.8,40.5 55.8,35.8 65.6,35.8 65.6,40.5 77,40.5 77,47.5 76.6,54.3 56.6,54.3 56.6,57.6 35.2,57.6 35.2,53.6 26.3,53.6 26.3,44 27,44"/></svg><svg class="zone onlyph" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="28.3,28.4 55.4,28.4 55.4,22.2 62.3,22.2 62.3,28.4 73.9,28.4 73.9,38.8 55.9,38.8 55.9,41.8 37.1,41.8 37.1,37.3 28.3,37.3"/></svg>');
-const INFRA_PH=[['לובי מעליות',[60,34],1]];
+$('flrStage').insertAdjacentHTML('beforeend','<svg class="zone noph" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="27,40.5 55.8,40.5 55.8,35.8 65.6,35.8 65.6,40.5 77,40.5 77,47.5 76.6,54.3 56.6,54.3 56.6,57.6 35.2,57.6 35.2,53.6 26.3,53.6 26.3,44 27,44"/></svg><svg class="zone onlyph" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="55.4,22.6 62.6,22.6 62.9,41.4 55.4,41.4"/></svg>');
+const INFRA_PH=[['לובי מעליות',[59.1,32],1]];
 INFRA.map(a=>[a[0],a[1],a[2]||0,'noph']).concat(INFRA_PH.map(a=>[a[0],a[1],a[2]||0,'onlyph'])).forEach(([t,[x,y],m,cl])=>{const e=document.createElement('span');e.className='itag '+cl+(m?' main':'');e.textContent=t;e.style.left=x+'%';e.style.top=y+'%';$('flrStage').appendChild(e)});
 const EDGES_PH=[['צפון','החוף והמרינה',[50,6]],['דרום','ג׳ומיירה איילנדס',[60,95]],['מערב','אפטאון',[5,40]],['מזרח','אמירייטס ליבינג',[94,30]]];
 EDGES.map(a=>a.concat('noph')).concat(EDGES_PH.map(a=>a.concat('onlyph'))).forEach(([d,t,[x,y],cl])=>{const e=document.createElement('span');e.className='edge '+cl;e.innerHTML='<b>'+d+'</b>'+t;e.style.left=x+'%';e.style.top=y+'%';$('flrStage').appendChild(e)});
@@ -552,7 +552,7 @@ ORDER.concat(PHK).forEach(k=>{const u=UNITS[k],b=document.createElement('button'
 const pip=(p,x,y)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[d,e]=p[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
 const ZN={lob:[[27,40.5],[55.8,40.5],[55.8,35.8],[65.6,35.8],[65.6,40.5],[77,40.5],[77,47.5],[76.6,54.3],[56.6,54.3],[56.6,57.6],[35.2,57.6],[35.2,53.6],[26.3,53.6],[26.3,44],[27,44]],
  foot:[[27,21.5],[83,21.5],[83,38],[87,38],[92,68],[93,77],[57,78.5],[35,78.5],[10,74],[8,70],[11,52],[14.5,50],[15.5,33],[27,31]],
- lobP:[[55.5,41.4],[65,41.4],[64.3,30.8],[63.8,26.3],[56,26.3],[55.5,30.8]],
+ lobP:[[55.4,22.6],[62.6,22.6],[62.9,41.4],[55.4,41.4]],
  PB:[[56.2,30.8],[56.1,26.5],[63.6,26.5],[63.9,30.8],[64.1,30.8],[64.4,35.4],[74.0,35.4],[73.4,29.2],[80.5,29.2],[78.8,17.5],[75.8,17.5],[75.6,15.7],[66.0,15.7],[66.2,17.5],[64.5,17.5],[64.4,15.7],[54.8,15.6],[54.9,18.8],[53.0,18.8],[52.9,16.7],[43.2,16.7],[43.1,18.8],[35.3,18.8],[35.4,16.7],[29.3,16.7],[28.3,26.2],[24.7,26.2],[25.0,24.1],[18.1,24.1],[15.6,40.2],[27.7,40.2],[28.0,37.3],[55.8,37.3],[55.7,30.8]],
  PA:[[80.6,57.2],[81.1,61.2],[89.7,61.2],[86.3,40.8],[84.5,40.8],[82.7,29.4],[73.4,29.4],[74.0,35.4],[64.4,35.4],[64.8,41.2],[55.9,41.2],[55.8,37.3],[28.0,37.3],[27.7,40.2],[13.8,40.2],[11.2,55.7],[16.6,55.7],[16.1,59.5],[27.5,59.5],[27.9,55.7],[35.9,55.7],[35.7,60.4],[39.6,60.4],[39.4,64.8],[50.7,64.8],[50.6,60.4],[56.3,60.4],[56.2,57.2],[61.7,57.2],[61.9,61.4],[73.1,61.4],[72.7,57.2]]};
 function unitAt(ev){const r=$('flrStage').getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*100,y=(ev.clientY-r.top)/r.height*100;
