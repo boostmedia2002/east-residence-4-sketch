@@ -65,7 +65,7 @@ jobs:
               d="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$tmp" </dev/null)"
               # optional third field: use only the first N seconds of the clip (e.g. fly:img/x.jpg:2.5)
               cut="$(echo "$mode" | cut -s -d: -f3)"; cin=""
-              if [ -n "$cut" ]; then case "$cut" in *[!0-9.]*) echo "skip (bad cut): $dest"; continue;; esac; d="$cut"; cin="-t $cut"; fi
+              if [ -n "$cut" ]; then cut="$(CUT="$cut" D="$d" python3 -c "import os,re;c=os.environ['CUT'];print(min(float(c),float(os.environ['D'])) if re.fullmatch(r'[0-9]+([.][0-9]+)?',c) and float(c)>=1 else '')")"; if [ -z "$cut" ]; then echo "skip (bad cut): $dest"; continue; fi; d="$cut"; cin="-t $cut"; fi
               off="$(D="$d" python3 -c "import os;print(round(0.1+float(os.environ['D'])/1.8-0.3,3))")"
               ffmpeg -nostdin -loglevel error -y -loop 1 -t 0.1 -i img/home.jpg $cin -i "$tmp" -loop 1 -t 0.6 -i "$final" -filter_complex "[0:v]scale=1920:1080,fps=24,setsar=1,format=yuv420p[a];[1:v]setpts=PTS/1.8,fps=24,scale=1920:1080,setsar=1,format=yuv420p[b];[2:v]scale=1920:1080,fps=24,setsar=1,format=yuv420p,settb=AVTB[c];[a][b]concat=n=2:v=1,fps=24,settb=AVTB[ab];[ab][c]xfade=transition=fade:duration=0.3:offset=${off}[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart "$dest"
               # smaller copy for phones
