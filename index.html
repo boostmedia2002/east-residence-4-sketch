@@ -587,12 +587,12 @@ function setApt(k){$('apt').style.setProperty('--bg','url(img/apt_'+k+'.jpg)');$
     b.style.left=x+'%';b.style.top=y+'%';const n=String(i+1).padStart(2,'0');
     b.setAttribute('aria-label',n+' '+rn(k,r)[0]);
     const u=(ph||r==='bathroom')?.5:.325;
-    b.dataset.r=r;b.innerHTML=n+'<em class="hn">'+rn(k,r)[0]+'</em><span class="pv"><i style="background-image:url(pano/'+k+'_'+r+'_day.jpg);background-size:752px 376px;background-position:'+(-(u*752-96))+'px '+(r==='bathroom'?-205:-135)+'px"></i><b>'+n+' · '+rn(k,r)[0]+'</b><span>'+(rn(k,r)[1]||UNITS[k].view)+'</span><em>לחצו לכניסה · תצוגת 360°</em></span>';
+    b.dataset.r=r;b.innerHTML=n+'<em class="hn">'+rn(k,r)[0]+'</em><span class="pv"><i style="background-image:url(pano/'+k+'_'+r+'_day_m.jpg);background-size:752px 376px;background-position:'+(-(u*752-96))+'px '+(r==='bathroom'?-205:-135)+'px"></i><b>'+n+' · '+rn(k,r)[0]+'</b><span>'+(rn(k,r)[1]||UNITS[k].view)+'</span><em>לחצו לכניסה · תצוגת 360°</em></span>';
     b.onclick=()=>openRoom(r);$('aptStage').appendChild(b);hsEls.push(b)});
   const U=UNITS[k],sd=sold(floor,k);$('asE').textContent=(ph?'פנטהאוז · ':'דירה · ')+U.name;$('rmH').textContent=ph?'החדרים בפנטהאוז · לחצו כדי להיכנס':'החדרים בדירה · לחצו כדי להיכנס';$('asT').textContent=no(floor,k);
   $('asL').innerHTML='<li><span>חדרים</span><b>'+U.beds+'</b></li><li><span>שטח</span><b>'+U.int+' מ״ר + מרפסת '+U.ter+' מ״ר</b></li><li><span>כיוון</span><b>'+U.face+'</b></li><li><span>נוף</span><b>'+U.view.replace('נוף ל','ל')+'</b></li><li><span>מצב</span><b>'+(ph?'הדמיה, לא מתוכניות היזם':sd?'נמכרה (הדגמה)':'פנויה (הדגמה)')+'</b></li>';
   const RL=$('roomList');RL.textContent='';rk(k).forEach((r,i)=>{const n=String(i+1).padStart(2,'0'),b=document.createElement('button'),u=(ph||r==='bathroom')?.5:.325;
-    b.innerHTML='<i style="background-image:url(pano/'+k+'_'+r+'_day.jpg);background-size:232px 116px;background-position:'+(-(u*232-29))+'px '+(r==='bathroom'?-58:-38)+'px"></i><b>'+n+'</b><span>'+rn(k,r)[0]+'</span><em>'+(rn(k,r)[1]||U.view)+' · תצוגת 360°</em>';
+    b.innerHTML='<i style="background-image:url(pano/'+k+'_'+r+'_day_m.jpg);background-size:232px 116px;background-position:'+(-(u*232-29))+'px '+(r==='bathroom'?-58:-38)+'px"></i><b>'+n+'</b><span>'+rn(k,r)[0]+'</span><em>'+(rn(k,r)[1]||U.view)+' · תצוגת 360°</em>';
     b.onclick=()=>openRoom(r);const h=hsEls[i];b.onpointerenter=()=>h.classList.add('hot');b.onpointerleave=()=>h.classList.remove('hot');h.addEventListener('pointerenter',()=>b.classList.add('hot'));h.addEventListener('pointerleave',()=>b.classList.remove('hot'));RL.appendChild(b)});
   if(!ph)drawKP($('kpA'),k);
   preload(k);}
@@ -664,12 +664,12 @@ function loadTex(key){
   if(tex[key]) return tex[key];
   const t={ok:false,gl:null}; tex[key]=t; const im=new Image();
   im.onload=()=>{ if(!gl)return; t.gl=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t.gl);
-    const mx=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),lowMem?2048:4096);let src=im;
+    const mx=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),lowMem?2048:8192);let src=im;
     if(im.naturalWidth>mx){const c=document.createElement('canvas');c.width=mx;c.height=Math.round(mx*im.naturalHeight/im.naturalWidth);c.getContext('2d').drawImage(im,0,0,c.width,c.height);src=c}
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);t.ok=true;};
-  im.onerror=()=>{t.err=true}; im.src='pano/'+key+'.jpg'; return t;
+  im.onerror=()=>{t.err=true}; im.src='pano/'+key+(lowMem?'_m':'')+'.jpg'; return t;
 }
 /* 4K panoramas are heavy: keep only the open home's rooms in memory, and on phones load a room only when it is opened */
 function preload(u){Object.keys(tex).forEach(k=>{if(k.indexOf(u+'_')!==0&&tex[k]!==cur.d&&tex[k]!==cur.n){if(tex[k].gl&&gl)gl.deleteTexture(tex[k].gl);delete tex[k]}});
