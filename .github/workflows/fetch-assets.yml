@@ -4,7 +4,7 @@ name: fetch-assets
 #   mode "jpg:<width>:<quality>" converts an image; mode "copy" keeps the file as it is;
 #   mode "mp4:<width>:<crf>" re-encodes a film for the web.
 #   mode "pano:<width>:<quality>" converts a 360 panorama and also writes a 4096 px "_l" copy (phones, tablets) and a 2048 px "_m" copy (small previews).
-#   mode "fly:<img/final picture>" builds a flight film (list it after its final picture).
+#   mode "fly:<img/final picture>[:<seconds of the clip to use>]" builds a flight film (list it after its final picture).
 on:
   workflow_dispatch:
     inputs:
@@ -63,8 +63,11 @@ jobs:
               case "$final" in *..*) echo "skip (bad final): $dest"; continue;; img/*.jpg) ;; *) echo "skip (bad final): $dest"; continue;; esac
               case "$dest" in *.mp4) ;; *) echo "skip (not mp4): $dest"; continue;; esac
               d="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$tmp" </dev/null)"
+              # optional third field: use only the first N seconds of the clip (e.g. fly:img/x.jpg:2.5)
+              cut="$(echo "$mode" | cut -s -d: -f3)"; cin=""
+              if [ -n "$cut" ]; then case "$cut" in *[!0-9.]*) echo "skip (bad cut): $dest"; continue;; esac; d="$cut"; cin="-t $cut"; fi
               off="$(D="$d" python3 -c "import os;print(round(0.1+float(os.environ['D'])/1.8-0.3,3))")"
-              ffmpeg -nostdin -loglevel error -y -loop 1 -t 0.1 -i img/home.jpg -i "$tmp" -loop 1 -t 0.6 -i "$final" -filter_complex "[0:v]scale=1920:1080,fps=24,setsar=1,format=yuv420p[a];[1:v]setpts=PTS/1.8,fps=24,scale=1920:1080,setsar=1,format=yuv420p[b];[2:v]scale=1920:1080,fps=24,setsar=1,format=yuv420p,settb=AVTB[c];[a][b]concat=n=2:v=1,fps=24,settb=AVTB[ab];[ab][c]xfade=transition=fade:duration=0.3:offset=${off}[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart "$dest"
+              ffmpeg -nostdin -loglevel error -y -loop 1 -t 0.1 -i img/home.jpg $cin -i "$tmp" -loop 1 -t 0.6 -i "$final" -filter_complex "[0:v]scale=1920:1080,fps=24,setsar=1,format=yuv420p[a];[1:v]setpts=PTS/1.8,fps=24,scale=1920:1080,setsar=1,format=yuv420p[b];[2:v]scale=1920:1080,fps=24,setsar=1,format=yuv420p,settb=AVTB[c];[a][b]concat=n=2:v=1,fps=24,settb=AVTB[ab];[ab][c]xfade=transition=fade:duration=0.3:offset=${off}[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart "$dest"
               # smaller copy for phones
               ffmpeg -nostdin -loglevel error -y -i "$dest" -an -vf scale=1280:720 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart "${dest%.mp4}_m.mp4"
             elif [ "$kind" = "mp4" ]; then
