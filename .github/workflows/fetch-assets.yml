@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: 'Fetch only destinations that contain this text (empty = all)'
+        description: 'Fetch only destinations that contain one of these texts, space separated (empty = all)'
         required: false
         default: ''
 permissions:
@@ -33,7 +33,7 @@ jobs:
           while IFS=$'\t' read -r dest url mode; do
             [ -z "${dest:-}" ] && continue
             case "$dest" in \#*) continue;; esac
-            if [ -n "$ONLY" ]; then case "$dest" in *"$ONLY"*) ;; *) continue;; esac; fi
+            if [ -n "$ONLY" ]; then hit=0; for pat in $ONLY; do case "$dest" in *"$pat"*) hit=1;; esac; done; [ "$hit" = 1 ] || continue; fi
             case "$dest" in img/*|pano/*|fly/*) ;; *) echo "skip (path not allowed): $dest"; continue;; esac
             case "$dest" in *..*) echo "skip: $dest"; continue;; esac
             case "$url" in https://*) ;; *) echo "skip (not https): $dest"; continue;; esac
@@ -48,12 +48,12 @@ jobs:
               # flight film: home picture, the clip at 1.8x speed, then a soft fade into the floor picture
               final="$(echo "$mode" | cut -d: -f2)"
               case "$final" in img/*) ;; *) echo "skip (bad final): $dest"; continue;; esac
-              d="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$tmp")"
+              d="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$tmp" </dev/null)"
               off="$(python3 -c "print(round(0.1+$d/1.8-0.3,3))")"
-              ffmpeg -loglevel error -y -loop 1 -t 0.1 -i img/home.jpg -i "$tmp" -loop 1 -t 0.6 -i "$final" -filter_complex "[0:v]scale=1920:1080,fps=24,setsar=1,format=yuv420p[a];[1:v]setpts=PTS/1.8,fps=24,scale=1920:1080,setsar=1,format=yuv420p[b];[2:v]scale=1920:1080,fps=24,setsar=1,format=yuv420p,settb=AVTB[c];[a][b]concat=n=2:v=1,fps=24,settb=AVTB[ab];[ab][c]xfade=transition=fade:duration=0.3:offset=${off}[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart "$dest"
+              ffmpeg -nostdin -loglevel error -y -loop 1 -t 0.1 -i img/home.jpg -i "$tmp" -loop 1 -t 0.6 -i "$final" -filter_complex "[0:v]scale=1920:1080,fps=24,setsar=1,format=yuv420p[a];[1:v]setpts=PTS/1.8,fps=24,scale=1920:1080,setsar=1,format=yuv420p[b];[2:v]scale=1920:1080,fps=24,setsar=1,format=yuv420p,settb=AVTB[c];[a][b]concat=n=2:v=1,fps=24,settb=AVTB[ab];[ab][c]xfade=transition=fade:duration=0.3:offset=${off}[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart "$dest"
             elif [ "$kind" = "mp4" ]; then
               w="$(echo "$mode" | cut -d: -f2)"; c="$(echo "$mode" | cut -d: -f3)"
-              ffmpeg -loglevel error -y -i "$tmp" -an -vf "scale=${w}:-2" -c:v libx264 -preset slow -crf "$c" -pix_fmt yuv420p -movflags +faststart "$dest"
+              ffmpeg -nostdin -loglevel error -y -i "$tmp" -an -vf "scale=${w}:-2" -c:v libx264 -preset slow -crf "$c" -pix_fmt yuv420p -movflags +faststart "$dest"
             else
               cp "$tmp" "$dest"
             fi
