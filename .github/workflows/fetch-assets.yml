@@ -3,7 +3,7 @@ name: fetch-assets
 # assets.tsv columns (tab separated): destination path, source URL, mode
 #   mode "jpg:<width>:<quality>" converts an image; mode "copy" keeps the file as it is;
 #   mode "mp4:<width>:<crf>" re-encodes a film for the web.
-#   mode "pano:<width>:<quality>" converts a 360 panorama and also writes a 2048 px "_m" copy.
+#   mode "pano:<width>:<quality>" converts a 360 panorama and also writes a 4096 px "_l" copy (phones, tablets) and a 2048 px "_m" copy (small previews).
 #   mode "fly:<img/final picture>" builds a flight film (list it after its final picture).
 on:
   workflow_dispatch:
@@ -50,12 +50,13 @@ jobs:
               case "$dest" in *.jpg) ;; *) echo "skip (not jpg): $dest"; continue;; esac
               convert "$tmp" -resize "${w}x>" -strip -interlace Plane -sampling-factor 4:2:0 -quality "$q" "$dest"
             elif [ "$kind" = "pano" ]; then
-              # 360 panorama: full size for computers plus a 2048 px copy (_m) for phones and small previews
+              # 360 panorama: full size for computers, 4096 px (_l) for phones and tablets, 2048 px (_m) for small previews
               w="$(echo "$mode" | cut -d: -f2)"; q="$(echo "$mode" | cut -d: -f3)"
               num "$w" && num "$q" || { echo "skip (bad mode): $dest"; continue; }
               case "$dest" in pano/*.jpg) ;; *) echo "skip (not a pano jpg): $dest"; continue;; esac
               convert "$tmp" -resize "${w}x>" -strip -interlace Plane -sampling-factor 4:2:0 -quality "$q" "$dest"
               convert "$tmp" -resize "2048x>" -strip -interlace Plane -sampling-factor 4:2:0 -quality 80 "${dest%.jpg}_m.jpg"
+              convert "$tmp" -resize "4096x>" -strip -interlace Plane -sampling-factor 4:2:0 -quality 80 "${dest%.jpg}_l.jpg"
             elif [ "$kind" = "fly" ]; then
               # flight film: home picture, the clip at 1.8x speed, then a soft fade into the floor picture
               final="$(echo "$mode" | cut -d: -f2)"
@@ -71,15 +72,18 @@ jobs:
               num "$w" && num "$c" || { echo "skip (bad mode): $dest"; continue; }
               case "$dest" in *.mp4) ;; *) echo "skip (not mp4): $dest"; continue;; esac
               ffmpeg -nostdin -loglevel error -y -i "$tmp" -an -vf "scale=${w}:-2" -c:v libx264 -preset slow -crf "$c" -pix_fmt yuv420p -movflags +faststart "$dest"
-            else
+            elif [ "$kind" = "copy" ]; then
               case "$dest" in *.jpg|*.png|*.mp4) ;; *) echo "skip (file type): $dest"; continue;; esac
               cp "$tmp" "$dest"
+            else
+              echo "unknown mode '$mode' for $dest"; exit 1
             fi
             rm -f "$tmp"
             ls -l "$dest"
             n=$((n+1))
           done < assets.tsv
           echo "files: $n"
+          [ "$n" -gt 0 ] || { echo "nothing matched"; exit 1; }
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
