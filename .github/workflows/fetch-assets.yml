@@ -3,8 +3,14 @@ name: fetch-assets
 # assets.tsv columns (tab separated): destination path, source URL, mode
 #   mode "jpg:<width>:<quality>" converts an image; mode "copy" keeps the file as it is;
 #   mode "mp4:<width>:<crf>" re-encodes a film for the web.
+#   mode "fly:<img/final picture>" builds a flight film (list it after its final picture).
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Fetch only destinations that contain this text (empty = all)'
+        required: false
+        default: ''
 permissions:
   contents: write
   actions: write
@@ -19,12 +25,15 @@ jobs:
       - name: Install tools
         run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick ffmpeg
       - name: Download and convert
+        env:
+          ONLY: ${{ inputs.only }}
         run: |
           set -euo pipefail
           n=0
           while IFS=$'\t' read -r dest url mode; do
             [ -z "${dest:-}" ] && continue
             case "$dest" in \#*) continue;; esac
+            if [ -n "$ONLY" ]; then case "$dest" in *"$ONLY"*) ;; *) continue;; esac; fi
             case "$dest" in img/*|pano/*|fly/*) ;; *) echo "skip (path not allowed): $dest"; continue;; esac
             case "$dest" in *..*) echo "skip: $dest"; continue;; esac
             case "$url" in https://*) ;; *) echo "skip (not https): $dest"; continue;; esac
@@ -35,6 +44,13 @@ jobs:
             if [ "$kind" = "jpg" ]; then
               w="$(echo "$mode" | cut -d: -f2)"; q="$(echo "$mode" | cut -d: -f3)"
               convert "$tmp" -resize "${w}x>" -strip -interlace Plane -sampling-factor 4:2:0 -quality "$q" "$dest"
+            elif [ "$kind" = "fly" ]; then
+              # flight film: home picture, the clip at 1.8x speed, then a soft fade into the floor picture
+              final="$(echo "$mode" | cut -d: -f2)"
+              case "$final" in img/*) ;; *) echo "skip (bad final): $dest"; continue;; esac
+              d="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$tmp")"
+              off="$(python3 -c "print(round(0.1+$d/1.8-0.3,3))")"
+              ffmpeg -loglevel error -y -loop 1 -t 0.1 -i img/home.jpg -i "$tmp" -loop 1 -t 0.6 -i "$final" -filter_complex "[0:v]scale=1920:1080,fps=24,setsar=1,format=yuv420p[a];[1:v]setpts=PTS/1.8,fps=24,scale=1920:1080,setsar=1,format=yuv420p[b];[2:v]scale=1920:1080,fps=24,setsar=1,format=yuv420p,settb=AVTB[c];[a][b]concat=n=2:v=1,fps=24,settb=AVTB[ab];[ab][c]xfade=transition=fade:duration=0.3:offset=${off}[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart "$dest"
             elif [ "$kind" = "mp4" ]; then
               w="$(echo "$mode" | cut -d: -f2)"; c="$(echo "$mode" | cut -d: -f3)"
               ffmpeg -loglevel error -y -i "$tmp" -an -vf "scale=${w}:-2" -c:v libx264 -preset slow -crf "$c" -pix_fmt yuv420p -movflags +faststart "$dest"
