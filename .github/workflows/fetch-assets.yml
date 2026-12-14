@@ -1,0 +1,61 @@
+name: fetch-assets
+# Downloads the media files listed in assets.tsv at full quality and commits them.
+# assets.tsv columns (tab separated): destination path, source URL, mode
+#   mode "jpg:<width>:<quality>" converts an image; mode "copy" keeps the file as it is;
+#   mode "mp4:<width>:<crf>" re-encodes a film for the web.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: fetch-assets
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick ffmpeg
+      - name: Download and convert
+        run: |
+          set -euo pipefail
+          n=0
+          while IFS=$'\t' read -r dest url mode; do
+            [ -z "${dest:-}" ] && continue
+            case "$dest" in \#*) continue;; esac
+            case "$dest" in img/*|pano/*|fly/*) ;; *) echo "skip (path not allowed): $dest"; continue;; esac
+            case "$dest" in *..*) echo "skip: $dest"; continue;; esac
+            case "$url" in https://*) ;; *) echo "skip (not https): $dest"; continue;; esac
+            tmp="$(mktemp)"
+            curl -fsSL --retry 3 --max-time 300 -o "$tmp" -- "$url"
+            mkdir -p "$(dirname "$dest")"
+            kind="${mode%%:*}"
+            if [ "$kind" = "jpg" ]; then
+              w="$(echo "$mode" | cut -d: -f2)"; q="$(echo "$mode" | cut -d: -f3)"
+              convert "$tmp" -resize "${w}x>" -strip -interlace Plane -sampling-factor 4:2:0 -quality "$q" "$dest"
+            elif [ "$kind" = "mp4" ]; then
+              w="$(echo "$mode" | cut -d: -f2)"; c="$(echo "$mode" | cut -d: -f3)"
+              ffmpeg -loglevel error -y -i "$tmp" -an -vf "scale=${w}:-2" -c:v libx264 -preset slow -crf "$c" -pix_fmt yuv420p -movflags +faststart "$dest"
+            else
+              cp "$tmp" "$dest"
+            fi
+            rm -f "$tmp"
+            ls -l "$dest"
+            n=$((n+1))
+          done < assets.tsv
+          echo "files: $n"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add img pano fly
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "Fetch media at full quality"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Publish the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
