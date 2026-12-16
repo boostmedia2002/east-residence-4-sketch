@@ -1,0 +1,1486 @@
+{
+"pilot": [
+{
+"index": 605,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "86737bf0-a745-45cf-9fa6-2042de0e0606"
+}
+]
+}
+},
+{
+"index": 620,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the balcony itself exactly as it is, pixel for pixel: deck, ceiling, glass railing, furniture, plants, the sliding glass doors and the rooms seen through them. Change ONLY the landscape and skyline seen beyond the glass railing. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "3411497a-10ab-45b7-970f-74e673978b2d"
+}
+]
+}
+},
+{
+"index": 630,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north-east. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then a wide, flat, green low-rise carpet: The Meadows and Emirates Hills, hundreds of two-storey villas with terracotta roofs and private pools among mature trees, with small winding man-made lakes and the fairways of a golf course. No towers nearby. Far away on the hazy horizon a thin line of distant city towers, with one extremely tall needle-like tower very small in the far distance. At the far left edge of the view the first slim towers of Jumeirah Lakes Towers. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "095bc594-c658-4dd8-b93a-2f3776255adc"
+}
+]
+}
+}
+],
+"requests": [
+{
+"index": 601,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the balcony itself exactly as it is, pixel for pixel: deck, ceiling, glass railing, furniture, plants, the sliding glass doors and the rooms seen through them. Change ONLY the landscape and skyline seen beyond the glass railing. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "28abf54b-70b0-469d-8e87-83540cba2918"
+}
+]
+}
+},
+{
+"index": 602,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "2ac165f0-861d-4c6f-b056-91df7e3f0561"
+}
+]
+}
+},
+{
+"index": 603,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "419e5649-baa6-45b4-97d7-01cfea4068d3"
+}
+]
+}
+},
+{
+"index": 604,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "07119240-c331-4e67-aab9-2949011b92b5"
+}
+]
+}
+},
+{
+"index": 605,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "86737bf0-a745-45cf-9fa6-2042de0e0606"
+}
+]
+}
+},
+{
+"index": 606,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the balcony itself exactly as it is, pixel for pixel: deck, ceiling, glass railing, furniture, plants, the sliding glass doors and the rooms seen through them. Change ONLY the landscape and skyline seen beyond the glass railing. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "ba8b95a9-db26-493b-8982-1ed45bf88535"
+}
+]
+}
+},
+{
+"index": 607,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "46b43179-045c-4ba9-9ce7-9a86ca1b264d"
+}
+]
+}
+},
+{
+"index": 608,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "7fc27267-0098-45a0-bc6e-19054acb98e7"
+}
+]
+}
+},
+{
+"index": 609,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "dcaf5a4f-f83c-4dfa-a7a8-c74aa419c588"
+}
+]
+}
+},
+{
+"index": 610,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "5eb7c04f-90f1-4911-82b9-038783b8afb2"
+}
+]
+}
+},
+{
+"index": 611,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the balcony itself exactly as it is, pixel for pixel: deck, ceiling, glass railing, furniture, plants, the sliding glass doors and the rooms seen through them. Change ONLY the landscape and skyline seen beyond the glass railing. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south-west. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then the villa islands and calm green-blue man-made lake of Jumeirah Islands on the left, and the regular streets, trees and villas of Jumeirah Park in the middle; further away the low four-storey blocks of Discovery Gardens. At the far right edge, in the distance, the slim towers at the southern end of Jumeirah Lakes Towers with one very tall dark glass tower. Flat pale desert haze on the horizon with the low afternoon sun. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "5b593e1b-53b7-417e-9605-7a501c453572"
+}
+]
+}
+},
+{
+"index": 612,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south-west. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then the villa islands and calm green-blue man-made lake of Jumeirah Islands on the left, and the regular streets, trees and villas of Jumeirah Park in the middle; further away the low four-storey blocks of Discovery Gardens. At the far right edge, in the distance, the slim towers at the southern end of Jumeirah Lakes Towers with one very tall dark glass tower. Flat pale desert haze on the horizon with the low afternoon sun. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "767f0c95-9c6a-428d-8307-e5a85b85bbd5"
+}
+]
+}
+},
+{
+"index": 613,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south-west. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then the villa islands and calm green-blue man-made lake of Jumeirah Islands on the left, and the regular streets, trees and villas of Jumeirah Park in the middle; further away the low four-storey blocks of Discovery Gardens. At the far right edge, in the distance, the slim towers at the southern end of Jumeirah Lakes Towers with one very tall dark glass tower. Flat pale desert haze on the horizon with the low afternoon sun. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "4b576701-27c5-4a07-ae9e-98d7c0b278c5"
+}
+]
+}
+},
+{
+"index": 614,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south-west. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then the villa islands and calm green-blue man-made lake of Jumeirah Islands on the left, and the regular streets, trees and villas of Jumeirah Park in the middle; further away the low four-storey blocks of Discovery Gardens. At the far right edge, in the distance, the slim towers at the southern end of Jumeirah Lakes Towers with one very tall dark glass tower. Flat pale desert haze on the horizon with the low afternoon sun. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "30307654-ecc6-49b3-8b06-398e1c5275d3"
+}
+]
+}
+},
+{
+"index": 615,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south-west. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then the villa islands and calm green-blue man-made lake of Jumeirah Islands on the left, and the regular streets, trees and villas of Jumeirah Park in the middle; further away the low four-storey blocks of Discovery Gardens. At the far right edge, in the distance, the slim towers at the southern end of Jumeirah Lakes Towers with one very tall dark glass tower. Flat pale desert haze on the horizon with the low afternoon sun. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "49e0a3e4-a969-42e8-8033-81f7aa1f7418"
+}
+]
+}
+},
+{
+"index": 616,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the balcony itself exactly as it is, pixel for pixel: deck, ceiling, glass railing, furniture, plants, the sliding glass doors and the rooms seen through them. Change ONLY the landscape and skyline seen beyond the glass railing. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking west. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then low four-storey apartment terraces with gardens, a wide multi-lane road with trees, and behind it, under one kilometre away, the slim towers at the southern end of Jumeirah Lakes Towers around small rectangular lakes, dominated by one very tall dark glass tower of about eighty storeys. The low sun sets behind the towers. At the very horizon between the towers only a thin pale strip of sea. On the left the view opens to low villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour and no boats near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "4f2408bf-6b46-4148-8f85-53c8bcdf734d"
+}
+]
+}
+},
+{
+"index": 617,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking west. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then low four-storey apartment terraces with gardens, a wide multi-lane road with trees, and behind it, under one kilometre away, the slim towers at the southern end of Jumeirah Lakes Towers around small rectangular lakes, dominated by one very tall dark glass tower of about eighty storeys. The low sun sets behind the towers. At the very horizon between the towers only a thin pale strip of sea. On the left the view opens to low villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour and no boats near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "756ed4f9-bc62-495c-9abd-236f845704b9"
+}
+]
+}
+},
+{
+"index": 618,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking west. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then low four-storey apartment terraces with gardens, a wide multi-lane road with trees, and behind it, under one kilometre away, the slim towers at the southern end of Jumeirah Lakes Towers around small rectangular lakes, dominated by one very tall dark glass tower of about eighty storeys. The low sun sets behind the towers. At the very horizon between the towers only a thin pale strip of sea. On the left the view opens to low villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour and no boats near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "835bf03b-e437-4fa9-9e82-4adef1d20bbc"
+}
+]
+}
+},
+{
+"index": 619,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking west. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then low four-storey apartment terraces with gardens, a wide multi-lane road with trees, and behind it, under one kilometre away, the slim towers at the southern end of Jumeirah Lakes Towers around small rectangular lakes, dominated by one very tall dark glass tower of about eighty storeys. The low sun sets behind the towers. At the very horizon between the towers only a thin pale strip of sea. On the left the view opens to low villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour and no boats near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "c4b878ca-5a24-4721-b6dc-ca0a32f2d4ec"
+}
+]
+}
+},
+{
+"index": 620,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the balcony itself exactly as it is, pixel for pixel: deck, ceiling, glass railing, furniture, plants, the sliding glass doors and the rooms seen through them. Change ONLY the landscape and skyline seen beyond the glass railing. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "3411497a-10ab-45b7-970f-74e673978b2d"
+}
+]
+}
+},
+{
+"index": 621,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "7752803c-3e6f-4017-8247-74b88bb0a064"
+}
+]
+}
+},
+{
+"index": 622,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "9cbb35e6-ef1e-456d-a18e-e47e0a1ebf60"
+}
+]
+}
+},
+{
+"index": 623,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "d3ac16e4-f91b-45fb-8841-f8487ef41bf2"
+}
+]
+}
+},
+{
+"index": 624,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the balcony itself exactly as it is, pixel for pixel: deck, ceiling, glass railing, furniture, plants, the sliding glass doors and the rooms seen through them. Change ONLY the landscape and skyline seen beyond the glass railing. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "627a8720-726a-4193-b841-2fbe07fe217b"
+}
+]
+}
+},
+{
+"index": 625,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "733fcf96-d88f-4284-957e-946fdc50a775"
+}
+]
+}
+},
+{
+"index": 626,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "b5d25aad-fbce-47e9-a056-b538ebe631a6"
+}
+]
+}
+},
+{
+"index": 627,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "58da8b69-c4bc-4ab7-a5af-800468edc65e"
+}
+]
+}
+},
+{
+"index": 628,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "5944a627-9e5d-4f6f-96e9-1fcecdab37e9"
+}
+]
+}
+},
+{
+"index": 629,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the balcony itself exactly as it is, pixel for pixel: deck, ceiling, glass railing, furniture, plants, the sliding glass doors and the rooms seen through them. Change ONLY the landscape and skyline seen beyond the glass railing. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north-east. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then a wide, flat, green low-rise carpet: The Meadows and Emirates Hills, hundreds of two-storey villas with terracotta roofs and private pools among mature trees, with small winding man-made lakes and the fairways of a golf course. No towers nearby. Far away on the hazy horizon a thin line of distant city towers, with one extremely tall needle-like tower very small in the far distance. At the far left edge of the view the first slim towers of Jumeirah Lakes Towers. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "3aa751c4-fb3c-4cad-8650-22594828509b"
+}
+]
+}
+},
+{
+"index": 630,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north-east. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then a wide, flat, green low-rise carpet: The Meadows and Emirates Hills, hundreds of two-storey villas with terracotta roofs and private pools among mature trees, with small winding man-made lakes and the fairways of a golf course. No towers nearby. Far away on the hazy horizon a thin line of distant city towers, with one extremely tall needle-like tower very small in the far distance. At the far left edge of the view the first slim towers of Jumeirah Lakes Towers. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "095bc594-c658-4dd8-b93a-2f3776255adc"
+}
+]
+}
+},
+{
+"index": 631,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north-east. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then a wide, flat, green low-rise carpet: The Meadows and Emirates Hills, hundreds of two-storey villas with terracotta roofs and private pools among mature trees, with small winding man-made lakes and the fairways of a golf course. No towers nearby. Far away on the hazy horizon a thin line of distant city towers, with one extremely tall needle-like tower very small in the far distance. At the far left edge of the view the first slim towers of Jumeirah Lakes Towers. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "40884104-f944-40ae-9aed-36ebf0f4226a"
+}
+]
+}
+},
+{
+"index": 632,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north-east. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then a wide, flat, green low-rise carpet: The Meadows and Emirates Hills, hundreds of two-storey villas with terracotta roofs and private pools among mature trees, with small winding man-made lakes and the fairways of a golf course. No towers nearby. Far away on the hazy horizon a thin line of distant city towers, with one extremely tall needle-like tower very small in the far distance. At the far left edge of the view the first slim towers of Jumeirah Lakes Towers. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "09d0bba7-898d-4d8f-a3b7-0861ce56c159"
+}
+]
+}
+},
+{
+"index": 633,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north-east. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then a wide, flat, green low-rise carpet: The Meadows and Emirates Hills, hundreds of two-storey villas with terracotta roofs and private pools among mature trees, with small winding man-made lakes and the fairways of a golf course. No towers nearby. Far away on the hazy horizon a thin line of distant city towers, with one extremely tall needle-like tower very small in the far distance. At the far left edge of the view the first slim towers of Jumeirah Lakes Towers. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "e5c38cd4-1f3b-4877-be5d-487793f0e81d"
+}
+]
+}
+},
+{
+"index": 634,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "7612d754-5d25-4dae-b9e0-55a235b6a2a3"
+}
+]
+}
+},
+{
+"index": 635,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "edf68ea2-7b9e-4909-a81b-4c5a588ffad1"
+}
+]
+}
+},
+{
+"index": 636,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "846d19af-a35a-45bc-9fb9-a6bda9f0218b"
+}
+]
+}
+},
+{
+"index": 637,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "3ef4582c-ee29-45cf-aeee-7c2e24b66e02"
+}
+]
+}
+},
+{
+"index": 638,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "34ec9fab-4d46-4820-8396-99b97924f381"
+}
+]
+}
+},
+{
+"index": 639,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the balcony itself exactly as it is, pixel for pixel: deck, ceiling, glass railing, furniture, plants, the swimming pool and sun loungers, the sliding glass doors and the rooms seen through them. Change ONLY the landscape and skyline seen beyond the glass railing. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "ac838ae2-b008-4270-a7ed-6e1b542cb02c"
+}
+]
+}
+},
+{
+"index": 640,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "f9d3f33e-0869-4dce-9ef6-e7f6f227f7f1"
+}
+]
+}
+},
+{
+"index": 641,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "10d6353f-2de4-424d-a25d-3c717619f93e"
+}
+]
+}
+},
+{
+"index": 642,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "5bddb12b-87ad-4293-afe8-3be59a887391"
+}
+]
+}
+},
+{
+"index": 643,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "f439a0f2-eb13-477b-a2e8-11c0a28d0cc9"
+}
+]
+}
+},
+{
+"index": 644,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "67964cc9-8527-4e16-8848-bafd22696aff"
+}
+]
+}
+},
+{
+"index": 645,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "8915c64b-0f7d-4cdb-a218-1a8ce86614f1"
+}
+]
+}
+},
+{
+"index": 646,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the balcony itself exactly as it is, pixel for pixel: deck, ceiling, glass railing, furniture, plants, the swimming pool and sun loungers, the sliding glass doors and the rooms seen through them. Change ONLY the landscape and skyline seen beyond the glass railing. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "bdadd28a-3f87-40b0-ac22-1588ed9357b5"
+}
+]
+}
+}
+],
+"b1": [
+{
+"index": 601,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the balcony itself exactly as it is, pixel for pixel: deck, ceiling, glass railing, furniture, plants, the sliding glass doors and the rooms seen through them. Change ONLY the landscape and skyline seen beyond the glass railing. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "28abf54b-70b0-469d-8e87-83540cba2918"
+}
+]
+}
+},
+{
+"index": 602,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "2ac165f0-861d-4c6f-b056-91df7e3f0561"
+}
+]
+}
+},
+{
+"index": 603,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "419e5649-baa6-45b4-97d7-01cfea4068d3"
+}
+]
+}
+},
+{
+"index": 604,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "07119240-c331-4e67-aab9-2949011b92b5"
+}
+]
+}
+},
+{
+"index": 606,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the balcony itself exactly as it is, pixel for pixel: deck, ceiling, glass railing, furniture, plants, the sliding glass doors and the rooms seen through them. Change ONLY the landscape and skyline seen beyond the glass railing. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "ba8b95a9-db26-493b-8982-1ed45bf88535"
+}
+]
+}
+},
+{
+"index": 607,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "46b43179-045c-4ba9-9ce7-9a86ca1b264d"
+}
+]
+}
+},
+{
+"index": 608,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "7fc27267-0098-45a0-bc6e-19054acb98e7"
+}
+]
+}
+},
+{
+"index": 609,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "dcaf5a4f-f83c-4dfa-a7a8-c74aa419c588"
+}
+]
+}
+},
+{
+"index": 610,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "5eb7c04f-90f1-4911-82b9-038783b8afb2"
+}
+]
+}
+},
+{
+"index": 611,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the balcony itself exactly as it is, pixel for pixel: deck, ceiling, glass railing, furniture, plants, the sliding glass doors and the rooms seen through them. Change ONLY the landscape and skyline seen beyond the glass railing. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south-west. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then the villa islands and calm green-blue man-made lake of Jumeirah Islands on the left, and the regular streets, trees and villas of Jumeirah Park in the middle; further away the low four-storey blocks of Discovery Gardens. At the far right edge, in the distance, the slim towers at the southern end of Jumeirah Lakes Towers with one very tall dark glass tower. Flat pale desert haze on the horizon with the low afternoon sun. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "5b593e1b-53b7-417e-9605-7a501c453572"
+}
+]
+}
+},
+{
+"index": 612,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south-west. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then the villa islands and calm green-blue man-made lake of Jumeirah Islands on the left, and the regular streets, trees and villas of Jumeirah Park in the middle; further away the low four-storey blocks of Discovery Gardens. At the far right edge, in the distance, the slim towers at the southern end of Jumeirah Lakes Towers with one very tall dark glass tower. Flat pale desert haze on the horizon with the low afternoon sun. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "767f0c95-9c6a-428d-8307-e5a85b85bbd5"
+}
+]
+}
+}
+],
+"b2": [
+{
+"index": 613,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south-west. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then the villa islands and calm green-blue man-made lake of Jumeirah Islands on the left, and the regular streets, trees and villas of Jumeirah Park in the middle; further away the low four-storey blocks of Discovery Gardens. At the far right edge, in the distance, the slim towers at the southern end of Jumeirah Lakes Towers with one very tall dark glass tower. Flat pale desert haze on the horizon with the low afternoon sun. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "4b576701-27c5-4a07-ae9e-98d7c0b278c5"
+}
+]
+}
+},
+{
+"index": 614,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south-west. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then the villa islands and calm green-blue man-made lake of Jumeirah Islands on the left, and the regular streets, trees and villas of Jumeirah Park in the middle; further away the low four-storey blocks of Discovery Gardens. At the far right edge, in the distance, the slim towers at the southern end of Jumeirah Lakes Towers with one very tall dark glass tower. Flat pale desert haze on the horizon with the low afternoon sun. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "30307654-ecc6-49b3-8b06-398e1c5275d3"
+}
+]
+}
+},
+{
+"index": 615,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking south-west. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then the villa islands and calm green-blue man-made lake of Jumeirah Islands on the left, and the regular streets, trees and villas of Jumeirah Park in the middle; further away the low four-storey blocks of Discovery Gardens. At the far right edge, in the distance, the slim towers at the southern end of Jumeirah Lakes Towers with one very tall dark glass tower. Flat pale desert haze on the horizon with the low afternoon sun. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "49e0a3e4-a969-42e8-8033-81f7aa1f7418"
+}
+]
+}
+},
+{
+"index": 616,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the balcony itself exactly as it is, pixel for pixel: deck, ceiling, glass railing, furniture, plants, the sliding glass doors and the rooms seen through them. Change ONLY the landscape and skyline seen beyond the glass railing. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking west. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then low four-storey apartment terraces with gardens, a wide multi-lane road with trees, and behind it, under one kilometre away, the slim towers at the southern end of Jumeirah Lakes Towers around small rectangular lakes, dominated by one very tall dark glass tower of about eighty storeys. The low sun sets behind the towers. At the very horizon between the towers only a thin pale strip of sea. On the left the view opens to low villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour and no boats near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "4f2408bf-6b46-4148-8f85-53c8bcdf734d"
+}
+]
+}
+},
+{
+"index": 617,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking west. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then low four-storey apartment terraces with gardens, a wide multi-lane road with trees, and behind it, under one kilometre away, the slim towers at the southern end of Jumeirah Lakes Towers around small rectangular lakes, dominated by one very tall dark glass tower of about eighty storeys. The low sun sets behind the towers. At the very horizon between the towers only a thin pale strip of sea. On the left the view opens to low villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour and no boats near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "756ed4f9-bc62-495c-9abd-236f845704b9"
+}
+]
+}
+},
+{
+"index": 618,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking west. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then low four-storey apartment terraces with gardens, a wide multi-lane road with trees, and behind it, under one kilometre away, the slim towers at the southern end of Jumeirah Lakes Towers around small rectangular lakes, dominated by one very tall dark glass tower of about eighty storeys. The low sun sets behind the towers. At the very horizon between the towers only a thin pale strip of sea. On the left the view opens to low villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour and no boats near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "835bf03b-e437-4fa9-9e82-4adef1d20bbc"
+}
+]
+}
+},
+{
+"index": 619,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking west. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then low four-storey apartment terraces with gardens, a wide multi-lane road with trees, and behind it, under one kilometre away, the slim towers at the southern end of Jumeirah Lakes Towers around small rectangular lakes, dominated by one very tall dark glass tower of about eighty storeys. The low sun sets behind the towers. At the very horizon between the towers only a thin pale strip of sea. On the left the view opens to low villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour and no boats near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "c4b878ca-5a24-4721-b6dc-ca0a32f2d4ec"
+}
+]
+}
+},
+{
+"index": 621,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "7752803c-3e6f-4017-8247-74b88bb0a064"
+}
+]
+}
+},
+{
+"index": 622,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "9cbb35e6-ef1e-456d-a18e-e47e0a1ebf60"
+}
+]
+}
+},
+{
+"index": 623,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "d3ac16e4-f91b-45fb-8841-f8487ef41bf2"
+}
+]
+}
+},
+{
+"index": 624,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the balcony itself exactly as it is, pixel for pixel: deck, ceiling, glass railing, furniture, plants, the sliding glass doors and the rooms seen through them. Change ONLY the landscape and skyline seen beyond the glass railing. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "627a8720-726a-4193-b841-2fbe07fe217b"
+}
+]
+}
+}
+],
+"b3": [
+{
+"index": 625,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "733fcf96-d88f-4284-957e-946fdc50a775"
+}
+]
+}
+},
+{
+"index": 626,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "b5d25aad-fbce-47e9-a056-b538ebe631a6"
+}
+]
+}
+},
+{
+"index": 627,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "58da8b69-c4bc-4ab7-a5af-800468edc65e"
+}
+]
+}
+},
+{
+"index": 628,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "5944a627-9e5d-4f6f-96e9-1fcecdab37e9"
+}
+]
+}
+},
+{
+"index": 629,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the balcony itself exactly as it is, pixel for pixel: deck, ceiling, glass railing, furniture, plants, the sliding glass doors and the rooms seen through them. Change ONLY the landscape and skyline seen beyond the glass railing. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north-east. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then a wide, flat, green low-rise carpet: The Meadows and Emirates Hills, hundreds of two-storey villas with terracotta roofs and private pools among mature trees, with small winding man-made lakes and the fairways of a golf course. No towers nearby. Far away on the hazy horizon a thin line of distant city towers, with one extremely tall needle-like tower very small in the far distance. At the far left edge of the view the first slim towers of Jumeirah Lakes Towers. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "3aa751c4-fb3c-4cad-8650-22594828509b"
+}
+]
+}
+},
+{
+"index": 631,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north-east. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then a wide, flat, green low-rise carpet: The Meadows and Emirates Hills, hundreds of two-storey villas with terracotta roofs and private pools among mature trees, with small winding man-made lakes and the fairways of a golf course. No towers nearby. Far away on the hazy horizon a thin line of distant city towers, with one extremely tall needle-like tower very small in the far distance. At the far left edge of the view the first slim towers of Jumeirah Lakes Towers. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "40884104-f944-40ae-9aed-36ebf0f4226a"
+}
+]
+}
+},
+{
+"index": 632,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north-east. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then a wide, flat, green low-rise carpet: The Meadows and Emirates Hills, hundreds of two-storey villas with terracotta roofs and private pools among mature trees, with small winding man-made lakes and the fairways of a golf course. No towers nearby. Far away on the hazy horizon a thin line of distant city towers, with one extremely tall needle-like tower very small in the far distance. At the far left edge of the view the first slim towers of Jumeirah Lakes Towers. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "09d0bba7-898d-4d8f-a3b7-0861ce56c159"
+}
+]
+}
+},
+{
+"index": 633,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 15th floor, looking north-east. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then a wide, flat, green low-rise carpet: The Meadows and Emirates Hills, hundreds of two-storey villas with terracotta roofs and private pools among mature trees, with small winding man-made lakes and the fairways of a golf course. No towers nearby. Far away on the hazy horizon a thin line of distant city towers, with one extremely tall needle-like tower very small in the far distance. At the far left edge of the view the first slim towers of Jumeirah Lakes Towers. The building stands inland: there is no beach, no sea, no bay, no harbour and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "e5c38cd4-1f3b-4877-be5d-487793f0e81d"
+}
+]
+}
+},
+{
+"index": 634,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "7612d754-5d25-4dae-b9e0-55a235b6a2a3"
+}
+]
+}
+},
+{
+"index": 635,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "edf68ea2-7b9e-4909-a81b-4c5a588ffad1"
+}
+]
+}
+},
+{
+"index": 636,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "846d19af-a35a-45bc-9fb9-a6bda9f0218b"
+}
+]
+}
+}
+],
+"b4": [
+{
+"index": 637,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "3ef4582c-ee29-45cf-aeee-7c2e24b66e02"
+}
+]
+}
+},
+{
+"index": 638,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "34ec9fab-4d46-4820-8396-99b97924f381"
+}
+]
+}
+},
+{
+"index": 639,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the balcony itself exactly as it is, pixel for pixel: deck, ceiling, glass railing, furniture, plants, the swimming pool and sun loungers, the sliding glass doors and the rooms seen through them. Change ONLY the landscape and skyline seen beyond the glass railing. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking south. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, filling the view, Jumeirah Islands: dozens of small rounded islands, each with a cluster of large villas with terracotta roofs and private pools, set in one calm green-blue man-made lake with palm trees, lawns and small bridges. Beyond it the regular streets, trees and villas of Jumeirah Park, and then flat pale desert haze to the horizon. No towers in this direction. The building stands inland: there is no beach, no sea, no bay, no harbour, no marina and no boats. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "ac838ae2-b008-4270-a7ed-6e1b542cb02c"
+}
+]
+}
+},
+{
+"index": 640,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "f9d3f33e-0869-4dce-9ef6-e7f6f227f7f1"
+}
+]
+}
+},
+{
+"index": 641,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "10d6353f-2de4-424d-a25d-3c717619f93e"
+}
+]
+}
+},
+{
+"index": 642,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "5bddb12b-87ad-4293-afe8-3be59a887391"
+}
+]
+}
+},
+{
+"index": 643,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "f439a0f2-eb13-477b-a2e8-11c0a28d0cc9"
+}
+]
+}
+},
+{
+"index": 644,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "67964cc9-8527-4e16-8848-bafd22696aff"
+}
+]
+}
+},
+{
+"index": 645,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the whole interior exactly as it is, pixel for pixel: walls, ceiling, floor, furniture, curtains, window frames, the balcony slab and its glass railing outside the window, every object and all the lighting. Change ONLY the landscape and skyline seen through the windows and glass doors. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "8915c64b-0f7d-4cdb-a218-1a8ce86614f1"
+}
+]
+}
+},
+{
+"index": 646,
+"params": {
+"model": "nano_banana_3",
+"resolution": "4k",
+"output_format": "jpg",
+"use_case": "places",
+"prompt": "Edit this equirectangular 360x180 panorama, 2:1. Keep the projection, camera position and horizon height exactly. Keep the balcony itself exactly as it is, pixel for pixel: deck, ceiling, glass railing, furniture, plants, the swimming pool and sun loungers, the sliding glass doors and the rooms seen through them. Change ONLY the landscape and skyline seen beyond the glass railing. The real location is an inland residential district at Jumeirah Islands in Dubai, seen from the 20th floor, looking north. Replace the old scenery completely with this geographically correct view: Directly below the building: the landscaped gardens, swimming pools, palm trees and paths of the residential district, a quiet tree-lined road, and one or two sister residential towers of the same sand-coloured curved-balcony design standing at the sides. Then, about one kilometre away and filling the middle of the view, the dense cluster of Jumeirah Lakes Towers: around sixty slim 35 to 45 storey towers in rows around small rectangular man-made lakes and a park, with one taller pointed glass tower rising among them. Behind them, further away and hazier, the super-tall towers of Dubai Marina, one of them twisted. At the very horizon only a thin pale strip of sea. Towards the right the towers thin out into low green villa districts. The building stands inland: there is no beach, no open sea, no bay, no harbour, no boats and no yachts anywhere near it. Photorealistic, like a real photograph taken from this balcony on a clear warm late afternoon, light desert haze in the distance, the same light direction and exposure as the original picture. If the picture shows no window to the outside, change nothing. Seamless left and right edges.",
+"medias": [
+{
+"role": "image_references",
+"value": "bdadd28a-3f87-40b0-ac22-1588ed9357b5"
+}
+]
+}
+}
+]
+}
