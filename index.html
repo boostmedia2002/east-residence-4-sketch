@@ -222,8 +222,9 @@ dialog .row .no{border:1px solid var(--line)}
   .side{display:none}
   #flrStage,#aptStage{--w:min(max(100vw,177.78vh),114vw,213vh);width:var(--w);height:calc(var(--w)*.5625);left:50%;top:50%}
   /* a regular home: the whole picture sits between the top buttons and the bottom bar, nothing covers it */
-  body:not(.ph) #aptStage{--at:calc(122px*var(--z));--ab:calc(76px*var(--z));--ah:min(calc(100vh - var(--at) - var(--ab)),calc((100vw - 48px)*.5625));width:calc(var(--ah)*1.7778);height:var(--ah);top:calc(var(--at) + (100vh - var(--at) - var(--ab))/2)}
-  body:not(.ph) #aptStage>img{border-radius:14px}body:not(.ph) #apt .shade{display:none}
+  #aptStage,#flr.fph #flrStage{--at:calc(122px*var(--z));--ab:calc(76px*var(--z));--ah:min(calc(100vh - var(--at) - var(--ab)),calc((100vw - 48px)*.5625));width:calc(var(--ah)*1.7778);height:var(--ah);top:calc(var(--at) + (100vh - var(--at) - var(--ab))/2)}
+  #aptStage>img,#flr.fph #flrStage>img{border-radius:14px}#apt .shade,#flr.fph .shade{display:none}
+  body.tour .backf,body.tour .pill{visibility:hidden}
   .pill{zoom:var(--z);right:var(--pad);top:76px;width:auto;min-width:190px;padding:11px 15px;border-radius:12px}
   .panel{zoom:var(--z);right:var(--pad);top:124px;width:250px;max-height:calc(100vh/var(--z) - 150px)}
   .backf{zoom:var(--z);position:fixed;z-index:26;left:var(--pad);top:76px;display:flex;align-items:center;gap:7px;padding:10px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:10.5px;font-weight:600}
@@ -272,7 +273,7 @@ body.ph .side .kp,body.ph .side .kpn,body.ph #aptSide h5:last-of-type{display:no
   .cta{padding:10px 14px;font-size:11px}
   .brand b{font-size:11.5px}.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58vw}
   .note{left:16px;bottom:8px;font-size:10px;color:rgba(255,255,255,.78)}
-  .pill,.panel{right:16px;top:108px;width:230px}.panel{top:158px;max-height:calc(100vh - 158px - 100px)}#rClose{width:40px;height:40px}.dn input{height:36px}.dn input::-webkit-slider-thumb{width:20px;height:20px}.pill{font-size:12px}.pill b{font-size:11.5px}.grp>button{font-size:13px;padding:11px}.grp li button{font-size:12px;padding:10px 11px}.grp li button b{font-size:12px;min-width:46px}.grp li button span{font-size:11px}
+  .pill,.panel{right:16px;top:108px;width:230px}.panel{top:158px;max-height:calc(100vh - 158px - 122px)}#rClose{width:40px;height:40px}.dn input{height:36px}.dn input::-webkit-slider-thumb{width:20px;height:20px}.pill{font-size:12px}.pill b{font-size:11.5px}.grp>button{font-size:13px;padding:11px}.grp li button{font-size:12px;padding:10px 11px}.grp li button b{font-size:12px;min-width:46px}.grp li button span{font-size:11px}
   .utag b{font-size:14px}.utag span,.utag em{font-size:11px}.itag{font-size:10px}.edge{font-size:10.5px}
   .dn{left:16px;bottom:28px}.dn input{width:110px}
   .arrbar{left:16px;bottom:84px}.arrbar h2,.arrbar .eyebrow{display:none}.chips{flex-direction:row;gap:6px}.chip{padding:8px 11px;font-size:11px}.chip i{display:none}
@@ -287,16 +288,17 @@ body.ph .side .kp,body.ph .side .kpn,body.ph #aptSide h5:last-of-type{display:no
   #apt .shade,#flr .shade{display:none}
   #flr,#apt{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:#121214}
   #flrStage,#aptStage{position:relative;left:0;top:0;transform:none!important;width:100vw;height:56.25vw;margin-top:164px}
-  .side{position:static;width:auto;border:0;border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:12px 16px 120px;overflow:visible}
+  .side{position:static;width:auto;border:0;border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:12px 16px 140px;overflow:visible}
   .kp{max-width:420px}.hs .hn{display:none}#aptStage .hs{width:36px;height:36px;margin:-18px 0 0 -18px}
   #flrList button,#roomList button{padding:11px 12px;margin-top:7px}#flrList button b{font-size:16px}#flrList button span{font-size:12.5px}#flrList button em{font-size:11.5px}#roomList button span{font-size:14px}#roomList button em{font-size:11.5px}.side h5{font-size:11px}.kpn{font-size:11px}.side .legend{font-size:11px}.side ul li{font-size:12.5px}.side .back{font-size:13px;padding:12px}
   #flrStage .utag{padding:2px 5px;border-radius:6px;display:block}#flrStage .utag span,#flrStage .utag em,#flrStage .utag .dot{display:none}#flrStage .utag b{font-size:10px}
   #flrStage .itag{font-size:6.5px;padding:1px 4px}#flrStage .edge{display:none}#flrStage .door{width:6px;height:6px;margin:-3px 0 0 -3px;border-width:2px;box-shadow:none}
   .pill{width:200px}.panel{width:262px}.grp li button span{white-space:normal;overflow:visible}
   body[data-s=flr] header::before,body[data-s=apt] header::before{content:"";position:fixed;left:0;right:0;top:0;height:164px;background:#121214;z-index:-1}
-  body[data-s=flr] .note,body[data-s=apt] .note{left:0;right:0;text-align:center;bottom:60px;z-index:46}
-  #flr.on::after,#apt.on::after{content:"";position:fixed;left:0;right:0;bottom:0;height:74px;background:#121214;border-top:1px solid rgba(255,255,255,.12);z-index:40;pointer-events:none}
-  body[data-s=flr] .dn,body[data-s=apt] .dn{left:50%;transform:translateX(-50%);bottom:16px}
+  body[data-s=flr] .note,body[data-s=apt] .note{left:0;right:0;text-align:center;bottom:76px;z-index:46}
+  #flr.on::after,#apt.on::after{content:"";position:fixed;left:0;right:0;bottom:0;height:96px;background:#121214;border-top:1px solid rgba(255,255,255,.12);z-index:40;pointer-events:none}
+  body[data-s=flr] .dn,body[data-s=apt] .dn{left:50%;transform:translateX(-50%);bottom:10px}
+  .chips{flex-direction:column!important;align-items:flex-start;gap:6px}.arrbar{top:160px;bottom:auto!important}
 }
 /* phone: fewer labels on the small picture */
 @media (orientation:portrait){#fly .stage.st0{transform:translate(-42.3%,-53%)}.pill{z-index:31}.panel{z-index:32}#flrStage .itag:not(.main){display:none}#flrStage .itag.main{font-size:7.5px;padding:2px 6px}}
@@ -315,7 +317,7 @@ body.ph .side .kp,body.ph .side .kpn,body.ph #aptSide h5:last-of-type{display:no
 <body>
 
 <header>
-  <div class="brand"><b>EAST RESIDENCE 4</b><span id="sub">דובאי · לגונה · 86 מ׳</span></div>
+  <div class="brand"><b>EAST RESIDENCE 4</b><span id="sub">דובאי · לגונה · גובה 86 מ׳</span></div>
   <nav class="tabs" role="tablist" aria-label="אזורי האתר">
     <button role="tab" id="tRes" aria-selected="true">דירות</button>
     <button role="tab" id="tPh" aria-selected="false">פנטהאוזים</button>
@@ -533,7 +535,7 @@ function diveTo(f){const hs=$('homeStage'),cy=(GEO.yBot-(f-.5)*BH)/9,cx=(GEO.x0+
   hs.style.transformOrigin=cx+'% '+cy+'%';hs.classList.add('dive');
   setTimeout(()=>{if(where==='home'){$('home').classList.add('hold');floor=f;openFloor(1)}
     setTimeout(()=>{hs.classList.remove('dive');hs.style.transformOrigin='';$('home').classList.remove('hold','snap');busy=0},420)},640)}
-let flyT=0;
+let flyT=0,flyAt=0;
 function setMix(v){const r=$('dnRange');r.value=v*100;r.oninput({target:r})}
 function startFly(f){if(busy)return;
   if(where!=='home'){if(reduce){floor=f;setFloor(f);openFloor();return}$('homeStage').classList.remove('dive','in');$('home').classList.add('snap');show('home');pick(f)}
@@ -545,12 +547,12 @@ function startFly(f){if(busy)return;
   if(!flyB[bk]){diveTo(f);return}
   const fs=fv.parentNode;fs.style.transition='none';fs.classList.add('st0');fs.offsetWidth;fv.src=flyB[bk];fv.defaultPlaybackRate=fv.playbackRate=1;
   const hs=$('homeStage');let ready=0,zoomed=0;
-  const cut=()=>{if(!ready||!zoomed)return;if(where!=='home'){hs.classList.remove('in');busy=0;return}$('home').classList.add('snap');show('fly');clearTimeout(flyT);flyT=setTimeout(()=>{if(where==='fly')openFloor()},7000);requestAnimationFrame(()=>requestAnimationFrame(()=>{fs.style.transition='transform .7s ease-out';fs.classList.remove('st0')}));const p=fv.play();if(p&&p.catch)p.catch(()=>openFloor());setTimeout(()=>{$('home').classList.remove('snap');hs.classList.remove('in')},400)};
+  const cut=()=>{if(!ready||!zoomed)return;if(where!=='home'){hs.classList.remove('in');busy=0;return}$('home').classList.add('snap');show('fly');flyAt=Date.now();clearTimeout(flyT);flyT=setTimeout(()=>{if(where==='fly')openFloor()},7000);requestAnimationFrame(()=>requestAnimationFrame(()=>{fs.style.transition='transform .7s ease-out';fs.classList.remove('st0')}));const p=fv.play();if(p&&p.catch)p.catch(()=>openFloor());setTimeout(()=>{$('home').classList.remove('snap');hs.classList.remove('in')},400)};
   zoomed=1;
   const go=()=>{fv.removeEventListener('loadeddata',go);ready=1;cut()};
   fv.addEventListener('loadeddata',go);fv.load();}
 fv.onended=()=>{if(where==='fly')openFloor()};
-$('fly').addEventListener('click',()=>{if(where==='fly')openFloor()});
+$('fly').addEventListener('click',()=>{if(where==='fly'&&Date.now()-flyAt>700)openFloor()});
 fv.onerror=()=>{$('homeStage').classList.remove('in');if(where==='fly'||where==='home')openFloor()};
 
 /* ---------- whole floor: 8 residences (2 penthouses on floor 20) around the core ---------- */
@@ -675,7 +677,7 @@ SPOTS.forEach(([name,[x,y],lob],i)=>{const n=String(i+1).padStart(2,'0');const a
 /* the lobby: walk up to the doors, then open the 360 view built from the developer's own lobby picture */
 function enterLobby(){loadTex('lobby_day');loadTex('lobby_night');if(spot!==0)zoomArr(0);setTimeout(()=>{if(where==='arr')openPano()},reduce||port.matches?150:800)}
 function openPano(){room='lobby';cur.d=loadTex('lobby_day');cur.n=loadTex('lobby_night');$('rCap').textContent='קומת הקרקע · לובי הכניסה';$('rName').textContent='הלובי';$('rSub').textContent='לפי הדמיית היזם · תאורת הלילה ומה שמאחורי המצלמה הושלמו בבינה מלאכותית';
-  $('tour').classList.add('lob');win=0;yaw=0;pitch=0;auto=!reduce;$('tour').classList.add('on');cancelAnimationFrame(raf);loop();$('rClose').focus()}
+  $('tour').classList.add('lob');win=0;yaw=0;pitch=0;auto=!reduce;$('tour').classList.add('on');document.body.classList.add('tour');cancelAnimationFrame(raf);loop();$('rClose').focus()}
 function openArr(){if(spot>=0)zoomArr(spot);show('arr');loadTex('lobby_day')}
 
 /* ---------- day / night ---------- */
@@ -724,8 +726,8 @@ let preT=0;
 function openRoom(r){room=r;cur.d=loadTex(unit+'_'+r+'_day');cur.n=loadTex(unit+'_'+r+'_night');const u=UNITS[unit];
   $('rCap').textContent=no(floor,unit)+' · '+u.name+' · '+String(rk(unit).indexOf(r)+1).padStart(2,'0')+(u.ph?' · הדמיה, לא מתוכניות היזם':'');
   $('rName').textContent=rn(unit,r)[0];$('rSub').textContent=rn(unit,r)[1]||u.view;
-  $('tour').classList.remove('lob');win=WIN[unit+'_'+r]||0;yaw=(u.ph||r==='bathroom')?win:win-.5;pitch=u.ph?0:(r==='bathroom')?(['02','03','06','07'].includes(unit)?-.3:-.5):0;auto=!reduce;$('tour').classList.add('on');cancelAnimationFrame(raf);loop();$('rClose').focus()}
-function closeRoom(){$('tour').classList.remove('on');cancelAnimationFrame(raf);if(room==='lobby'){if(spot>=0)zoomArr(spot);return}const h=hsEls[rk(unit).indexOf(room)];if(h)h.focus({preventScroll:true})}
+  $('tour').classList.remove('lob');win=WIN[unit+'_'+r]||0;yaw=(u.ph||r==='bathroom')?win:win-.5;pitch=u.ph?0:(r==='bathroom')?(['02','03','06','07'].includes(unit)?-.3:-.5):0;auto=!reduce;$('tour').classList.add('on');document.body.classList.add('tour');cancelAnimationFrame(raf);loop();$('rClose').focus()}
+function closeRoom(){$('tour').classList.remove('on');document.body.classList.remove('tour');cancelAnimationFrame(raf);if(room==='lobby'){if(spot>=0)zoomArr(spot);return}const h=hsEls[rk(unit).indexOf(room)];if(h)h.focus({preventScroll:true})}
 $('rClose').onclick=closeRoom; $('tour').addEventListener('pointerdown',e=>{if(e.target!==$('tour'))return;closeRoom();/* a click on a button behind the card also does what that button does */const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest('header button,#pill,#back2');if(b)setTimeout(()=>b.click(),0)});
 addEventListener('keydown',e=>{if(e.key!=='Escape'||$('dlg').open)return;if($('tour').classList.contains('on'))closeRoom();else closePanel()});
 function loop(){
