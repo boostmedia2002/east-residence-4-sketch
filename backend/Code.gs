@@ -14,6 +14,8 @@ var UNIT_KEYS = ['01', '02', '03', '04', '05', '06', '07', '08']; // homes on a 
 var TOP_KEYS = ['PA', 'PB'];                                 // homes on the top floor (empty array = same as the other floors)
 var CACHE_SECONDS = 30;                                      // how long the public answer is kept
 var MAX_LEADS_PER_PHONE_PER_HOUR = 3;
+var MAX_LEADS_PER_HOUR = 120;                               // for the whole site, against a flood
+var MAX_BODY_CHARS = 4000;                                   // a lead is small; anything bigger is refused
 
 var STATUS = { 'פנויה': 'free', 'פנוי': 'free', 'free': 'free', '': 'free',
                'שמורה': 'hold', 'שמור': 'hold', 'hold': 'hold', 'on hold': 'hold', 'reserved': 'hold',
@@ -48,7 +50,8 @@ function build_() {
     us.getRange(2, 1, us.getLastRow() - 1, 5).getValues().forEach(function (r) {
       var f = parseInt(r[0], 10), k = unitKey_(r[1]);
       if (!f || !k) return;
-      var st = STATUS[String(r[2] == null ? '' : r[2]).trim().toLowerCase()] || 'free';
+      var word = String(r[2] == null ? '' : r[2]).trim().toLowerCase();
+      var st = Object.prototype.hasOwnProperty.call(STATUS, word) ? STATUS[word] : 'free';
       var u = { s: st }, price = Number(r[3]);
       if ((r[4] === true || String(r[4]).toUpperCase() === 'TRUE') && price > 0) u.p = price;
       units[f + '-' + k] = u;                       // the "notes" column is never sent to the site
@@ -82,23 +85,30 @@ function safe_(v, max) {
   return /^[=+\-@]/.test(s) ? "'" + s : s;          // never let a visitor's text become a formula
 }
 function doPost(e) {
-  var d;
-  try { d = JSON.parse(e.postData.contents); } catch (x) { return out_({ ok: false, error: 'invalid' }); }
-  if (!d || typeof d !== 'object') return out_({ ok: false, error: 'invalid' });
+  var d, body = e && e.postData && e.postData.contents;
+  if (typeof body !== 'string' || body.length > MAX_BODY_CHARS) return out_({ ok: false, error: 'invalid' });
+  try { d = JSON.parse(body); } catch (x) { return out_({ ok: false, error: 'invalid' }); }
+  if (!d || typeof d !== 'object' || Array.isArray(d)) return out_({ ok: false, error: 'invalid' });
   if (d.hp) return out_({ ok: true });              // a robot filled the hidden field: answer politely, save nothing
   var name = String(d.name || '').trim(), phone = String(d.phone || '').trim(), digits = phone.replace(/\D/g, '');
   if (!name || name.length > 80 || !/^[0-9+()\-\s]{7,20}$/.test(phone) || digits.length < 7 || d.consent !== true) {
     return out_({ ok: false, error: 'invalid' });
   }
-  var cache = CacheService.getScriptCache(), rk = 'rl_' + digits, n = Number(cache.get(rk)) || 0;
-  if (n >= MAX_LEADS_PER_PHONE_PER_HOUR) return out_({ ok: false, error: 'rate' });
+  /* limits: per phone number (the same number written in different ways counts as one) and for the whole site */
+  var cache = CacheService.getScriptCache(), rk = 'rl_' + digits.replace(/^(00)?972|^0/, '').slice(-12);
+  var hk = 'all_' + Math.floor(Date.now() / 3600000);
+  var n = Number(cache.get(rk)) || 0, all = Number(cache.get(hk)) || 0;
+  if (n >= MAX_LEADS_PER_PHONE_PER_HOUR || all >= MAX_LEADS_PER_HOUR) return out_({ ok: false, error: 'rate' });
   cache.put(rk, String(n + 1), 3600);
+  cache.put(hk, String(all + 1), 3700);
 
-  var utm = d.utm && typeof d.utm === 'object' ? d.utm : {};
+  var u = d.utm && typeof d.utm === 'object' ? d.utm : {};
   var now = new Date();
-  var row = [now, safe_(name, 80), safe_(phone, 20), safe_(d.unit, 20), safe_(d.floor, 4), safe_(d.agent, 32),
-             safe_(d.path, 200), safe_(utm.source, 80), safe_(utm.medium, 80), safe_(utm.campaign, 80),
-             safe_(d.favs, 300), safe_(d.context, 120), 'כן'];
+  /* everything a visitor typed goes through safe_ once, and only these cleaned values are used below */
+  var L = { name: safe_(name, 80), phone: safe_(phone, 20), unit: safe_(d.unit, 20), floor: safe_(d.floor, 4),
+            agent: safe_(d.agent, 32), path: safe_(d.path, 200), source: safe_(u.source, 80), medium: safe_(u.medium, 80),
+            campaign: safe_(u.campaign, 80), favs: safe_(d.favs, 300), context: safe_(d.context, 120) };
+  var row = [now, L.name, L.phone, L.unit, L.floor, L.agent, L.path, L.source, L.medium, L.campaign, L.favs, L.context, 'כן'];
   var lock = LockService.getScriptLock();
   try {
     lock.waitLock(10000);
@@ -112,17 +122,19 @@ function doPost(e) {
   var cfg = config_();
   if (cfg.sales_email) {
     try {
-      MailApp.sendEmail(cfg.sales_email, 'פנייה חדשה מהאתר' + (d.unit ? ' · דירה ' + String(d.unit).slice(0, 20) : ''),
-        'שם: ' + name + '\nטלפון: ' + phone + '\nדירה: ' + (d.unit || '-') + '\nקומה: ' + (d.floor || '-') +
-        '\nאיש מכירות: ' + (d.agent || '-') + '\nעמוד: ' + (d.path || '-') + '\nמקור: ' + (utm.source || '-') +
-        '\nדירות שנשמרו: ' + (d.favs || '-') + '\nזמן: ' + now);
+      var when = Utilities.formatDate(now, ss_().getSpreadsheetTimeZone(), 'dd/MM/yyyy HH:mm');
+      MailApp.sendEmail(cfg.sales_email, 'פנייה חדשה מהאתר' + (L.unit ? ' · דירה ' + L.unit : ''),
+        'שם: ' + L.name + '\nטלפון: ' + L.phone + '\nדירה: ' + (L.unit || '-') + '\nקומה: ' + (L.floor || '-') +
+        '\nאיש מכירות: ' + (L.agent || '-') + '\nעמוד: ' + (L.path || '-') + '\nמקור: ' + (L.source || '-') +
+        '\nדירות שנשמרו: ' + (L.favs || '-') + '\nזמן: ' + when);
     } catch (x) {}
   }
   if (/^https:\/\//.test(cfg.crm_webhook_url || '')) {
     try {
       UrlFetchApp.fetch(cfg.crm_webhook_url, { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-        payload: JSON.stringify({ time: now.toISOString(), name: name, phone: phone, unit: d.unit || '', floor: d.floor || '',
-          agent: d.agent || '', path: d.path || '', utm: utm, favourites: d.favs || '', context: d.context || '' }) });
+        payload: JSON.stringify({ time: now.toISOString(), name: L.name, phone: L.phone, unit: L.unit, floor: L.floor,
+          agent: L.agent, path: L.path, utm: { source: L.source, medium: L.medium, campaign: L.campaign },
+          favourites: L.favs, context: L.context }) });
     } catch (x) {}
   }
   return out_({ ok: true });

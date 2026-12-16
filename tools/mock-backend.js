@@ -48,10 +48,12 @@ const ctx = {
   CacheService: { getScriptCache: () => cache },
   LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
   ContentService: { MimeType: { JSON: 'json' }, createTextOutput: t => ({ text: t, setMimeType() { return this; } }) },
+  Utilities: { formatDate: d => d.toISOString().slice(0, 16).replace('T', ' ') },
   MailApp: { sendEmail: (to, subject, body) => mails.push({ to, subject, body }) },
   UrlFetchApp: { fetch: (url, opt) => hooks.push({ url, payload: opt.payload }) },
   console, Date, JSON, Math, Number, String, parseInt, isFinite, Object, Array, RegExp
 };
+ss.getSpreadsheetTimeZone = () => 'Asia/Jerusalem';
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'backend', 'Code.gs'), 'utf8'), ctx);
 ctx.setup();
@@ -84,4 +86,4 @@ http.createServer((req, res) => {
     res.writeHead(200, cors); res.end(JSON.stringify({ ok: done })); return;
   }
   res.writeHead(200, cors); res.end(ctx.doGet({ parameter: {} }).text);
-}).listen(port, () => console.log('mock sales back end on http://localhost:' + port + '/'));
+}).listen(port, '127.0.0.1', () => console.log('mock sales back end on http://localhost:' + port + '/'));

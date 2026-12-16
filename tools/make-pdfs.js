@@ -16,7 +16,7 @@ const base = process.argv[2] || 'http://localhost:8765/';
   for (const k of Object.keys(d.cfg.pdf)) {
     const u = d.U[k]; if (!u) continue;
     const kp = u.ph ? '' : d.kp.replace(new RegExp('class="ku"( points="[^"]*" data-k="' + k + '")'), 'class="ku cur"$1');
-    const html = `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>
+    const html = `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>${esc(d.cfg.name)} · ${u.ph ? (k === 'PA' ? 'פנטהאוז 1' : 'פנטהאוז 2') : 'דירה מדגם ' + k}</title><style>
 @page{size:A4 landscape;margin:0}*{box-sizing:border-box;margin:0;padding:0}
 body{width:297mm;height:210mm;font-family:Heebo,Arial,"Liberation Sans","DejaVu Sans",sans-serif;color:#151517;background:#f6f2ea;display:grid;grid-template-columns:1fr 92mm;grid-template-rows:auto 1fr auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;padding:11mm 13mm 6mm}

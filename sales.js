@@ -10,8 +10,12 @@ let cfg=S.cfg={name:'East Residence 4',currency:'AED',backend_url:'',ga4_id:'',s
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- availability (used by the page's own code through SALES.status) ---------- */
-const cache=LS.get('er4_inv');
-if(cache&&cache.units&&cache.url){S.inv=cache.units;S.live=true;S.ts=cache.ts||0}
+/* only the three known states and plain numbers ever leave this function, whatever the sheet or the saved copy holds */
+function cleanInv(u){const o={};let n=0;if(!u||typeof u!=='object'||Array.isArray(u))return null;
+  for(const k in u){if(!/^\d{1,2}-\w{1,4}$/.test(k)||n>=2000)continue;const v=u[k]||{},s=v.s==='hold'||v.s==='sold'?v.s:'free',p=Number(v.p);o[k]=isFinite(p)&&p>0?{s,p}:{s};n++}return n?o:null}
+const kiosk=qs.get('kiosk')==='1';
+const cache=LS.get('er4_inv'),cInv=cache&&typeof cache.url==='string'?cleanInv(cache.units):null;
+if(cInv){S.inv=cInv;S.live=true;S.ts=+cache.ts||0;S.fresh=false}
 S.status=(f,k)=>{if(!S.live)return null;const u=S.inv[f+'-'+k];return u&&u.s||'free'};
 S.price=(f,k)=>{const u=S.live&&S.inv[f+'-'+k];return u&&u.p>0?u.p:0};
 
@@ -22,8 +26,8 @@ if(okId.test(agent))LS.set('er4_agent',{id:agent,t:Date.now()});else{const a=LS.
 let utm={};try{utm=JSON.parse(sessionStorage.getItem('er4_utm'))||{}}catch(e){}
 ['source','medium','campaign','term','content'].forEach(k=>{const v=qs.get('utm_'+k);if(v)utm[k]=v.slice(0,80)});
 try{sessionStorage.setItem('er4_utm',JSON.stringify(utm))}catch(e){}
-const kiosk=qs.get('kiosk')==='1';
 S.agent=agent;S.kiosk=kiosk;
+if(agent&&qs.get('agent')!==agent){try{const u=new URL(location.href);u.searchParams.set('agent',agent);history.replaceState(history.state,'',u)}catch(e){}}
 
 function link(hash,favs){const p=new URLSearchParams();if(agent)p.set('agent',agent);if(favs&&favs.length)p.set('fav',favs.join(','));const q=p.toString();return location.origin+location.pathname+(q?'?'+q:'')+(hash||'')}
 S.link=link;
@@ -32,17 +36,17 @@ S.link=link;
 let gaOn=false,gaQ=[];
 const gaId=()=>/^G-[A-Z0-9]{6,12}$/.test(cfg.ga4_id||'')&&!/^G-X+$/.test(cfg.ga4_id)?cfg.ga4_id:'';
 function track(name,params){const p=Object.assign({},params||{});if(agent)p.agent=agent;S.log.push({name,params:p,t:Date.now()});if(S.log.length>200)S.log.shift();
-  if(gaOn)window.gtag('event',name,p);else if(gaQ.length<50)gaQ.push([name,p])}
+  if(gaOn)window.gtag('event',name,p)}
 S.track=track;
-function loadGA(){const id=gaId();if(!id||gaOn||kiosk)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
-  window.gtag('js',new Date());window.gtag('config',id,{anonymize_ip:true});
+function loadGA(){const id=gaId();if(!id||gaOn||kiosk)return;window['ga-disable-'+id]=false;if(window.gtag){gaOn=true;return}window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
+  window.gtag('js',new Date());window.gtag('config',id);
   const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.appendChild(s);
-  gaOn=true;gaQ.splice(0).forEach(([n,p])=>window.gtag('event',n,p))}
-function consent(){const id=gaId();if(!id||kiosk)return;const c=LS.get('er4_consent');if(c==='yes'){loadGA();return}if(c==='no'){gaQ.length=0;return}
+  gaOn=true;gaQ.length=0}
+function consent(ask){const id=gaId();if(!id||kiosk)return;const c=ask?null:LS.get('er4_consent');if(c==='yes'){loadGA();return}if(c==='no'){gaQ.length=0;return}
   if(document.getElementById('sCk'))return;
   const b=el('div','sck');b.id='sCk';b.setAttribute('role','dialog');b.setAttribute('aria-label','עוגיות');
   b.innerHTML='<p>האתר משתמש ב-Google Analytics כדי להבין אילו דירות מעניינות את הגולשים. המדידה מתחילה רק אחרי אישור.</p><div><button class="sbtn" data-a="no">לא תודה</button><button class="sbtn go" data-a="yes">אישור</button></div>';
-  b.onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;LS.set('er4_consent',a);b.remove();if(a==='yes')loadGA();else gaQ.length=0};
+  b.onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;LS.set('er4_consent',a);b.remove();if(a==='yes')loadGA();else if(gaOn){gaOn=false;window['ga-disable-'+id]=true}};
   document.body.appendChild(b)}
 
 /* ---------- small helpers ---------- */
@@ -62,21 +66,32 @@ const fk=(f,k)=>f+'-'+k;
 const parseFk=s=>{const m=/^(\d{1,2})-(\w{1,4})$/.exec(s||'');if(!m)return null;const f=+m[1];return f>=1&&f<=TOP&&keys(f).includes(m[2])?{f,k:m[2]}:null};
 function allUnits(){const a=[];for(let f=TOP;f>=1;f--)lkeys(f).forEach(k=>a.push({f,k}));return a}
 const stCls=s=>s==='free'?'':' '+s;
+const STM={free:'פנוי',hold:'שמור',sold:'נמכר'},stN=(k,s)=>(UNITS[k].ph?STM:STN)[s];
+const nUnits=n=>n===1?'דירה אחת':n===2?'שתי דירות':n+' דירות';
+const sqm=n=>n+'\u00a0מ״ר';
 
 /* ---------- WhatsApp ---------- */
-function uText(f,k){const u=UNITS[k],p=S.price(f,k);return title(f,k)+' · '+u.name+' · '+cfg.name+'\n'+u.beds+' · '+u.int+' מ״ר + מרפסת '+u.ter+' מ״ר\n'+u.view+(p?'\nמחיר: '+money(p):'')}
+function uText(f,k){const u=UNITS[k],p=S.price(f,k);return title(f,k)+' · '+u.name+' · '+cfg.name+'\n'+u.beds+' · '+u.int+' מ״ר + מרפסת '+u.ter+' מ״ר\n'+u.view+(p?'\nמחיר: '+money(p):'')+(cfg.share_note?'\n'+cfg.share_note:'')}
 function wa(text,toSales,src){const num=String(cfg.sales_whatsapp||'').replace(/\D/g,'');
-  if(toSales&&!num)toast('עוד לא הוגדר מספר וואטסאפ של המכירות. אפשר לבחור איש קשר.');
+  if(toSales&&!num&&!kiosk)toast('אין עדיין מספר וואטסאפ של המכירות.');
   track('whatsapp_click',{kind:toSales?'talk':'share',source:src||''});
-  window.open('https://wa.me/'+(toSales&&num?num:'')+'?text='+encodeURIComponent(text),'_blank','noopener')}
+  const url='https://wa.me/'+(toSales&&num?num:'')+'?text='+encodeURIComponent(text);
+  if(kiosk){const m=/https?:\/\/\S+/.exec(text);showQR(toSales&&num?url:(m?m[0]:url),toSales?'סרקו בטלפון כדי לכתוב לנו בוואטסאפ':'סרקו בטלפון כדי לקבל את הקישור');return}
+  window.open(url,'_blank','noopener')}
+/* sales-office screen: instead of opening WhatsApp on the office computer, show a code the buyer scans */
+let qrP=null;
+function showQR(url,cap){if(!qrP)qrP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/qrcode/qrcode.js';s.onload=()=>ok();s.onerror=()=>{qrP=null;no()};document.head.appendChild(s)});
+  qrP.then(()=>{const q=window.qrcode(0,'M');q.addData(url);q.make();let o=document.getElementById('sQr');if(!o){o=el('div','sqr');o.id='sQr';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.onclick=e=>{if(e.target===o||e.target.closest('.sx'))o.hidden=true};document.body.appendChild(o)}
+    o.innerHTML='<div><button class="sx" aria-label="סגירה">'+IC.x+'</button>'+q.createSvgTag({cellSize:6,margin:3,scalable:true})+'<p></p></div>';o.querySelector('p').textContent=cap;o.hidden=false}).catch(()=>toast('לא הצלחנו להציג את הקוד.'))}
 const shareUnit=(f,k,src)=>wa(uText(f,k)+'\n\nלצפייה בדירה ובסיור 360:\n'+link('#f'+f+'-'+k),false,src);
 const talkUnit=(f,k,src)=>wa('שלום, אשמח לקבל פרטים על '+title(f,k)+' ב-'+cfg.name+'.\n'+link('#f'+f+'-'+k),true,src);
 
 /* ---------- favourites ---------- */
-let favs=(LS.get('er4_fav')||[]).filter(x=>typeof x==='string').slice(0,30),cmpSel=[];
+let favs=kiosk?[]:(LS.get('er4_fav')||[]).filter(x=>typeof x==='string').slice(0,30),cmpSel=[],cmpInit=false;
+const saveFav=()=>{if(!kiosk)LS.set('er4_fav',favs)};
 const isFav=(f,k)=>favs.includes(fk(f,k));
 function toggleFav(f,k){const id=fk(f,k),i=favs.indexOf(id);if(i>=0)favs.splice(i,1);else{if(favs.length>=30){toast('אפשר לשמור עד 30 דירות.');return}favs.push(id);track('favourite_add',{unit:no(f,k)})}
-  cmpSel=cmpSel.filter(x=>favs.includes(x));LS.set('er4_fav',favs);paintFav()}
+  cmpSel=cmpSel.filter(x=>favs.includes(x));saveFav();paintFav()}
 function paintFav(){const n=favs.length,b=document.getElementById('sFavBtn');if(b){b.classList.toggle('has',n>0);b.querySelector('b').textContent=n||'';b.setAttribute('aria-label','הדירות ששמרתי'+(n?' ('+n+')':''))}
   document.querySelectorAll('[data-fav]').forEach(e=>{const on=favs.includes(e.dataset.fav);e.classList.toggle('on',on);e.setAttribute('aria-pressed',String(on))});
   paintBar();if(drawerMode==='favs')renderFavs()}
@@ -85,9 +100,10 @@ function paintFav(){const n=favs.length,b=document.getElementById('sFavBtn');if(
 let drawer,drawerMode='',page,pageMode='';
 function mkDrawer(){drawer=el('aside','sdr');drawer.id='sDrawer';drawer.hidden=true;drawer.innerHTML='<div class="sdh"><div><span class="eyebrow" id="sdE"></span><h2 id="sdT"></h2></div><button class="sx" id="sdX" aria-label="סגירה">'+IC.x+'</button></div><div class="sdb" id="sdB"></div>';
   document.body.appendChild(drawer);drawer.querySelector('#sdX').onclick=closeDrawer}
-function openDrawer(mode,e,t){closePage();try{closePanel()}catch(x){}drawerMode=mode;drawer.hidden=false;drawer.dataset.m=mode;document.body.classList.add('sdo');document.getElementById('sdE').textContent=e;document.getElementById('sdT').textContent=t;paintTabs();drawer.querySelector('#sdX').focus({preventScroll:true})}
-function closeDrawer(){if(!drawer||drawer.hidden)return;drawer.hidden=true;drawerMode='';document.body.classList.remove('sdo');paintTabs()}
-function closePage(){if(!page||page.hidden)return;page.hidden=true;pageMode='';document.body.classList.remove('spg');paintTabs()}
+const pushSp=()=>{if(!(history.state&&history.state.sp)){try{history.pushState({sp:1},'')}catch(e){}}},dropSp=()=>{if(history.state&&history.state.sp){try{history.replaceState(null,'')}catch(e){}}};
+function openDrawer(mode,e,t){closePage(1);try{closePanel()}catch(x){}pushSp();$('sdB').onclick=null;$('sdB').scrollTop=0;drawerMode=mode;drawer.hidden=false;drawer.dataset.m=mode;document.body.classList.add('sdo');document.getElementById('sdE').textContent=e;document.getElementById('sdT').textContent=t;paintTabs();drawer.querySelector('#sdX').focus({preventScroll:true})}
+function closeDrawer(keep){if(!drawer||drawer.hidden)return;drawer.hidden=true;drawerMode='';document.body.classList.remove('sdo');if(keep!==1)dropSp();paintTabs()}
+function closePage(keep){if(!page||page.hidden)return;page.hidden=true;pageMode='';document.body.classList.remove('spg');if(keep!==1)dropSp();try{if(where!=='fly'&&!$('tour').classList.contains('on'))show(where)}catch(e){}paintTabs()}
 function closeAll(){closeLb();closeDrawer();closePage()}
 S.closeAll=closeAll;
 
@@ -116,42 +132,48 @@ function openList(){goHome();const prices=allUnits().map(u=>S.price(u.f,u.k)).fi
     '<div class="sfg"><label class="sfl"><span>מקומה</span><select id="sfF0">'+fo.map(f=>'<option>'+f+'</option>').join('')+'</select></label>'+
     '<label class="sfl"><span>עד קומה</span><select id="sfF1">'+fo.map(f=>'<option>'+f+'</option>').join('')+'</select></label>'+
     '<label class="sfl"><span>שטח</span><select id="sfSz">'+szs.map(v=>'<option value="'+v+'">'+(v?'מ-'+v+' מ״ר':'כל שטח')+'</option>').join('')+'</select></label>'+pmH+
-    '<label class="sfl"><span>סדר</span><select id="sfSo"><option value="fd">מהקומה הגבוהה</option><option value="fa">מהקומה הנמוכה</option><option value="sz">מהגדולה</option>'+(prices.length?'<option value="pa">מהזולה</option>':'')+'</select></label></div></div>'+
-    '<div class="sfc"><b id="sfN"></b><span class="sfa"><button class="slk" id="sfClr">ניקוי הסינון</button><button class="sbtn go" id="sfShow">הצגה על הבניין</button></span></div><div class="sls" id="sLs"></div><p class="sdn" id="sLn"></p>';
+    '<label class="sfl"><span>מיון</span><select id="sfSo"><option value="fd">קומה: מהגבוהה לנמוכה</option><option value="fa">קומה: מהנמוכה לגבוהה</option><option value="sz">שטח: מהגדולה לקטנה</option>'+(prices.length?'<option value="pa">מחיר: מהזולה ליקרה</option>':'')+'</select></label></div></div>'+
+    '<div class="sfc"><span><b id="sfN"></b><em class="sdn" id="sLn"></em></span><span class="sfa"><button class="slk" id="sfClr">ניקוי הסינון</button><button class="sbtn go" id="sfShow">הצגה על הבניין</button></span></div><div class="sls" id="sLs"></div>';
   const B=$('sdB');
   B.querySelectorAll('.sch').forEach(g=>{g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const set=F[g.dataset.g],v=g.dataset.g==='bd'?+b.dataset.v:b.dataset.v;set.has(v)?set.delete(v):set.add(v);fChanged(g.dataset.g)}});
   $('sfF0').onchange=e=>{F.f0=+e.target.value;if(F.f1<F.f0)F.f1=F.f0;fChanged('floor')};$('sfF1').onchange=e=>{F.f1=+e.target.value;if(F.f0>F.f1)F.f0=F.f1;fChanged('floor')};
   $('sfSz').onchange=e=>{F.sz=+e.target.value;fChanged('size')};if($('sfPm'))$('sfPm').onchange=e=>{F.pm=+e.target.value;fChanged('price')};
-  $('sfSo').onchange=e=>{F.sort=e.target.value;renderList()};$('sfClr').onclick=()=>{fReset();fChanged('clear')};$('sfShow').onclick=()=>{closeDrawer();goHome()};
+  $('sfSo').onchange=e=>{F.sort=e.target.value;renderList()};$('sfClr').onclick=()=>{fReset();fChanged('clear')};$('sfShow').onclick=()=>{closeDrawer();goHome()};listP=prices.length>0;if(!listP)F.pm=0;
   $('sLs').onclick=e=>{const a=e.target.closest('[data-act]'),r=e.target.closest('[data-u]');if(!r)return;const u=parseFk(r.dataset.u);if(!u)return;
     if(a&&a.dataset.act==='fav'){toggleFav(u.f,u.k);return}if(a&&a.dataset.act==='wa'){shareUnit(u.f,u.k,'list');return}goUnit(u.f,u.k)};
   renderList()}
+let listP=false;
 function fChanged(what){track('filter_use',{filter:what});renderList();paintMatch()}
 function renderList(){if(drawerMode!=='list')return;const B=$('sdB');
   B.querySelectorAll('.sch').forEach(g=>g.querySelectorAll('button').forEach(b=>{const v=g.dataset.g==='bd'?+b.dataset.v:b.dataset.v;b.setAttribute('aria-pressed',String(F[g.dataset.g].has(v)))}));
   $('sfF0').value=F.f0;$('sfF1').value=F.f1;$('sfSz').value=F.sz;if($('sfPm'))$('sfPm').value=F.pm;$('sfSo').value=F.sort;
-  const r=results();$('sfN').textContent=r.length===1?'דירה אחת מתאימה':r.length+' דירות מתאימות';$('sfClr').hidden=!fActive();
+  const r=results();$('sfN').textContent=r.length===1?'דירה אחת מתאימה':nUnits(r.length)+' מתאימות';$('sfClr').hidden=!fActive();
   $('sLs').innerHTML=r.length?r.map(u=>{const U=UNITS[u.k],s=stat(u.f,u.k),p=S.price(u.f,u.k),id=fk(u.f,u.k),on=favs.includes(id);
-    return '<div class="srow" data-u="'+id+'"><button class="srm" aria-label="'+title(u.f,u.k)+', '+U.beds+', '+U.int+' מ״ר, '+STN[s]+'"><i style="background-image:url(img/th_'+u.k+'.jpg)"></i><b>'+no(u.f,u.k)+'</b><span>'+U.sh+' · '+U.int+' מ״ר</span><em><u class="sst'+stCls(s)+'"><i class="dot'+stCls(s)+'"></i>'+STN[s]+'</u> · פונה ל'+U.face+(p?' · <strong>'+money(p)+'</strong>':'')+'</em></button>'+
-      '<button class="sib'+(on?' on':'')+'" data-act="fav" data-fav="'+id+'" aria-pressed="'+on+'" aria-label="שמירת '+title(u.f,u.k)+'">'+IC.heart+'</button><button class="sib wa" data-act="wa" aria-label="שליחת '+title(u.f,u.k)+' בוואטסאפ">'+IC.wa+'</button></div>'}).join(''):'<p class="sem">אין דירות שמתאימות לסינון הזה. נסו להסיר אחד התנאים.</p>';
-  $('sLn').textContent=S.live?'המלאי מתעדכן מגיליון המכירות'+(S.ts?' · עודכן ב-'+new Date(S.ts).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}):''):'פנויה / שמורה / נמכרה: להדגמה בלבד'}
+    return '<div class="srow" data-u="'+id+'"><button class="srm" aria-label="'+title(u.f,u.k)+', '+U.beds+', '+U.int+' מ״ר, '+stN(u.k,s)+'"><i style="background-image:url(img/th_'+u.k+'.jpg)"></i><b>'+no(u.f,u.k)+'</b><span>'+U.sh+' · '+sqm(U.int)+'</span><em><u class="sst'+stCls(s)+'"><i class="dot'+stCls(s)+'"></i>'+stN(u.k,s)+'</u> · פונה\u00a0ל'+U.face+(p?' · <strong>'+money(p)+'</strong>':'')+'</em></button>'+
+      '<button class="sib'+(on?' on':'')+'" data-act="fav" data-fav="'+id+'" aria-pressed="'+on+'" aria-label="שמירת '+title(u.f,u.k)+'">'+IC.heart+'</button><button class="sib wa" data-act="wa" aria-label="שליחת '+title(u.f,u.k)+' בוואטסאפ">'+IC.wa+'</button></div>'}).join(''):'<p class="sem">אין דירות שמתאימות לסינון הזה. נסו להסיר אחד מהתנאים.</p>';
+  $('sLn').textContent=liveNote()}
+const liveNote=()=>{if(!S.live)return 'הזמינות להדגמה בלבד';const d=new Date(S.ts),ok=S.ts>1e11&&!isNaN(d),today=ok&&d.toDateString()===new Date().toDateString(),t=ok?(today?'':d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})+' ')+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}):'';
+  return S.fresh?'הזמינות מתעדכנת ממשרד המכירות'+(t?' · עודכן ב-'+t:''):'אין כרגע חיבור לעדכון'+(t?' · הזמינות נכונה ל-'+t:'')};
 /* the same filter, shown on the tower: matching floors light up with the number of homes that fit */
 function paintMatch(){const on=fActive(),per={};let tot=0;if(on)allUnits().filter(match).forEach(u=>{per[u.f]=(per[u.f]||0)+1;tot++});
   seg.querySelectorAll('text.fmn').forEach(t=>t.remove());
   for(let f=1;f<=TOP;f++){const r=rects[f];r.classList.toggle('fm',!!per[f]);r.classList.toggle('fx',on&&!per[f]);
     if(per[f]){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('class','fmn');t.setAttribute('x',GEO.x0-12);t.setAttribute('y',GEO.yBot-(f-.5)*BH);t.textContent=per[f];seg.appendChild(t)}}
   let c=$('sChip');if(!c){c=el('div','schip');c.id='sChip';c.innerHTML='<span></span><button class="slk" data-a="edit">שינוי</button><button class="slk" data-a="clr">ניקוי</button>';c.onclick=e=>{const a=e.target.dataset.a;if(a==='edit')openList();if(a==='clr'){fReset();paintMatch();renderList()}};document.body.appendChild(c)}
-  c.hidden=!on;c.firstChild.textContent=on?(tot===1?'דירה אחת מתאימה לסינון':tot+' דירות מתאימות לסינון')+' · המספר ליד כל קומה':'';
-  if(on)for(const k in tagEls)tagEls[k].classList.toggle('nm',!!shownF&&keys(shownF).includes(k)&&!match({f:shownF,k}));else for(const k in tagEls)tagEls[k].classList.remove('nm')}
+  c.hidden=!on;c.dataset.n=tot;paintChip();
+  for(const k in tagEls)tagEls[k].classList.toggle('mt',on&&!!shownF&&keys(shownF).includes(k)&&match({f:shownF,k}))}
+function paintChip(){const c=$('sChip');if(!c||c.hidden)return;const tot=+c.dataset.n,fl=where==='flr',n=fl?keys(floor).filter(k=>match({f:floor,k})).length:0;
+  c.firstChild.textContent=fl?(n?(n===1?'דירה אחת בקומה מתאימה':nUnits(n)+' בקומה מתאימות')+' לסינון · הן מסומנות בצהוב':'אין בקומה הזו דירות שמתאימות לסינון'):(tot===1?'דירה אחת מתאימה':nUnits(tot)+' מתאימות')+' לסינון · ליד כל קומה: כמה דירות מתאימות'}
 
 /* ---------- unit card: status, price, facts, spec, PDF, WhatsApp ---------- */
-function openCard(){const f=floor,k=unit,U=UNITS[k],s=stat(f,k),p=S.price(f,k),pdf=(cfg.pdf||{})[k],id=fk(f,k),on=favs.includes(id);
+let cardSig='';
+function openCard(){const f=floor,k=unit,U=UNITS[k],s=stat(f,k),p=S.price(f,k),pdf=kiosk?null:(cfg.pdf||{})[k],id=fk(f,k),on=favs.includes(id);cardSig=id+s+p+S.live;
   openDrawer('unit',(U.ph?'פנטהאוז · ':'דירה · ')+U.name,no(f,k));
-  $('sdB').innerHTML='<div class="scs"><u class="sst big'+stCls(s)+'"><i class="dot'+stCls(s)+'"></i>'+STN[s]+(S.live?'':' (הדגמה)')+'</u>'+(p?'<b class="spr">'+money(p)+'</b>':'')+'</div>'+
+  $('sdB').innerHTML='<div class="scs"><u class="sst big'+stCls(s)+'"><i class="dot'+stCls(s)+'"></i>'+stN(k,s)+(S.live?'':' (הדגמה)')+'</u>'+(p?'<b class="spr">'+money(p)+'</b>':'')+'</div>'+
     '<ul class="sfx"><li><span>חדרים</span><b>'+U.beds+'</b></li><li><span>שטח</span><b>'+U.int+' מ״ר + מרפסת '+U.ter+' מ״ר</b></li><li><span>קומה</span><b>'+f+' מתוך '+TOP+' · בגובה '+up(f)+' מ׳</b></li><li><span>כיוון</span><b>'+U.face+'</b></li><li><span>נוף</span><b>'+U.view.replace('נוף ל','ל')+'</b></li></ul>'+
     (U.ph?'<p class="sdn">הדמיה של איחוד דירות, לא מתוכניות היזם.</p>':'')+
     '<div class="sac"><button class="sbtn wa" data-a="share">'+IC.wa+'שליחת הדירה בוואטסאפ</button><button class="sbtn" data-a="talk">'+IC.wa+'דברו איתנו בוואטסאפ</button><button class="sbtn go" data-a="book">תיאום ביקור</button>'+
-    '<button class="sbtn fv'+(on?' on':'')+'" data-a="fav" data-fav="'+id+'" aria-pressed="'+on+'">'+IC.heart+'<span class="t0">שמירה למועדפים</span><span class="t1">נשמרה במועדפים</span></button>'+
+    '<button class="sbtn fv'+(on?' on':'')+'" data-a="fav" data-fav="'+id+'" aria-pressed="'+on+'">'+IC.heart+'<span class="t0">שמירה במועדפים</span><span class="t1">נשמרה במועדפים</span></button>'+
     (pdf?'<a class="sbtn" data-a="pdf" href="'+esc(pdf)+'" download>'+IC.dl+'הורדת דף הדירה (PDF)</a>':'')+'</div>'+
     ((cfg.spec||[]).length?'<h5>מפרט טכני</h5>'+(cfg.spec_note?'<p class="sdn">'+esc(cfg.spec_note)+'</p>':'')+cfg.spec.map((g,i)=>'<details class="ssp"'+(i?'':' open')+'><summary>'+esc(g.title)+'</summary><ul>'+(g.items||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>').join(''):'')+
     '<p class="sdn">התמונות הן הדמיות להמחשה בלבד.</p>';
@@ -159,33 +181,33 @@ function openCard(){const f=floor,k=unit,U=UNITS[k],s=stat(f,k),p=S.price(f,k),p
 
 /* ---------- unit bar on the apartment screen ---------- */
 const bars=[];
-function mkBar(host,cls){const b=el('div','sub '+cls);b.innerHTML='<button class="sbtn fv" data-a="fav">'+IC.heart+'<span class="t0">שמירה</span><span class="t1">נשמרה</span></button><button class="sbtn wa" data-a="share">'+IC.wa+'שליחה בוואטסאפ</button><button class="sbtn go" data-a="card">'+IC.info+'<span>פרטים ומפרט</span></button>';
+function mkBar(host,cls){const b=el('div','sub '+cls);b.innerHTML='<button class="sbtn fv" data-a="fav">'+IC.heart+'<span class="t0">שמירה</span><span class="t1">נשמרה</span></button><button class="sbtn wa" data-a="share">'+IC.wa+'שליחה בוואטסאפ</button><button class="sbtn go" data-a="card">'+IC.info+'<span>פרטי הדירה</span></button>';
   b.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const x=a.dataset.a;if(x==='fav')toggleFav(floor,unit);else if(x==='share')shareUnit(floor,unit,'bar');else openCard()};host.appendChild(b);bars.push(b)}
 function paintBar(){const inApt=where==='apt';bars.forEach(b=>{b.hidden=!inApt;if(!inApt)return;const on=isFav(floor,unit),h=b.querySelector('.fv');h.classList.toggle('on',on);h.setAttribute('aria-pressed',String(on));h.dataset.fav=fk(floor,unit)})}
 
 /* ---------- favourites and compare ---------- */
 function openFavs(){openDrawer('favs','הדירות ששמרתי','מועדפים');renderFavs()}
-function renderFavs(){const L=favs.map(parseFk).filter(Boolean);if(!cmpSel.length)cmpSel=favs.slice(0,3);
-  $('sdB').innerHTML=L.length?'<div class="sls">'+L.map(u=>{const U=UNITS[u.k],s=stat(u.f,u.k),id=fk(u.f,u.k),p=S.price(u.f,u.k);return '<div class="srow" data-u="'+id+'"><button class="srm"><i style="background-image:url(img/th_'+u.k+'.jpg)"></i><b>'+no(u.f,u.k)+'</b><span>'+U.sh+' · '+U.int+' מ״ר</span><em><u class="sst'+stCls(s)+'"><i class="dot'+stCls(s)+'"></i>'+STN[s]+'</u> · פונה ל'+U.face+(p?' · <strong>'+money(p)+'</strong>':'')+'</em></button>'+
+function renderFavs(){const L=favs.map(parseFk).filter(Boolean);cmpSel=cmpSel.filter(x=>favs.includes(x));if(!cmpInit&&favs.length){cmpInit=true;if(!cmpSel.length)cmpSel=favs.slice(0,3)}
+  $('sdB').innerHTML=L.length?'<div class="sls">'+L.map(u=>{const U=UNITS[u.k],s=stat(u.f,u.k),id=fk(u.f,u.k),p=S.price(u.f,u.k);return '<div class="srow" data-u="'+id+'"><button class="srm"><i style="background-image:url(img/th_'+u.k+'.jpg)"></i><b>'+no(u.f,u.k)+'</b><span>'+U.sh+' · '+sqm(U.int)+'</span><em><u class="sst'+stCls(s)+'"><i class="dot'+stCls(s)+'"></i>'+stN(u.k,s)+'</u> · פונה\u00a0ל'+U.face+(p?' · <strong>'+money(p)+'</strong>':'')+'</em></button>'+
       '<label class="scm"><input type="checkbox" data-act="cmp"'+(cmpSel.includes(id)?' checked':'')+'><span>להשוואה</span></label><button class="sib" data-act="rm" aria-label="הסרת '+title(u.f,u.k)+' מהמועדפים">'+IC.x+'</button></div>'}).join('')+'</div>'+
-    '<div class="sac"><button class="sbtn go" data-a="cmp"'+(cmpSel.length<2?' disabled':'')+'>השוואה בין '+(cmpSel.length<2?'2 או 3 דירות':cmpSel.length+' דירות')+'</button><button class="sbtn wa" data-a="share">'+IC.wa+'שליחת הרשימה בוואטסאפ</button></div><p class="sdn">המועדפים נשמרים בדפדפן הזה בלבד. להשוואה מסמנים 2 או 3 דירות.</p>'
+    '<div class="sac"><button class="sbtn go" data-a="cmp"'+(cmpSel.length<2?' disabled':'')+'>השוואה בין '+(cmpSel.length<2?'2 או 3 דירות':nUnits(cmpSel.length))+'</button><button class="sbtn wa" data-a="share">'+IC.wa+'שליחת הרשימה בוואטסאפ</button></div><p class="sdn">המועדפים נשמרים רק במכשיר הזה. להשוואה מסמנים 2 או 3 דירות.</p>'
     :'<p class="sem">עוד לא שמרתם דירות. לחיצה על הלב ליד דירה שומרת אותה כאן, ואז אפשר להשוות בין דירות ולשלוח את הרשימה בוואטסאפ.</p><div class="sac"><button class="sbtn go" data-a="find">חיפוש דירה</button></div>';
   $('sdB').onclick=e=>{const a=e.target.closest('[data-a]'),act=e.target.closest('[data-act]'),r=e.target.closest('[data-u]');
     if(a){const x=a.dataset.a;if(x==='find')openList();else if(x==='cmp')openCompare();else if(x==='share'){const L2=favs.map(parseFk).filter(Boolean);wa('הדירות ששמרתי ב-'+cfg.name+':\n'+L2.map(u=>'• '+title(u.f,u.k)+' · '+UNITS[u.k].sh+' · '+UNITS[u.k].int+' מ״ר · פונה ל'+UNITS[u.k].face).join('\n')+'\n\nלצפייה ברשימה:\n'+link('',favs),false,'favs')}return}
     if(!r)return;const u=parseFk(r.dataset.u);if(!u)return;
     if(act&&act.dataset.act==='rm'){toggleFav(u.f,u.k);return}
     if(act&&act.dataset.act==='cmp'){const id=r.dataset.u;if(act.checked){if(cmpSel.length>=3){act.checked=false;toast('אפשר להשוות עד 3 דירות.');return}cmpSel.push(id)}else cmpSel=cmpSel.filter(x=>x!==id);
-      const b=$('sdB').querySelector('[data-a=cmp]');b.disabled=cmpSel.length<2;b.textContent='השוואה בין '+(cmpSel.length<2?'2 או 3 דירות':cmpSel.length+' דירות');return}
+      const b=$('sdB').querySelector('[data-a=cmp]');b.disabled=cmpSel.length<2;b.textContent='השוואה בין '+(cmpSel.length<2?'2 או 3 דירות':nUnits(cmpSel.length));return}
     if(e.target.closest('.scm'))return;goUnit(u.f,u.k)}}
 function mkPage(){page=el('section','spage');page.id='sPage';page.hidden=true;page.innerHTML='<div class="sps" id="spS"><div class="spi" id="spI"></div></div>';document.body.appendChild(page)}
-function openPage(mode){closeDrawer();try{closePanel()}catch(e){}if($('tour').classList.contains('on'))closeRoom();pageMode=mode;page.hidden=false;page.dataset.m=mode;$('spS').scrollTop=0;document.body.classList.add('spg');paintTabs()}
+function openPage(mode){closeDrawer(1);try{closePanel()}catch(e){}if($('tour').classList.contains('on'))closeRoom();pushSp();$('sub').textContent=mode==='cmp'?'השוואת דירות':'על הפרויקט · הסביבה · גלריה';pageMode=mode;page.hidden=false;page.dataset.m=mode;$('spS').scrollTop=0;document.body.classList.add('spg');paintTabs()}
 function openCompare(){const L=cmpSel.map(parseFk).filter(Boolean).slice(0,3);if(L.length<2)return;openPage('cmp');track('compare_open',{count:L.length});
   const anyP=L.some(u=>S.price(u.f,u.k)),row=(t,fn)=>'<tr><th scope="row">'+t+'</th>'+L.map(u=>'<td>'+fn(u,UNITS[u.k])+'</td>').join('')+'</tr>';
   $('spI').innerHTML='<div class="sph"><div><span class="eyebrow">מועדפים</span><h2>השוואת דירות</h2></div><button class="sbtn" data-a="back">חזרה למועדפים</button></div>'+
-    '<div class="sct"><table><thead><tr><td></td>'+L.map(u=>'<th scope="col"><i style="background-image:url(img/th_'+u.k+'.jpg)"></i><b>'+no(u.f,u.k)+'</b><span>'+UNITS[u.k].name+'</span></th>').join('')+'</tr></thead><tbody>'+
-    row('מצב',u=>{const s=stat(u.f,u.k);return '<u class="sst'+stCls(s)+'"><i class="dot'+stCls(s)+'"></i>'+STN[s]+(S.live?'':' (הדגמה)')+'</u>'})+(anyP?row('מחיר',u=>{const p=S.price(u.f,u.k);return p?money(p):'לא מוצג'}):'')+
-    row('חדרים',(u,U)=>U.beds)+row('שטח הדירה',(u,U)=>U.int+' מ״ר')+row('מרפסת',(u,U)=>U.ter+' מ״ר')+row('קומה',u=>u.f+' · בגובה '+up(u.f)+' מ׳')+row('כיוון',(u,U)=>U.face)+row('נוף',(u,U)=>U.view.replace('נוף ל','ל'))+
-    '<tr><td></td>'+L.map(u=>'<td><button class="sbtn go" data-go="'+fk(u.f,u.k)+'">כניסה לדירה</button><button class="sbtn wa" data-wa="'+fk(u.f,u.k)+'">'+IC.wa+'שליחה</button></td>').join('')+'</tr></tbody></table></div><p class="sdn">התמונות הן הדמיות להמחשה בלבד.'+(S.live?'':' פנויה / שמורה / נמכרה: להדגמה בלבד.')+'</p>';
+    '<div class="sct" data-n="'+L.length+'"><table><thead><tr><td></td>'+L.map(u=>'<th scope="col"><i style="background-image:url(img/th_'+u.k+'.jpg)"></i><b>'+no(u.f,u.k)+'</b><span>'+UNITS[u.k].name+'</span></th>').join('')+'</tr></thead><tbody>'+
+    row('מצב',u=>{const s=stat(u.f,u.k);return '<u class="sst'+stCls(s)+'"><i class="dot'+stCls(s)+'"></i>'+stN(u.k,s)+(S.live?'':' (הדגמה)')+'</u>'})+(anyP?row('מחיר',u=>{const p=S.price(u.f,u.k);return p?money(p):'לא מוצג'}):'')+
+    row('חדרים',(u,U)=>U.beds)+row('שטח',(u,U)=>sqm(U.int))+row('מרפסת',(u,U)=>sqm(U.ter))+row('קומה',u=>u.f+' · בגובה '+up(u.f)+' מ׳')+row('כיוון',(u,U)=>U.face)+row('נוף',(u,U)=>U.view.replace('נוף ל','ל'))+
+    '<tr><td></td>'+L.map(u=>'<td><button class="sbtn go" data-go="'+fk(u.f,u.k)+'">כניסה לדירה</button><button class="sbtn wa" data-wa="'+fk(u.f,u.k)+'">'+IC.wa+'שליחה</button></td>').join('')+'</tr></tbody></table></div><p class="sdn">התמונות הן הדמיות להמחשה בלבד.'+(S.live?'':' הזמינות להדגמה בלבד.')+(cfg.site_note?' '+esc(cfg.site_note):'')+'</p>';
   $('spI').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='back'){closePage();openFavs();return}const u=parseFk(b.dataset.go||b.dataset.wa);if(!u)return;if(b.dataset.go)goUnit(u.f,u.k);else shareUnit(u.f,u.k,'compare')}}
 
 /* ---------- project page: about, map, gallery ---------- */
@@ -196,26 +218,26 @@ function openProject(){openPage('proj');track('project_open',{});const a=cfg.abo
   $('spI').innerHTML='<div class="spa"><div><span class="eyebrow">'+esc(a.eyebrow||'על הפרויקט')+'</span><h2>'+esc(a.title||cfg.name)+'</h2><p class="spl">'+esc(a.lead||'')+'</p>'+(a.paragraphs||[]).map(p=>'<p>'+esc(p)+'</p>').join('')+
     '<div class="sac row"><button class="sbtn go" data-a="find">חיפוש דירה</button><button class="sbtn" data-a="talk">'+IC.wa+'דברו איתנו בוואטסאפ</button>'+(cfg.drone&&cfg.drone.key?'<button class="sbtn" data-a="drone">מבט רחפן ⁦360°⁩</button>':'')+'</div></div>'+
     '<ul class="spf">'+(a.facts||[]).map(x=>'<li><b>'+esc(x[1])+'</b><span>'+esc(x[0])+'</span></li>').join('')+'</ul></div>'+
-    '<h3>הסביבה</h3><div class="spm"><div class="smap" id="sMap" dir="ltr"><p class="sem">טוען את המפה…</p></div><ol class="spo" id="sPoi">'+poi.map((p,i)=>'<li><button data-i="'+i+'"><b>'+(i+1)+'</b><span>'+esc(p.name)+'</span><em>'+esc(p.type||'')+'</em></button></li>').join('')+'</ol></div>'+(cfg.poi_note?'<p class="sdn">'+esc(cfg.poi_note)+'</p>':'')+
-    (g.length?'<h3>גלריה</h3><div class="sgl" id="sGl">'+g.map((x,i)=>'<button data-i="'+i+'" aria-label="'+esc(x.cap||'תמונה')+'"><i style="background-image:url('+esc(x.type==='video'?(x.poster||''):x.src)+')"></i>'+(x.type==='video'?'<u class="spv">▶</u>':'')+'<span>'+esc(x.cap||'')+'</span></button>').join('')+'</div><p class="sdn">התמונות והסרטונים הם הדמיות להמחשה בלבד.</p>':'');
-  $('spI').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset.a;if(x==='find'){closePage();openList()}else if(x==='talk')wa('שלום, אשמח לקבל פרטים על '+cfg.name+'.\n'+link(''),true,'project');else if(x==='drone')openDrone();
+    '<h3>הסביבה</h3><div class="spm"><div class="smap" id="sMap" dir="ltr"><p class="sem">טוען את המפה…</p></div><ol class="spo" id="sPoi">'+poi.map((p,i)=>'<li><button data-i="'+i+'"><b>'+(i+1)+'</b><span>'+esc(p.name)+'</span><em>'+esc(p.type||'')+'</em></button></li>').join('')+'</ol></div>'+(cfg.poi_note&&!S.poiLive?'<p class="sdn">'+esc(cfg.poi_note)+'</p>':'')+
+    (g.length?'<h3>גלריה</h3><div class="sgl" id="sGl">'+g.map((x,i)=>'<button data-i="'+i+'" aria-label="'+esc(x.cap||'תמונה')+'"><i style="background-image:url('+esc(x.type==='video'?(x.poster||''):x.src)+')"></i>'+(x.type==='video'?'<u class="spv">▶</u>':'')+'<span>'+esc(x.cap||'')+'</span></button>').join('')+'</div><p class="sdn">התמונות והסרטונים הם הדמיות להמחשה בלבד.</p>':'')+'<p class="sdn sft">'+esc(cfg.site_note||'')+(gaId()&&!kiosk?' <button class="slk" data-a="ck">הגדרות עוגיות</button>':'')+'</p>';
+  $('spI').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset.a;if(x==='find'){closePage();openList()}else if(x==='talk')wa('שלום, אשמח לקבל פרטים על '+cfg.name+'.\n'+link(''),true,'project');else if(x==='drone')openDrone();else if(x==='ck')consent(1);
     else if(b.closest('#sGl'))openLb(+b.dataset.i);else if(b.closest('#sPoi')&&mapObj){const m=mapObj.marks[+b.dataset.i];if(m){mapObj.map.flyTo(m.getLatLng(),14,{duration:.6});m.openPopup()}}};
   mapObj=null;const loc=cfg.location;if(!loc){$('sMap').innerHTML='<p class="sem">לא הוגדר מיקום לפרויקט.</p>';return}
   leaflet().then(L=>{if(pageMode!=='proj'||!$('sMap'))return;$('sMap').textContent='';
-    const map=L.map('sMap',{scrollWheelZoom:false,attributionControl:true}).setView([loc.lat,loc.lng],loc.zoom||13);
+    const map=L.map('sMap',{scrollWheelZoom:false,attributionControl:true,zoomControl:false}).setView([loc.lat,loc.lng],loc.zoom||13);L.control.zoom({zoomInTitle:'הגדלה',zoomOutTitle:'הקטנה'}).addTo(map);map.attributionControl.setPrefix(false);
     L.tileLayer(cfg.tiles||'https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:cfg.tiles_credit||'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
     const pin=(h,c)=>L.divIcon({className:'spin '+c,html:h,iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-14]});
-    L.marker([loc.lat,loc.lng],{icon:pin('★','me'),zIndexOffset:500}).addTo(map).bindPopup('<div dir="rtl"><b>'+esc(loc.label||cfg.name)+'</b></div>');
-    const marks=poi.map((p,i)=>L.marker([p.lat,p.lng],{icon:pin(String(i+1),'')}).addTo(map).bindPopup('<div dir="rtl"><b>'+esc(p.name)+'</b><br>'+esc(p.type||'')+'</div>'));
+    L.marker([loc.lat,loc.lng],{icon:pin('★','me'),zIndexOffset:500}).addTo(map).bindPopup('<div dir="rtl"><b>'+esc(loc.label||cfg.name)+'</b></div>',{closeButton:false});
+    const marks=poi.map((p,i)=>L.marker([p.lat,p.lng],{icon:pin(String(i+1),'')}).addTo(map).bindPopup('<div dir="rtl"><b>'+esc(p.name)+'</b><br>'+esc(p.type||'')+'</div>',{closeButton:false}));
     if(poi.length)map.fitBounds(L.latLngBounds(poi.map(p=>[p.lat,p.lng]).concat([[loc.lat,loc.lng]])).pad(.12));
     mapObj={map,marks};setTimeout(()=>map.invalidateSize(),60)}).catch(()=>{if($('sMap'))$('sMap').innerHTML='<p class="sem">לא הצלחנו לטעון את המפה.</p>'})}
 
 /* gallery viewer */
 let lb,lbI=0;
 function openLb(i){const g=cfg.gallery||[];if(!g.length)return;if(!lb){lb=el('div','slb');lb.id='sLb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','גלריה');
-    lb.innerHTML='<button class="sx" data-a="x" aria-label="סגירה">'+IC.x+'</button><button class="snv p" data-a="p" aria-label="הקודם">›</button><div class="slm" id="sLm"></div><button class="snv n" data-a="n" aria-label="הבא">‹</button><p id="sLc"></p>';
+    lb.innerHTML='<button class="sx" data-a="x" aria-label="סגירה">'+IC.x+'</button><button class="snv p" data-a="p" aria-label="הקודם"><svg viewBox="0 0 10 10" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 1l4 4-4 4"/></svg></button><div class="slm" id="sLm"></div><button class="snv n" data-a="n" aria-label="הבא"><svg viewBox="0 0 10 10" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1L3 5l4 4"/></svg></button><p id="sLc"></p>';
     lb.onclick=e=>{const a=e.target.closest('[data-a]');if(a){const x=a.dataset.a;if(x==='x')closeLb();else showLb(lbI+(x==='n'?1:-1));return}if(e.target===lb)closeLb()};document.body.appendChild(lb)}
-  lb.hidden=false;showLb(i);lb.querySelector('.sx').focus()}
+  pushSp();lb.hidden=false;showLb(i);lb.querySelector('.sx').focus()}
 function showLb(i){const g=cfg.gallery||[];lbI=(i+g.length)%g.length;const x=g[lbI];$('sLm').innerHTML=x.type==='video'?'<video src="'+esc(x.src)+'" poster="'+esc(x.poster||'')+'" controls autoplay muted playsinline></video>':'<img src="'+esc(x.src)+'" alt="'+esc(x.cap||'')+'">';
   $('sLc').textContent=(x.cap||'')+' · הדמיה להמחשה בלבד · '+(lbI+1)+' מתוך '+g.length;track('gallery_view',{item:x.src})}
 function closeLb(){if(lb&&!lb.hidden){lb.hidden=true;$('sLm').textContent=''}}
@@ -237,26 +259,36 @@ S.openDrone=openDrone;
 S.lead=function(form,msg){const n=form.n.value.trim(),p=form.p.value.trim(),btn=form.querySelector('.go');
   if(!n){msg.textContent='נא למלא שם.';form.n.focus();return}if(!/^[0-9+()\-\s]{7,20}$/.test(p)||p.replace(/\D/g,'').length<7){msg.textContent='נא למלא מספר טלפון תקין.';form.p.focus();return}
   if(!form.c.checked){msg.textContent='כדי שנוכל לחזור אליכם צריך לסמן את האישור.';form.c.focus();return}
-  const inU=where==='apt',inF=inU||where==='flr',d={name:n.slice(0,80),phone:p,consent:true,unit:inU?no(floor,unit):'',floor:inF?floor:'',context:$('dlgCtx').textContent.slice(0,120),agent:agent,path:location.pathname+location.hash,utm:utm,favs:favs.slice(0,30).join(','),hp:form.w.value};
+  const inU=where==='apt'&&!pageMode,inF=!pageMode&&(inU||where==='flr'),d={name:n.slice(0,80),phone:p,consent:true,unit:inU?no(floor,unit):'',floor:inF?floor:'',context:$('dlgCtx').textContent.slice(0,120),agent:agent,path:location.pathname+location.hash,utm:utm,favs:favs.slice(0,30).join(','),hp:form.w.value};
   const done=mode=>{track('lead_submit',{mode,unit:d.unit,floor:String(d.floor)});form.reset()};
   if(form.w.value){msg.textContent='תודה! הפרטים התקבלו.';form.reset();return}
-  if(!cfg.backend_url){msg.textContent='מצב הדגמה: הטופס תקין, אבל האתר עוד לא מחובר לגיליון המכירות, ולכן הפרטים לא נשלחו.';done('demo');return}
-  msg.textContent='שולח…';btn.disabled=true;
+  if(!cfg.backend_url){msg.textContent='מצב הדגמה: הפרטים לא נשלחו.';done('demo');return}
+  msg.textContent='שולחים…';btn.disabled=true;
   fetch(cfg.backend_url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),redirect:'follow'}).then(r=>r.json()).then(r=>{btn.disabled=false;
     if(r&&r.ok){msg.textContent='תודה! הפרטים התקבלו ונחזור אליכם בהקדם.';done('live')}else if(r&&r.error==='rate')msg.textContent='כבר קיבלנו את הפרטים שלכם. נחזור אליכם בהקדם.';else msg.textContent='לא הצלחנו לשלוח את הפרטים. נסו שוב, או כתבו לנו בוואטסאפ.'})
    .catch(()=>{btn.disabled=false;msg.textContent='לא הצלחנו לשלוח את הפרטים. בדקו את החיבור ונסו שוב, או כתבו לנו בוואטסאפ.'})};
 
 /* ---------- live data ---------- */
-function applyInv(d,fresh){const sig=JSON.stringify(d.units),ch=!S.live||sig!==S._sig;S._sig=sig;S.inv=d.units;S.live=true;S.ts=d.ts||Date.now();S.fresh=fresh;
-  if(fresh){LS.set('er4_inv',{url:cfg.backend_url,ts:S.ts,units:d.units});const c=d.config||{};['sales_whatsapp','ga4_id','privacy_url'].forEach(k=>{if(c[k])cfg[k]=String(c[k])});
-    if(Array.isArray(d.poi)&&d.poi.length)cfg.poi=d.poi.filter(p=>p&&p.name&&isFinite(p.lat)&&isFinite(p.lng)).slice(0,40);paintCfg();consent()}
+function useCfg(c){c=c&&typeof c==='object'?c:{};['sales_whatsapp','ga4_id','privacy_url'].forEach(k=>{if(typeof c[k]==='string'&&c[k])cfg[k]=c[k].slice(0,300)});paintCfg();consent()}
+function applyInv(d){const units=cleanInv(d&&d.units),ts=+d.ts;if(!d||d.ok!==true||!units||!isFinite(ts)||ts<=0)throw new Error('bad answer');
+  if(S.fresh&&ts<S.ts)return;                                   /* an older answer that arrived late */
+  const sig=JSON.stringify(units),ch=!S.live||sig!==S._sig||!S.fresh;S._sig=sig;S.inv=units;S.live=true;S.ts=ts;S.fresh=true;
+  const c=d.config&&typeof d.config==='object'?{sales_whatsapp:d.config.sales_whatsapp,ga4_id:d.config.ga4_id,privacy_url:d.config.privacy_url}:{};
+  LS.set('er4_inv',{url:cfg.backend_url,ts,units,config:c});useCfg(c);
+  if(Array.isArray(d.poi)){const P=d.poi.filter(p=>p&&typeof p.name==='string'&&p.name&&isFinite(p.lat)&&isFinite(p.lng)).slice(0,40).map(p=>({name:p.name.slice(0,80),type:String(p.type||'').slice(0,80),lat:+p.lat,lng:+p.lng}));if(P.length){cfg.poi=P;S.poiLive=true}}
   if(ch)refreshUI()}
-function pull(){if(!cfg.backend_url||document.hidden)return Promise.resolve();return fetch(cfg.backend_url,{cache:'no-store',redirect:'follow'}).then(r=>r.json()).then(d=>{if(!d||!d.ok||!d.units)throw new Error('bad');applyInv(d,true)}).catch(e=>{S.err=String(e)})}
+let pulling=false;
+function pull(){if(!cfg.backend_url||document.hidden||pulling)return Promise.resolve();pulling=true;const ac=window.AbortController?new AbortController():null,t=setTimeout(()=>ac&&ac.abort(),20000);
+  return fetch(cfg.backend_url,{cache:'no-store',redirect:'follow',signal:ac?ac.signal:undefined}).then(r=>r.json()).then(applyInv).catch(e=>{S.err=String(e);if(S.fresh){S.fresh=false;renderList()}}).then(()=>{clearTimeout(t);pulling=false})}
 S.pull=pull;
-function refreshUI(){document.body.classList.toggle('live',S.live);try{const f0=floor;if(shownF){setFloor(shownF);floor=f0}
-  if(where==='home'&&!busy)pick(floor);else if((where==='apt'||where==='flr')&&!$('tour').classList.contains('on')){if(where==='apt'&&!UNITS[unit].ph){const li=$('asL').lastChild;if(li&&li.lastChild)li.lastChild.textContent=stT(floor,unit)}show(where)}}catch(e){}
-  renderList();paintMatch();if(drawerMode==='unit')openCard();if(drawerMode==='favs')renderFavs()}
-function paintCfg(){const demo=!cfg.backend_url,n=$('dlgNote'),p=$('dlgPriv');if(n)n.textContent='השאירו פרטים ונחזור אליכם לתיאום ביקור.'+(demo?' מצב הדגמה: הטופס עוד לא מחובר, ושום דבר לא נשלח.':'');
+function refreshUI(){document.body.classList.toggle('live',S.live);if($('tour').classList.contains('on')){S._dirty=true;return}S._dirty=false;
+  try{const f0=floor,po=$('panel').classList.contains('open');if(shownF){setFloor(shownF);floor=f0;if(po)$('panel').classList.add('open')}
+  for(let f=1;f<TOP;f++)rects[f].setAttribute('aria-label','קומה '+f+', '+free(f)+' דירות פנויות מתוך 8');
+  if(where==='home'&&!busy)pick(floor);else if((where==='apt'||where==='flr')&&!pageMode){if(where==='apt'&&!UNITS[unit].ph){const li=$('asL').lastChild;if(li&&li.lastChild)li.lastChild.textContent=stT(floor,unit)}show(where)}}catch(e){}
+  if(drawerMode==='list'){const hp=allUnits().some(u=>S.price(u.f,u.k));if(hp!==listP){const y=$('sdB').scrollTop;openList();$('sdB').scrollTop=y}else renderList()}
+  paintMatch();if(drawerMode==='unit'&&where==='apt'&&cardSig!==fk(floor,unit)+stat(floor,unit)+S.price(floor,unit)+S.live){const y=$('sdB').scrollTop,o=[...$('sdB').querySelectorAll('details')].map(x=>x.open);openCard();$('sdB').querySelectorAll('details').forEach((x,i)=>{x.open=!!o[i]});$('sdB').scrollTop=y}
+  if(drawerMode==='favs')renderFavs();if(pageMode==='cmp'){const y=$('spS').scrollTop;openCompare();$('spS').scrollTop=y}}
+function paintCfg(){const demo=!cfg.backend_url,n=$('dlgNote'),p=$('dlgPriv');if(n)n.textContent='השאירו פרטים ונחזור אליכם לתיאום ביקור.'+(cfg.site_note?' '+cfg.site_note+'.':'')+(demo?' מצב הדגמה: שום דבר לא נשלח.':'');
   if(p){p.textContent='הפרטים נמסרים לצוות המכירות של הפרויקט בלבד, כדי לחזור אליכם. ';if(/^https:\/\//.test(cfg.privacy_url||'')){const a=el('a');a.href=cfg.privacy_url;a.target='_blank';a.rel='noopener';a.textContent='מדיניות הפרטיות';p.appendChild(a)}}}
 
 /* ---------- header: two more tabs and the favourites button ---------- */
@@ -265,23 +297,26 @@ function paintTabs(){if(!tFind)return;const l=drawerMode==='list',p=pageMode==='
   if(l||p)['tRes','tPh','tArr'].forEach(i=>$(i).setAttribute('aria-selected','false'));else if(!drawerMode&&!pageMode&&where&&where!=='fly'){const d=where==='apt'||where==='flr';$('tRes').setAttribute('aria-selected',String(where==='home'&&floor<TOP||(d&&floor<TOP)));$('tPh').setAttribute('aria-selected',String((d||where==='home')&&floor===TOP));$('tArr').setAttribute('aria-selected',String(where==='arr'))}}
 function mkHeader(){const tabs=document.querySelector('.tabs');
   tFind=el('button');tFind.id='tFind';tFind.setAttribute('role','tab');tFind.textContent='חיפוש דירה';tFind.onclick=()=>{if(drawerMode==='list'){closeDrawer();return}openList()};
-  tProj=el('button');tProj.id='tProj';tProj.setAttribute('role','tab');tProj.textContent='הפרויקט';tProj.onclick=()=>{if(pageMode==='proj'){closePage();return}stopFly();busy=0;clearTimeout(busyT);if(where==='fly')goHome();openProject()};
+  tProj=el('button');tProj.id='tProj';tProj.setAttribute('role','tab');tProj.textContent='הפרויקט';tProj.onclick=()=>{if(pageMode==='proj'){closePage();return}if(where==='fly'||busy)goHome();openProject()};
   tabs.appendChild(tFind);tabs.appendChild(tProj);paintTabs();
   ['tRes','tPh','tArr'].forEach(i=>$(i).addEventListener('click',closeAll,true));
   const w=el('div','shx'),b=el('button','sfb');b.id='sFavBtn';b.innerHTML=IC.heart+'<b></b>';b.onclick=()=>{if(drawerMode==='favs')closeDrawer();else openFavs()};
-  const cta=$('book');cta.parentNode.insertBefore(w,cta);w.appendChild(b);w.appendChild(cta)}
+  const cta=$('book');cta.parentNode.insertBefore(w,cta);w.appendChild(b);w.appendChild(cta);
+  cta.addEventListener('click',()=>{if(pageMode)$('dlgCtx').textContent=cfg.name});
+  $('pill').addEventListener('click',()=>closeDrawer(),true)}
 
 /* ---------- what the visitor looks at (for analytics, the unit bar and the filter marks) ---------- */
 let lastSeen='';
-function seen(){const key=where+'|'+floor+'|'+(where==='apt'?unit:'');paintBar();paintTabs();if(key===lastSeen)return;lastSeen=key;
-  if(where==='flr'){track('floor_open',{floor:String(floor)});if(fActive())paintMatch()}
+function seen(){if(pageMode)return;const key=where+'|'+floor+'|'+(where==='apt'?unit:'');paintBar();paintTabs();paintChip();if(key===lastSeen)return;lastSeen=key;
+  if(fActive())paintMatch();
+  if(where==='flr')track('floor_open',{floor:String(floor)});
   else if(where==='apt'){track('unit_open',{unit:no(floor,unit),floor:String(floor),unit_type:unit,status:stat(floor,unit)});if(drawerMode==='unit')openCard()}
   if(where!=='apt'&&drawerMode==='unit')closeDrawer()}
 
 /* ---------- sales-office screen: ?kiosk=1 ---------- */
 function mkKiosk(){document.body.classList.add('kiosk');const root=document.documentElement,bump=()=>{const z=parseFloat(root.style.getPropertyValue('--z'))||1;root.style.setProperty('--z',Math.min(1.6,z*1.15).toFixed(3))};bump();addEventListener('resize',bump);
-  let t=0,fs=0;const home=()=>{closeAll();if(dlg.open)dlg.close();if($('tour').classList.contains('on'))closeRoom();try{closePanel()}catch(e){}favs=[];cmpSel=[];LS.del('er4_fav');fReset();paintFav();paintMatch();if(mixv)setMix(0);goHome(15)};
-  const arm=()=>{clearTimeout(t);t=setTimeout(home,(+qs.get('idle')||120)*1000)};
+  let t=0,fs=0;const home=()=>{closeAll();if(dlg.open)dlg.close();if($('tour').classList.contains('on'))closeRoom();{const q=$('sQr');if(q)q.hidden=true}try{closePanel()}catch(e){}favs=[];cmpSel=[];cmpInit=false;fReset();paintFav();paintMatch();if(mixv)setMix(0);goHome(15)};
+  const arm=()=>{clearTimeout(t);t=setTimeout(home,Math.min(3600,Math.max(3,+qs.get('idle')||120))*1000)};
   ['pointerdown','pointermove','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,arm,{passive:true,capture:true}));arm();
   addEventListener('pointerdown',()=>{if(fs||document.fullscreenElement)return;fs=1;const r=root.requestFullscreen||root.webkitRequestFullscreen;if(r)try{const p=r.call(root);if(p&&p.catch)p.catch(()=>{})}catch(e){}},true)}
 
@@ -291,17 +326,18 @@ function init(){
   mkBar(document.body,'fix');const sh=document.querySelector('#aptSide .sh');if(sh){const h=el('div');sh.parentNode.insertBefore(h,sh.nextSibling);mkBar(h,'ins')}
   /* favourites sent in a link (?fav=15-04,12-07) are added and opened */
   const inc=(qs.get('fav')||'').split(',').map(parseFk).filter(Boolean).map(u=>fk(u.f,u.k));favs=favs.filter(x=>parseFk(x));
-  if(inc.length){inc.forEach(x=>{if(!favs.includes(x)&&favs.length<30)favs.push(x)});LS.set('er4_fav',favs);cmpSel=inc.slice(0,3)}
+  if(inc.length){inc.forEach(x=>{if(!favs.includes(x)&&favs.length<30)favs.push(x)});saveFav();cmpSel=inc.filter(x=>favs.includes(x)).slice(0,3);cmpInit=true;
+    try{const u=new URL(location.href);u.searchParams.delete('fav');history.replaceState(history.state,'',u)}catch(e){}}
   paintFav();fReset();document.body.classList.toggle('live',S.live);
   new MutationObserver(seen).observe($('sub'),{childList:true,characterData:true,subtree:true});seen();
-  new MutationObserver(()=>{const on=$('tour').classList.contains('on');if(on&&!S._t&&room!=='drone')track('pano_open',{room:room,unit:room==='lobby'?'lobby':no(floor,unit)});S._t=on}).observe($('tour'),{attributes:true,attributeFilter:['class']});
+  new MutationObserver(()=>{const on=$('tour').classList.contains('on');if(on&&!S._t&&room!=='drone')track('pano_open',{room:room,unit:room==='lobby'?'lobby':no(floor,unit)});if(!on&&S._t&&S._dirty)setTimeout(refreshUI,0);S._t=on}).observe($('tour'),{attributes:true,attributeFilter:['class']});
   $('dnRange').addEventListener('change',e=>track('daynight_toggle',{value:String(e.target.value)}));
   addEventListener('keydown',e=>{if(e.key!=='Escape'||dlg.open)return;if(lb&&!lb.hidden){closeLb();e.stopImmediatePropagation()}else if(!$('tour').classList.contains('on')&&(drawerMode||pageMode)){closeAll()}else return},true);
   addEventListener('keydown',e=>{if(!lb||lb.hidden)return;if(e.key==='ArrowLeft')showLb(lbI+1);else if(e.key==='ArrowRight')showLb(lbI-1)});
-  addEventListener('popstate',closeAll);
+  addEventListener('popstate',()=>{closeLb();closeDrawer(1);closePage(1)});
   if(kiosk)mkKiosk();
-  fetch('project.json?v=1',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})).then(j=>{Object.assign(cfg,j||{});const o=qs.get('backend');if(o&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(o))cfg.backend_url=o;
-    if(S.live&&(!cfg.backend_url||!cache||cache.url!==cfg.backend_url)){S.live=false;S.inv={};S._sig='';refreshUI()}
+  fetch('project.json?v=2',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})).then(j=>{Object.assign(cfg,j||{});const o=qs.get('backend');if(o&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(o))cfg.backend_url=o;   /* local testing only */
+    if(S.live&&(!cfg.backend_url||!cache||cache.url!==cfg.backend_url)){S.live=false;S.inv={};S._sig='';refreshUI()}else if(S.live&&cache)useCfg(cache.config);
     paintCfg();consent();if(inc.length)openFavs();
     if(cfg.backend_url){pull();setInterval(pull,Math.max(20,+cfg.poll_seconds||60)*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})}})}
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',init);else init();
