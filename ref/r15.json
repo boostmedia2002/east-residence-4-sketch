@@ -1,0 +1,1996 @@
+{
+ "requests": [
+  {
+   "index": 101,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "6eeae796-98fa-4ff4-ae78-5cbc2021aa0f"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "29dd842b-d4df-4e8f-ac0b-9df3672a29a5"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the LIVING ROOM (left half of image 1). Camera in the middle between sofa and dining table. Centre of the panorama: floor-to-ceiling sliding glass to the balcony with the view. Cream sofa and two cream armchairs around a round walnut coffee table on a beige rug, walnut TV console with wall TV on the outer side wall, round walnut dining table with four chairs, and behind the camera the open U-shaped kitchen with two marble peninsulas and cream cabinets. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 102,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "6eeae796-98fa-4ff4-ae78-5cbc2021aa0f"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "29dd842b-d4df-4e8f-ac0b-9df3672a29a5"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the KITCHEN (top left of image 1). Camera in the middle of the U-shaped kitchen between its two marble peninsulas, each with a sink. Behind the camera: back wall of cream handleless cabinets with induction hob, oven, slim hood, beige veined marble worktop and backsplash with warm LED strip. Centre of the panorama: looking out of the kitchen over the round walnut dining table with four chairs and the cream sofa to the floor-to-ceiling glass, balcony and view. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 103,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "6eeae796-98fa-4ff4-ae78-5cbc2021aa0f"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "29dd842b-d4df-4e8f-ac0b-9df3672a29a5"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the MASTER BEDROOM (far right bedroom of image 1). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling sliding glass with sheer cream curtains and the view. Double bed with cream linen and upholstered headboard against the outer side wall, upholstered bench at its foot, two walnut bedside tables with round lamps, beige rug, low walnut console opposite the bed. Behind the camera: opening to a walk-in wardrobe with walnut shelves and the door to the en-suite bathroom. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 104,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "6eeae796-98fa-4ff4-ae78-5cbc2021aa0f"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "29dd842b-d4df-4e8f-ac0b-9df3672a29a5"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the SECOND BEDROOM (the middle bedroom of image 1, between living room and master bedroom). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling sliding glass with sheer cream curtains, balcony and view. Double bed with cream and sage linen, two walnut bedside tables with round lamps, beige rug, low walnut console with TV opposite the bed. Behind the camera: full-width walnut built-in wardrobe and walnut door. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 105,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "6eeae796-98fa-4ff4-ae78-5cbc2021aa0f"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "29dd842b-d4df-4e8f-ac0b-9df3672a29a5"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Subject: the BALCONY (bottom of image 1). Camera in the middle of the balcony. Centre of the panorama: frameless glass balustrade with slim metal rail and the wide open view. Warm wood deck floor, two low teak lounge armchairs with cream cushions and a small round table. Behind the camera: the facade with floor-to-ceiling sliding glass, sheer curtains, and through the glass the living room and the second bedroom. Above: flat white soffit of the balcony above with small recessed lights. Outdoor golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 106,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "79d63f2d-1bb8-4234-95b6-9cb0f37ed81d"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "5b8e1962-63fc-4ee0-aa8d-c5f0671f6d85"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the LIVING ROOM (right half of image 1). Camera in the middle between sofa and dining table. Centre of the panorama: floor-to-ceiling glass with the view. Cream sofa and two cream armchairs around a round walnut coffee table on a beige rug, walnut TV console with wall TV on the outer side wall, round walnut dining table with four chairs, and behind the camera the open U-shaped kitchen with two marble peninsulas and cream cabinets. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 107,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "79d63f2d-1bb8-4234-95b6-9cb0f37ed81d"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "5b8e1962-63fc-4ee0-aa8d-c5f0671f6d85"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the KITCHEN (top of image 1, right of centre). Camera in the middle of the U-shaped kitchen between its two marble peninsulas, each with a sink. Behind the camera: back wall of cream handleless cabinets with induction hob, oven, slim hood, beige veined marble worktop and backsplash with warm LED strip. Centre of the panorama: looking out of the kitchen over the round walnut dining table with four chairs and the cream sofa to the floor-to-ceiling glass, balcony and view. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 108,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "79d63f2d-1bb8-4234-95b6-9cb0f37ed81d"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "5b8e1962-63fc-4ee0-aa8d-c5f0671f6d85"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the MASTER BEDROOM (far left bedroom of image 1). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling sliding glass with sheer cream curtains and the view. Double bed with cream linen and upholstered headboard against the outer side wall, upholstered bench at its foot, two walnut bedside tables with round lamps, beige rug, low walnut console opposite the bed. Behind the camera: opening to a walk-in wardrobe with walnut shelves and the door to the en-suite bathroom. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 109,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "79d63f2d-1bb8-4234-95b6-9cb0f37ed81d"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "5b8e1962-63fc-4ee0-aa8d-c5f0671f6d85"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the SECOND BEDROOM (the middle bedroom of image 1, between living room and master bedroom). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling sliding glass with sheer cream curtains, balcony and view. Double bed with cream and sage linen, two walnut bedside tables with round lamps, beige rug, low walnut console with TV opposite the bed. Behind the camera: full-width walnut built-in wardrobe and walnut door. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 110,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "79d63f2d-1bb8-4234-95b6-9cb0f37ed81d"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "5b8e1962-63fc-4ee0-aa8d-c5f0671f6d85"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Subject: the BALCONY (bottom left of image 1, in front of the two bedrooms). Camera in the middle of the balcony. Centre of the panorama: frameless glass balustrade with slim metal rail and the wide open view. Warm wood deck floor, two low teak lounge armchairs with cream cushions and a small round table. Behind the camera: the facade with floor-to-ceiling sliding glass, sheer curtains, and through the glass the second bedroom and the master bedroom. Above: flat white soffit of the balcony above with small recessed lights. Outdoor golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 111,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "28b32dc0-7a23-44a1-810d-09f42b938a29"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "c130e687-a4e7-46b5-b481-30c38c16b0fc"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Pale bleached-oak wood plank floor in the living area. Subject: the LIVING ROOM of this one-bedroom apartment (bottom left of image 1). Camera in the middle of the seating area. Centre of the panorama: floor-to-ceiling sliding glass to the terrace with the view. Cream boucle sofa standing with its back to the terrace glass and facing the TV wall, two cream boucle armchairs, round walnut coffee table on a large cream rug, low walnut cabinets, walnut TV console on the wall shared with the bedroom. Behind the camera: square walnut dining table with four woven chairs and the open U-shaped kitchen with dark walnut cabinets and beige marble worktops. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 112,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "28b32dc0-7a23-44a1-810d-09f42b938a29"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "c130e687-a4e7-46b5-b481-30c38c16b0fc"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Pale bleached-oak wood plank floor in the living area. Subject: the KITCHEN (top left of image 1). Camera in the middle of the U-shaped kitchen. Behind and beside the camera: dark walnut base cabinets and tall walnut wall cabinets, beige veined marble worktops and backsplash with warm LED strip, induction hob and oven on the back wall, sink on the side peninsula. Centre of the panorama: looking out of the kitchen over the square walnut dining table with four woven chairs to the cream sofa and the floor-to-ceiling glass to the terrace with the view. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 113,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "28b32dc0-7a23-44a1-810d-09f42b938a29"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "c130e687-a4e7-46b5-b481-30c38c16b0fc"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Dark walnut plank floor. Subject: the BEDROOM (bottom right of image 1). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling glass with sheer curtains and the view. Double bed with grey-beige linen against a backlit honey onyx headboard wall with two round globe lamps on walnut bedside tables, beige rug, low walnut TV console opposite the bed. Behind the camera: full-height walnut built-in wardrobe and walnut door. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 114,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "28b32dc0-7a23-44a1-810d-09f42b938a29"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. This room has no window at all. Subject: the BATHROOM (top right of image 1), an interior room with NO window and NO bathtub. Camera in the middle. Centre of the panorama: single floating vanity in beige marble with one rectangular basin, brushed bronze tap and backlit mirror. To one side: corner walk-in shower with clear frameless glass and rain shower head. Other side: wall-hung toilet. Behind the camera: walnut door. Large-format beige marble on floor and walls, warm soft interior lighting instead of daylight. White ceiling with small recessed spotlights. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 115,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "28b32dc0-7a23-44a1-810d-09f42b938a29"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "c130e687-a4e7-46b5-b481-30c38c16b0fc"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Subject: the TERRACE (left edge of image 1). Camera in the middle of the terrace. Centre of the panorama: dark metal railing with vertical bars and the wide open view. Warm wood deck floor, two woven rope lounge chairs with a round wooden table, green plants in pots. Behind the camera: the facade with floor-to-ceiling sliding glass and through it the living room with cream sofa and dining table. Above: flat white soffit with small recessed lights. Outdoor golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 116,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "90a35e45-4fdd-4619-a43f-60f614894302"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "6ae12b88-e87f-47f9-907f-12439f181bda"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Pale natural oak plank floor. Subject: the LIVING ROOM of this one-bedroom apartment (left part of image 1). Camera in the middle of the room. Centre of the panorama: floor-to-ceiling sliding glass to the balcony with the view. Cream sofa against the side wall, round jute rug, round walnut coffee table, two wood-frame lounge chairs with cream cushions, walnut TV console on the wall shared with the bedroom, round walnut dining table with four wooden chairs. Behind the camera: kitchen run along the back wall with a short marble return at the bedroom end, walnut tall unit, black hob and sink, and the walnut entrance door. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 117,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "90a35e45-4fdd-4619-a43f-60f614894302"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "6ae12b88-e87f-47f9-907f-12439f181bda"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Pale natural oak plank floor. Subject: the KITCHEN (bottom strip of image 1). Camera standing in front of the kitchen run. Behind the camera: the kitchen run along the back wall with a short marble return at one end, walnut cabinets and tall unit, pale marble worktop, black induction hob, sink, oven, warm LED strip. Centre of the panorama: looking from the kitchen over the round walnut dining table with four wooden chairs and the cream sofa to the floor-to-ceiling glass, balcony and view. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 118,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "90a35e45-4fdd-4619-a43f-60f614894302"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "6ae12b88-e87f-47f9-907f-12439f181bda"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Dark walnut plank floor. Subject: the BEDROOM (top right of image 1). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling glass with the view. Double bed with grey-beige linen and upholstered headboard against the outer side wall, two walnut bedside tables with round globe lamps, beige rug, low walnut console with TV opposite the bed. Behind the camera: walnut built-in wardrobe and door to the en-suite bathroom with honey onyx wall. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 119,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "90a35e45-4fdd-4619-a43f-60f614894302"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "6ae12b88-e87f-47f9-907f-12439f181bda"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Subject: the BALCONY (top of image 1). Camera in the middle of the balcony. Centre of the panorama: glass balustrade with slim dark metal rail and the wide open view. Warm wood deck floor, two wood-frame lounge armchairs with cream cushions, a small table, green plants in pots. Behind the camera: the facade with floor-to-ceiling sliding glass and through it the living room with cream sofa and round dining table. Above: flat white soffit with small recessed lights. Outdoor golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 120,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "09ba283e-56ce-4ccb-8422-f22a87d74aa4"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97d58808-7d6b-48c8-b88d-74a1670741ba"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the LIVING ROOM (centre of image 1). Camera in the middle of the seating area. Centre of the panorama: floor-to-ceiling sliding glass to the long balcony with the view. Grey-beige sofa, two matching armchairs, round walnut coffee table on a beige rug, walnut console along the wall shared with the bedroom. To one side: long walnut dining table with six upholstered chairs and beyond it the open kitchen with white veined marble peninsula. Behind the camera: corridor with walnut doors. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 121,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "09ba283e-56ce-4ccb-8422-f22a87d74aa4"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97d58808-7d6b-48c8-b88d-74a1670741ba"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the KITCHEN (right end of image 1). Camera inside the U-shaped kitchen. Around the camera: white veined marble worktops, peninsula with a sink and three bar stools facing the dining table, black induction hob on the side run, walnut base cabinets, second sink on the back run. Centre of the panorama: looking from the kitchen over the long walnut dining table with six upholstered chairs toward the grey-beige sofa and the floor-to-ceiling glass with the balcony and view; a second glass wall on the side. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 122,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "09ba283e-56ce-4ccb-8422-f22a87d74aa4"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97d58808-7d6b-48c8-b88d-74a1670741ba"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the MASTER BEDROOM (far left bedroom of image 1). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling sliding glass with cream curtains, balcony and view. Double bed with white and taupe linen against the side wall, upholstered bench at its foot, two walnut bedside tables with round lamps, grey rug. Behind the camera: opening to a walk-in wardrobe with walnut shelves, and the door to the en-suite bathroom. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 123,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "09ba283e-56ce-4ccb-8422-f22a87d74aa4"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97d58808-7d6b-48c8-b88d-74a1670741ba"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the SECOND BEDROOM (second bedroom from the left in image 1, next to the living room). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling sliding glass with cream curtains, balcony and view. Double bed with white and taupe linen, two walnut bedside tables with round lamps, grey rug, walnut console opposite the bed. Behind the camera: walnut built-in wardrobe and walnut door. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 124,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "09ba283e-56ce-4ccb-8422-f22a87d74aa4"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. This room has no window at all. Subject: the STUDY, a small interior home-office room with NO window (bottom edge of image 1, right of centre, the room with the desk). Camera in the middle. Centre of the panorama: walnut desk against the wall with a laptop, desk lamp and an upholstered chair. One side wall: full-height walnut bookshelves with books and objects. Beige stone tile floor. Behind the camera: walnut door open to the corridor with walnut plank floor. Warm soft interior lighting instead of daylight. White ceiling with small recessed spotlights. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 125,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "09ba283e-56ce-4ccb-8422-f22a87d74aa4"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97d58808-7d6b-48c8-b88d-74a1670741ba"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Subject: the BALCONY (top of image 1), long and narrow. Camera in the middle. Centre of the panorama: frameless glass balustrade and the wide open view. Warm wood deck floor, two lounge armchairs with cream cushions. Behind the camera: the facade with floor-to-ceiling sliding glass, cream curtains, and through it the living room with grey-beige sofa and the bedrooms. Above: flat white soffit with small recessed lights. Outdoor golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 126,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d1915bf8-4099-4872-a7ce-32b74cda2568"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "d5a2ec9a-18ac-4803-bb2b-d032626e298d"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the LIVING ROOM (centre of image 1). Camera in the middle of the seating area. Centre of the panorama: floor-to-ceiling sliding glass to the long balcony with the view. Dark grey sofa, two taupe armchairs, round walnut coffee table on a beige rug, walnut console along the wall shared with the bedroom. To one side: long walnut dining table with six upholstered chairs and the open kitchen with white veined marble peninsula. Behind the camera: corridor with walnut doors. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 127,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d1915bf8-4099-4872-a7ce-32b74cda2568"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "d5a2ec9a-18ac-4803-bb2b-d032626e298d"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the KITCHEN (left end of image 1). Camera inside the U-shaped kitchen. Around the camera: white veined marble worktops, peninsula with a sink and three bar stools facing the living room, black induction hob on the side run, second sink on the back run, walnut base cabinets. Centre of the panorama: looking from the kitchen over the long walnut dining table with six upholstered chairs toward the dark grey sofa and the floor-to-ceiling glass with the balcony and view. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 128,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d1915bf8-4099-4872-a7ce-32b74cda2568"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "d5a2ec9a-18ac-4803-bb2b-d032626e298d"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the MASTER BEDROOM (far right bedroom of image 1). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling sliding glass with cream curtains, balcony and view. Double bed with white and taupe linen, upholstered bench at its foot, two walnut bedside tables with round lamps, long walnut console along the outer side wall. Behind the camera: opening to a large walk-in wardrobe with walnut shelves and hanging rails, and the door to the en-suite bathroom. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 129,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d1915bf8-4099-4872-a7ce-32b74cda2568"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "d5a2ec9a-18ac-4803-bb2b-d032626e298d"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the SECOND BEDROOM (the bedroom next to the living room in image 1). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling sliding glass with cream curtains, balcony and view. Double bed with dark taupe linen, two walnut bedside tables with round lamps, beige rug, walnut console opposite the bed. Behind the camera: walnut built-in wardrobe and walnut door. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 130,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d1915bf8-4099-4872-a7ce-32b74cda2568"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. This room has no window at all. Subject: the MASTER BATHROOM (bottom right of image 1), an interior room with NO window. Camera in the middle. Centre of the panorama: long double vanity in white veined marble with two basins, brushed bronze taps and a wide backlit mirror. NO bathtub. To one side: wall-hung toilet beside a walnut partition. Other side: corner walk-in shower with clear frameless glass. Behind the camera: walnut door to the walk-in wardrobe. Large-format white-beige marble on floor and walls, warm soft interior lighting instead of daylight. White ceiling with small recessed spotlights. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 131,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d1915bf8-4099-4872-a7ce-32b74cda2568"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "d5a2ec9a-18ac-4803-bb2b-d032626e298d"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Subject: the BALCONY (top of image 1), long and narrow. Camera in the middle. Centre of the panorama: frameless glass balustrade and the wide open view. Warm wood deck floor, lounge armchairs with cream cushions. Behind the camera: the facade with floor-to-ceiling sliding glass, cream curtains, and through it the living room with dark grey sofa, the dining table and the bedrooms. Above: flat white soffit with small recessed lights. Outdoor golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 132,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "39c0b2c3-4134-484a-b070-dfb581923852"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "4fd78107-aab2-4d3b-9e75-68f9967eddc8"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm oak plank floor.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower (south) one in image 1, with the pool at the bottom edge. Subject: its open KITCHEN. Camera standing between the long white marble kitchen island with induction hob and bar stools and a long white marble back counter with cream base cabinets, second hob and built-in oven in front of a dark bronze-brown wall. Centre of the panorama: looking over the island to the long walnut dining table with ten chairs, the L-shaped cream sofa, and the floor-to-ceiling glass to the terrace with the private pool and the view. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 133,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "39c0b2c3-4134-484a-b070-dfb581923852"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "4fd78107-aab2-4d3b-9e75-68f9967eddc8"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm oak plank floor.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower (south) one in image 1. Subject: its MASTER SUITE bedroom (far left corner). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling glass on two sides of the corner with the view. King bed with white linen and upholstered headboard, bedside tables with lamps, a cream armchair, beige rug. Behind the camera: door open to the en-suite bathroom with a freestanding oval bathtub and to the walk-in wardrobe in walnut. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 134,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "39c0b2c3-4134-484a-b070-dfb581923852"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "4fd78107-aab2-4d3b-9e75-68f9967eddc8"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm oak plank floor.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower (south) one in image 1. Subject: its SECOND BEDROOM (right side, the larger one at the corner). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling glass with sheer curtains and the view. Double bed with white linen, two walnut bedside tables with lamps, beige rug, walnut console opposite. Behind the camera: walnut wardrobe and door to its own bathroom. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 135,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "39c0b2c3-4134-484a-b070-dfb581923852"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "4fd78107-aab2-4d3b-9e75-68f9967eddc8"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm oak plank floor.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower (south) one in image 1. Subject: its THIRD BEDROOM (right side, the smaller one). Camera at the foot of the bed. Centre of the panorama: a tall window with sheer curtains and the view. Double bed with white linen and a grey throw, one walnut bedside table with lamp, small walnut desk with chair. Behind the camera: walnut built-in wardrobe and walnut door. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 136,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "39c0b2c3-4134-484a-b070-dfb581923852"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. This room has no window at all.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower (south) one in image 1. Subject: its MASTER BATHROOM. Camera in the middle. Centre of the panorama: freestanding oval white bathtub on beige marble floor with a brushed bronze floor-standing tap. To one side: floating vanity in beige marble with one basin and backlit mirror. Other side: walk-in shower with clear frameless glass. Behind the camera: opening to the walk-in wardrobe with walnut shelves. Large-format beige marble on floor and walls, warm soft lighting. White ceiling with small recessed spotlights. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 137,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "39c0b2c3-4134-484a-b070-dfb581923852"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "4fd78107-aab2-4d3b-9e75-68f9967eddc8"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower (south) one in image 1. Subject: its TERRACE WITH PRIVATE POOL. Camera standing on the pale stone deck beside the pool. Centre of the panorama: rectangular turquoise pool with steps at one end, glass balustrade behind it and the wide open view. Two sunloungers with cream cushions and a potted plant on the deck. Behind the camera: floor-to-ceiling sliding glass of the penthouse, and through it the big living room with the L-shaped cream sofa, the walnut dining table and the white marble kitchen island. Open sky above with a slim white roof edge. Outdoor golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 138,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3886e979-88a1-435d-bafc-e7400f397fac"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97144532-2718-467f-86bc-9a9fe4c5090e"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm oak plank floor.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower one in image 1, with the pool at the bottom edge. Subject: its open KITCHEN. Camera standing between the long white marble kitchen island with induction hob and a long white marble back counter with cream base cabinets, second hob and built-in oven in front of a dark bronze-brown wall. Centre of the panorama: looking over the island to the long walnut dining table with ten chairs, the L-shaped cream sofa, and the floor-to-ceiling glass to the terrace with the private pool and the view. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 139,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3886e979-88a1-435d-bafc-e7400f397fac"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97144532-2718-467f-86bc-9a9fe4c5090e"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm oak plank floor.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower one in image 1, with the pool at the bottom edge. Subject: its MASTER SUITE bedroom (bottom-left corner). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling glass with the view. King bed with white linen and upholstered headboard, bedside tables with lamps, a cream armchair, beige rug. Behind the camera: door open to the en-suite bathroom with a freestanding oval bathtub and the walk-in wardrobe in walnut. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 140,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3886e979-88a1-435d-bafc-e7400f397fac"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97144532-2718-467f-86bc-9a9fe4c5090e"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm oak plank floor.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower one in image 1, with the pool at the bottom edge. Subject: its SECOND BEDROOM (right side, the larger one). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling glass with sheer curtains and the view. Double bed with white linen, two walnut bedside tables with lamps, beige rug, walnut console opposite. Behind the camera: walnut wardrobe and door to its own bathroom. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 141,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3886e979-88a1-435d-bafc-e7400f397fac"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97144532-2718-467f-86bc-9a9fe4c5090e"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm oak plank floor.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower one in image 1, with the pool at the bottom edge. Subject: its THIRD BEDROOM (right side, the smaller one). Camera at the foot of the bed. Centre of the panorama: a tall window with sheer curtains and the view. Double bed with white linen and a grey throw, one walnut bedside table with lamp, small walnut desk with chair. Behind the camera: walnut built-in wardrobe and walnut door. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 142,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3886e979-88a1-435d-bafc-e7400f397fac"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97144532-2718-467f-86bc-9a9fe4c5090e"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower one in image 1, with the pool at the bottom edge. Subject: its MASTER BATHROOM. Camera in the middle. Centre of the panorama: freestanding oval white bathtub in front of a tall window with the view. To one side: floating vanity in beige marble with one basin and backlit mirror. Other side: walk-in shower with clear frameless glass. Behind the camera: opening to the walk-in wardrobe with walnut shelves. Large-format beige marble on floor and walls. White ceiling with small recessed spotlights. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  }
+ ],
+ "b1": [
+  {
+   "index": 101,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "6eeae796-98fa-4ff4-ae78-5cbc2021aa0f"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "29dd842b-d4df-4e8f-ac0b-9df3672a29a5"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the LIVING ROOM (left half of image 1). Camera in the middle between sofa and dining table. Centre of the panorama: floor-to-ceiling sliding glass to the balcony with the view. Cream sofa and two cream armchairs around a round walnut coffee table on a beige rug, walnut TV console with wall TV on the outer side wall, round walnut dining table with four chairs, and behind the camera the open U-shaped kitchen with two marble peninsulas and cream cabinets. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 102,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "6eeae796-98fa-4ff4-ae78-5cbc2021aa0f"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "29dd842b-d4df-4e8f-ac0b-9df3672a29a5"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the KITCHEN (top left of image 1). Camera in the middle of the U-shaped kitchen between its two marble peninsulas, each with a sink. Behind the camera: back wall of cream handleless cabinets with induction hob, oven, slim hood, beige veined marble worktop and backsplash with warm LED strip. Centre of the panorama: looking out of the kitchen over the round walnut dining table with four chairs and the cream sofa to the floor-to-ceiling glass, balcony and view. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 103,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "6eeae796-98fa-4ff4-ae78-5cbc2021aa0f"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "29dd842b-d4df-4e8f-ac0b-9df3672a29a5"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the MASTER BEDROOM (far right bedroom of image 1). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling sliding glass with sheer cream curtains and the view. Double bed with cream linen and upholstered headboard against the outer side wall, upholstered bench at its foot, two walnut bedside tables with round lamps, beige rug, low walnut console opposite the bed. Behind the camera: opening to a walk-in wardrobe with walnut shelves and the door to the en-suite bathroom. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 104,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "6eeae796-98fa-4ff4-ae78-5cbc2021aa0f"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "29dd842b-d4df-4e8f-ac0b-9df3672a29a5"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the SECOND BEDROOM (the middle bedroom of image 1, between living room and master bedroom). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling sliding glass with sheer cream curtains, balcony and view. Double bed with cream and sage linen, two walnut bedside tables with round lamps, beige rug, low walnut console with TV opposite the bed. Behind the camera: full-width walnut built-in wardrobe and walnut door. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 105,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "6eeae796-98fa-4ff4-ae78-5cbc2021aa0f"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "29dd842b-d4df-4e8f-ac0b-9df3672a29a5"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Subject: the BALCONY (bottom of image 1). Camera in the middle of the balcony. Centre of the panorama: frameless glass balustrade with slim metal rail and the wide open view. Warm wood deck floor, two low teak lounge armchairs with cream cushions and a small round table. Behind the camera: the facade with floor-to-ceiling sliding glass, sheer curtains, and through the glass the living room and the second bedroom. Above: flat white soffit of the balcony above with small recessed lights. Outdoor golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 106,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "79d63f2d-1bb8-4234-95b6-9cb0f37ed81d"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "5b8e1962-63fc-4ee0-aa8d-c5f0671f6d85"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the LIVING ROOM (right half of image 1). Camera in the middle between sofa and dining table. Centre of the panorama: floor-to-ceiling glass with the view. Cream sofa and two cream armchairs around a round walnut coffee table on a beige rug, walnut TV console with wall TV on the outer side wall, round walnut dining table with four chairs, and behind the camera the open U-shaped kitchen with two marble peninsulas and cream cabinets. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 107,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "79d63f2d-1bb8-4234-95b6-9cb0f37ed81d"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "5b8e1962-63fc-4ee0-aa8d-c5f0671f6d85"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the KITCHEN (top of image 1, right of centre). Camera in the middle of the U-shaped kitchen between its two marble peninsulas, each with a sink. Behind the camera: back wall of cream handleless cabinets with induction hob, oven, slim hood, beige veined marble worktop and backsplash with warm LED strip. Centre of the panorama: looking out of the kitchen over the round walnut dining table with four chairs and the cream sofa to the floor-to-ceiling glass, balcony and view. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 108,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "79d63f2d-1bb8-4234-95b6-9cb0f37ed81d"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "5b8e1962-63fc-4ee0-aa8d-c5f0671f6d85"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the MASTER BEDROOM (far left bedroom of image 1). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling sliding glass with sheer cream curtains and the view. Double bed with cream linen and upholstered headboard against the outer side wall, upholstered bench at its foot, two walnut bedside tables with round lamps, beige rug, low walnut console opposite the bed. Behind the camera: opening to a walk-in wardrobe with walnut shelves and the door to the en-suite bathroom. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 109,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "79d63f2d-1bb8-4234-95b6-9cb0f37ed81d"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "5b8e1962-63fc-4ee0-aa8d-c5f0671f6d85"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the SECOND BEDROOM (the middle bedroom of image 1, between living room and master bedroom). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling sliding glass with sheer cream curtains, balcony and view. Double bed with cream and sage linen, two walnut bedside tables with round lamps, beige rug, low walnut console with TV opposite the bed. Behind the camera: full-width walnut built-in wardrobe and walnut door. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 110,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "79d63f2d-1bb8-4234-95b6-9cb0f37ed81d"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "5b8e1962-63fc-4ee0-aa8d-c5f0671f6d85"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Subject: the BALCONY (bottom left of image 1, in front of the two bedrooms). Camera in the middle of the balcony. Centre of the panorama: frameless glass balustrade with slim metal rail and the wide open view. Warm wood deck floor, two low teak lounge armchairs with cream cushions and a small round table. Behind the camera: the facade with floor-to-ceiling sliding glass, sheer curtains, and through the glass the second bedroom and the master bedroom. Above: flat white soffit of the balcony above with small recessed lights. Outdoor golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 111,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "28b32dc0-7a23-44a1-810d-09f42b938a29"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "c130e687-a4e7-46b5-b481-30c38c16b0fc"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Pale bleached-oak wood plank floor in the living area. Subject: the LIVING ROOM of this one-bedroom apartment (bottom left of image 1). Camera in the middle of the seating area. Centre of the panorama: floor-to-ceiling sliding glass to the terrace with the view. Cream boucle sofa standing with its back to the terrace glass and facing the TV wall, two cream boucle armchairs, round walnut coffee table on a large cream rug, low walnut cabinets, walnut TV console on the wall shared with the bedroom. Behind the camera: square walnut dining table with four woven chairs and the open U-shaped kitchen with dark walnut cabinets and beige marble worktops. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 112,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "28b32dc0-7a23-44a1-810d-09f42b938a29"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "c130e687-a4e7-46b5-b481-30c38c16b0fc"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Pale bleached-oak wood plank floor in the living area. Subject: the KITCHEN (top left of image 1). Camera in the middle of the U-shaped kitchen. Behind and beside the camera: dark walnut base cabinets and tall walnut wall cabinets, beige veined marble worktops and backsplash with warm LED strip, induction hob and oven on the back wall, sink on the side peninsula. Centre of the panorama: looking out of the kitchen over the square walnut dining table with four woven chairs to the cream sofa and the floor-to-ceiling glass to the terrace with the view. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  }
+ ],
+ "b2": [
+  {
+   "index": 113,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "28b32dc0-7a23-44a1-810d-09f42b938a29"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "c130e687-a4e7-46b5-b481-30c38c16b0fc"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Dark walnut plank floor. Subject: the BEDROOM (bottom right of image 1). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling glass with sheer curtains and the view. Double bed with grey-beige linen against a backlit honey onyx headboard wall with two round globe lamps on walnut bedside tables, beige rug, low walnut TV console opposite the bed. Behind the camera: full-height walnut built-in wardrobe and walnut door. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 114,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "28b32dc0-7a23-44a1-810d-09f42b938a29"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. This room has no window at all. Subject: the BATHROOM (top right of image 1), an interior room with NO window and NO bathtub. Camera in the middle. Centre of the panorama: single floating vanity in beige marble with one rectangular basin, brushed bronze tap and backlit mirror. To one side: corner walk-in shower with clear frameless glass and rain shower head. Other side: wall-hung toilet. Behind the camera: walnut door. Large-format beige marble on floor and walls, warm soft interior lighting instead of daylight. White ceiling with small recessed spotlights. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 115,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "28b32dc0-7a23-44a1-810d-09f42b938a29"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "c130e687-a4e7-46b5-b481-30c38c16b0fc"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Subject: the TERRACE (left edge of image 1). Camera in the middle of the terrace. Centre of the panorama: dark metal railing with vertical bars and the wide open view. Warm wood deck floor, two woven rope lounge chairs with a round wooden table, green plants in pots. Behind the camera: the facade with floor-to-ceiling sliding glass and through it the living room with cream sofa and dining table. Above: flat white soffit with small recessed lights. Outdoor golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 116,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "90a35e45-4fdd-4619-a43f-60f614894302"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "6ae12b88-e87f-47f9-907f-12439f181bda"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Pale natural oak plank floor. Subject: the LIVING ROOM of this one-bedroom apartment (left part of image 1). Camera in the middle of the room. Centre of the panorama: floor-to-ceiling sliding glass to the balcony with the view. Cream sofa against the side wall, round jute rug, round walnut coffee table, two wood-frame lounge chairs with cream cushions, walnut TV console on the wall shared with the bedroom, round walnut dining table with four wooden chairs. Behind the camera: kitchen run along the back wall with a short marble return at the bedroom end, walnut tall unit, black hob and sink, and the walnut entrance door. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 117,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "90a35e45-4fdd-4619-a43f-60f614894302"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "6ae12b88-e87f-47f9-907f-12439f181bda"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Pale natural oak plank floor. Subject: the KITCHEN (bottom strip of image 1). Camera standing in front of the kitchen run. Behind the camera: the kitchen run along the back wall with a short marble return at one end, walnut cabinets and tall unit, pale marble worktop, black induction hob, sink, oven, warm LED strip. Centre of the panorama: looking from the kitchen over the round walnut dining table with four wooden chairs and the cream sofa to the floor-to-ceiling glass, balcony and view. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 118,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "90a35e45-4fdd-4619-a43f-60f614894302"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "6ae12b88-e87f-47f9-907f-12439f181bda"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Dark walnut plank floor. Subject: the BEDROOM (top right of image 1). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling glass with the view. Double bed with grey-beige linen and upholstered headboard against the outer side wall, two walnut bedside tables with round globe lamps, beige rug, low walnut console with TV opposite the bed. Behind the camera: walnut built-in wardrobe and door to the en-suite bathroom with honey onyx wall. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 119,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "90a35e45-4fdd-4619-a43f-60f614894302"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "6ae12b88-e87f-47f9-907f-12439f181bda"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Subject: the BALCONY (top of image 1). Camera in the middle of the balcony. Centre of the panorama: glass balustrade with slim dark metal rail and the wide open view. Warm wood deck floor, two wood-frame lounge armchairs with cream cushions, a small table, green plants in pots. Behind the camera: the facade with floor-to-ceiling sliding glass and through it the living room with cream sofa and round dining table. Above: flat white soffit with small recessed lights. Outdoor golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 120,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "09ba283e-56ce-4ccb-8422-f22a87d74aa4"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97d58808-7d6b-48c8-b88d-74a1670741ba"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the LIVING ROOM (centre of image 1). Camera in the middle of the seating area. Centre of the panorama: floor-to-ceiling sliding glass to the long balcony with the view. Grey-beige sofa, two matching armchairs, round walnut coffee table on a beige rug, walnut console along the wall shared with the bedroom. To one side: long walnut dining table with six upholstered chairs and beyond it the open kitchen with white veined marble peninsula. Behind the camera: corridor with walnut doors. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 121,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "09ba283e-56ce-4ccb-8422-f22a87d74aa4"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97d58808-7d6b-48c8-b88d-74a1670741ba"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the KITCHEN (right end of image 1). Camera inside the U-shaped kitchen. Around the camera: white veined marble worktops, peninsula with a sink and three bar stools facing the dining table, black induction hob on the side run, walnut base cabinets, second sink on the back run. Centre of the panorama: looking from the kitchen over the long walnut dining table with six upholstered chairs toward the grey-beige sofa and the floor-to-ceiling glass with the balcony and view; a second glass wall on the side. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 122,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "09ba283e-56ce-4ccb-8422-f22a87d74aa4"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97d58808-7d6b-48c8-b88d-74a1670741ba"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the MASTER BEDROOM (far left bedroom of image 1). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling sliding glass with cream curtains, balcony and view. Double bed with white and taupe linen against the side wall, upholstered bench at its foot, two walnut bedside tables with round lamps, grey rug. Behind the camera: opening to a walk-in wardrobe with walnut shelves, and the door to the en-suite bathroom. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 123,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "09ba283e-56ce-4ccb-8422-f22a87d74aa4"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97d58808-7d6b-48c8-b88d-74a1670741ba"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the SECOND BEDROOM (second bedroom from the left in image 1, next to the living room). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling sliding glass with cream curtains, balcony and view. Double bed with white and taupe linen, two walnut bedside tables with round lamps, grey rug, walnut console opposite the bed. Behind the camera: walnut built-in wardrobe and walnut door. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 124,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "09ba283e-56ce-4ccb-8422-f22a87d74aa4"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. This room has no window at all. Subject: the STUDY, a small interior home-office room with NO window (bottom edge of image 1, right of centre, the room with the desk). Camera in the middle. Centre of the panorama: walnut desk against the wall with a laptop, desk lamp and an upholstered chair. One side wall: full-height walnut bookshelves with books and objects. Beige stone tile floor. Behind the camera: walnut door open to the corridor with walnut plank floor. Warm soft interior lighting instead of daylight. White ceiling with small recessed spotlights. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  }
+ ],
+ "b3": [
+  {
+   "index": 125,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "09ba283e-56ce-4ccb-8422-f22a87d74aa4"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97d58808-7d6b-48c8-b88d-74a1670741ba"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Subject: the BALCONY (top of image 1), long and narrow. Camera in the middle. Centre of the panorama: frameless glass balustrade and the wide open view. Warm wood deck floor, two lounge armchairs with cream cushions. Behind the camera: the facade with floor-to-ceiling sliding glass, cream curtains, and through it the living room with grey-beige sofa and the bedrooms. Above: flat white soffit with small recessed lights. Outdoor golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 126,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d1915bf8-4099-4872-a7ce-32b74cda2568"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "d5a2ec9a-18ac-4803-bb2b-d032626e298d"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the LIVING ROOM (centre of image 1). Camera in the middle of the seating area. Centre of the panorama: floor-to-ceiling sliding glass to the long balcony with the view. Dark grey sofa, two taupe armchairs, round walnut coffee table on a beige rug, walnut console along the wall shared with the bedroom. To one side: long walnut dining table with six upholstered chairs and the open kitchen with white veined marble peninsula. Behind the camera: corridor with walnut doors. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 127,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d1915bf8-4099-4872-a7ce-32b74cda2568"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "d5a2ec9a-18ac-4803-bb2b-d032626e298d"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the KITCHEN (left end of image 1). Camera inside the U-shaped kitchen. Around the camera: white veined marble worktops, peninsula with a sink and three bar stools facing the living room, black induction hob on the side run, second sink on the back run, walnut base cabinets. Centre of the panorama: looking from the kitchen over the long walnut dining table with six upholstered chairs toward the dark grey sofa and the floor-to-ceiling glass with the balcony and view. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 128,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d1915bf8-4099-4872-a7ce-32b74cda2568"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "d5a2ec9a-18ac-4803-bb2b-d032626e298d"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the MASTER BEDROOM (far right bedroom of image 1). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling sliding glass with cream curtains, balcony and view. Double bed with white and taupe linen, upholstered bench at its foot, two walnut bedside tables with round lamps, long walnut console along the outer side wall. Behind the camera: opening to a large walk-in wardrobe with walnut shelves and hanging rails, and the door to the en-suite bathroom. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 129,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d1915bf8-4099-4872-a7ce-32b74cda2568"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "d5a2ec9a-18ac-4803-bb2b-d032626e298d"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm walnut plank floor. Subject: the SECOND BEDROOM (the bedroom next to the living room in image 1). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling sliding glass with cream curtains, balcony and view. Double bed with dark taupe linen, two walnut bedside tables with round lamps, beige rug, walnut console opposite the bed. Behind the camera: walnut built-in wardrobe and walnut door. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 130,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d1915bf8-4099-4872-a7ce-32b74cda2568"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. This room has no window at all. Subject: the MASTER BATHROOM (bottom right of image 1), an interior room with NO window. Camera in the middle. Centre of the panorama: long double vanity in white veined marble with two basins, brushed bronze taps and a wide backlit mirror. NO bathtub. To one side: wall-hung toilet beside a walnut partition. Other side: corner walk-in shower with clear frameless glass. Behind the camera: walnut door to the walk-in wardrobe. Large-format white-beige marble on floor and walls, warm soft interior lighting instead of daylight. White ceiling with small recessed spotlights. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 131,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d1915bf8-4099-4872-a7ce-32b74cda2568"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "d5a2ec9a-18ac-4803-bb2b-d032626e298d"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Subject: the BALCONY (top of image 1), long and narrow. Camera in the middle. Centre of the panorama: frameless glass balustrade and the wide open view. Warm wood deck floor, lounge armchairs with cream cushions. Behind the camera: the facade with floor-to-ceiling sliding glass, cream curtains, and through it the living room with dark grey sofa, the dining table and the bedrooms. Above: flat white soffit with small recessed lights. Outdoor golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 132,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "39c0b2c3-4134-484a-b070-dfb581923852"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "4fd78107-aab2-4d3b-9e75-68f9967eddc8"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm oak plank floor.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower (south) one in image 1, with the pool at the bottom edge. Subject: its open KITCHEN. Camera standing between the long white marble kitchen island with induction hob and bar stools and a long white marble back counter with cream base cabinets, second hob and built-in oven in front of a dark bronze-brown wall. Centre of the panorama: looking over the island to the long walnut dining table with ten chairs, the L-shaped cream sofa, and the floor-to-ceiling glass to the terrace with the private pool and the view. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 133,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "39c0b2c3-4134-484a-b070-dfb581923852"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "4fd78107-aab2-4d3b-9e75-68f9967eddc8"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm oak plank floor.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower (south) one in image 1. Subject: its MASTER SUITE bedroom (far left corner). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling glass on two sides of the corner with the view. King bed with white linen and upholstered headboard, bedside tables with lamps, a cream armchair, beige rug. Behind the camera: door open to the en-suite bathroom with a freestanding oval bathtub and to the walk-in wardrobe in walnut. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 134,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "39c0b2c3-4134-484a-b070-dfb581923852"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "4fd78107-aab2-4d3b-9e75-68f9967eddc8"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm oak plank floor.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower (south) one in image 1. Subject: its SECOND BEDROOM (right side, the larger one at the corner). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling glass with sheer curtains and the view. Double bed with white linen, two walnut bedside tables with lamps, beige rug, walnut console opposite. Behind the camera: walnut wardrobe and door to its own bathroom. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 135,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "39c0b2c3-4134-484a-b070-dfb581923852"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "4fd78107-aab2-4d3b-9e75-68f9967eddc8"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm oak plank floor.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower (south) one in image 1. Subject: its THIRD BEDROOM (right side, the smaller one). Camera at the foot of the bed. Centre of the panorama: a tall window with sheer curtains and the view. Double bed with white linen and a grey throw, one walnut bedside table with lamp, small walnut desk with chair. Behind the camera: walnut built-in wardrobe and walnut door. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 136,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "39c0b2c3-4134-484a-b070-dfb581923852"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. This room has no window at all.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower (south) one in image 1. Subject: its MASTER BATHROOM. Camera in the middle. Centre of the panorama: freestanding oval white bathtub on beige marble floor with a brushed bronze floor-standing tap. To one side: floating vanity in beige marble with one basin and backlit mirror. Other side: walk-in shower with clear frameless glass. Behind the camera: opening to the walk-in wardrobe with walnut shelves. Large-format beige marble on floor and walls, warm soft lighting. White ceiling with small recessed spotlights. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  }
+ ],
+ "b4": [
+  {
+   "index": 137,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "39c0b2c3-4134-484a-b070-dfb581923852"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "4fd78107-aab2-4d3b-9e75-68f9967eddc8"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower (south) one in image 1. Subject: its TERRACE WITH PRIVATE POOL. Camera standing on the pale stone deck beside the pool. Centre of the panorama: rectangular turquoise pool with steps at one end, glass balustrade behind it and the wide open view. Two sunloungers with cream cushions and a potted plant on the deck. Behind the camera: floor-to-ceiling sliding glass of the penthouse, and through it the big living room with the L-shaped cream sofa, the walnut dining table and the white marble kitchen island. Open sky above with a slim white roof edge. Outdoor golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 138,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3886e979-88a1-435d-bafc-e7400f397fac"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97144532-2718-467f-86bc-9a9fe4c5090e"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm oak plank floor.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower one in image 1, with the pool at the bottom edge. Subject: its open KITCHEN. Camera standing between the long white marble kitchen island with induction hob and a long white marble back counter with cream base cabinets, second hob and built-in oven in front of a dark bronze-brown wall. Centre of the panorama: looking over the island to the long walnut dining table with ten chairs, the L-shaped cream sofa, and the floor-to-ceiling glass to the terrace with the private pool and the view. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 139,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3886e979-88a1-435d-bafc-e7400f397fac"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97144532-2718-467f-86bc-9a9fe4c5090e"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm oak plank floor.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower one in image 1, with the pool at the bottom edge. Subject: its MASTER SUITE bedroom (bottom-left corner). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling glass with the view. King bed with white linen and upholstered headboard, bedside tables with lamps, a cream armchair, beige rug. Behind the camera: door open to the en-suite bathroom with a freestanding oval bathtub and the walk-in wardrobe in walnut. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 140,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3886e979-88a1-435d-bafc-e7400f397fac"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97144532-2718-467f-86bc-9a9fe4c5090e"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm oak plank floor.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower one in image 1, with the pool at the bottom edge. Subject: its SECOND BEDROOM (right side, the larger one). Camera at the foot of the bed. Centre of the panorama: floor-to-ceiling glass with sheer curtains and the view. Double bed with white linen, two walnut bedside tables with lamps, beige rug, walnut console opposite. Behind the camera: walnut wardrobe and door to its own bathroom. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 141,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3886e979-88a1-435d-bafc-e7400f397fac"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97144532-2718-467f-86bc-9a9fe4c5090e"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture. Warm oak plank floor.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower one in image 1, with the pool at the bottom edge. Subject: its THIRD BEDROOM (right side, the smaller one). Camera at the foot of the bed. Centre of the panorama: a tall window with sheer curtains and the view. Double bed with white linen and a grey throw, one walnut bedside table with lamp, small walnut desk with chair. Behind the camera: walnut built-in wardrobe and walnut door. White walls, white ceiling with small recessed spotlights, golden hour daylight. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  },
+  {
+   "index": 142,
+   "params": {
+    "model": "nano_banana_3",
+    "resolution": "4k",
+    "output_format": "jpg",
+    "use_case": "places",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3886e979-88a1-435d-bafc-e7400f397fac"
+     },
+     {
+      "role": "image_references",
+      "value": "96d764a1-1fb6-4147-88cd-648b705e8f12"
+     },
+     {
+      "role": "image_references",
+      "value": "97144532-2718-467f-86bc-9a9fe4c5090e"
+     }
+    ],
+    "prompt": "Photorealistic equirectangular 360x180 degree panorama, exact 2:1 aspect ratio, full sphere, seamless left and right edges, level horizon, camera at eye height 1.6 m. Image 1 is a top-down cutaway render of a luxury apartment on a high floor of a residential tower: it is the source of truth for the room layout, furniture, floor and wall materials. Image 2 is a 360 panorama of another room in the same tower: copy only its equirectangular projection, lens, ceiling, light quality and photographic style. Image 3 is an older panorama of this apartment: use it ONLY for the outside view seen through the windows (same landscape, same direction); ignore its floor colour and furniture.  This is a large penthouse; image 1 shows the whole top floor with two penthouses, this room belongs to the penthouse described. Penthouse: the lower one in image 1, with the pool at the bottom edge. Subject: its MASTER BATHROOM. Camera in the middle. Centre of the panorama: freestanding oval white bathtub in front of a tall window with the view. To one side: floating vanity in beige marble with one basin and backlit mirror. Other side: walk-in shower with clear frameless glass. Behind the camera: opening to the walk-in wardrobe with walnut shelves. Large-format beige marble on floor and walls. White ceiling with small recessed spotlights. Empty of people. No text, no watermark, no black borders, no visible seam or vertical line, floor continuous and undistorted under the camera."
+   }
+  }
+ ]
+}
