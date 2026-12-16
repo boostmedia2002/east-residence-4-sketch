@@ -283,7 +283,7 @@ body.ph .side .kp,body.ph .side .kpn,body.ph #aptSide h5:last-of-type{display:no
 }
 @media (orientation:portrait){
   #homeStage{transform:translate(-42.3%,-53%)}#arrStage{--ax:-53.5%}
-  .fcard{position:absolute;left:16px;right:16px;top:auto!important;bottom:30px;width:auto;transform:none;padding:12px 16px}#fcL2{display:none}.fcard .big b{font-size:32px}.status{margin-top:9px;padding-top:9px}
+  .fcard{position:absolute;left:16px;right:16px;top:auto!important;bottom:30px;width:auto;transform:none;padding:12px 16px}#fcL2{display:none}.fcard .big b{font-size:32px}body:has(#sCk) .fcard{bottom:72px}.status{margin-top:9px;padding-top:9px}
   #apt::before,#flr::before{display:none}
   #apt .shade,#flr .shade{display:none}
   #flr,#apt{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:#121214}
@@ -330,7 +330,7 @@ body.ph .side .kp,body.ph .side .kpn,body.ph #aptSide h5:last-of-type{display:no
 
 <section class="screen on" id="home" aria-label="בחירת קומה">
   <div class="stage" id="homeStage">
-    <img src="img/home.jpg" alt="מגדל East Residence 4 מהחזית בשעת שקיעה" width="3840" height="2160">
+    <img src="img/home.jpg" alt="מגדל East Residence 4 מהחזית בשעת ערב" width="3840" height="2160">
     <svg id="seg" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-label="קומות המגדל"></svg>
     <button class="fcard" id="fcard">
       <span class="eyebrow">בחירת קומה</span>
@@ -484,7 +484,7 @@ const KP={u:{'05':['198,468 330,468 330,505 397,505 397,585 414,585 414,735 198,
  lifts:[[940,522],[1004,522],[940,688],[1004,688]],stairs:[[555,598,135,82],[1110,672,135,74]],
  door:{'05':[414,640],'06':[560,585],'07':[790,585],'08':[1098,585],'01':[1250,620],'02':[917,775],'03':[896,803],'04':[500,735]}};
 const DOORS={'05':[26.5,43.5],'06':[28.3,41.2],'07':[54.6,40.7],'08':[67.5,40],'01':[77.1,45.8],'02':[57.5,56.3],'03':[54.6,59.6],'04':[30.2,54.4]};
-const EDGES=[['צפון','מגדלי JLT, המרינה ברקע',[50,16]],['דרום','ג׳ומיירה איילנדס',[60,94]],['מערב','מגדלי JLT',[11.5,52]],['מזרח','אמירייטס ליבינג',[90,25]]];
+const EDGES=[['צפון','מגדלי JLT, המרינה ברקע',[50,16]],['דרום','ג׳ומיירה איילנדס',[60,94]],['מערב','מגדל אלמס ו-JLT',[11.5,52]],['מזרח','אמירייטס ליבינג',[90,25]]];
 let floor=15, unit='04', room='living', mixv=0, where='home';
 const keys=f=>f===TOP?PHK:ORDER, lkeys=f=>f===TOP?PHK:Object.keys(UNITS).filter(k=>!UNITS[k].ph).sort();
 const no=(f,k)=>UNITS[k].ph?(k==='PA'?'פנטהאוז 1':'פנטהאוז 2'):String(f)+k;
@@ -596,7 +596,7 @@ const tagEls={},doorEls={};
 $('flrStage').insertAdjacentHTML('beforeend','<svg class="zone noph" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="27,40.5 55.8,40.5 55.8,35.8 65.6,35.8 65.6,40.5 77,40.5 77,47.5 76.6,54.3 56.6,54.3 56.6,57.6 35.2,57.6 35.2,53.6 26.3,53.6 26.3,44 27,44"/></svg><svg class="zone onlyph" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="56.2,20.5 65.5,20.5 66.2,40.3 56.4,40.3 56.4,38 51.8,38 51.8,26.7 56.2,26.7"/></svg>');
 const INFRA_PH=[['לובי מעליות',[61,30.5],1]];
 INFRA.map(a=>[a[0],a[1],a[2]||0,'noph']).concat(INFRA_PH.map(a=>[a[0],a[1],a[2]||0,'onlyph'])).forEach(([t,[x,y],m,cl])=>{const e=document.createElement('span');e.className='itag '+cl+(m?' main':'');e.textContent=t;e.style.left=x+'%';e.style.top=y+'%';$('flrStage').appendChild(e)});
-const EDGES_PH=[['צפון','מגדלי JLT, המרינה ברקע',[50,6]],['דרום','ג׳ומיירה איילנדס',[60,95]],['מערב','מגדלי JLT',[5,40]],['מזרח','אמירייטס ליבינג',[94,30]]];
+const EDGES_PH=[['צפון','מגדלי JLT, המרינה ברקע',[50,6]],['דרום','ג׳ומיירה איילנדס',[60,95]],['מערב','מגדל אלמס ו-JLT',[5,40]],['מזרח','אמירייטס ליבינג',[94,30]]];
 EDGES.map(a=>a.concat('noph')).concat(EDGES_PH.map(a=>a.concat('onlyph'))).forEach(([d,t,[x,y],cl])=>{const e=document.createElement('span');e.className='edge '+cl;e.innerHTML='<b>'+d+'</b>'+t;e.style.left=x+'%';e.style.top=y+'%';$('flrStage').appendChild(e)});
 PHK.forEach(k=>{DOORS[k]=UNITS[k].door});
 Object.entries(DOORS).forEach(([k,[x,y]])=>{const e=document.createElement('span');e.className='door';e.dataset.k=k;e.title='כניסה ל'+(UNITS[k].ph?'פנטהאוז':'דירה '+k);doorEls[k]=e;e.style.left=x+'%';e.style.top=y+'%';$('flrStage').appendChild(e)});
