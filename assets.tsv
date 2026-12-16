@@ -146,3 +146,8 @@ pano/n_04_kitchen_night.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt0
 pano/n_04_bedroom2_night.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261216_201110_a6450fb4-9493-4392-abcb-a30c0bc43b8d.6835fd79df58bfc47199fef45af645cff6c3a99020723528a939288d4524bdec.jpeg	pano:5760:82
 pano/n_04_balcony_night.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261216_201111_2cf19fc3-48ad-49da-a574-b254791741a9.176f53864e5d13668c008b4ca369d82f8853fe7d4823503a6a3dfcc63596632b.jpeg	pano:5760:82
 pano/n_04_bathroom_new_night.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261216_201110_a77260df-1676-4296-8c01-7afba5d669f0.ffad6c7a30c22ed94747526a7143a1e57469dacb662fac3438039a0af0848aac.jpeg	pano:5760:82
+Traceback (most recent call last):
+  File "/home/user/qa/plan/mk2.py", line 2, in <module>
+    ix={i:(u,r) for i,u,r in json.load(open('idx.json'))}
+                                       ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'idx.json'
