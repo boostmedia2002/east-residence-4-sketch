@@ -197,3 +197,13 @@ body.spg .note{display:none}
 body[data-s=flr] .schip{bottom:auto;top:calc(var(--hd,64px) + 62px)}
 @media (max-width:760px){.scm{flex-direction:column;gap:.15em;font-size:.7em}.srow{gap:.3em}.srm{column-gap:.6em}.srm>b{min-width:2.4em;font-size:1.15em}}
 @media (max-height:499px){dialog input:not([type=checkbox]){padding:7px 10px}dialog h4{font-size:17px;margin:2px 0}}
+
+/* round 3 */
+body.tour .sck{display:none}
+@media (max-width:760px){.schip{white-space:normal;text-align:center;max-width:calc(100vw - 16px);width:max-content;flex-wrap:wrap;justify-content:center;row-gap:2px}}
+@media (max-height:499px){
+  .schip{top:46px!important;bottom:auto;left:8px;transform:none;max-width:60vw}
+  #seg text.fmn{font-size:26px}
+  .sck{top:auto;bottom:4px;left:8px;right:auto;width:min(520px,calc(100vw - 16px));flex-direction:row;align-items:center;padding:6px 10px}.sck p{flex:1;font-size:11.5px;line-height:1.35}
+  .sfc .sdn,.sdn{font-size:11px}
+}

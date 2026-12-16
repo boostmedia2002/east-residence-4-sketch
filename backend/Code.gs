@@ -98,7 +98,8 @@ function doPost(e) {
   var cache = CacheService.getScriptCache(), rk = 'rl_' + digits.replace(/^(00)?972|^0/, '').slice(-12);
   var hk = 'all_' + Math.floor(Date.now() / 3600000);
   var n = Number(cache.get(rk)) || 0, all = Number(cache.get(hk)) || 0;
-  if (n >= MAX_LEADS_PER_PHONE_PER_HOUR || all >= MAX_LEADS_PER_HOUR) return out_({ ok: false, error: 'rate' });
+  if (n >= MAX_LEADS_PER_PHONE_PER_HOUR) return out_({ ok: false, error: 'rate' });   // this number already wrote to us
+  if (all >= MAX_LEADS_PER_HOUR) return out_({ ok: false, error: 'busy' });           // flood guard: the site asks to try again
   cache.put(rk, String(n + 1), 3600);
   cache.put(hk, String(all + 1), 3700);
 
@@ -124,7 +125,7 @@ function doPost(e) {
     try {
       var when = Utilities.formatDate(now, ss_().getSpreadsheetTimeZone(), 'dd/MM/yyyy HH:mm');
       MailApp.sendEmail(cfg.sales_email, 'פנייה חדשה מהאתר' + (L.unit ? ' · דירה ' + L.unit : ''),
-        'שם: ' + L.name + '\nטלפון: ' + L.phone + '\nדירה: ' + (L.unit || '-') + '\nקומה: ' + (L.floor || '-') +
+        'שם: ' + L.name + '\nטלפון: ' + phone + '\nדירה: ' + (L.unit || '-') + '\nקומה: ' + (L.floor || '-') +
         '\nאיש מכירות: ' + (L.agent || '-') + '\nעמוד: ' + (L.path || '-') + '\nמקור: ' + (L.source || '-') +
         '\nדירות שנשמרו: ' + (L.favs || '-') + '\nזמן: ' + when);
     } catch (x) {}
@@ -132,7 +133,7 @@ function doPost(e) {
   if (/^https:\/\//.test(cfg.crm_webhook_url || '')) {
     try {
       UrlFetchApp.fetch(cfg.crm_webhook_url, { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-        payload: JSON.stringify({ time: now.toISOString(), name: L.name, phone: L.phone, unit: L.unit, floor: L.floor,
+        payload: JSON.stringify({ time: now.toISOString(), name: L.name, phone: phone, unit: L.unit, floor: L.floor,
           agent: L.agent, path: L.path, utm: { source: L.source, medium: L.medium, campaign: L.campaign },
           favourites: L.favs, context: L.context }) });
     } catch (x) {}

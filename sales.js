@@ -101,7 +101,7 @@ let drawer,drawerMode='',page,pageMode='';
 function mkDrawer(){drawer=el('aside','sdr');drawer.id='sDrawer';drawer.hidden=true;drawer.innerHTML='<div class="sdh"><div><span class="eyebrow" id="sdE"></span><h2 id="sdT"></h2></div><button class="sx" id="sdX" aria-label="סגירה">'+IC.x+'</button></div><div class="sdb" id="sdB"></div>';
   document.body.appendChild(drawer);drawer.querySelector('#sdX').onclick=closeDrawer}
 const pushSp=()=>{if(!(history.state&&history.state.sp)){try{history.pushState({sp:1},'')}catch(e){}}},dropSp=()=>{if(history.state&&history.state.sp){try{history.replaceState(null,'')}catch(e){}}};
-function openDrawer(mode,e,t){closePage(1);try{closePanel()}catch(x){}pushSp();$('sdB').onclick=null;$('sdB').scrollTop=0;drawerMode=mode;drawer.hidden=false;drawer.dataset.m=mode;document.body.classList.add('sdo');document.getElementById('sdE').textContent=e;document.getElementById('sdT').textContent=t;paintTabs();drawer.querySelector('#sdX').focus({preventScroll:true})}
+function openDrawer(mode,e,t){closePage(1);try{closePanel()}catch(x){}pushSp();$('sdB').onclick=null;$('sdB').scrollTop=0;drawerMode=mode;drawer.hidden=false;$('sdB').scrollTop=0;requestAnimationFrame(()=>{if(drawerMode===mode&&mode!=='list')$('sdB').scrollTop=0});drawer.dataset.m=mode;document.body.classList.add('sdo');document.getElementById('sdE').textContent=e;document.getElementById('sdT').textContent=t;paintTabs();drawer.querySelector('#sdX').focus({preventScroll:true})}
 function closeDrawer(keep){if(!drawer||drawer.hidden)return;drawer.hidden=true;drawerMode='';document.body.classList.remove('sdo');if(keep!==1)dropSp();paintTabs()}
 function closePage(keep){if(!page||page.hidden)return;page.hidden=true;pageMode='';document.body.classList.remove('spg');if(keep!==1)dropSp();try{if(where!=='fly'&&!$('tour').classList.contains('on'))show(where)}catch(e){}paintTabs()}
 function closeAll(){closeLb();closeDrawer();closePage()}
@@ -162,8 +162,8 @@ function paintMatch(){const on=fActive(),per={};let tot=0;if(on)allUnits().filte
   let c=$('sChip');if(!c){c=el('div','schip');c.id='sChip';c.innerHTML='<span></span><button class="slk" data-a="edit">שינוי</button><button class="slk" data-a="clr">ניקוי</button>';c.onclick=e=>{const a=e.target.dataset.a;if(a==='edit')openList();if(a==='clr'){fReset();paintMatch();renderList()}};document.body.appendChild(c)}
   c.hidden=!on;c.dataset.n=tot;paintChip();
   for(const k in tagEls)tagEls[k].classList.toggle('mt',on&&!!shownF&&keys(shownF).includes(k)&&match({f:shownF,k}))}
-function paintChip(){const c=$('sChip');if(!c||c.hidden)return;const tot=+c.dataset.n,fl=where==='flr',n=fl?keys(floor).filter(k=>match({f:floor,k})).length:0;
-  c.firstChild.textContent=fl?(n?(n===1?'דירה אחת בקומה מתאימה':nUnits(n)+' בקומה מתאימות')+' לסינון · הן מסומנות בצהוב':'אין בקומה הזו דירות שמתאימות לסינון'):(tot===1?'דירה אחת מתאימה':nUnits(tot)+' מתאימות')+' לסינון · ליד כל קומה: כמה דירות מתאימות'}
+function paintChip(){const c=$('sChip');if(!c||c.hidden)return;const tot=+c.dataset.n,fl=where==='flr',sm=innerWidth<=900||innerHeight<500,n=fl?keys(floor).filter(k=>match({f:floor,k})).length:0;
+  c.firstChild.textContent=fl?(n?(n===1?'דירה אחת בקומה מתאימה':nUnits(n)+' בקומה מתאימות')+(sm?'':' לסינון')+' · מסומנות בצהוב':'אין בקומה דירות מתאימות'):(tot===1?'דירה אחת מתאימה':nUnits(tot)+' מתאימות')+(sm?'':' לסינון · ליד כל קומה: כמה דירות מתאימות')}
 
 /* ---------- unit card: status, price, facts, spec, PDF, WhatsApp ---------- */
 let cardSig='';
@@ -303,6 +303,7 @@ function mkHeader(){const tabs=document.querySelector('.tabs');
   const w=el('div','shx'),b=el('button','sfb');b.id='sFavBtn';b.innerHTML=IC.heart+'<b></b>';b.onclick=()=>{if(drawerMode==='favs')closeDrawer();else openFavs()};
   const cta=$('book');cta.parentNode.insertBefore(w,cta);w.appendChild(b);w.appendChild(cta);
   cta.addEventListener('click',()=>{if(pageMode)$('dlgCtx').textContent=cfg.name});
+  new MutationObserver(()=>{if(dlg.open)pushSp();else if(!drawerMode&&!pageMode)dropSp()}).observe(dlg,{attributes:true,attributeFilter:['open']});
   $('pill').addEventListener('click',()=>closeDrawer(),true)}
 
 /* ---------- what the visitor looks at (for analytics, the unit bar and the filter marks) ---------- */
@@ -334,7 +335,7 @@ function init(){
   $('dnRange').addEventListener('change',e=>track('daynight_toggle',{value:String(e.target.value)}));
   addEventListener('keydown',e=>{if(e.key!=='Escape'||dlg.open)return;if(lb&&!lb.hidden){closeLb();e.stopImmediatePropagation()}else if(!$('tour').classList.contains('on')&&(drawerMode||pageMode)){closeAll()}else return},true);
   addEventListener('keydown',e=>{if(!lb||lb.hidden)return;if(e.key==='ArrowLeft')showLb(lbI+1);else if(e.key==='ArrowRight')showLb(lbI-1)});
-  addEventListener('popstate',()=>{closeLb();closeDrawer(1);closePage(1)});
+  addEventListener('popstate',()=>{try{if(dlg.open)dlg.close()}catch(e){}closeLb();closeDrawer(1);closePage(1)});
   if(kiosk)mkKiosk();
   fetch('project.json?v=3',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})).then(j=>{Object.assign(cfg,j||{});const o=qs.get('backend');if(o&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(o))cfg.backend_url=o;   /* local testing only */
     if(S.live&&(!cfg.backend_url||!cache||cache.url!==cfg.backend_url)){S.live=false;S.inv={};S._sig='';refreshUI()}else if(S.live&&cache)useCfg(cache.config);
