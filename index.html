@@ -114,7 +114,7 @@ header>*{pointer-events:auto}
 .itag.main{background:#b98a5e;color:#fff;border:1px solid #fff}
 
 /* fly */
-#fly{background:#000;z-index:20}#fly::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 74%,rgba(0,0,0,.38) 100%);pointer-events:none;z-index:1}#fly.land{background:transparent}#fly .stage{overflow:hidden}.screen.snap{transition:none!important}#fly.land::after{opacity:0;transition:opacity .35s}#flr.under{opacity:1!important;visibility:visible!important;transition:none!important}@keyframes tagin{from{opacity:0}}#flr.on #flrStage .utag,#flr.on #flrStage .itag,#flr.on #flrStage .zone,#flr.on #flrStage .edge{animation:tagin .45s ease}#fly,#fly.on{transition:none}#home.snap{transition:none}
+#fly{background:#000;z-index:20}#fly::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 74%,rgba(0,0,0,.38) 100%);pointer-events:none;z-index:1}#fly.land,#fly.start{background:transparent}#home.under{opacity:1!important;visibility:visible!important;transition:none!important}#fly{-webkit-tap-highlight-color:transparent}#fly .stage{overflow:hidden}.screen.snap{transition:none!important}#fly.land::after{opacity:0;transition:opacity .35s}#flr.under{opacity:1!important;visibility:visible!important;transition:none!important}@keyframes tagin{from{opacity:0}}#flr.on #flrStage .utag,#flr.on #flrStage .itag,#flr.on #flrStage .zone,#flr.on #flrStage .edge{animation:tagin .45s ease}#fly,#fly.on{transition:none}#home.snap{transition:none}
 
 /* apartment */
 .pill{position:fixed;z-index:26;right:calc(20px/var(--zs));top:calc(var(--hd)/var(--zs));width:262px;display:flex;align-items:center;gap:6px;padding:13px 16px;border-radius:14px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:11px;color:var(--mute)}
@@ -573,22 +573,23 @@ function startFly(f){if(busy)return;
   if(!flyB[bk]){diveTo(f);return}
   const fs=fv.parentNode;fs.style.transition='none';fs.classList.add('st0');fs.offsetWidth;fv.src=flyB[bk];fv.defaultPlaybackRate=fv.playbackRate=1;
   const hs=$('homeStage');let ready=0,zoomed=0;
-  const cut=()=>{if(!ready||!zoomed)return;if(where!=='home'){hs.classList.remove('in');busy=0;return}$('home').classList.add('snap');show('fly');flyAt=Date.now();clearTimeout(flyT);flyT=setTimeout(()=>{if(where==='fly')openFloor()},7000);requestAnimationFrame(()=>requestAnimationFrame(()=>{fs.style.transition='transform .7s ease-out';fs.classList.remove('st0')}));const p=fv.play();if(p&&p.catch)p.catch(()=>openFloor());const tick=()=>{if(where!=='fly'||landing)return;if(fv.duration&&fv.duration-fv.currentTime<.42){land();return}requestAnimationFrame(tick)};requestAnimationFrame(tick);setTimeout(()=>{$('home').classList.remove('snap');hs.classList.remove('in')},400)};
+  const cut=()=>{if(!ready||!zoomed)return;if(where!=='home'){hs.classList.remove('in');busy=0;return}$('home').classList.add('snap','under');$('fly').classList.add('start');show('fly');flyAt=Date.now();clearTimeout(flyT);flyT=setTimeout(()=>{if(where==='fly')openFloor()},7000);requestAnimationFrame(()=>requestAnimationFrame(()=>{fs.style.transition='transform .7s ease-out';fs.classList.remove('st0')}));const p=fv.play();if(p&&p.catch)p.catch(()=>openFloor());const tick=()=>{if(where!=='fly'||landing)return;if(fv.duration&&fv.duration-fv.currentTime<.42){land();return}requestAnimationFrame(tick)};requestAnimationFrame(tick);setTimeout(()=>{$('home').classList.remove('snap','under');$('fly').classList.remove('start');hs.classList.remove('in')},400)};
   zoomed=1;
   const go=()=>{fv.removeEventListener('loadeddata',go);ready=1;cut()};
   fv.addEventListener('loadeddata',go);fv.load();}
 /* landing: where the floor picture is not full-screen (floor 20 in its frame, phones), the last still of the film glides into the picture's place instead of jumping */
 let landing=0,landT=0;
 function land(){if(where!=='fly'||landing)return;const fs=fv.parentNode,st=$('flrStage');st.style.transition='none';st.style.transform='';$('flr').classList.remove('zoom');$('flr').scrollTop=0;
-  const a=fs.getBoundingClientRect(),b=st.getBoundingClientRect();
-  if(reduce||!b.width||(Math.abs(a.width-b.width)<3&&Math.abs(a.left-b.left)<3&&Math.abs(a.top-b.top)<3)){openFloor();return}
+  const a=fs.getBoundingClientRect(),b=st.getBoundingClientRect(),early=!!fv.duration&&fv.duration-fv.currentTime>.6,same=Math.abs(a.width-b.width)<3&&Math.abs(a.left-b.left)<3&&Math.abs(a.top-b.top)<3;
+  if(reduce||!b.width||(same&&!early)){openFloor();return}
+  $('home').classList.remove('under');$('fly').classList.remove('start');
   landing=1;const S=fs.style,E=' .5s cubic-bezier(.4,.1,.2,1)';S.transition='none';S.transform='none';S.left=a.left+'px';S.top=a.top+'px';S.width=a.width+'px';S.height=a.height+'px';
   $('flr').classList.add('under');$('fly').classList.add('land');fs.offsetWidth;
-  const done=e=>{if(e&&(e.target!==fs||e.propertyName!=='width'))return;fs.removeEventListener('transitionend',done);clearTimeout(landT);if(!landing)return;if(where==='fly')openFloor();else endLand()};
+  const done=e=>{if(e&&(e.target!==fs||e.propertyName!==(same?'opacity':'width')))return;fs.removeEventListener('transitionend',done);clearTimeout(landT);if(!landing)return;if(where==='fly')openFloor();else endLand()};
   /* the floor screen is painted underneath first (two frames), so the glide itself is not held up and always runs to its end */
   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!landing)return;fs.addEventListener('transitionend',done);clearTimeout(landT);landT=setTimeout(done,1200);
-    S.transition='left'+E+',top'+E+',width'+E+',height'+E+',border-radius'+E;S.left=b.left+'px';S.top=b.top+'px';S.width=b.width+'px';S.height=b.height+'px';S.borderRadius=getComputedStyle(st.querySelector('img')||st).borderRadius}))}
-function endLand(){landing=0;clearTimeout(landT);const S=fv.parentNode.style;S.transition='none';S.left=S.top=S.width=S.height=S.transform=S.borderRadius='';$('flr').classList.remove('under');$('fly').classList.remove('land')}
+    S.transition='left'+E+',top'+E+',width'+E+',height'+E+',border-radius'+E+(early?',opacity'+E:'');if(early)S.opacity=0;if(same)return;S.left=b.left+'px';S.top=b.top+'px';S.width=b.width+'px';S.height=b.height+'px';S.borderRadius=getComputedStyle(st.querySelector('img')||st).borderRadius}))}
+function endLand(){landing=0;clearTimeout(landT);const S=fv.parentNode.style;S.transition='none';S.left=S.top=S.width=S.height=S.transform=S.borderRadius=S.opacity='';$('flr').classList.remove('under');$('fly').classList.remove('land')}
 fv.onended=()=>{if(where==='fly'&&!landing)land()};
 $('fly').addEventListener('click',()=>{if(where==='fly'&&Date.now()-flyAt>700)land()});
 fv.onerror=()=>{$('homeStage').classList.remove('in');if(where==='fly'||where==='home')openFloor()};
