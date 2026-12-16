@@ -69,7 +69,11 @@ jobs:
               # optional fourth field: playback speed of the clip (default 1.8), e.g. fly:img/x.jpg:1.4:1.0
               spd="$(echo "$mode" | cut -s -d: -f4)"; spd="$(S="$spd" python3 -c "import os,re;c=os.environ['S'];print(c if re.fullmatch(r'[0-9]+([.][0-9]+)?',c) and 0.5<=float(c)<=3 else '1.8')")"
               off="$(D="$d" S="$spd" python3 -c "import os;print(round(0.1+float(os.environ['D'])/float(os.environ['S'])-0.5,3))")"
-              ffmpeg -nostdin -loglevel error -y -loop 1 -t 0.1 -i img/home.jpg $cin -i "$tmp" -loop 1 -t 0.9 -i "$final" -filter_complex "[0:v]scale=1920:1080,fps=24,setsar=1,format=yuv420p[a];[1:v]setpts=PTS/${spd},fps=24,scale=1920:1080,setsar=1,format=yuv420p[b];[2:v]scale=1920:1080,fps=24,setsar=1,format=yuv420p,settb=AVTB[c];[a][b]concat=n=2:v=1,fps=24,settb=AVTB[ab];[ab][c]xfade=transition=fade:duration=0.5:offset=${off}[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart "$dest"
+              # keep every frame of the sped-up clip (output rate = clip rate x speed, at most 60) so the motion stays even
+              fr="$(R="$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of csv=p=0 "$tmp" </dev/null)" S="$spd" python3 -c "import os;from fractions import Fraction as F;r=float(F(os.environ['R'].strip().strip(',') or '24'));print(round(min(60.0,max(24.0,r*float(os.environ['S']))),3))")"
+              # all three parts go to the same video colour standard (limited range, measured in Chrome against the still pictures) so the film has the same brightness as the still pictures
+              cs="scale=1920:1080:out_color_matrix=bt601:out_range=tv,setsar=1,format=yuv420p"
+              ffmpeg -nostdin -loglevel error -y -loop 1 -t 0.1 -i img/home.jpg $cin -i "$tmp" -loop 1 -t 0.9 -i "$final" -filter_complex "[0:v]fps=${fr},${cs}[a];[1:v]setpts=PTS/${spd},fps=${fr},${cs}[b];[2:v]fps=${fr},${cs},settb=AVTB[c];[a][b]concat=n=2:v=1,fps=${fr},settb=AVTB[ab];[ab][c]xfade=transition=fade:duration=0.5:offset=${off}[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -color_range tv -colorspace smpte170m -movflags +faststart "$dest"
               # smaller copy for phones
               ffmpeg -nostdin -loglevel error -y -i "$dest" -an -vf scale=1280:720 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart "${dest%.mp4}_m.mp4"
             elif [ "$kind" = "mp4" ]; then
