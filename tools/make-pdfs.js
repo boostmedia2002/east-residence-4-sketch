@@ -1,0 +1,48 @@
+#!/usr/bin/env node
+/* Builds one PDF page per home type into pdf/ (the "download the unit page" button).
+   Needs the site served locally and Playwright with Chrome:
+     python3 -m http.server 8765 &      node tools/make-pdfs.js http://localhost:8765/
+   Run it again after an apartment picture, a unit's numbers or the spec in project.json change. */
+const fs = require('fs'), path = require('path');
+const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
+const base = process.argv[2] || 'http://localhost:8765/';
+(async () => {
+  const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox'] });
+  const p = await b.newPage();
+  await p.goto(base + 'index.html'); await p.waitForFunction(() => window.SALES && SALES.cfg && SALES.cfg.pdf && Object.keys(SALES.cfg.pdf).length);
+  const d = await p.evaluate(() => { const h = document.createElement('div'); drawKP(h, null); return { U: UNITS, cfg: SALES.cfg, top: TOP, kp: h.innerHTML }; });
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  fs.mkdirSync(path.join(__dirname, '..', 'pdf'), { recursive: true });
+  for (const k of Object.keys(d.cfg.pdf)) {
+    const u = d.U[k]; if (!u) continue;
+    const kp = u.ph ? '' : d.kp.replace(new RegExp('class="ku"( points="[^"]*" data-k="' + k + '")'), 'class="ku cur"$1');
+    const html = `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>
+@page{size:A4 landscape;margin:0}*{box-sizing:border-box;margin:0;padding:0}
+body{width:297mm;height:210mm;font-family:Heebo,Arial,"Liberation Sans","DejaVu Sans",sans-serif;color:#151517;background:#f6f2ea;display:grid;grid-template-columns:1fr 92mm;grid-template-rows:auto 1fr auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;padding:11mm 13mm 6mm}
+header b{font-size:10pt;letter-spacing:.12em}header h1{font-size:25pt;line-height:1.1;margin-top:1.5mm}header span{font-size:10pt;color:#555}
+.pic{margin:0 13mm 0 5mm;border-radius:4mm;overflow:hidden;background:#222 center/cover no-repeat;min-height:0}
+aside{padding:0 0 0 13mm;display:flex;flex-direction:column;gap:4mm;min-height:0}
+ul{list-style:none}li{display:flex;justify-content:space-between;gap:6mm;padding:2mm 0;border-top:.2mm solid #cfc8b9;font-size:10pt}li span{color:#666;flex:none}li b{text-align:left}
+h2{font-size:10pt;letter-spacing:.06em;color:#666;font-weight:600;margin-top:1mm}
+.kp{background:#1b1b1e;border-radius:3mm;padding:2mm}.kp svg{display:block;width:100%;height:auto}
+.kp .ku{fill:rgba(241,236,226,.14);stroke:rgba(255,255,255,.6);stroke-width:5}.kp .ku.cur{fill:#c9832f;stroke:#fff}
+.kp .kc{fill:rgba(0,0,0,.3);stroke:rgba(255,255,255,.3);stroke-width:2}.kp .kl{fill:#b98a5e;stroke:#fff;stroke-width:2}.kp .ks{fill:rgba(255,255,255,.2);stroke:rgba(255,255,255,.5);stroke-width:2}.kp .kd{display:none}
+.kp text{font-family:inherit;font-size:60px;font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central}.kp text.s{font-size:34px;font-weight:600}.kp text.d{font-size:40px;font-weight:600;fill:rgba(255,255,255,.75)}
+.sp{font-size:8.5pt;line-height:1.5;color:#333}.sp b{display:inline}
+footer{grid-column:1/-1;padding:4mm 13mm 8mm;font-size:8pt;color:#666;display:flex;justify-content:space-between;gap:10mm}
+</style></head><body>
+<header><div><b>${esc(d.cfg.name).toUpperCase()}</b><h1>${u.ph ? (k === 'PA' ? 'פנטהאוז 1' : 'פנטהאוז 2') : 'דירה מדגם ' + k} · ${esc(u.name)}</h1></div><span>${esc(u.beds)}</span></header>
+<div class="pic" style="background-image:url(${base}img/apt_${k}.jpg)"></div>
+<aside><ul><li><span>חדרים</span><b>${esc(u.beds)}</b></li><li><span>שטח הדירה</span><b>${u.int} מ״ר</b></li><li><span>מרפסת</span><b>${u.ter} מ״ר</b></li><li><span>כיוון</span><b>${esc(u.face)}</b></li><li><span>נוף</span><b>${esc(u.view.replace('נוף ל', 'ל'))}</b></li><li><span>קומות</span><b>${u.ph ? d.top : '1 עד ' + (d.top - 1)}</b></li></ul>
+${kp ? '<h2>מיקום הדירה בקומה · צפון למעלה</h2><div class="kp">' + kp + '</div>' : ''}
+<h2>מפרט טכני</h2><div class="sp">${(d.cfg.spec || []).map(g => '<b>' + esc(g.title) + ':</b> ' + (g.items || []).map(esc).join(' · ')).join('<br>')}</div></aside>
+<footer><span>${esc(d.cfg.spec_note || '')} התמונה היא הדמיה להמחשה בלבד${u.ph ? ' של איחוד דירות, לא מתוכניות היזם' : ''}.</span><span>סקיצת תרגול פרטית · לא מסמך רשמי של הפרויקט</span></footer>
+</body></html>`;
+    const pg = await b.newPage(); await pg.setContent(html, { waitUntil: 'networkidle' });
+    const out = path.join(__dirname, '..', d.cfg.pdf[k]);
+    await pg.pdf({ path: out, width: '297mm', height: '210mm', printBackground: true }); await pg.close();
+    console.log(d.cfg.pdf[k], fs.statSync(out).size);
+  }
+  await b.close();
+})();

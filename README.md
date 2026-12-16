@@ -12,4 +12,17 @@ How the media gets here
   1540,750-1790,825 of the 2720 px picture) so the lifts sit on the same side as in the other floor pictures.
 - `img/th_*.jpg` are small copies of `img/apt_*.jpg` for the hover cards (480 px wide), made by hand:
   remake them after re-fetching an apartment picture. `img/lobby_th.jpg` is a hand-made small copy of the lobby panorama.
-- `deploy-site` publishes only `index.html`, `robots.txt`, `img/`, `pano/` and `fly/`.
+- `deploy-site` publishes only `index.html`, `robots.txt`, `sales.js`, `sales.css`, `project.json`, `img/`, `pano/`, `fly/`, `pdf/` and `vendor/`.
+
+Sales layer (everything a sales team needs on top of the tour)
+- `sales.js` + `sales.css`: live availability (free / on hold / sold), search with filters shown on the tower,
+  favourites and compare, WhatsApp share and "talk to us", lead form, GA4 behind a cookie banner, project page
+  (about, map, gallery), unit card (price, spec, PDF), agent links (`?agent=<id>`), sales-office mode (`?kiosk=1`),
+  and a 360 view with clickable markers for a future drone panorama (`"drone"` in `project.json`:
+  `{"key":"<file in pano/ without .jpg>","hotspots":[{"yaw":0.2,"pitch":0,"label":"...","go":"#f15"}]}`).
+- `project.json`: the project's settings and texts (WhatsApp number, GA4 id, `backend_url`, about, map points, gallery, spec, PDFs).
+  The homes' own data (sizes, views, positions on the pictures) is still inside `index.html`.
+- `backend/`: the Google Sheet + Apps Script behind `backend_url` (Hebrew guide in `backend/README.md`).
+  Without `backend_url` the site runs in demo mode: demo availability, and the form sends nothing and says so.
+- `tools/mock-backend.js` runs `backend/Code.gs` against a fake sheet for local tests; `tools/make-pdfs.js` rebuilds `pdf/`.
+- `vendor/leaflet/`: Leaflet 1.9.4 (BSD-2). Map tiles are OpenStreetMap's public tiles: fine for a demo, a real client needs a tile plan.
