@@ -705,17 +705,22 @@ const lowMem=matchMedia('(hover:none)').matches; /* phones and tablets: 4096 px 
 function loadTex(key){
   if(tex[key]) return tex[key];
   const t={ok:false,gl:null}; tex[key]=t; const im=new Image();
-  im.onload=()=>{ if(!gl)return; t.gl=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t.gl);
+  im.onload=()=>{ if(!gl)return;
     const mx=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),lowMem?4096:8192);let src=im;
     if(im.naturalWidth>mx){const c=document.createElement('canvas');c.width=mx;c.height=Math.round(mx*im.naturalHeight/im.naturalWidth);c.getContext('2d').drawImage(im,0,0,c.width,c.height);src=c}
+    /* decode away from the main thread when the browser can, so opening a home does not stutter */
+    const up=src=>{if(tex[key]!==t)return;t.gl=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t.gl);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);t.ok=true;};
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);t.ok=true;if(src.close)src.close()};
+    if(src===im&&window.createImageBitmap)createImageBitmap(im).then(up,()=>up(im));else up(src);};
   im.onerror=()=>{t.err=true}; im.src='pano/'+key+(lowMem?'_l':'')+'.jpg'; return t;
 }
 /* full-size panoramas (5760 px) are heavy: keep only the open home's rooms in memory, and on phones load a room only when it is opened */
 function preload(u){Object.keys(tex).forEach(k=>{if(k.indexOf(u+'_')!==0&&tex[k]!==cur.d&&tex[k]!==cur.n){if(tex[k].gl&&gl)gl.deleteTexture(tex[k].gl);delete tex[k]}});
-  if(lowMem)return;rk(u).forEach(r=>{loadTex(u+'_'+r+'_day');loadTex(u+'_'+r+'_night')})}
+  if(lowMem)return;clearTimeout(preT);const ks=[];rk(u).forEach(r=>ks.push(u+'_'+r+'_day'));rk(u).forEach(r=>ks.push(u+'_'+r+'_night'));let i=0;
+  const step=()=>{if(unit!==u||i>=ks.length)return;if(!$('flr').classList.contains('zoom')||where==='apt')loadTex(ks[i++]);preT=setTimeout(step,400)};preT=setTimeout(step,1000)}
+let preT=0;
 function openRoom(r){room=r;cur.d=loadTex(unit+'_'+r+'_day');cur.n=loadTex(unit+'_'+r+'_night');const u=UNITS[unit];
   $('rCap').textContent=no(floor,unit)+' · '+u.name+' · '+String(rk(unit).indexOf(r)+1).padStart(2,'0')+(u.ph?' · הדמיה, לא מתוכניות היזם':'');
   $('rName').textContent=rn(unit,r)[0];$('rSub').textContent=rn(unit,r)[1]||u.view;
