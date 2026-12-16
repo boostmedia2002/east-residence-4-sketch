@@ -6,6 +6,9 @@
  * First time: run setup() once from the editor, then Deploy > New deployment > Web app
  * (Execute as: Me, Who has access: Anyone) and put the web app URL in the site's project.json (backend_url).
  * See README.md (Hebrew) in this folder.
+ *
+ * The next line keeps Google's permission request to this one spreadsheet instead of all the owner's spreadsheets.
+ * @OnlyCurrentDoc
  */
 
 /* ---- the building (change for another project) ---- */
