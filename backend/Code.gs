@@ -1,0 +1,200 @@
+/**
+ * Sales back end for the building site: one Google Sheet + this script.
+ * The sheet is the developer's admin panel. Sales staff edit the "Units" tab, the site reads it.
+ * Leads from the site's form are written to the "Leads" tab.
+ *
+ * First time: run setup() once from the editor, then Deploy > New deployment > Web app
+ * (Execute as: Me, Who has access: Anyone) and put the web app URL in the site's project.json (backend_url).
+ * See README.md (Hebrew) in this folder.
+ */
+
+/* ---- the building (change for another project) ---- */
+var FLOORS = 20;                                             // number of residential floors
+var UNIT_KEYS = ['01', '02', '03', '04', '05', '06', '07', '08']; // homes on a regular floor
+var TOP_KEYS = ['PA', 'PB'];                                 // homes on the top floor (empty array = same as the other floors)
+var CACHE_SECONDS = 30;                                      // how long the public answer is kept
+var MAX_LEADS_PER_PHONE_PER_HOUR = 3;
+
+var STATUS = { 'פנויה': 'free', 'פנוי': 'free', 'free': 'free', '': 'free',
+               'שמורה': 'hold', 'שמור': 'hold', 'hold': 'hold', 'on hold': 'hold', 'reserved': 'hold',
+               'נמכרה': 'sold', 'נמכר': 'sold', 'sold': 'sold' };
+var PUBLIC_CONFIG = ['sales_whatsapp', 'ga4_id', 'privacy_url'];  // the only settings the site may see
+
+function ss_() { return SpreadsheetApp.getActiveSpreadsheet(); }
+function out_(obj) {
+  return ContentService.createTextOutput(typeof obj === 'string' ? obj : JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+function unitKey_(v) {
+  var s = String(v == null ? '' : v).trim().toUpperCase();
+  if (/^\d$/.test(s)) s = '0' + s;
+  return s;
+}
+function config_() {
+  var sh = ss_().getSheetByName('Config'), o = {};
+  if (!sh || sh.getLastRow() < 2) return o;
+  sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues().forEach(function (r) {
+    var k = String(r[0]).trim();
+    if (k) o[k] = String(r[1] == null ? '' : r[1]).trim();
+  });
+  return o;
+}
+
+/* ---- what the site reads: availability, prices that may be shown, points of interest, public settings ---- */
+function build_() {
+  var ss = ss_(), units = {}, poi = [], cfg = config_(), pub = {};
+  var us = ss.getSheetByName('Units');
+  if (us && us.getLastRow() > 1) {
+    us.getRange(2, 1, us.getLastRow() - 1, 5).getValues().forEach(function (r) {
+      var f = parseInt(r[0], 10), k = unitKey_(r[1]);
+      if (!f || !k) return;
+      var st = STATUS[String(r[2] == null ? '' : r[2]).trim().toLowerCase()] || 'free';
+      var u = { s: st }, price = Number(r[3]);
+      if ((r[4] === true || String(r[4]).toUpperCase() === 'TRUE') && price > 0) u.p = price;
+      units[f + '-' + k] = u;                       // the "notes" column is never sent to the site
+    });
+  }
+  var ps = ss.getSheetByName('POI');
+  if (ps && ps.getLastRow() > 1) {
+    ps.getRange(2, 1, ps.getLastRow() - 1, 4).getValues().forEach(function (r) {
+      var lat = Number(r[2]), lng = Number(r[3]);
+      if (String(r[0]).trim() && r[2] !== '' && r[3] !== '' && isFinite(lat) && isFinite(lng)) {
+        poi.push({ name: String(r[0]).trim(), type: String(r[1] || '').trim(), lat: lat, lng: lng });
+      }
+    });
+  }
+  PUBLIC_CONFIG.forEach(function (k) { if (cfg[k]) pub[k] = cfg[k]; });
+  return { ok: true, ts: Date.now(), units: units, poi: poi, config: pub };
+}
+
+function doGet(e) {
+  var cache = CacheService.getScriptCache(), j = cache.get('pub');
+  if (!j) { j = JSON.stringify(build_()); cache.put('pub', j, CACHE_SECONDS); }
+  return out_(j);
+}
+
+/* an edit in the sheet shows on the site at its next check (up to a minute) */
+function onEdit(e) { CacheService.getScriptCache().remove('pub'); }
+
+/* ---- a lead from the site's form ---- */
+function safe_(v, max) {
+  var s = String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max || 200);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;          // never let a visitor's text become a formula
+}
+function doPost(e) {
+  var d;
+  try { d = JSON.parse(e.postData.contents); } catch (x) { return out_({ ok: false, error: 'invalid' }); }
+  if (!d || typeof d !== 'object') return out_({ ok: false, error: 'invalid' });
+  if (d.hp) return out_({ ok: true });              // a robot filled the hidden field: answer politely, save nothing
+  var name = String(d.name || '').trim(), phone = String(d.phone || '').trim(), digits = phone.replace(/\D/g, '');
+  if (!name || name.length > 80 || !/^[0-9+()\-\s]{7,20}$/.test(phone) || digits.length < 7 || d.consent !== true) {
+    return out_({ ok: false, error: 'invalid' });
+  }
+  var cache = CacheService.getScriptCache(), rk = 'rl_' + digits, n = Number(cache.get(rk)) || 0;
+  if (n >= MAX_LEADS_PER_PHONE_PER_HOUR) return out_({ ok: false, error: 'rate' });
+  cache.put(rk, String(n + 1), 3600);
+
+  var utm = d.utm && typeof d.utm === 'object' ? d.utm : {};
+  var now = new Date();
+  var row = [now, safe_(name, 80), safe_(phone, 20), safe_(d.unit, 20), safe_(d.floor, 4), safe_(d.agent, 32),
+             safe_(d.path, 200), safe_(utm.source, 80), safe_(utm.medium, 80), safe_(utm.campaign, 80),
+             safe_(d.favs, 300), safe_(d.context, 120), 'כן'];
+  var lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(10000);
+    ss_().getSheetByName('Leads').appendRow(row);
+  } catch (x) {
+    return out_({ ok: false, error: 'busy' });
+  } finally {
+    try { lock.releaseLock(); } catch (x) {}
+  }
+
+  var cfg = config_();
+  if (cfg.sales_email) {
+    try {
+      MailApp.sendEmail(cfg.sales_email, 'פנייה חדשה מהאתר' + (d.unit ? ' · דירה ' + String(d.unit).slice(0, 20) : ''),
+        'שם: ' + name + '\nטלפון: ' + phone + '\nדירה: ' + (d.unit || '-') + '\nקומה: ' + (d.floor || '-') +
+        '\nאיש מכירות: ' + (d.agent || '-') + '\nעמוד: ' + (d.path || '-') + '\nמקור: ' + (utm.source || '-') +
+        '\nדירות שנשמרו: ' + (d.favs || '-') + '\nזמן: ' + now);
+    } catch (x) {}
+  }
+  if (/^https:\/\//.test(cfg.crm_webhook_url || '')) {
+    try {
+      UrlFetchApp.fetch(cfg.crm_webhook_url, { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        payload: JSON.stringify({ time: now.toISOString(), name: name, phone: phone, unit: d.unit || '', floor: d.floor || '',
+          agent: d.agent || '', path: d.path || '', utm: utm, favourites: d.favs || '', context: d.context || '' }) });
+    } catch (x) {}
+  }
+  return out_({ ok: true });
+}
+
+/* ---- run once: builds the tabs. Safe to run again: it never deletes rows that already have data ---- */
+function setup() {
+  var ss = ss_();
+  function tab(name, headers, widths) {
+    var sh = ss.getSheetByName(name) || ss.insertSheet(name);
+    sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold').setBackground('#1f1f23').setFontColor('#ffffff');
+    sh.setFrozenRows(1);
+    sh.setRightToLeft(true);
+    (widths || []).forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
+    return sh;
+  }
+
+  var us = tab('Units', ['קומה', 'דירה', 'סטטוס', 'מחיר', 'להציג מחיר באתר', 'הערות (פנימי, לא מוצג באתר)'], [70, 70, 110, 120, 130, 320]);
+  if (us.getLastRow() < 2) {
+    var rows = [];
+    for (var f = FLOORS; f >= 1; f--) {
+      (f === FLOORS && TOP_KEYS.length ? TOP_KEYS : UNIT_KEYS).forEach(function (k) { rows.push([f, k, 'פנויה', '', false, '']); });
+    }
+    us.getRange(2, 2, rows.length, 1).setNumberFormat('@');
+    us.getRange(2, 1, rows.length, 6).setValues(rows);
+    us.getRange(2, 3, rows.length, 1).setDataValidation(
+      SpreadsheetApp.newDataValidation().requireValueInList(['פנויה', 'שמורה', 'נמכרה'], true).setAllowInvalid(false).build());
+    us.getRange(2, 5, rows.length, 1).insertCheckboxes();
+    us.getRange(2, 4, rows.length, 1).setNumberFormat('#,##0');
+    var rng = us.getRange(2, 3, rows.length, 1);
+    us.setConditionalFormatRules([
+      SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('פנויה').setBackground('#d9f2dd').setRanges([rng]).build(),
+      SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('שמורה').setBackground('#fbe7b5').setRanges([rng]).build(),
+      SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('נמכרה').setBackground('#f6c9c4').setRanges([rng]).build()]);
+  }
+
+  var ls = tab('Leads', ['זמן', 'שם', 'טלפון', 'דירה', 'קומה', 'איש מכירות', 'עמוד', 'מקור', 'מדיום', 'קמפיין', 'דירות שנשמרו', 'הקשר', 'אישור לחזרה'],
+    [150, 140, 120, 80, 60, 110, 180, 100, 100, 120, 160, 180, 90]);
+  ls.getRange('A2:A').setNumberFormat('dd/MM/yyyy HH:mm');
+  ls.getRange('B2:M').setNumberFormat('@');
+
+  var ps = tab('POI', ['שם', 'סוג', 'קו רוחב (lat)', 'קו אורך (lng)'], [200, 160, 120, 120]);
+
+  var cs = tab('Config', ['הגדרה', 'ערך', 'הסבר'], [170, 280, 460]);
+  if (cs.getLastRow() < 2) {
+    cs.getRange(2, 2, 5, 1).setNumberFormat('@');
+    cs.getRange(2, 1, 5, 3).setValues([
+      ['sales_whatsapp', '', 'מספר הוואטסאפ של המכירות, בפורמט בינלאומי בלי פלוס. לדוגמה 972501234567'],
+      ['sales_email', '', 'לכאן נשלח מייל על כל פנייה חדשה. ריק = בלי מייל'],
+      ['ga4_id', '', 'מזהה המדידה של Google Analytics, מתחיל ב-G-'],
+      ['crm_webhook_url', '', 'כתובת Webhook (Make / Zapier) שמעבירה כל פנייה למערכת ה-CRM. ריק = לא מעבירים'],
+      ['privacy_url', '', 'קישור למדיניות הפרטיות, מוצג בטופס הפנייה']]);
+  }
+
+  var ds = ss.getSheetByName('Dashboard') || ss.insertSheet('Dashboard');
+  ds.setRightToLeft(true);
+  if (ds.getLastRow() < 1) {
+    ds.getRange('A1').setValue('מצב המלאי').setFontWeight('bold');
+    ds.getRange('A2:B5').setValues([['פנויות', ''], ['שמורות', ''], ['נמכרו', ''], ['סך הכול פניות', '']]);
+    ds.getRange('B2').setFormula('=COUNTIF(Units!C2:C,"פנויה")');
+    ds.getRange('B3').setFormula('=COUNTIF(Units!C2:C,"שמורה")');
+    ds.getRange('B4').setFormula('=COUNTIF(Units!C2:C,"נמכרה")');
+    ds.getRange('B5').setFormula('=COUNTA(Leads!A2:A)');
+    ds.getRange('D1').setValue('פניות לפי דירה').setFontWeight('bold');
+    ds.getRange('D2').setFormula('=IFERROR(QUERY(Leads!A2:M,"select D, count(A) where A is not null group by D order by count(A) desc label D \'דירה\', count(A) \'פניות\'",0),"אין פניות עדיין")');
+    ds.getRange('G1').setValue('פניות לפי איש מכירות').setFontWeight('bold');
+    ds.getRange('G2').setFormula('=IFERROR(QUERY(Leads!A2:M,"select F, count(A) where A is not null group by F order by count(A) desc label F \'איש מכירות\', count(A) \'פניות\'",0),"אין פניות עדיין")');
+    ds.getRange('J1').setValue('פניות לפי יום').setFontWeight('bold');
+    ds.getRange('J2').setFormula('=IFERROR(QUERY(Leads!A2:M,"select toDate(A), count(B) where A is not null group by toDate(A) order by toDate(A) desc label toDate(A) \'יום\', count(B) \'פניות\'",0),"אין פניות עדיין")');
+    ds.setColumnWidths(1, 11, 120);
+  }
+  var first = ss.getSheetByName('Sheet1') || ss.getSheetByName('גיליון1');
+  if (first && first.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(first);
+  CacheService.getScriptCache().remove('pub');
+}
