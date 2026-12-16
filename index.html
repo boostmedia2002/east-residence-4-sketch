@@ -349,8 +349,8 @@ body.ph .side .kp,body.ph .side .kpn,body.ph #aptSide h5:last-of-type{display:no
 
 <section class="screen" id="flr" aria-label="הקומה">
   <div class="stage" id="flrStage">
-    <img id="flrD" src="img/floor.jpg" alt="מבט מלמעלה על קומה שלמה: הדירות סביב לובי המעליות" width="3200" height="1800">
-    <img id="flrN" src="img/floor_n.jpg" class="n" alt="" width="3200" height="1800">
+    <img id="flrD" src="img/floor.jpg" alt="מבט מלמעלה על קומה שלמה: הדירות סביב לובי המעליות" width="2720" height="1530">
+    <img id="flrN" src="img/floor_n.jpg" class="n" alt="" width="2720" height="1530">
   </div>
   <div class="shade"></div>
   <aside class="side" id="flrSide" aria-label="פרטי הקומה">
@@ -454,7 +454,7 @@ const UNITS={
  '08':{name:'המדוז',face:'צפון-מזרח',view:'נוף לצפון-מזרח (הווילות של המדוז ואמירייטס הילס)',beds:'2 חדרי שינה + שירותי אורחים',sh:'2 חדרי שינה',int:121,ter:12,head:45,pos:[76,33.5],hs:{living:[38,46.5],bedroom:[78,42],bathroom:[65.5,82]}}};
 const PHK=['PA','PB'];
 Object.assign(UNITS,{
- PA:{ph:1,name:'השקיעה',face:'דרום',view:'נוף לדרום (אגמי ג׳ומיירה איילנדס)',beds:'סוויטת הורים ועוד 2 חדרי שינה · בריכה פרטית',sh:'3 חדרי שינה',int:482,ter:54,head:180,pos:[49.3,53.2],door:[54.6,39],rooms:['living','bedroom','terrace'],hs:{living:[45.4,55.4],bedroom:[14.8,50.5],terrace:[48.5,70.9]},rn:{living:['הסלון הגדול','סלון, פינת אוכל ל-10 ומטבח פתוח עם אי'],bedroom:['סוויטת ההורים','אמבט וחדר ארונות'],terrace:['מרפסת עם בריכה פרטית',null]}},
+ PA:{ph:1,name:'הפנורמה',face:'דרום',view:'נוף לדרום (אגמי ג׳ומיירה איילנדס)',beds:'סוויטת הורים ועוד 2 חדרי שינה · בריכה פרטית',sh:'3 חדרי שינה',int:482,ter:54,head:180,pos:[49.3,53.2],door:[54.6,39],rooms:['living','bedroom','terrace'],hs:{living:[45.4,55.4],bedroom:[14.8,50.5],terrace:[48.5,70.9]},rn:{living:['הסלון הגדול','סלון, פינת אוכל ל-10 ומטבח פתוח עם אי'],bedroom:['סוויטת ההורים','אמבט וחדר ארונות'],terrace:['מרפסת עם בריכה פרטית',null]}},
  PB:{ph:1,name:'האורות',face:'צפון',view:'נוף לצפון (מגדלי JLT וקו הרקיע של המרינה)',beds:'סוויטת הורים ועוד 2 חדרי שינה · בריכה פרטית',sh:'3 חדרי שינה',int:388,ter:40,head:0,pos:[47.1,21.7],door:[51.2,30],rooms:['living','bedroom','terrace'],hs:{living:[56,58.6],bedroom:[25.7,66.6],terrace:[51.8,77.4]},rn:{living:['הסלון הגדול','סלון, פינת אוכל, מטבח עם אי ופינת משפחה'],bedroom:['סוויטת ההורים','אמבט מול החלון וחדר ארונות'],terrace:['מרפסת עם בריכה מול קו הרקיע',null]}}});
 const ROOMS={living:['סלון',null],kitchen:['מטבח','מטבח פתוח לסלון ולפינת האוכל'],bedroom:['חדר שינה הורים','ארונות קיר ויציאה למרפסת'],bedroom2:['חדר שינה שני','ארון קיר וחלון מהרצפה עד התקרה'],bedroom3:['חדר שינה שלישי',null],study:['חדר עבודה','חדר פנימי עם ספרייה'],bathroom:['חדר רחצה','חיפוי אבן וזכוכית'],balcony:['מרפסת',null],terrace:['מרפסת',null]};
 const RK=['living','bedroom','bathroom'];
@@ -484,7 +484,7 @@ const KP={u:{'05':['198,468 330,468 330,505 397,505 397,585 414,585 414,735 198,
  lifts:[[940,522],[1004,522],[940,688],[1004,688]],stairs:[[555,598,135,82],[1110,672,135,74]],
  door:{'05':[414,640],'06':[560,585],'07':[790,585],'08':[1098,585],'01':[1250,620],'02':[917,775],'03':[896,803],'04':[500,735]}};
 const DOORS={'05':[26.5,43.5],'06':[28.3,41.2],'07':[54.6,40.7],'08':[67.5,40],'01':[77.1,45.8],'02':[57.5,56.3],'03':[54.6,59.6],'04':[30.2,54.4]};
-const EDGES=[['צפון','מרינה ומגדלי JLT',[50,16]],['דרום','ג׳ומיירה איילנדס',[60,94]],['מערב','מגדלי JLT',[11.5,52]],['מזרח','אמירייטס ליבינג',[90,25]]];
+const EDGES=[['צפון','מגדלי JLT, המרינה ברקע',[50,16]],['דרום','ג׳ומיירה איילנדס',[60,94]],['מערב','מגדלי JLT',[11.5,52]],['מזרח','אמירייטס ליבינג',[90,25]]];
 let floor=15, unit='04', room='living', mixv=0, where='home';
 const keys=f=>f===TOP?PHK:ORDER, lkeys=f=>f===TOP?PHK:Object.keys(UNITS).filter(k=>!UNITS[k].ph).sort();
 const no=(f,k)=>UNITS[k].ph?(k==='PA'?'פנטהאוז 1':'פנטהאוז 2'):String(f)+k;
@@ -586,7 +586,7 @@ const tagEls={},doorEls={};
 $('flrStage').insertAdjacentHTML('beforeend','<svg class="zone noph" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="27,40.5 55.8,40.5 55.8,35.8 65.6,35.8 65.6,40.5 77,40.5 77,47.5 76.6,54.3 56.6,54.3 56.6,57.6 35.2,57.6 35.2,53.6 26.3,53.6 26.3,44 27,44"/></svg><svg class="zone onlyph" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="56.2,20.5 65.5,20.5 66.2,40.3 56.4,40.3 56.4,38 51.8,38 51.8,26.7 56.2,26.7"/></svg>');
 const INFRA_PH=[['לובי מעליות',[61,30.5],1]];
 INFRA.map(a=>[a[0],a[1],a[2]||0,'noph']).concat(INFRA_PH.map(a=>[a[0],a[1],a[2]||0,'onlyph'])).forEach(([t,[x,y],m,cl])=>{const e=document.createElement('span');e.className='itag '+cl+(m?' main':'');e.textContent=t;e.style.left=x+'%';e.style.top=y+'%';$('flrStage').appendChild(e)});
-const EDGES_PH=[['צפון','מגדלי JLT והמרינה',[50,6]],['דרום','ג׳ומיירה איילנדס',[60,95]],['מערב','מגדלי JLT',[5,40]],['מזרח','אמירייטס ליבינג',[94,30]]];
+const EDGES_PH=[['צפון','מגדלי JLT, המרינה ברקע',[50,6]],['דרום','ג׳ומיירה איילנדס',[60,95]],['מערב','מגדלי JLT',[5,40]],['מזרח','אמירייטס ליבינג',[94,30]]];
 EDGES.map(a=>a.concat('noph')).concat(EDGES_PH.map(a=>a.concat('onlyph'))).forEach(([d,t,[x,y],cl])=>{const e=document.createElement('span');e.className='edge '+cl;e.innerHTML='<b>'+d+'</b>'+t;e.style.left=x+'%';e.style.top=y+'%';$('flrStage').appendChild(e)});
 PHK.forEach(k=>{DOORS[k]=UNITS[k].door});
 Object.entries(DOORS).forEach(([k,[x,y]])=>{const e=document.createElement('span');e.className='door';e.dataset.k=k;e.title='כניסה ל'+(UNITS[k].ph?'פנטהאוז':'דירה '+k);doorEls[k]=e;e.style.left=x+'%';e.style.top=y+'%';$('flrStage').appendChild(e)});

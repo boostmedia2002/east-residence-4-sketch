@@ -3,13 +3,14 @@ Practice sketch. Not an official site of the project or its developer.
 How the media gets here
 - `assets.tsv` lists every picture, 360 panorama and flight film with its source address and how to convert it.
 - The workflow `fetch-assets` downloads and converts them, commits them, then starts `deploy-site`.
-  Modes: `jpg:<width>:<quality>`, `pano:<width>:<quality>`, `fly:<final picture>[:<seconds of the clip to use>]`, `mp4:<width>:<crf>`, `copy`.
+  Modes: `jpg:<width>:<quality>`, `pano:<width>:<quality>`, `fly:<final picture>[:<seconds of the clip to use>[:<speed>]]`, `mp4:<width>:<crf>`, `copy`.
   Each flight film also gets a smaller `_m.mp4` copy for phones. Each 360 panorama (`pano` mode) also gets
   a 4096 px `_l.jpg` copy (shown on phones and tablets) and a 2048 px `_m.jpg` copy (small previews).
-- Lines that start with `#` are not fetched again.
-- The four floor pictures (`img/floor*.jpg`) were regenerated on 2026-12-16 from the earlier hand-edited ones
-  (spare lift bay covered, lift banks on the same side), with only the surroundings changed to the real
+- A line that starts with `#` is a comment and is not fetched.
+- The four floor pictures (`img/floor*.jpg`) (day and night) were regenerated on 2026-12-16 from the earlier pictures, some of which
+  had been edited by hand (spare lift bay covered, lift banks on the same side), with only the surroundings changed to the real
   inland location (Jumeirah Islands villas and lakes). Their lines in `assets.tsv` are live again.
+  `tools/cap.py` is the old one-time edit script; do not run it on the new pictures.
   `img/apt_PA*.jpg` is on purpose the same file as `img/floor_ph*.jpg`.
 - All views (360 panoramas, cutaways, floor pictures) follow the real map: Serenia District at the north-west
   tip of Jumeirah Islands, next to JLT. No sea or beach next to the building.
