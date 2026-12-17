@@ -63,7 +63,7 @@ function openPano(k){const t=T[k];if(!window.SALES||!SALES.openDrone)return;cons
   SALES.openDrone();c.drone=old;const cap=$('rCap');if(cap)cap.textContent='Serenia District · '+t.n;
   /* the 360 has its own place in the history: browser Back closes it, closing it with X steps back */
   const own=location.hash!=='#site-'+k;push('#site-'+k);const tour=$('tour'),mo=new MutationObserver(()=>{if(tour.classList.contains('on'))return;mo.disconnect();if(location.hash==='#site-'+k&&!popping){if(own)history.back();else try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});mo.observe(tour,{attributes:true,attributeFilter:['class']})}
-function openT(k){const t=T[k];if(!t)return;
+function openT(k){const t=T[k];if(!t)return;if(t.go==='er4'&&BLD==='er4'&&window.preFly)try{preFly()}catch(e){}
   if(t.go==='er4'){if(BLD!=='er4'){location.href=location.pathname+'#er4';return}hideMain();where='home';show('home');pick(floor);push('#er4');return}
   if(t.go){location.href=location.pathname+t.go;return}
   if(t.pano){openPano(k);return}
