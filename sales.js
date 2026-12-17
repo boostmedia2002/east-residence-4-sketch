@@ -16,8 +16,8 @@ function cleanInv(u){const o={};let n=0;if(!u||typeof u!=='object'||Array.isArra
 const kiosk=qs.get('kiosk')==='1';
 const cache=LS.get('er4_inv'),cInv=cache&&typeof cache.url==='string'?cleanInv(cache.units):null;
 if(cInv){S.inv=cInv;S.live=true;S.ts=+cache.ts||0;S.fresh=false}
-S.status=(f,k)=>{if(!S.live)return null;const u=S.inv[f+'-'+k];return u&&u.s||'free'};
-S.price=(f,k)=>{const u=S.live&&S.inv[f+'-'+k];return u&&u.p>0?u.p:0};
+S.status=(f,k)=>{if(!S.live||window.BD)return null;const u=S.inv[f+'-'+k];return u&&u.s||'free'};
+S.price=(f,k)=>{const u=S.live&&!window.BD&&S.inv[f+'-'+k];return u&&u.p>0?u.p:0};
 
 /* ---------- who brought the visitor: ?agent=<id> and utm_* ---------- */
 const okId=/^[A-Za-z0-9_-]{1,32}$/;
@@ -87,8 +87,8 @@ const shareUnit=(f,k,src)=>wa(uText(f,k)+'\n\nלצפייה בדירה ובסיו
 const talkUnit=(f,k,src)=>wa('שלום, אשמח לקבל פרטים על '+title(f,k)+' ב-'+cfg.name+'.\n'+link('#f'+f+'-'+k),true,src);
 
 /* ---------- favourites ---------- */
-let favs=kiosk?[]:(LS.get('er4_fav')||[]).filter(x=>typeof x==='string').slice(0,30),cmpSel=[],cmpInit=false;
-const saveFav=()=>{if(!kiosk)LS.set('er4_fav',favs)};
+const FAVK=window.BD?'er4_fav_'+BLD:'er4_fav';let favs=kiosk?[]:(LS.get(FAVK)||[]).filter(x=>typeof x==='string').slice(0,30),cmpSel=[],cmpInit=false;
+const saveFav=()=>{if(!kiosk)LS.set(FAVK,favs)};
 const isFav=(f,k)=>favs.includes(fk(f,k));
 function toggleFav(f,k){const id=fk(f,k),i=favs.indexOf(id);if(i>=0)favs.splice(i,1);else{if(favs.length>=30){toast('אפשר לשמור עד 30 דירות.');return}favs.push(id);track('favourite_add',{unit:no(f,k)})}
   cmpSel=cmpSel.filter(x=>favs.includes(x));saveFav();paintFav()}
@@ -113,7 +113,7 @@ S.closeAll=closeAll;
 
 /* ---------- go to a unit / floor from anywhere ---------- */
 function goUnit(f,k){closeAll();stopFly();busy=0;clearTimeout(busyT);closePanel();floor=f;setFloor(f);unit=k;setApt(k);openApt()}
-function goHome(f){stopFly();busy=0;clearTimeout(busyT);if(where!=='home'){$('homeStage').classList.remove('dive','in');$('home').classList.remove('hold','snap');show('home')}pick(f||(floor===TOP?15:floor))}
+function goHome(f){stopFly();busy=0;clearTimeout(busyT);if(where!=='home'){$('homeStage').classList.remove('dive','in');$('home').classList.remove('hold','snap');show('home')}pick(f||(floor===PHT?15:floor))}
 
 /* ---------- all residences: list + filters ---------- */
 const F={st:new Set(),bd:new Set(),fc:new Set(),f0:1,f1:0,sz:0,pm:0,sort:'fd'};
@@ -287,7 +287,7 @@ function pull(){if(!cfg.backend_url||document.hidden||pulling)return Promise.res
 S.pull=pull;
 function refreshUI(){document.body.classList.toggle('live',S.live);if($('tour').classList.contains('on')){S._dirty=true;return}S._dirty=false;
   try{const f0=floor,po=$('panel').classList.contains('open');if(shownF){setFloor(shownF);floor=f0;if(po)$('panel').classList.add('open')}
-  for(let f=1;f<TOP;f++)rects[f].setAttribute('aria-label','קומה '+f+', '+free(f)+' דירות פנויות מתוך 8');
+  for(let f=1;f<=TOP;f++)if(f!==PHT)rects[f].setAttribute('aria-label','קומה '+f+', '+free(f)+' דירות פנויות מתוך '+NU);
   if(where==='home'&&!busy)pick(floor);else if((where==='apt'||where==='flr')&&!pageMode){if(where==='apt'&&!UNITS[unit].ph){const li=$('asL').lastChild;if(li&&li.lastChild)li.lastChild.textContent=stT(floor,unit)}show(where)}}catch(e){}
   if(drawerMode==='list'){const hp=allUnits().some(u=>S.price(u.f,u.k));if(hp!==listP){const y=$('sdB').scrollTop;openList();$('sdB').scrollTop=y}else renderList()}
   paintMatch();if(drawerMode==='unit'&&where==='apt'&&cardSig!==fk(floor,unit)+stat(floor,unit)+S.price(floor,unit)+S.live){const y=$('sdB').scrollTop,o=[...$('sdB').querySelectorAll('details')].map(x=>x.open);openCard();$('sdB').querySelectorAll('details').forEach((x,i)=>{x.open=!!o[i]});$('sdB').scrollTop=y}
@@ -298,7 +298,7 @@ function paintCfg(){const demo=!cfg.backend_url,n=$('dlgNote'),p=$('dlgPriv');if
 /* ---------- header: two more tabs and the favourites button ---------- */
 let tFind,tProj;
 function paintTabs(){if(!tFind)return;const l=drawerMode==='list',p=pageMode==='proj';tFind.setAttribute('aria-selected',String(l));tProj.setAttribute('aria-selected',String(p));
-  if(l||p)['tRes','tPh','tArr'].forEach(i=>$(i).setAttribute('aria-selected','false'));else if(!drawerMode&&!pageMode&&where&&where!=='fly'){const d=where==='apt'||where==='flr';$('tRes').setAttribute('aria-selected',String(where==='home'&&floor<TOP||(d&&floor<TOP)));$('tPh').setAttribute('aria-selected',String((d||where==='home')&&floor===TOP));$('tArr').setAttribute('aria-selected',String(where==='arr'))}}
+  if(l||p)['tRes','tPh','tArr'].forEach(i=>$(i).setAttribute('aria-selected','false'));else if(!drawerMode&&!pageMode&&where&&where!=='fly'){const d=where==='apt'||where==='flr';$('tRes').setAttribute('aria-selected',String(where==='home'&&floor!==PHT||(d&&floor!==PHT)));$('tPh').setAttribute('aria-selected',String((d||where==='home')&&floor===PHT));$('tArr').setAttribute('aria-selected',String(where==='arr'))}}
 function mkHeader(){const tabs=document.querySelector('.tabs');
   tFind=el('button');tFind.id='tFind';tFind.setAttribute('role','tab');tFind.textContent='חיפוש דירה';tFind.onclick=()=>{if(drawerMode==='list'){closeDrawer();return}openList()};
   tProj=el('button');tProj.id='tProj';tProj.setAttribute('role','tab');tProj.textContent='הפרויקט';tProj.onclick=()=>{if(pageMode==='proj'){closePage();return}if(where==='fly'||busy)goHome();openProject()};
@@ -341,7 +341,7 @@ function init(){
   addEventListener('keydown',e=>{if(!lb||lb.hidden)return;if(e.key==='ArrowLeft')showLb(lbI+1);else if(e.key==='ArrowRight')showLb(lbI-1)});
   addEventListener('popstate',()=>{if(S.spBack){setTimeout(flushQ,0);return}try{if(dlg.open)dlg.close()}catch(e){}closeLb();closeDrawer(1);closePage(1)});
   if(kiosk)mkKiosk();
-  fetch('project.json?v=4',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})).then(j=>{Object.assign(cfg,j||{});if(window.BLD==='er3'){cfg.name='East Residence 3';const q={};for(const k in cfg.pdf||{})q[k]=String(cfg.pdf[k]).replace('ER4-','ER3-');cfg.pdf=q}const o=qs.get('backend');if(o&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(o))cfg.backend_url=o;   /* local testing only */
+  fetch('project.json?v=4',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})).then(j=>{Object.assign(cfg,j||{});if(window.BLD==='er3'){cfg.name='East Residence 3';const q={};for(const k in cfg.pdf||{})q[k]=String(cfg.pdf[k]).replace('ER4-','ER3-');cfg.pdf=q}if(window.BD){cfg.name=BLDN;const q={};Object.keys(UNITS).forEach(k=>{q[k]='pdf/'+BLD.toUpperCase()+'-'+k+'.pdf'});cfg.pdf=q}const o=qs.get('backend');if(o&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(o))cfg.backend_url=o;   /* local testing only */
     if(S.live&&(!cfg.backend_url||!cache||cache.url!==cfg.backend_url)){S.live=false;S.inv={};S._sig='';refreshUI()}else if(S.live&&cache)useCfg(cache.config);
     paintCfg();consent();if(inc.length)openFavs();
     if(cfg.backend_url){pull();setInterval(pull,Math.max(20,+cfg.poll_seconds||60)*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})}})}

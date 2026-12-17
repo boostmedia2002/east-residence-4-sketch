@@ -10,13 +10,13 @@ const SV='http://www.w3.org/2000/svg';
 const T={
   west:{n:'West Residence',h:'30 קומות',s:'soon',poly:'190,343 215,328 322,320 403,332 404,343 410,545 412,599 408,626 328,647 211,645 204,620 203,603 198,508 191,364',
         img:'img/b_west.jpg',f:['המגדל הגבוה בשכונה, 30 קומות','דירות 1 עד 4 חדרי שינה ושני פנטהאוזים','מועדון דיירים עגול וחזית לאגם']},
-  er2:{n:'East Residence 2',h:'5 דירות בקומה',s:'soon',poly:'464,473 473,459 501,444 576,450 578,494 580,611 581,642 574,680 543,705 475,696 470,669 465,483',
+  er2:{n:'East Residence 2',h:'5 דירות בקומה',s:'open',go:'?b=er2',poly:'464,473 473,459 501,444 576,450 578,494 580,611 581,642 574,680 543,705 475,696 470,669 465,483',
         img:'img/b_er2.jpg',f:['מגדל צר, 20 קומות','5 דירות בקומה: שתיים עם 2 חדרי שינה, שתיים עם 3 ואחת עם 4','פונה לאגם Serenity']},
   er3:{n:'East Residence 3',h:'8 דירות בקומה',s:'open',poly:'622,419 625,411 673,398 752,404 758,412 758,519 758,570 756,604 702,617 629,614 624,583 622,448',go:'?b=er3'},
   er4:{n:'East Residence 4',h:'8 דירות בקומה',s:'open',poly:'789,404 790,396 834,383 908,390 917,401 918,406 917,423 917,458 917,501 916,544 916,569 863,593 792,590 789,526',go:'er4'},
   er5:{n:'East Residence 5',h:'בבנייה',s:'build',poly:'967,367 1133,367 1133,417 1095,433 1093,597 967,597',pano:'site_er5'},
   er6:{n:'East Residence 6',h:'בבנייה',s:'build',poly:'1133,462 1237,462 1238,607 1133,607',pano:'site_er6'},
-  er1:{n:'East Residence 1',h:'5 דירות בקומה',s:'soon',poly:'1297,421 1417,421 1417,675 1297,675',
+  er1:{n:'East Residence 1',h:'5 דירות בקומה',s:'open',go:'?b=er1',poly:'1297,421 1417,421 1417,675 1297,675',
         img:'img/b_er1.jpg',f:['מגדל צר, 20 קומות','5 דירות בקומה, כמו East Residence 2','בצד המזרחי של האגם']}
 };
 const ST={open:'לצפייה בדירות ←',soon:'הדירות: בקרוב',build:'אתר הבנייה ב-\u2066360°\u2069 ←'};
@@ -81,7 +81,8 @@ window.DIST={route(){const h=location.hash;
   return false}};
 if(BLD==='er4'){if(!location.hash||location.hash==='#district'||/^#(b|site)-/.test(location.hash)){popping=1;DIST.route();popping=0}}
 })();
-/* tower 3: same app, its own pictures */
-(function(){if(window.BLD!=='er3')return;const $=id=>document.getElementById(id);
-  document.querySelector('#homeStage>img').src=IP('img/home.jpg');document.querySelector('#homeStage>img').alt='מגדל East Residence 3 מהחזית';
-  $('bname').textContent='EAST RESIDENCE 3';const fi=FIMG[band(floor)];$('flrD').src=IP('img/'+fi+'.jpg');$('flrN').src=IP('img/'+fi+'_n.jpg');})();
+/* the other towers: same app, their own pictures (East Residence 3 has the same homes as 4; ER2, ER1 and West use bld.js) */
+(function(){if(window.BLD==='er4')return;const $=id=>document.getElementById(id);
+  document.querySelector('#homeStage>img').src=IP('img/home.jpg');document.querySelector('#homeStage>img').alt='מגדל '+BLDN+' מהחזית';
+  $('bname').textContent=BLDN.toUpperCase();const fi=FIMG[band(floor)];$('flrD').src=IP('img/'+fi+'.jpg');$('flrN').src=IP('img/'+fi+'_n.jpg');
+  if(window.BD){$('tPh').hidden=true;$('sub').textContent=BD.sub;$('fcL1').textContent=NU+' דירות בקומה'}})();

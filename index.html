@@ -316,10 +316,11 @@ body.ph .side .kp,body.ph .side .kpn,body.ph #aptSide h5:last-of-type{display:no
 <link rel="stylesheet" href="sales.css?v=3">
 <link rel="stylesheet" href="district.css?v=3">
 <script>/* which tower of the district this page shows: er4 (default) or er3 (?b=er3, same homes, own pictures) */
-window.BLD=new URLSearchParams(location.search).get('b')==='er3'?'er3':'er4';window.BLDN=BLD==='er3'?'East Residence 3':'East Residence 4';
+window.BLD=(q=>['er3','er2','er1','west'].includes(q)?q:'er4')(new URLSearchParams(location.search).get('b'));window.BLDN={er3:'East Residence 3',er2:'East Residence 2',er1:'East Residence 1',west:'West Residence'}[BLD]||'East Residence 4';
 window.ER3F=new Set(['01','02','03','04','06','07','08','PB'].flatMap(k=>['img/apt_'+k+'.jpg','img/apt_'+k+'_n.jpg','img/th_'+k+'.jpg']).concat(['fly/ph.mp4','fly/floor.mp4','fly/mid.mp4','fly/low.mp4','img/home.jpg','img/apt_PA.jpg','img/apt_PA_n.jpg','img/th_PA.jpg'].concat(['floor','floor_low','floor_mid','floor_ph'].flatMap(f=>['img/'+f+'.jpg','img/'+f+'_n.jpg']),'01_balcony 01_bedroom 01_bedroom2 01_kitchen 01_living 02_balcony 02_bedroom 02_bedroom2 02_kitchen 02_living 03_balcony 03_bedroom 03_bedroom2 03_kitchen 03_living 04_balcony 04_bedroom 04_bedroom2 04_kitchen 04_living 05_balcony 05_bedroom 05_kitchen 05_living 06_balcony 06_bedroom 06_kitchen 06_living 07_balcony 07_bedroom 07_bedroom2 07_kitchen 07_living 08_balcony 08_bedroom 08_bedroom2 08_kitchen 08_living PA_bedroom PA_bedroom2 PA_bedroom3 PA_kitchen PA_living PA_terrace PB_bedroom PB_bedroom2 PB_bedroom3 PB_kitchen PB_living PB_terrace'.split(' ').flatMap(k=>['pano/'+k+'_day.jpg','pano/'+k+'_night.jpg']))));
-window.IP=p=>BLD==='er3'&&ER3F.has(p)?p.replace(/^(img|pano|fly)\//,'$1/er3/'):p;
-if(BLD==='er3')document.title='East Residence 3 · סקיצת תרגול';</script>
+window.IP=p=>BLD==='er3'&&ER3F.has(p)?p.replace(/^(img|pano|fly)\//,'$1/er3/'):window.BD?BD.ip(p):p;
+if(BLD!=='er4')document.title=BLDN+' · סקיצת תרגול';</script>
+<script src="bld.js?v=1"></script>
 </head>
 <body>
 
@@ -440,7 +441,7 @@ if(BLD==='er3')document.title='East Residence 3 · סקיצת תרגול';</scri
   </form>
 </dialog>
 
-<script src="sales.js?v=10"></script>
+<script src="sales.js?v=11"></script>
 <script>
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 function fit(){const w=innerWidth,h=innerHeight,r=document.documentElement.style,p=h>w;r.setProperty('--z',w<=760?1:p?1.15:Math.max(.9,Math.min(1.35,w/1280,h/760)).toFixed(3));r.setProperty('--zs',w<=760?1:p?Math.max(1,Math.min(1.5,w/520)).toFixed(3):Math.max(.8,Math.min(1.3,w/1150)).toFixed(3))}
@@ -448,8 +449,8 @@ const port=matchMedia('(orientation:portrait)');function place(){(port.matches?d
 addEventListener('DOMContentLoaded',place);port.addEventListener('change',()=>{place();fit();$('flr').scrollTop=0;$('apt').scrollTop=0;if(where==='home')pick(floor)});
 fit();addEventListener('resize',fit);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ORDER=['05','06','07','08','01','02','03','04'];   // clockwise from the west side
-const UNITS={
+const BD=window.BD,ORDER=BD?BD.ORDER:['05','06','07','08','01','02','03','04'],NU=ORDER.length;   // clockwise from the west side
+const UNITS=BD?BD.UNITS:{
  '01':{name:'הגן',face:'מזרח',view:'נוף למזרח (מגדלי השכונה בבנייה ווילות אמירייטס ליבינג)',beds:'2 חדרי שינה',sh:'2 חדרי שינה',int:120,ter:11,head:90,pos:[83,54.5],hs:{living:[75,38],bedroom:[16,43],bathroom:[14,66]}},
  '02':{name:'האגם',face:'דרום',view:'נוף לדרום (גן השכונה ואגם Serenity)',beds:'2 חדרי שינה',sh:'2 חדרי שינה',int:112,ter:14,head:180,pos:[68,68],hs:{living:[30,58],bedroom:[79,58],bathroom:[56,27]}},
  '03':{name:'האיים',face:'דרום',view:'נוף לדרום (גן השכונה ואגם Serenity)',beds:'2 חדרי שינה',sh:'2 חדרי שינה',int:115,ter:14,head:180,pos:[45,72],hs:{living:[72,52],bedroom:[19,58],bathroom:[33,27]}},
@@ -458,16 +459,16 @@ const UNITS={
  '06':{name:'האופק',face:'צפון',view:'נוף לצפון (קו הרקיע של המרינה ומגדלי JLT)',beds:'חדר שינה אחד',sh:'חדר שינה אחד',int:72,ter:7,head:0,pos:[33,30],hs:{living:[41,36],bedroom:[74,34],bathroom:[75,66]}},
  '07':{name:'המגדלים',face:'צפון',view:'נוף לצפון (קו הרקיע של המרינה ומגדלי JLT)',beds:'2 חדרי שינה + חדר עבודה',sh:'2 חדרי שינה + חדר עבודה',int:123,ter:12,head:0,pos:[48.5,29],hs:{living:[61,46],bedroom:[13,38],bathroom:[12,80]}},
  '08':{name:'המדוז',face:'צפון-מזרח',view:'נוף לצפון-מזרח (הווילות של המדוז ואמירייטס הילס)',beds:'2 חדרי שינה + שירותי אורחים',sh:'2 חדרי שינה',int:121,ter:12,head:45,pos:[76,33.5],hs:{living:[38,46.5],bedroom:[78,42],bathroom:[65.5,82]}}};
-const PHK=['PA','PB'];
-Object.assign(UNITS,{
+const PHK=BD?[]:['PA','PB'];
+if(!BD)Object.assign(UNITS,{
  PA:{ph:1,name:'הפנורמה',face:'דרום',view:'נוף לדרום (גן השכונה ואגם Serenity)',beds:'סוויטת הורים ועוד 2 חדרי שינה · בריכה פרטית',sh:'3 חדרי שינה',int:482,ter:54,head:180,pos:[49.3,53.2],door:[54.6,39],rooms:['living','bedroom','terrace'],hs:{living:[45.4,55.4],bedroom:[14.8,50.5],terrace:[48.5,70.9]},rn:{living:['הסלון הגדול','סלון, פינת אוכל ל-10 ומטבח פתוח עם אי'],bedroom:['סוויטת ההורים','אמבט וחדר ארונות'],terrace:['מרפסת עם בריכה פרטית',null]}},
  PB:{ph:1,name:'האורות',face:'צפון',view:'נוף לצפון (מגדלי JLT וקו הרקיע של המרינה)',beds:'סוויטת הורים ועוד 2 חדרי שינה · בריכה פרטית',sh:'3 חדרי שינה',int:388,ter:40,head:0,pos:[47.1,21.7],door:[51.2,30],rooms:['living','bedroom','terrace'],hs:{living:[56,58.6],bedroom:[25.7,66.6],terrace:[51.8,77.4]},rn:{living:['הסלון הגדול','סלון, פינת אוכל, מטבח עם אי ופינת משפחה'],bedroom:['סוויטת ההורים','אמבט מול החלון וחדר ארונות'],terrace:['מרפסת עם בריכה מול קו הרקיע',null]}}});
 /* tower 3 sees its own neighbours */
 if(window.BLD==='er3')Object.entries({'01':'נוף למזרח (המגדל התאום East Residence 4 ומגדלי השכונה)','02':'נוף לדרום (East Residence 2 ואגם Serenity)','03':'נוף לדרום (East Residence 2 ואגם Serenity)','04':'נוף לדרום-מערב (East Residence 2 ו-West Residence)','05':'נוף למערב (West Residence והמועדון)','08':'נוף לצפון-מזרח (המגדל התאום East Residence 4 ומגדלי JLT)',PA:'נוף לדרום (East Residence 2 ואגם Serenity)'}).forEach(([k,v])=>{if(UNITS[k])UNITS[k].view=v});
-const ROOMS={living:['סלון',null],kitchen:['מטבח','מטבח פתוח לסלון ולפינת האוכל'],bedroom:['חדר שינה הורים','ארונות קיר ויציאה למרפסת'],bedroom2:['חדר שינה שני','ארון קיר וחלון מהרצפה עד התקרה'],bedroom3:['חדר שינה שלישי',null],study:['חדר עבודה','חדר פנימי עם ספרייה'],bathroom:['חדר רחצה','חיפוי אבן וזכוכית'],balcony:['מרפסת',null],terrace:['מרפסת',null]};
+const ROOMS={living:['סלון',null],kitchen:['מטבח','מטבח פתוח לסלון ולפינת האוכל'],bedroom:['חדר שינה הורים','ארונות קיר ויציאה למרפסת'],bedroom2:['חדר שינה שני','ארון קיר וחלון מהרצפה עד התקרה'],bedroom3:['חדר שינה שלישי',null],bedroom4:['חדר שינה רביעי',null],study:['חדר עבודה','חדר פנימי עם ספרייה'],bathroom:['חדר רחצה','חיפוי אבן וזכוכית'],balcony:['מרפסת',null],terrace:['מרפסת',null]};
 const RK=['living','bedroom','bathroom'];
 /* every main part of each home has its own 360 view: room order, and where each number sits on the home picture (percent) */
-const RX={
+const RX=BD?BD.RX:{
  '01':{rooms:['living','kitchen','bedroom','bedroom2','bathroom','balcony'],hs:{kitchen:[56,56],bedroom2:[36,46],balcony:[94,42]},rn:{bathroom:['חדר רחצה הורים','קיר אבן מואר ומקלחון']}},
  '02':{rooms:['living','kitchen','bedroom','bedroom2','bathroom','balcony'],hs:{kitchen:[34,27],bedroom2:[58,60],balcony:[43,84]}},
  '03':{rooms:['living','kitchen','bedroom','bedroom2','bathroom','balcony'],hs:{kitchen:[58,26],bedroom2:[40,60],balcony:[43,83]}},
@@ -481,47 +482,47 @@ const RX={
 Object.keys(RX).forEach(k=>{const U=UNITS[k],x=RX[k];U.rooms=x.rooms;Object.assign(U.hs,x.hs);if(x.rn)U.rn=Object.assign({},U.rn,x.rn)});
 const rk=k=>UNITS[k].rooms||RK, rn=(k,r)=>(UNITS[k].rn&&UNITS[k].rn[r])||ROOMS[r];
 /* panoramas where the room itself is not in the middle of the picture: the direction (radians) to open them at */
-const KY={'01_kitchen':-1.2,'02_kitchen':3.14,'03_kitchen':3.14,'04_kitchen':3.14,'05_kitchen':3.14,'06_kitchen':-2.6,'08_kitchen':-1.7}, NOWIN=['bathroom','study','balcony','terrace'];
+const KY=BD?BD.KY:{'01_kitchen':-1.2,'02_kitchen':3.14,'03_kitchen':3.14,'04_kitchen':3.14,'05_kitchen':3.14,'06_kitchen':-2.6,'08_kitchen':-1.7}, NOWIN=['bathroom','study','balcony','terrace'];
 const pvu=(k,r)=>KY[k+'_'+r]!=null?(.5+KY[k+'_'+r]/6.2832+1)%1:(UNITS[k].ph||NOWIN.includes(r))?.5:.5+((WIN[k+'_'+r]||0)-.3)/6.2832;
-const TOP=20, GEO={x0:491.3,x1:863.4,yTop:200.6,yBot:727.4};
+const TOP=BD?BD.TOP:20, PHT=BD?-1:TOP, GEO=BD?BD.GEO:{x0:491.3,x1:863.4,yTop:200.6,yBot:727.4};
 const BH=(GEO.yBot-GEO.yTop)/TOP;
-const INFRA=[['מעליות',[59.5,39.6]],['מעליות',[60.3,51.6]],['לובי קומתי · מעליות ומדרגות',[52,45.6],1],['מדרגות',[45.7,46.5]],['מדרגות',[71,50.5]],['מסדרון',[33,48.5]]];
+const INFRA=BD?BD.INFRA:[['מעליות',[59.5,39.6]],['מעליות',[60.3,51.6]],['לובי קומתי · מעליות ומדרגות',[52,45.6],1],['מדרגות',[45.7,46.5]],['מדרגות',[71,50.5]],['מסדרון',[33,48.5]]];
 /* key plan: traced by hand from the developer's typical-floor plate (schematic, north up) */
-const KP={u:{'05':['198,468 330,468 330,505 397,505 397,585 414,585 414,735 198,735',[305,625]],'06':['397,330 520,330 520,370 628,370 628,585 397,585',[512,470]],'07':['628,370 675,370 675,330 870,330 870,370 908,370 908,310 1005,310 1005,510 927,510 927,585 628,585',[800,455]],'08':['1005,312 1100,312 1100,347 1133,347 1133,312 1325,312 1325,347 1385,347 1385,558 1127,558 1127,585 1070,585 1070,510 1005,510',[1205,435]],'01':['1250,560 1425,560 1425,745 1458,745 1458,1030 1318,1030 1318,978 1250,978',[1352,800]],'02':['917,750 1250,750 1250,978 1188,978 1188,1032 1005,1032 1005,978 917,978',[1085,862]],'03':['577,795 877,795 877,803 915,803 915,1020 822,1020 822,1075 642,1075 642,1020 577,1020',[745,912]],'04':['165,735 582,735 582,795 577,795 577,958 443,958 443,1008 255,1008 255,958 165,958',[372,848]]},
+const KP=BD?BD.KP:{u:{'05':['198,468 330,468 330,505 397,505 397,585 414,585 414,735 198,735',[305,625]],'06':['397,330 520,330 520,370 628,370 628,585 397,585',[512,470]],'07':['628,370 675,370 675,330 870,330 870,370 908,370 908,310 1005,310 1005,510 927,510 927,585 628,585',[800,455]],'08':['1005,312 1100,312 1100,347 1133,347 1133,312 1325,312 1325,347 1385,347 1385,558 1127,558 1127,585 1070,585 1070,510 1005,510',[1205,435]],'01':['1250,560 1425,560 1425,745 1458,745 1458,1030 1318,1030 1318,978 1250,978',[1352,800]],'02':['917,750 1250,750 1250,978 1188,978 1188,1032 1005,1032 1005,978 917,978',[1085,862]],'03':['577,795 877,795 877,803 915,803 915,1020 822,1020 822,1075 642,1075 642,1020 577,1020',[745,912]],'04':['165,735 582,735 582,795 577,795 577,958 443,958 443,1008 255,1008 255,958 165,958',[372,848]]},
  core:'414,585 927,585 927,510 1070,510 1070,585 1127,585 1127,558 1250,558 1250,750 917,750 917,803 877,803 877,795 582,795 582,735 414,735',
  lifts:[[940,522],[1004,522],[940,688],[1004,688]],stairs:[[555,598,135,82],[1110,672,135,74]],
  door:{'05':[414,640],'06':[560,585],'07':[790,585],'08':[1098,585],'01':[1250,620],'02':[917,775],'03':[896,803],'04':[500,735]}};
-const DOORS={'05':[26.5,43.5],'06':[28.3,41.2],'07':[54.6,40.7],'08':[67.5,40],'01':[77.1,45.8],'02':[57.5,56.3],'03':[54.6,59.6],'04':[30.2,54.4]};
-const EDGES=[['צפון','מגדלי JLT, המרינה ברקע',[50,16]],['דרום','ג׳ומיירה איילנדס',[60,94]],['מערב','מגדל אלמס ו-JLT',[11.5,52]],['מזרח','אמירייטס ליבינג',[90,25]]];
+const DOORS=BD?BD.DOORS:{'05':[26.5,43.5],'06':[28.3,41.2],'07':[54.6,40.7],'08':[67.5,40],'01':[77.1,45.8],'02':[57.5,56.3],'03':[54.6,59.6],'04':[30.2,54.4]};
+const EDGES=BD?BD.EDGES:[['צפון','מגדלי JLT, המרינה ברקע',[50,16]],['דרום','ג׳ומיירה איילנדס',[60,94]],['מערב','מגדל אלמס ו-JLT',[11.5,52]],['מזרח','אמירייטס ליבינג',[90,25]]];
 let floor=15, unit='04', room='living', mixv=0, where='home';
-const keys=f=>f===TOP?PHK:ORDER, lkeys=f=>f===TOP?PHK:Object.keys(UNITS).filter(k=>!UNITS[k].ph).sort();
+const keys=f=>f===PHT?PHK:ORDER, lkeys=f=>f===PHT?PHK:Object.keys(UNITS).filter(k=>!UNITS[k].ph).sort();
 const no=(f,k)=>UNITS[k].ph?(k==='PA'?'פנטהאוז 1':'פנטהאוז 2'):String(f)+k;
 const AI='הדמיה של איחוד דירות, לא מתוכניות היזם';
 /* availability: live from the sales sheet (sales.js) when it is connected, demo numbers otherwise */
-const demoSt=(f,k)=>f<TOP&&((f*7+ORDER.indexOf(k)*5)%9===0)?'sold':f<TOP&&((f*5+ORDER.indexOf(k)*3)%11===0)?'hold':'free';
-const stat=(f,k)=>(window.SALES&&SALES.status(f,k))||demoSt(f,k);
+const demoSt=(f,k)=>f!==PHT&&((f*7+ORDER.indexOf(k)*5)%9===0)?'sold':f!==PHT&&((f*5+ORDER.indexOf(k)*3)%11===0)?'hold':'free';
+const stat=(f,k)=>(!BD&&window.SALES&&SALES.status(f,k))||demoSt(f,k);
 const sold=(f,k)=>stat(f,k)==='sold';
-const STN={free:'פנויה',hold:'שמורה',sold:'נמכרה'},demoT=()=>window.SALES&&SALES.live?'':' (הדגמה)';
+const STN={free:'פנויה',hold:'שמורה',sold:'נמכרה'},demoT=()=>!BD&&window.SALES&&SALES.live?'':' (הדגמה)';
 const stT=(f,k)=>STN[stat(f,k)]+demoT(),dotH=(f,k)=>'<i class="dot'+(stat(f,k)==='free'?'':' '+stat(f,k))+'"></i>';
 const free=f=>keys(f).filter(k=>stat(f,k)==='free').length;
-const cnt=f=>f===TOP?'2 פנטהאוזים':'8 דירות';
-const band=f=>f===TOP?'ph':f>=15?'top':f>=8?'mid':'low';
-const FIMG={ph:'floor_ph',top:'floor',mid:'floor_mid',low:'floor_low'};
+const cnt=f=>f===PHT?'2 פנטהאוזים':NU+' דירות';
+const band=f=>f===PHT?'ph':f>=15?'top':f>=8?'mid':'low';
+const FIMG=BD?{ph:'floor',top:'floor',mid:'floor',low:'floor'}:{ph:'floor_ph',top:'floor',mid:'floor_mid',low:'floor_low'};
 const up=f=>Math.round(6+f*3.6);
-const kind=f=>f===TOP?'פנטהאוז':'דירה';
+const kind=f=>f===PHT?'פנטהאוז':'דירה';
 
 let shownF=0;
 let popping=0;const hashOf=()=>where==='arr'?'#lobby':where==='flr'?'#f'+floor:where==='apt'?'#f'+floor+'-'+unit:BLD==='er4'?'#er4':'';
 function show(id){if(where==='fly'&&id!=='fly'){const e=$(id);e.classList.add('snap');setTimeout(()=>e.classList.remove('snap'),120)}if($('tour').classList.contains('on'))closeRoom();if(id!=='home'&&id!=='fly'&&shownF!==floor)setFloor(floor);where=id;document.body.dataset.s=id;['home','fly','flr','apt','arr'].forEach(s=>$(s).classList.toggle('on',s===id));
   const inApt=id==='apt', inArr=id==='arr', inFlr=id==='flr', deep=inApt||inFlr||id==='fly';
   $('pill').hidden=!(inApt||inArr||inFlr); $('dn').hidden=!(inApt||inArr||inFlr); if(!(inApt||inArr||inFlr))closePanel();
-  $('tRes').setAttribute('aria-selected',String(id==='home'||(deep&&floor<TOP)));
-  $('tPh').setAttribute('aria-selected',String(deep&&floor===TOP));
+  $('tRes').setAttribute('aria-selected',String(id==='home'||(deep&&floor!==PHT)));
+  $('tPh').setAttribute('aria-selected',String(deep&&floor===PHT));
   $('tArr').setAttribute('aria-selected',String(inArr));
-  $('sub').textContent=id==='home'?'דובאי · ג׳ומיירה איילנדס · גובה 86 מ׳':inArr?'קומת הקרקע · לובי וכניסה':inApt?(UNITS[unit].ph?no(floor,unit)+' · '+(port.matches?'הדמיה, לא מתוכניות היזם':UNITS[unit].int+' מ״ר + מרפסת '+UNITS[unit].ter+' מ״ר · '+AI):port.matches?no(floor,unit)+(stat(floor,unit)!=='free'?' · '+stT(floor,unit):'')+' · פונה ל'+UNITS[unit].face:no(floor,unit)+' · '+UNITS[unit].sh+' · '+UNITS[unit].int+' מ״ר + מרפסת '+UNITS[unit].ter+' מ״ר · '+(stat(floor,unit)!=='free'?stT(floor,unit):UNITS[unit].view)):'קומה '+floor+' · '+(floor===TOP?(port.matches?'הדמיה, לא מתוכניות היזם':cnt(floor)+' · '+AI):cnt(floor));
-  $('pillT').textContent=inApt?(floor===TOP?'בחירת פנטהאוז':'בחירת דירה'):'בחירת קומה';
+  $('sub').textContent=id==='home'?(BD?BD.sub:'דובאי · ג׳ומיירה איילנדס · גובה 86 מ׳'):inArr?'קומת הקרקע · לובי וכניסה':inApt?(UNITS[unit].ph?no(floor,unit)+' · '+(port.matches?'הדמיה, לא מתוכניות היזם':UNITS[unit].int+' מ״ר + מרפסת '+UNITS[unit].ter+' מ״ר · '+AI):port.matches?no(floor,unit)+(stat(floor,unit)!=='free'?' · '+stT(floor,unit):'')+' · פונה ל'+UNITS[unit].face:no(floor,unit)+' · '+UNITS[unit].sh+' · '+UNITS[unit].int+' מ״ר + מרפסת '+UNITS[unit].ter+' מ״ר · '+(stat(floor,unit)!=='free'?stT(floor,unit):UNITS[unit].view)):'קומה '+floor+' · '+(floor===PHT?(port.matches?'הדמיה, לא מתוכניות היזם':cnt(floor)+' · '+AI):cnt(floor));
+  $('pillT').textContent=inApt?(floor===PHT?'בחירת פנטהאוז':'בחירת דירה'):'בחירת קומה';
   $('pillNo').textContent=inArr?'לובי':inApt?no(floor,unit):'קומה '+floor;
-  $('backT').textContent=$('backT2').textContent='חזרה לקומה '+floor;$('back2').hidden=!inApt;$('lg').hidden=!inFlr;$('lgPh').hidden=floor!==TOP;$('lgT').textContent=floor===TOP?'לובי מעליות':'לובי קומתי';$('lgReg').hidden=floor===TOP;document.body.classList.toggle('ph',floor===TOP&&deep); markCur();
+  $('backT').textContent=$('backT2').textContent='חזרה לקומה '+floor;$('back2').hidden=!inApt;$('lg').hidden=!inFlr;$('lgPh').hidden=floor!==PHT;$('lgT').textContent=floor===PHT?'לובי מעליות':'לובי קומתי';$('lgReg').hidden=floor===PHT;document.body.classList.toggle('ph',floor===PHT&&deep); markCur();
   if(id!=='fly'&&!popping){const h=hashOf();if(h!==location.hash){const u=h||location.pathname+location.search;if(window.hPush)hPush(null,u);else try{history.pushState(null,'',u)}catch(e){}}}
 }
 
@@ -533,8 +534,8 @@ seg.style.touchAction='none';seg.addEventListener('pointermove',e=>{if(e.pointer
 for(let f=TOP;f>=1;f--){
   const r=document.createElementNS(NS,'rect');
   r.setAttribute('x',GEO.x0+1.5);r.setAttribute('y',GEO.yBot-f*BH+1.5);r.setAttribute('width',GEO.x1-GEO.x0-3);r.setAttribute('height',BH-3);r.setAttribute('rx',4);
-  if(f===TOP){const RF=36;r.setAttribute('y',GEO.yTop-RF+1.5);r.setAttribute('height',BH+RF-3)} /* the roof terraces belong to the penthouse floor */
-  r.dataset.f=f;r.setAttribute('tabindex','0');r.setAttribute('role','button');r.setAttribute('aria-label',f===TOP?'קומה 20, שני פנטהאוזים':'קומה '+f+', '+free(f)+' דירות פנויות מתוך 8');
+  if(f===PHT){const RF=36;r.setAttribute('y',GEO.yTop-RF+1.5);r.setAttribute('height',BH+RF-3)} /* the roof terraces belong to the penthouse floor */
+  r.dataset.f=f;r.setAttribute('tabindex','0');r.setAttribute('role','button');r.setAttribute('aria-label',f===PHT?'קומה 20, שני פנטהאוזים':'קומה '+f+', '+free(f)+' דירות פנויות מתוך '+NU);
   r.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pick(f)});
   r.addEventListener('focus',()=>pick(f));
   r.addEventListener('click',()=>{if(lastPT!=='mouse'&&downF!==f){pick(f);return}pick(f);enter()});
@@ -543,11 +544,11 @@ for(let f=TOP;f>=1;f--){
 function pick(f){if(busy||where!=='home')return;floor=f;try{getFly(band(f))}catch(e){}
   Object.entries(rects).forEach(([id,r])=>r.classList.toggle('sel',+id===f));
   $('fcNo').textContent=f;
-  $('fcName').textContent=f===TOP?'פנטהאוזים · קומה':'קומה';
-  $('fcL1').textContent=f===TOP?'2 פנטהאוזים · הדמיה, לא מתוכניות היזם':'8 דירות בקומה · '+free(f)+' פנויות'+demoT();
-  $('fcL2').textContent=f===TOP?'388 עד 482 מ״ר · בריכה פרטית לכל אחד':'בגובה '+up(f)+' מ׳ · חדר שינה אחד או שניים';
+  $('fcName').textContent=f===PHT?'פנטהאוזים · קומה':'קומה';
+  $('fcL1').textContent=f===PHT?'2 פנטהאוזים · הדמיה, לא מתוכניות היזם':NU+' דירות בקומה · '+free(f)+' פנויות'+demoT();
+  $('fcL2').textContent=f===PHT?'388 עד 482 מ״ר · בריכה פרטית לכל אחד':'בגובה '+up(f)+' מ׳ · '+(BD?BD.fcL2:'חדר שינה אחד או שניים');
   $('fcSt').textContent=(matchMedia('(hover:none)').matches?'הקישו כאן לכניסה לקומה':'לצפייה בקומה')+' ←';
-  $('tRes').setAttribute('aria-selected',String(f<TOP));$('tPh').setAttribute('aria-selected',String(f===TOP));
+  $('tRes').setAttribute('aria-selected',String(f!==PHT));$('tPh').setAttribute('aria-selected',String(f===PHT));
   {let t=Math.max(31,Math.min(78,(GEO.yBot-(f-.5)*BH)/9));const c=$('fcard'),sr=$('homeStage').getBoundingClientRect(),h=c.getBoundingClientRect().height,z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z'))||1;
    if(!port.matches&&sr.height){const lo=(94*z+10+h/2-sr.top)/sr.height*100,hi=(innerHeight-34*z-h/2-sr.top)/sr.height*100;t=Math.min(Math.max(t,lo),Math.max(lo,hi))}
    c.style.top=t+'%';}
@@ -559,11 +560,11 @@ pick(15);
 /* ---------- flight to the floor ---------- */
 const fv=$('flyv');
 const SMALL=matchMedia('(hover:none)').matches&&Math.max(screen.width,screen.height)<1100, FX=SMALL?'_m.mp4':'.mp4';
-const FV=n=>IP('fly/'+n+'.mp4').replace(/\.mp4$/,FX), FLY={ph:FV('ph'),top:FV('floor'),mid:FV('mid'),low:FV('low')}, flyB={};
-function getFly(k){if(flyB[k]!==undefined)return Promise.resolve();flyB[k]=null;return fetch(FLY[k]).then(r=>r.ok?r.blob():null).then(b=>{if(b)flyB[k]=URL.createObjectURL(b);else delete flyB[k]}).catch(()=>{delete flyB[k]})}
+const FV=n=>IP('fly/'+n+'.mp4').replace(/\.mp4$/,FX), FLY=BD?{}:{ph:FV('ph'),top:FV('floor'),mid:FV('mid'),low:FV('low')}, flyB={};
+function getFly(k){if(!FLY[k]||flyB[k]!==undefined)return Promise.resolve();flyB[k]=null;return fetch(FLY[k]).then(r=>r.ok?r.blob():null).then(b=>{if(b)flyB[k]=URL.createObjectURL(b);else delete flyB[k]}).catch(()=>{delete flyB[k]})}
 window.preFly=()=>{if(preFly.done)return;preFly.done=1;getFly('top').then(()=>getFly('mid')).then(()=>getFly('low')).then(()=>getFly('ph'))};
 addEventListener('load',()=>{setTimeout(()=>{if(where!=='dist')preFly();
-  if(!SMALL){['img/floor.jpg','img/arrival.jpg'].forEach(u=>{new Image().src=u});loadTex('lobby_day')}},300)});
+  if(!SMALL){['img/floor.jpg','img/arrival.jpg'].forEach(u=>{new Image().src=IP(u)});loadTex('lobby_day')}},300)});
 /* each height band has its own filmed flight; the push-in below is only the fallback while a film is still loading */
 let busyT=0;
 function diveTo(f){const hs=$('homeStage'),cy=(GEO.yBot-(f-.5)*BH)/9,cx=(GEO.x0+GEO.x1)/32;
@@ -605,7 +606,7 @@ fv.onerror=()=>{$('homeStage').classList.remove('in');if(where==='fly'||where===
 
 /* ---------- whole floor: 8 residences (2 penthouses on floor 20) around the core ---------- */
 const tagEls={},doorEls={};
-$('flrStage').insertAdjacentHTML('beforeend','<svg class="zone noph" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="27,40.5 55.8,40.5 55.8,35.8 65.6,35.8 65.6,40.5 77,40.5 77,47.5 76.6,54.3 56.6,54.3 56.6,57.6 35.2,57.6 35.2,53.6 26.3,53.6 26.3,44 27,44"/></svg><svg class="zone onlyph" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="56.2,20.5 65.5,20.5 66.2,40.3 56.4,40.3 56.4,38 51.8,38 51.8,26.7 56.2,26.7"/></svg>');
+$('flrStage').insertAdjacentHTML('beforeend','<svg class="zone noph" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="'+(BD?BD.ZN.lob.join(' '):'27,40.5 55.8,40.5 55.8,35.8 65.6,35.8 65.6,40.5 77,40.5 77,47.5 76.6,54.3 56.6,54.3 56.6,57.6 35.2,57.6 35.2,53.6 26.3,53.6 26.3,44 27,44')+'"/></svg><svg class="zone onlyph" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="56.2,20.5 65.5,20.5 66.2,40.3 56.4,40.3 56.4,38 51.8,38 51.8,26.7 56.2,26.7"/></svg>');
 const INFRA_PH=[['לובי מעליות',[61,30.5],1]];
 INFRA.map(a=>[a[0],a[1],a[2]||0,'noph']).concat(INFRA_PH.map(a=>[a[0],a[1],a[2]||0,'onlyph'])).forEach(([t,[x,y],m,cl])=>{const e=document.createElement('span');e.className='itag '+cl+(m?' main':'');e.textContent=t;e.style.left=x+'%';e.style.top=y+'%';$('flrStage').appendChild(e)});
 const EDGES_PH=[['צפון','מגדלי JLT, המרינה ברקע',[50,6]],['דרום','ג׳ומיירה איילנדס',[60,95]],['מערב','מגדל אלמס ו-JLT',[5,40]],['מזרח','אמירייטס ליבינג',[94,30]]];
@@ -616,7 +617,7 @@ ORDER.concat(PHK).forEach(k=>{const u=UNITS[k],b=document.createElement('button'
   b.onclick=()=>openUnit(k);b.dataset.k=k;b.addEventListener('pointerenter',()=>{new Image().src=IP('img/apt_'+k+'.jpg')});$('flrStage').appendChild(b);tagEls[k]=b});
 /* the whole area of a home on the floor picture opens it, not only its tag */
 const pip=(p,x,y)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[d,e]=p[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
-const ZN={lob:[[27,40.5],[55.8,40.5],[55.8,35.8],[65.6,35.8],[65.6,40.5],[77,40.5],[77,47.5],[76.6,54.3],[56.6,54.3],[56.6,57.6],[35.2,57.6],[35.2,53.6],[26.3,53.6],[26.3,44],[27,44]],
+const ZN=BD?BD.ZN:{lob:[[27,40.5],[55.8,40.5],[55.8,35.8],[65.6,35.8],[65.6,40.5],[77,40.5],[77,47.5],[76.6,54.3],[56.6,54.3],[56.6,57.6],[35.2,57.6],[35.2,53.6],[26.3,53.6],[26.3,44],[27,44]],
  foot:[[26.5,19.5],[83,19.5],[83,38],[87,38],[92,53],[94,72],[92.5,80],[57,80.5],[51,87],[37.5,87],[35,81],[11,81],[8,75],[8,53],[12.5,53],[12.5,34.5],[15.5,31],[26.5,31]],
  u:{'05':[[13,35],[16,35],[16,31.5],[26.8,31.5],[26.8,53.4],[13,53.4]],'06':[[26.8,20],[40.2,20],[40.2,40.5],[26.8,40.5]],'07':[[40.2,21.5],[55,21.5],[55,20.3],[60.3,20.3],[60.3,35],[55.7,35],[55.7,40.3],[40.2,40.3]],'08':[[60.3,20.3],[82.8,20.3],[82.8,38.3],[68.3,38.3],[68.3,41.8],[65.7,41.8],[65.7,35.6],[60.3,35.6]],'01':[[76.4,38.3],[86.6,38.3],[86.6,53],[90.6,53],[93.6,72],[92.2,79.5],[78.8,79.5],[78.5,54.4],[77,54.4],[77,47],[76.4,47]],'02':[[56.6,54.4],[78.5,54.4],[78.8,79.5],[56.6,79.5]],'03':[[35.2,57.6],[56.6,57.6],[56.6,80.5],[50.6,80.5],[50.6,86.5],[38,86.5],[38,80.5],[35.2,80.5]],'04':[[8.3,53.4],[35.2,53.4],[35.2,80.8],[11.5,80.8],[8.3,75]]},
  lobP:[[56.2,20.5],[65.5,20.5],[66.2,40.3],[56.4,40.3],[56.4,38],[51.8,38],[51.8,26.7],[56.2,26.7]],
@@ -625,7 +626,7 @@ const ZN={lob:[[27,40.5],[55.8,40.5],[55.8,35.8],[65.6,35.8],[65.6,40.5],[77,40.
  PB:[[56.8,29.3],[56.7,23.8],[64.9,23.8],[65.2,29.3],[65.5,29.3],[65.8,35.0],[76.3,35.0],[75.6,27.3],[83.5,27.3],[81.7,12.6],[78.4,12.6],[78.1,10.3],[67.6,10.3],[67.8,12.6],[65.9,12.6],[65.8,10.3],[55.3,10.2],[55.4,14.1],[53.3,14.1],[53.2,11.5],[42.5,11.5],[42.4,14.1],[33.8,14.1],[34.0,11.5],[27.2,11.5],[26.1,23.4],[22.3,23.4],[22.5,20.8],[15.0,20.8],[12.4,40.9],[25.6,40.9],[25.9,37.3],[56.4,37.3],[56.2,29.3]],
  PA:[[83.4,62.0],[83.9,67.0],[93.3,67.0],[89.8,41.7],[87.7,41.7],[85.9,27.4],[75.6,27.4],[76.3,35.0],[65.8,35.0],[66.2,42.1],[56.5,42.1],[56.4,37.3],[25.9,37.3],[25.6,40.9],[10.3,40.9],[7.7,60.2],[13.6,60.2],[13.0,64.9],[25.5,64.9],[25.9,60.2],[34.6,60.2],[34.3,66.0],[38.7,66.0],[38.5,71.4],[50.7,71.4],[50.7,66.0],[56.9,66.0],[56.8,62.0],[62.7,62.0],[63.0,67.2],[75.2,67.2],[74.8,62.0]]};
 function unitAt(ev){const r=$('flrStage').getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*100,y=(ev.clientY-r.top)/r.height*100;
-  if(floor===TOP)return pip(ZN.lobP,x,y)?null:pip(ZN.PB,x,y)||pip(ZN.PBp,x,y)?'PB':pip(ZN.PA,x,y)||pip(ZN.PAp,x,y)?'PA':null;
+  if(floor===PHT)return pip(ZN.lobP,x,y)?null:pip(ZN.PB,x,y)||pip(ZN.PBp,x,y)?'PB':pip(ZN.PA,x,y)||pip(ZN.PAp,x,y)?'PA':null;
   if(!pip(ZN.foot,x,y)||pip(ZN.lob,x,y))return null;for(const k of ORDER)if(pip(ZN.u[k],x,y))return k;let best=null,bd=1e9;ORDER.forEach(k=>{const[px,py]=UNITS[k].pos,d=Math.hypot((px-x)*16/9,py-y);if(d<bd){bd=d;best=k}});return best}
 {const st=$('flrStage');let hk=null;const setH=k=>{if(k===hk)return;if(hk)hot(hk,false);hk=k;if(k)hot(k,true);st.style.cursor=k?'pointer':''};
   st.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;setH(where==='flr'&&!busy&&!$('flr').classList.contains('zoom')&&!e.target.closest('.utag')?unitAt(e):null)});
@@ -635,20 +636,20 @@ function unitAt(ev){const r=$('flrStage').getBoundingClientRect(),x=(ev.clientX-
 function hot(k,on){document.querySelectorAll('[data-k="'+k+'"]').forEach(e=>e.classList.toggle('hot',on))}
 ['pointerover','pointerout','focusin','focusout'].forEach(t=>document.addEventListener(t,e=>{const el=e.target.closest&&e.target.closest('[data-k]');if(el)hot(el.dataset.k,t==='pointerover'||t==='focusin')}));
 function drawKP(host,cur){const P=(pts,c,k)=>'<polygon class="'+c+'" points="'+pts+'"'+(k?' data-k="'+k+'" tabindex="0" role="button" aria-label="דירה '+no(floor,k)+'"':'')+'/>';
-  let h='<svg viewBox="90 248 1445 890" role="img" aria-label="מפת הקומה: שמונה דירות סביב לובי המעליות">'+P(KP.core,'kc');
+  let h='<svg viewBox="'+(KP.vb||'90 248 1445 890')+'"'+(KP.vb?' style="max-height:300px"':'')+' role="img" aria-label="מפת הקומה: '+(BD?NU+' דירות':'שמונה דירות')+' סביב לובי המעליות">'+P(KP.core,'kc');
   KP.stairs.forEach(([x,y,w,hh])=>{h+='<rect class="ks" x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'"/>';for(let i=1;i<6;i++)h+='<line x1="'+(x+i*w/6)+'" y1="'+y+'" x2="'+(x+i*w/6)+'" y2="'+(y+hh)+'" stroke="rgba(255,255,255,.4)" stroke-width="2"/>'});
-  KP.lifts.forEach(([x,y])=>{h+='<rect class="kl" x="'+x+'" y="'+y+'" width="52" height="52" rx="4"/>'});
-  h+='<text class="s" x="998" y="632">לובי</text><text class="s" x="735" y="712">מסדרון</text>';
+  const ls=KP.ls||52;KP.lifts.forEach(([x,y])=>{h+='<rect class="kl" x="'+x+'" y="'+y+'" width="'+ls+'" height="'+ls+'" rx="4"/>'});
+  (KP.txt||[[998,632,'לובי'],[735,712,'מסדרון']]).forEach(([x,y,t])=>{h+='<text class="s" x="'+x+'" y="'+y+'">'+t+'</text>'});
   Object.entries(KP.u).forEach(([k,[pts,[x,y]]])=>{const c=cur?(k===cur?' cur':' off'):'';h+=P(pts,'ku'+c,k)+'<text x="'+x+'" y="'+y+'"'+(k===cur?' class="on"':'')+'>'+k+'</text>'});
   Object.entries(KP.door).forEach(([k,[x,y]])=>{if(!cur||k===cur)h+='<circle class="kd" cx="'+x+'" cy="'+y+'" r="'+(cur?15:10)+'"/>'});
-  h+='<text class="d" x="812" y="276">צפון ▲</text><text class="d" x="812" y="1112">דרום ▼</text><text class="d" x="1492" y="660" transform="rotate(90 1492 660)">מזרח</text><text class="d" x="128" y="660" transform="rotate(-90 128 660)">מערב</text></svg>';
+  {const d=KP.d||[[812,276],[812,1112],[1492,660],[128,660]];h+='<text class="d" x="'+d[0][0]+'" y="'+d[0][1]+'">צפון ▲</text><text class="d" x="'+d[1][0]+'" y="'+d[1][1]+'">דרום ▼</text><text class="d" x="'+d[2][0]+'" y="'+d[2][1]+'" transform="rotate(90 '+d[2][0]+' '+d[2][1]+')">מזרח</text><text class="d" x="'+d[3][0]+'" y="'+d[3][1]+'" transform="rotate(-90 '+d[3][0]+' '+d[3][1]+')">מערב</text></svg>'}
   host.innerHTML=h;host.querySelectorAll('.ku').forEach(e=>{const go=()=>{if(e.dataset.k!==cur||where!=='apt')openUnit(e.dataset.k)};e.onclick=go;e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}}})}
-function setFloor(f){floor=f;shownF=f;$('flr').classList.toggle('fph',f===TOP);const fi=FIMG[band(f)];if(!$('flrD').src.endsWith(fi+'.jpg')){$('flrD').src=IP('img/'+fi+'.jpg');$('flrN').src=IP('img/'+fi+'_n.jpg');$('flr').style.setProperty('--bg','url('+IP('img/'+fi+'.jpg')+')');$('flrD').alt=f===TOP?'מבט מלמעלה על קומה 20: שני פנטהאוזים ולובי מעליות במרכז':'מבט מלמעלה על קומה שלמה: הדירות סביב לובי המעליות'}
+function setFloor(f){floor=f;shownF=f;$('flr').classList.toggle('fph',f===PHT);const fi=FIMG[band(f)];if(!$('flrD').src.endsWith(fi+'.jpg')){$('flrD').src=IP('img/'+fi+'.jpg');$('flrN').src=IP('img/'+fi+'_n.jpg');$('flr').style.setProperty('--bg','url('+IP('img/'+fi+'.jpg')+')');$('flrD').alt=f===PHT?'מבט מלמעלה על קומה 20: שני פנטהאוזים ולובי מעליות במרכז':'מבט מלמעלה על קומה שלמה: הדירות סביב לובי המעליות'}
   Object.keys(tagEls).forEach(k=>{const on=keys(f).includes(k);tagEls[k].hidden=!on;doorEls[k].hidden=!on});
   keys(f).forEach(k=>{const u=UNITS[k],s=sold(f,k),b=tagEls[k];doorEls[k].title='כניסה ל'+(u.ph?'':'דירה ')+no(f,k);
   b.innerHTML='<b>'+no(f,k)+'</b>'+(u.ph?'':dotH(f,k))+'<u class="uc"><i style="background-image:url('+IP('img/th_'+k+'.jpg')+')"></i><b>'+no(f,k)+' · '+u.beds+'</b><span>'+u.int+' מ״ר + מרפסת '+u.ter+' מ״ר</span><span>'+u.view+'</span><em>'+(stat(f,k)!=='free'?stT(f,k)+' · ':'')+(u.ph?'הדמיה, לא מתוכניות היזם · לחצו לכניסה':'לחצו לכניסה לדירה')+'</em></u>';b.classList.toggle('lt',u.pos[0]<=50);b.classList.toggle('up',u.pos[1]>55);b.classList.toggle('dw',u.pos[1]<36);
   b.setAttribute('aria-label',(u.ph?'':'דירה ')+no(f,k)+', '+u.beds+', '+u.int+' מ״ר ומרפסת '+u.ter+' מ״ר, פונה ל'+u.face+(stat(f,k)!=='free'?', '+STN[stat(f,k)]:''))});
-  $('fsT').textContent='קומה '+f;$('fsS').textContent=f===TOP?'2 פנטהאוזים · '+AI:'8 דירות בקומה · '+free(f)+' פנויות · בגובה '+up(f)+' מ׳';$('fsLg').hidden=f===TOP;$('flrH').textContent=f===TOP?'שני הפנטהאוזים · לחצו לבחירה':'8 הדירות בקומה · לחצו לבחירה';if(f!==TOP)drawKP($('kpF'),null);
+  $('fsT').textContent='קומה '+f;$('fsS').textContent=f===PHT?'2 פנטהאוזים · '+AI:NU+' דירות בקומה · '+free(f)+' פנויות · בגובה '+up(f)+' מ׳';$('fsLg').hidden=f===PHT;$('flrH').textContent=f===PHT?'שני הפנטהאוזים · לחצו לבחירה':NU+' הדירות בקומה · לחצו לבחירה';if(f!==PHT)drawKP($('kpF'),null);
   const L=$('flrList');L.textContent='';
   lkeys(f).forEach(k=>{const u=UNITS[k],s=sold(f,k),b=document.createElement('button');b.innerHTML='<b>'+no(f,k)+'</b><span>'+u.beds+'</span>'+(u.ph?'':dotH(f,k))+'<em>'+(u.ph?'הדמיה, לא מתוכניות היזם · ':'')+u.int+' מ״ר + מרפסת '+u.ter+' מ״ר · '+u.view+(stat(f,k)!=='free'?' · '+stT(f,k):'')+'</em>';b.dataset.k=k;b.onclick=()=>openUnit(k);L.appendChild(b)});
   buildPanel()}
@@ -699,18 +700,18 @@ function grp(title,range,items,open){const g=document.createElement('div');g.cla
     b.onclick=()=>{closePanel();it.go()};li.appendChild(b);ul.appendChild(li)});g.appendChild(ul);$('groups').appendChild(g);}
 function buildPanel(){$('groups').textContent='';
   const F=floor;
-  grp('פנטהאוזים','הדמיה, לא מתוכניות היזם',PHK.map(k=>({t:no(TOP,k),s:UNITS[k].int+' מ״ר · '+UNITS[k].face,id:no(TOP,k),go:()=>{if(floor!==TOP){floor=TOP;setFloor(TOP);unit=k;setApt(k);openApt()}else openUnit(k)}})),floor===TOP);
-  if(floor!==TOP)grp('דירות בקומה '+floor,'8 דירות',lkeys(floor).map(k=>({t:no(floor,k),s:UNITS[k].beds+' · '+UNITS[k].face,dot:dotH(floor,k),id:no(floor,k),go:()=>{if(floor!==F){setFloor(F);show('flr')}openUnit(k)}})),true);
-  const fl=[];for(let f=TOP;f>=1;f--)fl.push({t:'קומה '+f,s:(f===TOP?'2 פנטהאוזים (הדמיה, לא מתוכניות היזם)':free(f)+' פנויות · '+up(f)+' מ׳'),id:'f'+f,go:()=>startFly(f)});
+  if(PHK.length)grp('פנטהאוזים','הדמיה, לא מתוכניות היזם',PHK.map(k=>({t:no(TOP,k),s:UNITS[k].int+' מ״ר · '+UNITS[k].face,id:no(TOP,k),go:()=>{if(floor!==PHT){floor=TOP;setFloor(TOP);unit=k;setApt(k);openApt()}else openUnit(k)}})),floor===PHT);
+  if(floor!==PHT)grp('דירות בקומה '+floor,NU+' דירות',lkeys(floor).map(k=>({t:no(floor,k),s:UNITS[k].beds+' · '+UNITS[k].face,dot:dotH(floor,k),id:no(floor,k),go:()=>{if(floor!==F){setFloor(F);show('flr')}openUnit(k)}})),true);
+  const fl=[];for(let f=TOP;f>=1;f--)fl.push({t:'קומה '+f,s:(f===PHT?'2 פנטהאוזים (הדמיה, לא מתוכניות היזם)':free(f)+' פנויות · '+up(f)+' מ׳'),id:'f'+f,go:()=>startFly(f)});
   grp('לובי','קרקע',[{t:'כניסה',s:'רחבת הכניסה',go:openArr},{t:'לובי',s:'תצוגת ⁦360°⁩',go:()=>{openArr();enterLobby()}}],false);
-  grp('כל הקומות','\u20661–'+TOP+'\u2069',fl,false);const dm=document.createElement('p');dm.className='kpn';dm.style.padding='8px 6px 2px';dm.textContent='פנטהאוזים: הדמיה של איחוד דירות, לא מתוכניות היזם'+(demoT()?' · פנויה / שמורה / נמכרה: להדגמה בלבד':'');$('groups').appendChild(dm);markCur()}
+  grp('כל הקומות','\u20661–'+TOP+'\u2069',fl,false);const dm=document.createElement('p');dm.className='kpn';dm.style.padding='8px 6px 2px';dm.textContent=(PHK.length?'פנטהאוזים: הדמיה של איחוד דירות, לא מתוכניות היזם'+(demoT()?' · ':''):'')+(demoT()?'פנויה / שמורה / נמכרה: להדגמה בלבד':'');$('groups').appendChild(dm);markCur()}
 function markCur(){document.querySelectorAll('#groups li button').forEach(b=>b.classList.toggle('cur',(b.dataset.id===no(floor,unit)&&where==='apt')||(b.dataset.id==='f'+floor&&where==='flr')))}
 setFloor(15);
 
 /* ---------- tabs ---------- */
 function stopFly(){if(where==='fly'){busy=0;clearTimeout(busyT);fv.pause()}}
-$('tRes').onclick=()=>{stopFly();if(busy)return;$('homeStage').classList.remove('dive','in');const f=floor===TOP?15:floor;show('home');pick(f)};
-$('tPh').onclick=()=>{stopFly();if(busy)return;if(floor===TOP&&(where==='flr'||where==='apt')){openFloor();return}if(where!=='home'){$('homeStage').classList.remove('dive','in');show('home')}pick(TOP);startFly(TOP)};
+$('tRes').onclick=()=>{stopFly();if(busy)return;$('homeStage').classList.remove('dive','in');const f=floor===PHT?15:floor;show('home');pick(f)};
+$('tPh').onclick=()=>{stopFly();if(busy)return;if(floor===PHT&&(where==='flr'||where==='apt')){openFloor();return}if(where!=='home'){$('homeStage').classList.remove('dive','in');show('home')}pick(TOP);startFly(TOP)};
 $('tArr').onclick=()=>{stopFly();if(busy)return;openArr();enterLobby()};
 
 /* ---------- arrival ---------- */
@@ -764,7 +765,7 @@ function loadTex(key){
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);t.ok=true;if(src.close)src.close()};
     if(src===im&&window.createImageBitmap)createImageBitmap(im).then(up,()=>up(im));else up(src);};
-  im.onerror=()=>{t.err=true}; im.src=IP('pano/'+key+'.jpg').replace(/\.jpg$/,(lowMem||window.BLD==='er3'?'_l':'')+'.jpg'); return t;
+  im.onerror=()=>{t.err=true}; im.src=IP('pano/'+key+'.jpg').replace(/\.jpg$/,'_l.jpg'); /* every tower loads the 4096 px copy: the site must stay under the 1 GB GitHub Pages limit */ return t;
 }
 /* full-size panoramas (5760 px) are heavy: keep only the open home's rooms in memory, and on phones load a room only when it is opened */
 function preload(u){Object.keys(tex).forEach(k=>{if(k.indexOf(u+'_')!==0&&tex[k]!==cur.d&&tex[k]!==cur.n){if(tex[k].gl&&gl)gl.deleteTexture(tex[k].gl);delete tex[k]}});
@@ -774,7 +775,7 @@ let preT=0;
 function openRoom(r){room=r;Object.keys(tex).forEach(k=>{if(k.indexOf(unit+'_'+r+'_')!==0&&Object.keys(tex).length>4){if(tex[k].gl&&gl)gl.deleteTexture(tex[k].gl);delete tex[k]}});cur.d=loadTex(unit+'_'+r+'_day');cur.n=loadTex(unit+'_'+r+'_night');const u=UNITS[unit];
   $('rCap').textContent=no(floor,unit)+' · '+u.name+' · '+String(rk(unit).indexOf(r)+1).padStart(2,'0')+(u.ph?' · הדמיה, לא מתוכניות היזם':'');
   $('rName').textContent=rn(unit,r)[0];$('rSub').textContent=rn(unit,r)[1]||u.view;
-  $('tour').classList.remove('lob');win=WIN[unit+'_'+r]||0;yaw=KY[unit+'_'+r]!=null?KY[unit+'_'+r]:(u.ph||NOWIN.includes(r))?win:win-.5;pitch=(!u.ph&&r==='bathroom')?(['02','03','06','07'].includes(unit)?-.3:0):0;auto=!reduce;$('tour').classList.add('on');document.body.classList.add('tour');cancelAnimationFrame(raf);loop();$('rClose').focus();if(window.SALES&&SALES.pushSp&&!popping)SALES.pushSp()}
+  $('tour').classList.remove('lob');win=WIN[unit+'_'+r]||0;yaw=KY[unit+'_'+r]!=null?KY[unit+'_'+r]:(u.ph||NOWIN.includes(r))?win:win-.5;pitch=(!BD&&!u.ph&&r==='bathroom')?(['02','03','06','07'].includes(unit)?-.3:0):0;auto=!reduce;$('tour').classList.add('on');document.body.classList.add('tour');cancelAnimationFrame(raf);loop();$('rClose').focus();if(window.SALES&&SALES.pushSp&&!popping)SALES.pushSp()}
 function closeRoom(){const wasOn=$('tour').classList.contains('on');$('tour').classList.remove('on');if(wasOn&&!popping&&window.SALES&&SALES.dropSp&&!$('dlg').open&&!document.body.classList.contains('sdo')&&!document.body.classList.contains('spg'))SALES.dropSp();document.body.classList.remove('tour');cancelAnimationFrame(raf);if(room==='lobby'){if(spot>=0)zoomArr(spot);return}const h=hsEls[rk(unit).indexOf(room)];if(h)h.focus({preventScroll:true})}
 $('rClose').onclick=closeRoom; $('tour').addEventListener('pointerdown',e=>{if(e.target!==$('tour'))return;closeRoom();/* a click on a button behind the card also does what that button does */const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest('header button,#pill,#back2');if(b)setTimeout(()=>b.click(),0)});
 addEventListener('keydown',e=>{if(e.key!=='Escape'||$('dlg').open)return;if($('tour').classList.contains('on'))closeRoom();else closePanel()});
@@ -819,6 +820,6 @@ function goHash(){if(window.SALES&&SALES.spBack)return;const m=/^#f(\d+)(?:-(\w+
   popping=0}
 addEventListener('popstate',goHash);if(location.hash)goHash();
 </script>
-<script src="district.js?v=4"></script>
+<script src="district.js?v=5"></script>
 </body>
 </html>
