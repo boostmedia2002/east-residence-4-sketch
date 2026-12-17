@@ -583,21 +583,24 @@ function startFly(f){if(busy)return;
   if(!flyB[bk]){diveTo(f);return}
   const fs=fv.parentNode;fs.style.transition='none';fs.classList.add('st0');fs.offsetWidth;fv.src=flyB[bk];fv.defaultPlaybackRate=fv.playbackRate=1;
   const hs=$('homeStage');let ready=0,zoomed=0;
-  const cut=()=>{if(!ready||!zoomed)return;if(where!=='home'){hs.classList.remove('in');busy=0;return}$('home').classList.add('snap','under');$('fly').classList.add('start');show('fly');flyAt=Date.now();clearTimeout(flyT);flyT=setTimeout(()=>{if(where==='fly')openFloor()},7000);requestAnimationFrame(()=>requestAnimationFrame(()=>{fs.style.transition='transform .7s ease-out';fs.classList.remove('st0')}));const p=fv.play();if(p&&p.catch)p.catch(()=>openFloor());const tick=()=>{if(where!=='fly'||landing)return;if(fv.duration&&fv.duration-fv.currentTime<.42){land();return}requestAnimationFrame(tick)};requestAnimationFrame(tick);setTimeout(()=>{$('home').classList.remove('snap','under');$('fly').classList.remove('start');hs.classList.remove('in')},400)};
+  const cut=()=>{if(!ready||!zoomed)return;if(where!=='home'){hs.classList.remove('in');busy=0;return}$('home').classList.add('snap','under');$('fly').classList.add('start');show('fly');flyAt=Date.now();clearTimeout(flyT);flyT=setTimeout(()=>{if(where==='fly')openFloor()},7000);requestAnimationFrame(()=>requestAnimationFrame(()=>{fs.style.transition='transform .7s ease-out';fs.classList.remove('st0')}));const p=fv.play();if(p&&p.catch)p.catch(()=>openFloor());const tick=()=>{if(where!=='fly'||landing)return;if(fv.duration&&fv.duration-fv.currentTime<(slotGlide()?1.8:.42)){land(1);return}requestAnimationFrame(tick)};requestAnimationFrame(tick);setTimeout(()=>{$('home').classList.remove('snap','under');$('fly').classList.remove('start');hs.classList.remove('in')},400)};
   zoomed=1;
   const go=()=>{fv.removeEventListener('loadeddata',go);ready=1;cut()};
   fv.addEventListener('loadeddata',go);fv.load();}
 /* landing: where the floor picture is not full-screen (floor 20 in its frame, phones), the last still of the film glides into the picture's place instead of jumping */
 let landing=0,landT=0;
-function land(){if(where!=='fly'||landing)return;const fs=fv.parentNode,st=$('flrStage');st.style.transition='none';st.style.transform='';$('flr').classList.remove('zoom');$('flr').scrollTop=0;
-  const a=fs.getBoundingClientRect(),b=st.getBoundingClientRect(),early=!!fv.duration&&fv.duration-fv.currentTime>.6,same=Math.abs(a.width-b.width)<3&&Math.abs(a.left-b.left)<3&&Math.abs(a.top-b.top)<3;
+/* when the floor picture sits in a smaller frame (phone, desktop floor 20) the film starts gliding into that frame
+   during the dive, while the camera still rushes forward, so the landing never reads as a pull-back */
+function slotGlide(){const a=fv.parentNode.getBoundingClientRect(),b=$('flrStage').getBoundingClientRect();return !!b.width&&(Math.abs(a.width-b.width)>3||Math.abs(a.top-b.top)>3)}
+function land(auto){if(where!=='fly'||landing)return;const fs=fv.parentNode,st=$('flrStage');st.style.transition='none';st.style.transform='';$('flr').classList.remove('zoom');$('flr').scrollTop=0;
+  const a=fs.getBoundingClientRect(),b=st.getBoundingClientRect(),rem=fv.duration?fv.duration-fv.currentTime:0,early=!auto&&rem>.6,same=Math.abs(a.width-b.width)<3&&Math.abs(a.left-b.left)<3&&Math.abs(a.top-b.top)<3;
   if(reduce||!b.width||(same&&!early)){openFloor();return}
   $('home').classList.remove('under');$('fly').classList.remove('start');
-  landing=1;const S=fs.style,E=' .5s cubic-bezier(.4,.1,.2,1)';S.transition='none';S.transform='none';S.left=a.left+'px';S.top=a.top+'px';S.width=a.width+'px';S.height=a.height+'px';
+  landing=1;const S=fs.style,E=' '+(auto&&rem>.6?Math.max(.5,rem-.5).toFixed(2):'.5')+'s cubic-bezier(.45,0,.25,1)';S.transition='none';S.transform='none';S.left=a.left+'px';S.top=a.top+'px';S.width=a.width+'px';S.height=a.height+'px';
   $('flr').classList.add('under');$('fly').classList.add('land');fs.offsetWidth;
   const done=e=>{if(e&&(e.target!==fs||e.propertyName!==(same?'opacity':'width')))return;fs.removeEventListener('transitionend',done);clearTimeout(landT);if(!landing)return;if(where==='fly')openFloor();else endLand()};
   /* the floor screen is painted underneath first (two frames), so the glide itself is not held up and always runs to its end */
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!landing)return;fs.addEventListener('transitionend',done);clearTimeout(landT);landT=setTimeout(done,1200);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!landing)return;fs.addEventListener('transitionend',done);clearTimeout(landT);landT=setTimeout(done,2000);
     S.transition='left'+E+',top'+E+',width'+E+',height'+E+',border-radius'+E+(early?',opacity'+E:'');if(early)S.opacity=0;if(same)return;S.left=b.left+'px';S.top=b.top+'px';S.width=b.width+'px';S.height=b.height+'px';S.borderRadius=getComputedStyle(st.querySelector('img')||st).borderRadius}))}
 function endLand(){landing=0;clearTimeout(landT);const S=fv.parentNode.style;S.transition='none';S.left=S.top=S.width=S.height=S.transform=S.borderRadius=S.opacity='';$('flr').classList.remove('under');$('fly').classList.remove('land')}
 fv.onended=()=>{if(where==='fly'&&!landing)land()};
