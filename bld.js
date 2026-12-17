@@ -9,7 +9,7 @@ function narrow(V){
  const U={
   '01':{name:V['01'][0],face:'מזרח',view:V['01'][1],beds:'3 חדרי שינה + חדר עזרה',sh:'3 חדרי שינה',int:189,ter:20,head:90,pos:[59,45],
     rooms:R5,hs:{living:[50,58],kitchen:[51,68],bedroom:[53,44],bedroom2:[51,19],bedroom3:[52,37],bathroom:[46,45],balcony:[57.5,52]}},
-  '02':{name:V['02'][0],face:'דרום',view:V['02'][1],beds:'4 חדרי שינה + חדר עזרה',sh:'4 חדרי שינה',int:231,ter:32,head:180,pos:[52,86],
+  '02':{name:V['02'][0],face:'דרום ומזרח',view:V['02'][1],beds:'4 חדרי שינה + חדר עזרה',sh:'4 חדרי שינה',int:231,ter:32,head:180,rh:{bedroom:90,bedroom2:90,bedroom3:90,bedroom4:90},pos:[52,86],
     rooms:['living','kitchen','bedroom','bedroom2','bedroom3','bedroom4','bathroom','balcony'],hs:{living:[47,69],kitchen:[35,72],bedroom:[63,61],bedroom2:[61,41],bedroom3:[61,31],bedroom4:[61,22],bathroom:[54,24],balcony:[66,75]}},
   '03':{name:V['03'][0],face:'דרום-מערב',view:V['03'][1],beds:'3 חדרי שינה + חדר עזרה',sh:'3 חדרי שינה',int:197,ter:17,head:225,pos:[41.5,66],
     rooms:R5,hs:{living:[44,66],kitchen:[54,74],bedroom:[41,36],bedroom2:[42,21],bedroom3:[40,55],bathroom:[48,34],balcony:[35,77]}},
@@ -44,17 +44,17 @@ function narrow(V){
 const PANO_BATH={'01_bathroom':'01_bathroom','02_bathroom':'02_bathroom','03_bathroom':'04_bathroom','04_bathroom':'05_bathroom','05_bathroom':'08_bathroom'};
 let D;
 if(B==='er2')D=Object.assign(narrow({
-  '01':['שפת האגם','נוף למזרח (אגם Serenity ו-East Residence 1)'],
-  '02':['הלגונות','נוף לדרום (הווילות והלגונות של ג׳ומיירה איילנדס)'],
+  '01':['שפת האגם','נוף למזרח (אגם Serenity ומגדל East Residence 1)'],
+  '02':['הלגונות','נוף לדרום ולמזרח (הלגונות של ג׳ומיירה איילנדס ואגם Serenity)'],
   '03':['אפטאון','נוף לדרום-מערב (המועדון ומגדל אפטאון)'],
   '04':['השקיעה','נוף למערב (West Residence ומגדלי JLT)'],
   '05':['הצפון','נוף לצפון (East Residence 3 ומגדלי JLT)']}),{home:'img/b_er2.jpg',
   EDGES:[['צפון','הכביש הראשי ומגדלי JLT',[50,5]],['מזרח','אגם Serenity ובתי הטרסות',[83,62]],['מערב','West Residence',[15,30]],['דרום','ג׳ומיירה איילנדס',[30,95]]]});
 if(B==='er1')D=Object.assign(narrow({
   '01':['המדוז','נוף למזרח (המדוז ואמירייטס הילס)'],
-  '02':['הלגונות','נוף לדרום (ג׳ומיירה איילנדס ואגם Serenity)'],
-  '03':['שפת האגם','נוף לדרום-מערב (אגם Serenity ו-East Residence 2)'],
-  '04':['השכונה','נוף למערב (האגם ומגדלי השכונה)'],
+  '02':['הלגונות','נוף לדרום ולמזרח (ג׳ומיירה איילנדס והמדוז)'],
+  '03':['שפת האגם','נוף לדרום-מערב (אגם Serenity ומגדל East Residence 2)'],
+  '04':['השכונה','נוף למערב (אגם Serenity ומגדל East Residence 2)'],
   '05':['האופק','נוף לצפון (East Residence 6 בבנייה ומגדלי JLT)']}),{home:'img/b_er1.jpg',
   EDGES:[['צפון','East Residence 6 והכביש הראשי',[50,5]],['מזרח','המדוז',[83,40]],['מערב','אגם Serenity',[15,62]],['דרום','ג׳ומיירה איילנדס',[30,95]]]});
 if(!D)return; /* West Residence: data added with its pictures */
