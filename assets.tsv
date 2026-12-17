@@ -13,10 +13,10 @@ pano/lobby_day.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxD
 pano/lobby_night.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261214_163340_736f1af7-73f2-4dad-aa78-29666d469476.322a752bc11a87467f9c7861bcd39ffb78feefb30e96d576eb4c93c63ccbd4cf.png	pano:5760:82
 img/arrival.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261214_145802_16f4f12c-c716-4ed7-9ee0-56d98706ceb5.png	jpg:3200:85
 img/arrival_n.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261214_145803_df595204-acce-449e-b2e4-ed66e3cbf02b.png	jpg:3200:85
-fly/low.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r14/e4low.mp4	fly:img/floor_low.jpg:10:1
-fly/mid.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r14/e4mid.mp4	fly:img/floor_mid.jpg:10:1
-fly/floor.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r14/e4top.mp4	fly:img/floor.jpg:10:1
-fly/ph.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r14/e4ph.mp4	fly:img/floor_ph.jpg:10:1
+fly/low.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r15/e4low.mp4	fly:img/floor_low.jpg:10:1
+fly/mid.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r15/e4mid.mp4	fly:img/floor_mid.jpg:10:1
+fly/floor.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r15/e4top.mp4	fly:img/floor.jpg:10:1
+fly/ph.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r15/e4ph.mp4	fly:img/floor_ph.jpg:10:1
 pano/04_bathroom_day.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261216_195549_14a7f3db-e468-4fa9-8e7d-5fa95f91626f.53d092285c8c9bd01da42634690a9ec6e561fc45043c60dd765fddf31169d278.jpeg	pano:5760:82
 pano/05_bathroom_day.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261216_201015_dbe7d725-2520-47ab-9406-8cca8ec07fac.e83d03cee94796f5ff82d92014750a1ae4fa40cce2afd40c757020fbc18e88df.jpeg	pano:5760:82
 pano/07_study_day.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261216_201017_d6eec00d-e58e-43aa-b154-332525e0a0f7.8a1b1fe8bc15cac4d47c6b4c161ed550b407f76139c4574643da81f5dcec5b5a.jpeg	pano:5760:82
@@ -358,7 +358,7 @@ pano/er3/PA_terrace_day_l.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUT
 pano/er3/PA_terrace_day_m.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261217_101041_d38bb074-84ff-4502-8d43-a8ea1d28dced.40a62e4b434e83a99312bf63048c843a8714af78df94020d933220ca1cc121b6.png	jpg:2048:80
 pano/er3/PA_terrace_night_l.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261217_101659_b0479aa0-6cc3-4a92-821e-705328cb7582.e7f06f59d353a05f3b9d768d7cdf80093879d28182b6917e66fb1491a259af55.png	jpg:4096:80
 pano/er3/PA_terrace_night_m.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261217_101659_b0479aa0-6cc3-4a92-821e-705328cb7582.e7f06f59d353a05f3b9d768d7cdf80093879d28182b6917e66fb1491a259af55.png	jpg:2048:80
-fly/er3/low.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r14/e3low.mp4	fly:img/er3/floor_low.jpg:10:1:img/er3/home.jpg
-fly/er3/mid.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r14/e3mid.mp4	fly:img/er3/floor_mid.jpg:10:1:img/er3/home.jpg
-fly/er3/floor.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r14/e3top.mp4	fly:img/er3/floor.jpg:10:1:img/er3/home.jpg
-fly/er3/ph.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r14/e3ph.mp4	fly:img/er3/floor_ph.jpg:10:1:img/er3/home.jpg
+fly/er3/low.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r15/e3low.mp4	fly:img/er3/floor_low.jpg:10:1:img/er3/home.jpg
+fly/er3/mid.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r15/e3mid.mp4	fly:img/er3/floor_mid.jpg:10:1:img/er3/home.jpg
+fly/er3/floor.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r15/e3top.mp4	fly:img/er3/floor.jpg:10:1:img/er3/home.jpg
+fly/er3/ph.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r15/e3ph.mp4	fly:img/er3/floor_ph.jpg:10:1:img/er3/home.jpg
