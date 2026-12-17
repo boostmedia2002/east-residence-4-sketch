@@ -95,8 +95,12 @@ if(B==='west'){
 }
 if(!D)return;
 D.PA=B==='west'?{'01_bathroom':'01_bathroom','02_bathroom':'02_bathroom','03_bathroom':'04_bathroom','04_bathroom':'05_bathroom','05_bathroom':'08_bathroom','06_bathroom':'08_bathroom','07_bathroom':'06_bathroom','08_bathroom':'06_bathroom','09_bathroom':'07_bathroom','10_bathroom':'07_bathroom'}:PANO_BATH;
+/* the same screens as tower 4: a floor picture per height (D.FIMG), four floor flights (D.FLY), own arrival picture (D.ARR) and
+   two penthouses on the top floor (D.PH, D.PHZ), each switched on only when its pictures are in the repo */
 D.ip=p=>{if(p==='img/home.jpg')return D.home;
-  let m=/^img\/floor(?:_low|_mid|_ph)?(_n)?\.jpg$/.exec(p);if(m)return 'img/'+B+'/floor'+(m[1]||'')+'.jpg';
+  let m=/^img\/floor(_low|_mid|_ph)?(_n)?\.jpg$/.exec(p);if(m)return 'img/'+B+'/floor'+(D.FIMG?(m[1]||''):'')+(m[2]||'')+'.jpg';
+  if(D.FLY&&/^fly\/\w+\.mp4$/.test(p))return p.replace('fly/','fly/'+B+'/');
+  if(D.ARR&&/^img\/arrival(_n)?\.jpg$/.test(p))return p.replace('img/','img/'+B+'/');
   if(/^img\/(apt|th)_/.test(p))return p.replace('img/','img/'+B+'/');
   m=/^pano\/(\d\d_\w+?)_(day|night)\.jpg$/.exec(p);if(m&&D.AL&&D.AL[m[1].slice(0,2)]&&!D.PA[m[1]])m[1]=D.AL[m[1].slice(0,2)]+m[1].slice(2);if(m)return D.PA[m[1]]?'pano/'+D.PA[m[1]]+'_'+m[2]+'.jpg':'pano/'+B+'/'+m[1]+'_'+m[2]+'.jpg';
   return p};
