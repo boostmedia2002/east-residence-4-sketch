@@ -77,7 +77,8 @@ window.DIST={route(){const h=location.hash;
   if(BLD!=='er4')return h==='#district'?(location.href=location.pathname,true):false;
   if(!h||h==='#district'){showDist();return true}
   const sm=/^#site-(\w+)$/.exec(h);if(sm&&T[sm[1]]&&T[sm[1]].pano){popping=1;showDist();popping=0;if(!$('tour').classList.contains('on'))openPano(sm[1]);return true}
-  const m=/^#b-(\w+)$/.exec(h);if(m&&T[m[1]]&&T[m[1]].img){popping=1;showBld(m[1]);popping=0;return true}
+  const m=/^#b-(\w+)$/.exec(h);if(m&&T[m[1]]&&T[m[1]].go&&T[m[1]].go[0]==='?'){location.replace(location.pathname+T[m[1]].go);return true}
+  if(m&&T[m[1]]&&T[m[1]].img){popping=1;showBld(m[1]);popping=0;return true}
   return false}};
 if(BLD==='er4'){if(!location.hash||location.hash==='#district'||/^#(b|site)-/.test(location.hash)){popping=1;DIST.route();popping=0}}
 })();
