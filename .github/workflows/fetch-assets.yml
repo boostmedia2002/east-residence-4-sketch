@@ -4,7 +4,7 @@ name: fetch-assets
 #   mode "jpg:<width>:<quality>" converts an image; mode "copy" keeps the file as it is;
 #   mode "mp4:<width>:<crf>" re-encodes a film for the web.
 #   mode "pano:<width>:<quality>" converts a 360 panorama and also writes a 4096 px "_l" copy (phones, tablets) and a 2048 px "_m" copy (small previews).
-#   mode "fly:<img/final picture>[:<seconds of the clip to use>[:<speed>]]" builds a flight film (list it after its final picture).
+#   mode "fly:<img/final picture>[:<seconds of the clip to use>[:<speed>[:<img/first picture>]]]" builds a flight film (list it after its pictures).
 on:
   workflow_dispatch:
     inputs:
@@ -68,12 +68,16 @@ jobs:
               if [ -n "$cut" ]; then cut="$(CUT="$cut" D="$d" python3 -c "import os,re;c=os.environ['CUT'];print(min(float(c),float(os.environ['D'])) if re.fullmatch(r'[0-9]+([.][0-9]+)?',c) and float(c)>=1 else '')")"; if [ -z "$cut" ]; then echo "skip (bad cut): $dest"; continue; fi; d="$cut"; cin="-t $cut"; fi
               # optional fourth field: playback speed of the clip (default 1.8), e.g. fly:img/x.jpg:1.4:1.0
               spd="$(echo "$mode" | cut -s -d: -f4)"; spd="$(S="$spd" python3 -c "import os,re;c=os.environ['S'];print(c if re.fullmatch(r'[0-9]+([.][0-9]+)?',c) and 0.5<=float(c)<=3 else '1.8')")"
+              # optional fifth field: the first still (default img/home.jpg), e.g. fly:img/er3/floor.jpg:5:1.8:img/er3/home.jpg
+              start="$(echo "$mode" | cut -s -d: -f5)"; [ -n "$start" ] || start="img/home.jpg"
+              case "$start" in *..*) echo "skip (bad start): $dest"; continue;; img/*.jpg) ;; *) echo "skip (bad start): $dest"; continue;; esac
+              [ -f "$start" ] || { echo "skip (no start picture): $dest"; continue; }
               off="$(D="$d" S="$spd" python3 -c "import os;print(round(0.1+float(os.environ['D'])/float(os.environ['S'])-0.5,3))")"
               # keep every frame of the sped-up clip (output rate = clip rate x speed, at most 60) so the motion stays even
               fr="$(R="$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of csv=p=0 "$tmp" </dev/null)" S="$spd" python3 -c "import os;from fractions import Fraction as F;r=float(F(os.environ['R'].strip().strip(',') or '24'));print(round(min(60.0,max(24.0,r*float(os.environ['S']))),3))")"
               # all three parts go to the same video colour standard (limited range, measured in Chrome against the still pictures) so the film has the same brightness as the still pictures
               cs="scale=1920:1080:out_color_matrix=bt601:out_range=tv,setsar=1,format=yuv420p"
-              ffmpeg -nostdin -loglevel error -y -loop 1 -t 0.1 -i img/home.jpg $cin -i "$tmp" -loop 1 -t 0.9 -i "$final" -filter_complex "[0:v]fps=${fr},${cs}[a];[1:v]setpts=PTS/${spd},fps=${fr},${cs}[b];[2:v]fps=${fr},${cs},settb=AVTB[c];[a][b]concat=n=2:v=1,fps=${fr},settb=AVTB[ab];[ab][c]xfade=transition=fade:duration=0.5:offset=${off}[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -color_range tv -colorspace smpte170m -movflags +faststart "$dest"
+              ffmpeg -nostdin -loglevel error -y -loop 1 -t 0.1 -i "$start" $cin -i "$tmp" -loop 1 -t 0.9 -i "$final" -filter_complex "[0:v]fps=${fr},${cs}[a];[1:v]setpts=PTS/${spd},fps=${fr},${cs}[b];[2:v]fps=${fr},${cs},settb=AVTB[c];[a][b]concat=n=2:v=1,fps=${fr},settb=AVTB[ab];[ab][c]xfade=transition=fade:duration=0.5:offset=${off}[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -color_range tv -colorspace smpte170m -movflags +faststart "$dest"
               # smaller copy for phones
               ffmpeg -nostdin -loglevel error -y -i "$dest" -an -vf scale=1280:720 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart "${dest%.mp4}_m.mp4"
             elif [ "$kind" = "mp4" ]; then
