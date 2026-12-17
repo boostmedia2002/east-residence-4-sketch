@@ -12,6 +12,10 @@ const B = process.argv[3] || '';   /* e.g. er3: writes pdf/ER3-*.pdf with that t
   const p = await b.newPage();
   await p.goto(base + 'index.html' + (B ? '?b=' + B : '')); await p.waitForFunction(() => window.SALES && SALES.cfg && SALES.cfg.pdf && Object.keys(SALES.cfg.pdf).length);
   const d = await p.evaluate(() => { const h = document.createElement('div'); drawKP(h, null); const ip = {}; for (const k in UNITS) ip[k] = window.IP ? IP('img/apt_' + k + '.jpg') : 'img/apt_' + k + '.jpg'; return { U: UNITS, cfg: SALES.cfg, top: TOP, kp: h.innerHTML, ip }; });
+  /* the PDF embeds the picture as it is; a 2000 px copy keeps each page near 0.5 MB (the Pages site must stay under 1 GB) */
+  const pdfImg = p => { const src = path.join(__dirname, '..', p), dst = path.join(require('os').tmpdir(), 'pdfimg', p);
+    if (!fs.existsSync(src)) return p; fs.mkdirSync(path.dirname(dst), { recursive: true });
+    require('child_process').execFileSync('convert', [src, '-resize', '2000x>', '-quality', '82', dst]); return 'data:image/jpeg;base64,' + fs.readFileSync(dst).toString('base64'); };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   fs.mkdirSync(path.join(__dirname, '..', 'pdf'), { recursive: true });
   for (const k of Object.keys(d.cfg.pdf)) {
@@ -34,7 +38,7 @@ h2{font-size:10pt;letter-spacing:.06em;color:#666;font-weight:600;margin-top:1mm
 footer{grid-column:1/-1;padding:4mm 13mm 8mm;font-size:8pt;color:#666;display:flex;justify-content:space-between;gap:10mm}
 </style></head><body>
 <header><div><b>${esc(d.cfg.name).toUpperCase()}</b><h1>${u.ph ? (k === 'PA' ? 'פנטהאוז 1' : 'פנטהאוז 2') : 'דירה מדגם ' + k} · ${esc(u.name)}</h1></div><span>${esc(u.beds)}</span></header>
-<div class="pic" style="background-image:url(${base}${d.ip[k]})"></div>
+<div class="pic" style="background-image:url(${(x => x.startsWith('data:') ? x : base + x)(pdfImg(d.ip[k]))})"></div>
 <aside><ul><li><span>חדרים</span><b>${esc(u.beds)}</b></li><li><span>שטח הדירה</span><b>${u.int} מ״ר</b></li><li><span>מרפסת</span><b>${u.ter} מ״ר</b></li><li><span>כיוון</span><b>${esc(u.face)}</b></li><li><span>נוף</span><b>${esc(u.view.replace('נוף ל', 'ל'))}</b></li><li><span>קומות</span><b>${u.ph ? d.top : '1 עד ' + (d.top - 1)}</b></li></ul>
 ${kp ? '<h2>מיקום הדירה בקומה · צפון למעלה</h2><div class="kp">' + kp + '</div>' : ''}
 <h2>מפרט טכני</h2><div class="sp">${(d.cfg.spec || []).map(g => '<b>' + esc(g.title) + ':</b> ' + (g.items || []).map(esc).join(' · ')).join('<br>')}</div></aside>
