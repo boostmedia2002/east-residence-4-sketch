@@ -9,7 +9,7 @@ body.live .dm{display:none}
 .sbtn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;padding:.8em 1.15em;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font-size:.95em;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .sbtn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.5)}
 .sbtn.go{background:var(--cream);color:#111;border-color:var(--cream)}.sbtn.go:hover{background:#fff}
-.sbtn.wa{background:#1f8f57;border-color:#1f8f57}.sbtn.wa:hover{background:#25a565}
+.sbtn.wa{background:#1c8550;border-color:#1c8550}.sbtn.wa:hover{background:#1f8f57}
 .sbtn[disabled]{opacity:.45;cursor:default}
 .sbtn svg{flex:none}
 .fv .t1,.fv.on .t0{display:none}.fv.on .t1{display:inline}.fv.on svg,.sib.on svg,.sfb.has svg{fill:#e2685c;stroke:#e2685c}

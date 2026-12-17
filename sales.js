@@ -185,7 +185,7 @@ function openCard(){const f=floor,k=unit,U=UNITS[k],s=stat(f,k),p=S.price(f,k),p
 
 /* ---------- unit bar on the apartment screen ---------- */
 const bars=[];
-function mkBar(host,cls){const b=el('div','sub '+cls);b.innerHTML='<button class="sbtn fv" data-a="fav">'+IC.heart+'<span class="t0">שמירה</span><span class="t1">נשמרה</span></button><button class="sbtn wa" data-a="share">'+IC.wa+'שליחה בוואטסאפ</button><button class="sbtn go" data-a="card">'+IC.info+'<span>פרטי הדירה</span></button>';
+function mkBar(host,cls){const b=el('div','sub '+cls);b.innerHTML='<button class="sbtn fv" data-a="fav" aria-label="שמירה במועדפים">'+IC.heart+'<span class="t0">שמירה</span><span class="t1">נשמרה</span></button><button class="sbtn wa" data-a="share">'+IC.wa+'שליחה בוואטסאפ</button><button class="sbtn go" data-a="card">'+IC.info+'<span>פרטי הדירה</span></button>';
   b.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const x=a.dataset.a;if(x==='fav')toggleFav(floor,unit);else if(x==='share')shareUnit(floor,unit,'bar');else openCard()};host.appendChild(b);bars.push(b)}
 function paintBar(){const inApt=where==='apt';bars.forEach(b=>{b.hidden=!inApt;if(!inApt)return;const on=isFav(floor,unit),h=b.querySelector('.fv');h.classList.toggle('on',on);h.setAttribute('aria-pressed',String(on));h.dataset.fav=fk(floor,unit)})}
 

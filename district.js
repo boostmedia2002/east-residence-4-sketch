@@ -86,3 +86,46 @@ if(BLD==='er4'){if(!location.hash||location.hash==='#district'||/^#(b|site)-/.te
   document.querySelector('#homeStage>img').src=IP('img/home.jpg');document.querySelector('#homeStage>img').alt='מגדל '+BLDN+' מהחזית';
   $('bname').textContent=BLDN.toUpperCase();const fi=FIMG[band(floor)];$('flrD').src=IP('img/'+fi+'.jpg');$('flrN').src=IP('img/'+fi+'_n.jpg');
   if(window.BD){$('tPh').hidden=true;$('sub').textContent=BD.sub;$('fcL1').textContent=NU+' דירות בקומה'}})();
+/* Light hints: one short line per screen telling what to do here and how to go back.
+   Shown once per visit for each kind of screen, fades out by itself or at the first touch.
+   A hidden live region also tells screen readers which screen opened. */
+(function(){
+const $=id=>document.getElementById(id),body=document.body,T360='\u2066360°\u2069';
+const touch=()=>matchMedia('(hover:none)').matches,tap=()=>touch()?'הקישו':'לחצו';
+const H={
+  dist:()=>touch()?'הקישו על מגדל כדי להיכנס אליו':'לחצו על מגדל כדי להיכנס אליו',
+  home:()=>(touch()?'החליקו אצבע על המגדל ובחרו קומה':'עברו עם העכבר על המגדל ולחצו על קומה')+' · חזרה: ״כל השכונה״',
+  flr:()=>tap()+' על דירה כדי לראות אותה · חזרה למגדל: ״דירות״',
+  apt:()=>tap()+' על מספר בתמונה כדי להיכנס לחדר ב-'+T360+' · חזרה: ״חזרה לקומה״',
+  arr:()=>tap()+' על נקודה כדי להיכנס אליה ב-'+T360+' · חזרה למגדל: ״דירות״',
+  tour:()=>touch()?'✕ למעלה סוגר את התצוגה':'✕ או Esc סוגרים את התצוגה'
+};
+const hint=document.createElement('div');hint.id='hint';hint.setAttribute('aria-hidden','true');body.appendChild(hint);
+const sr=document.createElement('div');sr.className='sr';sr.setAttribute('role','status');sr.setAttribute('aria-live','polite');body.appendChild(sr);
+const seen=k=>{try{return sessionStorage.getItem('hint_'+k)}catch(e){return hint['s_'+k]}},mark=k=>{try{sessionStorage.setItem('hint_'+k,'1')}catch(e){}hint['s_'+k]=1};
+const state=()=>$('tour')&&$('tour').classList.contains('on')?'tour':body.dataset.s||($('home')&&$('home').classList.contains('on')?'home':'');
+const busy=()=>body.classList.contains('sdo')||body.classList.contains('spg')||($('dlg')&&$('dlg').open);
+const txt=e=>e?e.textContent.trim():'';
+const NAME={dist:()=>'השכונה, בחירת מגדל',home:()=>txt($('bname'))+', בחירת קומה',bld:()=>txt($('bN')),flr:()=>txt($('fsT')),apt:()=>'דירה '+txt($('asT')),arr:()=>'לובי וכניסה',tour:()=>'תצוגת '+T360+', '+txt($('rName'))};
+function place(k){let top=0;const z=parseFloat(getComputedStyle(hint).zoom)||1,l=innerWidth/2-150,r=innerWidth/2+150;
+  if(k==='tour'){const c=$('gl'),b=c?c.getBoundingClientRect():null;hint.style.top='0px';top=(b&&b.height?b.bottom:innerHeight*.7)-hint.getBoundingClientRect().height-16;hint.style.top=(top/z)+'px';return}
+  else if(matchMedia('(orientation:portrait) and (max-width:760px)').matches){
+    /* phone held upright: sit just above the lowest controls, away from the picture's markers and the top menus */
+    let bot=innerHeight-12;['dn','fcard'].concat(k==='dist'?['dhd']:[]).forEach(id=>{const e=id==='dhd'?document.querySelector('.dhead'):$(id);if(!e||e.hidden)return;const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')return;
+      const b=e.getBoundingClientRect();if(b.height&&b.top>innerHeight/2)bot=Math.min(bot,b.top-10)});
+    hint.style.top='0px';top=bot-hint.getBoundingClientRect().height;hint.style.top=(top/z)+'px';return}
+  else{[document.querySelector('header'),$('pill'),$('back2')].forEach(e=>{if(!e||e.hidden)return;const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')return;
+    const b=e.getBoundingClientRect();if(b.height&&b.top<innerHeight/3&&b.right>l&&b.left<r)top=Math.max(top,b.bottom)});top+=12}
+  hint.style.top=(top/z)+'px'}
+let tShow=0,tHide=0,last='';
+function hide(){clearTimeout(tHide);hint.classList.remove('on')}
+function on(){const k=state();if(k===last)return;last=k;clearTimeout(tShow);hide();
+  if(NAME[k])setTimeout(()=>{if(state()===k)sr.textContent=NAME[k]()+(H[k]&&!seen(k)?'. '+H[k]():'')},400);
+  if(!H[k]||seen(k))return;
+  tShow=setTimeout(()=>{if(state()!==k||busy())return;mark(k);hint.textContent=H[k]();place(k);hint.classList.add('on');tHide=setTimeout(hide,6500)},k==='tour'?1200:900)}
+new MutationObserver(on).observe(body,{attributes:true,attributeFilter:['data-s']});
+if($('tour'))new MutationObserver(on).observe($('tour'),{attributes:true,attributeFilter:['class']});
+['pointerdown','keydown','wheel'].forEach(e=>addEventListener(e,()=>{if(hint.classList.contains('on'))hide()},{capture:true,passive:true}));
+addEventListener('resize',()=>{if(hint.classList.contains('on'))place(state())});
+on();
+})();
