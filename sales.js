@@ -100,7 +100,11 @@ function paintFav(){const n=favs.length,b=document.getElementById('sFavBtn');if(
 let drawer,drawerMode='',page,pageMode='';
 function mkDrawer(){drawer=el('aside','sdr');drawer.id='sDrawer';drawer.hidden=true;drawer.innerHTML='<div class="sdh"><div><span class="eyebrow" id="sdE"></span><h2 id="sdT"></h2></div><button class="sx" id="sdX" aria-label="סגירה">'+IC.x+'</button></div><div class="sdb" id="sdB"></div>';
   document.body.appendChild(drawer);drawer.querySelector('#sdX').onclick=closeDrawer}
-const pushSp=()=>{if(!(history.state&&history.state.sp)){try{history.pushState({sp:1},'')}catch(e){}}},dropSp=()=>{if(history.state&&history.state.sp){S.spBack=1;try{history.back()}catch(e){S.spBack=0}}};
+/* history entries: a sales panel or dialog owns one entry ({sp:1}); closing it steps back. While that step back is on its way,
+   new entries wait (S.q), so a screen change or a dialog opened right after a close is not undone by the late popstate. */
+S.q=[];const flushQ=()=>{S.spBack=0;clearTimeout(S.spT);S.q.splice(0).forEach(a=>hPush(a[0],a[1]))};
+window.hPush=(st,u)=>{if(S.spBack){S.q.push([st,u]);return}try{u==null?history.pushState(st,''):history.pushState(st,'',u)}catch(e){}};
+const pushSp=()=>{if(!(history.state&&history.state.sp)&&!S.q.some(a=>a[0]&&a[0].sp))hPush({sp:1})},dropSp=()=>{if(S.spBack){S.q=S.q.filter(a=>!(a[0]&&a[0].sp));return}if(history.state&&history.state.sp){S.spBack=1;S.spT=setTimeout(flushQ,800);try{history.back()}catch(e){flushQ()}}};
 function openDrawer(mode,e,t){closePage(1);try{closePanel()}catch(x){}pushSp();$('sdB').onclick=null;$('sdB').scrollTop=0;drawerMode=mode;drawer.hidden=false;$('sdB').scrollTop=0;requestAnimationFrame(()=>{if(drawerMode===mode&&mode!=='list')$('sdB').scrollTop=0});drawer.dataset.m=mode;document.body.classList.add('sdo');document.getElementById('sdE').textContent=e;document.getElementById('sdT').textContent=t;paintTabs();drawer.querySelector('#sdX').focus({preventScroll:true})}
 function closeDrawer(keep){if(!drawer||drawer.hidden)return;drawer.hidden=true;drawerMode='';document.body.classList.remove('sdo');if(keep!==1)dropSp();paintTabs()}
 function closePage(keep){if(!page||page.hidden)return;page.hidden=true;pageMode='';document.body.classList.remove('spg');if(keep!==1)dropSp();try{if(where!=='fly'&&!$('tour').classList.contains('on'))show(where)}catch(e){}paintTabs()}
@@ -335,7 +339,7 @@ function init(){
   $('dnRange').addEventListener('change',e=>track('daynight_toggle',{value:String(e.target.value)}));
   addEventListener('keydown',e=>{if(e.key!=='Escape'||dlg.open)return;if(lb&&!lb.hidden){closeLb();e.stopImmediatePropagation()}else if(!$('tour').classList.contains('on')&&(drawerMode||pageMode)){closeAll()}else return},true);
   addEventListener('keydown',e=>{if(!lb||lb.hidden)return;if(e.key==='ArrowLeft')showLb(lbI+1);else if(e.key==='ArrowRight')showLb(lbI-1)});
-  addEventListener('popstate',()=>{if(S.spBack)return;try{if(dlg.open)dlg.close()}catch(e){}closeLb();closeDrawer(1);closePage(1)});
+  addEventListener('popstate',()=>{if(S.spBack){setTimeout(flushQ,0);return}try{if(dlg.open)dlg.close()}catch(e){}closeLb();closeDrawer(1);closePage(1)});
   if(kiosk)mkKiosk();
   fetch('project.json?v=4',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})).then(j=>{Object.assign(cfg,j||{});if(window.BLD==='er3'){cfg.name='East Residence 3';const q={};for(const k in cfg.pdf||{})q[k]=String(cfg.pdf[k]).replace('ER4-','ER3-');cfg.pdf=q}const o=qs.get('backend');if(o&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(o))cfg.backend_url=o;   /* local testing only */
     if(S.live&&(!cfg.backend_url||!cache||cache.url!==cfg.backend_url)){S.live=false;S.inv={};S._sig='';refreshUI()}else if(S.live&&cache)useCfg(cache.config);

@@ -38,7 +38,7 @@ bld.innerHTML='<div class="stage"><img id="bldI" alt="" width="3840" height="216
   '<button class="cta2" id="bLead">השאירו פרטים ונעדכן ראשונים</button><button class="lnk" id="bBack">‹ חזרה לשכונה</button></aside>';
 const home=$('home');home.parentNode.insertBefore(dist,home);home.parentNode.insertBefore(bld,home);
 const back=document.createElement('button');back.className='dback';back.id='dback';back.textContent='‹ כל השכונה';
-document.querySelector('header .brand').appendChild(back);
+$('bname').after(back);
 
 const svg=$('dseg');
 Object.entries(T).forEach(([k,t])=>{
@@ -54,7 +54,7 @@ Object.entries(T).forEach(([k,t])=>{
 
 function hideMain(){if($('tour').classList.contains('on'))closeRoom();try{stopFly()}catch(e){}try{closePanel()}catch(e){}
   ['home','fly','flr','apt','arr','dist','bld'].forEach(s=>$(s).classList.remove('on'))}
-function push(h){if(popping)return;const u=h||location.pathname+location.search;if((h||'')!==location.hash||h===''&&location.hash){try{history.pushState(null,'',u)}catch(e){}}}
+function push(h){if(popping)return;const u=h||location.pathname+location.search;if((h||'')!==location.hash||h===''&&location.hash){if(window.hPush)hPush(null,u);else try{history.pushState(null,'',u)}catch(e){}}}
 function showDist(){hideMain();where='dist';document.body.dataset.s='dist';dist.classList.add('on');push('');if(matchMedia('(orientation:portrait)').matches)requestAnimationFrame(()=>{dist.scrollLeft=(dist.scrollWidth-dist.clientWidth)*-0.5;if(dist.scrollLeft===0)dist.scrollLeft=(dist.scrollWidth-dist.clientWidth)*0.5})}
 function showBld(k){const t=T[k];hideMain();where='bld';document.body.dataset.s='bld';$('bldI').src=t.img;$('bldI').alt=t.n+' בשכונת Serenia District';
   $('bN').textContent=t.n;BN.textContent=t.n.toUpperCase();SB.textContent='Serenia District · '+t.h;$('bF').innerHTML=t.f.map(s=>'<li>'+s+'</li>').join('');bld.dataset.k=k;bld.classList.add('on');push('#b-'+k)}
@@ -62,7 +62,7 @@ function openPano(k){const t=T[k];if(!window.SALES||!SALES.openDrone)return;cons
   c.drone={key:t.pano+'_day',night:t.pano+'_night',title:'אתר הבנייה · '+t.n,sub:'גררו כדי להסתובב · המגדל בבנייה, צפי מסירה בקרוב',hotspots:[]};
   SALES.openDrone();c.drone=old;const cap=$('rCap');if(cap)cap.textContent='Serenia District · '+t.n;
   /* the 360 has its own place in the history: browser Back closes it, closing it with X steps back */
-  push('#site-'+k);const tour=$('tour'),mo=new MutationObserver(()=>{if(tour.classList.contains('on'))return;mo.disconnect();if(location.hash==='#site-'+k&&!popping)history.back()});mo.observe(tour,{attributes:true,attributeFilter:['class']})}
+  const own=location.hash!=='#site-'+k;push('#site-'+k);const tour=$('tour'),mo=new MutationObserver(()=>{if(tour.classList.contains('on'))return;mo.disconnect();if(location.hash==='#site-'+k&&!popping){if(own)history.back();else try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});mo.observe(tour,{attributes:true,attributeFilter:['class']})}
 function openT(k){const t=T[k];if(!t)return;
   if(t.go==='er4'){if(BLD!=='er4'){location.href=location.pathname+'#er4';return}hideMain();where='home';show('home');pick(floor);push('#er4');return}
   if(t.go){location.href=location.pathname+t.go;return}

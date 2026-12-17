@@ -18,7 +18,8 @@
 body[data-s=dist] .brand>b:not(.bd),body[data-s=dist] #sub{display:none}body[data-s=dist] .brand .bd{display:block}
 body[data-s=dist] .tabs,body[data-s=bld] .tabs{visibility:hidden}
 body[data-s=dist] .dback{display:none}
-.dback{display:block;margin-top:8px;padding:5px 11px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:10.5px;font-weight:600;color:#fff;text-shadow:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.brand #bname{display:inline-block;vertical-align:middle}
+.dback{display:inline-block;vertical-align:middle;margin-inline-start:10px;padding:3px 10px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:10.5px;font-weight:600;color:#fff;text-shadow:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .dback:hover{background:var(--cream);color:#111}
 body[data-s=dist] .dn,body[data-s=bld] .dn,body[data-s=dist] .pill,body[data-s=bld] .pill{display:none!important}
 .bcard{position:fixed;zoom:var(--z);right:var(--pad);top:50%;transform:translateY(-50%);width:300px;padding:22px 22px 18px;border-radius:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
