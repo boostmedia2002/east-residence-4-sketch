@@ -13,10 +13,10 @@ pano/lobby_day.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxD
 pano/lobby_night.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261214_163340_736f1af7-73f2-4dad-aa78-29666d469476.322a752bc11a87467f9c7861bcd39ffb78feefb30e96d576eb4c93c63ccbd4cf.png	pano:5760:82
 img/arrival.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261214_145802_16f4f12c-c716-4ed7-9ee0-56d98706ceb5.png	jpg:3200:85
 img/arrival_n.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261214_145803_df595204-acce-449e-b2e4-ed66e3cbf02b.png	jpg:3200:85
-fly/low.mp4	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261217_111512_369ec854-d589-425f-abea-89216b291171.mp4	fly:img/floor_low.jpg:5:1.8
-fly/mid.mp4	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261217_111512_14fb34c4-5d49-480e-89f7-103d2719e433.mp4	fly:img/floor_mid.jpg:5:1.8
-fly/floor.mp4	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261217_111511_a4a93e46-26c5-4a07-bba0-69e6f576854a.mp4	fly:img/floor.jpg:5:1.8
-fly/ph.mp4	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261217_111512_659654a0-910c-4a1d-a0f7-fcbe8bddf3a6.mp4	fly:img/floor_ph.jpg:5:1.8
+fly/low.mp4	https://d2ol7oe51mr4n9.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/cf24094a-4125-4d2d-9c2e-be6c2e2bffc9.mp4	fly:img/floor_low.jpg:10:1
+fly/mid.mp4	https://d2ol7oe51mr4n9.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/3a85c75b-d1ff-4879-8a46-787276193da3.mp4	fly:img/floor_mid.jpg:10:1
+fly/floor.mp4	https://d2ol7oe51mr4n9.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/7156b083-6915-4466-bf3d-1e02d22df762.mp4	fly:img/floor.jpg:10:1
+fly/ph.mp4	https://d2ol7oe51mr4n9.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/001dba6c-f929-4fea-a60b-12e37d23e327.mp4	fly:img/floor_ph.jpg:10:1
 pano/04_bathroom_day.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261216_195549_14a7f3db-e468-4fa9-8e7d-5fa95f91626f.53d092285c8c9bd01da42634690a9ec6e561fc45043c60dd765fddf31169d278.jpeg	pano:5760:82
 pano/05_bathroom_day.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261216_201015_dbe7d725-2520-47ab-9406-8cca8ec07fac.e83d03cee94796f5ff82d92014750a1ae4fa40cce2afd40c757020fbc18e88df.jpeg	pano:5760:82
 pano/07_study_day.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261216_201017_d6eec00d-e58e-43aa-b154-332525e0a0f7.8a1b1fe8bc15cac4d47c6b4c161ed550b407f76139c4574643da81f5dcec5b5a.jpeg	pano:5760:82
@@ -358,7 +358,7 @@ pano/er3/PA_terrace_day_l.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUT
 pano/er3/PA_terrace_day_m.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261217_101041_d38bb074-84ff-4502-8d43-a8ea1d28dced.40a62e4b434e83a99312bf63048c843a8714af78df94020d933220ca1cc121b6.png	jpg:2048:80
 pano/er3/PA_terrace_night_l.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261217_101659_b0479aa0-6cc3-4a92-821e-705328cb7582.e7f06f59d353a05f3b9d768d7cdf80093879d28182b6917e66fb1491a259af55.png	jpg:4096:80
 pano/er3/PA_terrace_night_m.jpg	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261217_101659_b0479aa0-6cc3-4a92-821e-705328cb7582.e7f06f59d353a05f3b9d768d7cdf80093879d28182b6917e66fb1491a259af55.png	jpg:2048:80
-fly/er3/low.mp4	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261217_111512_2d49ee0b-9db4-4605-b8c5-75efbd5c2c66.mp4	fly:img/er3/floor_low.jpg:5:1.8:img/er3/home.jpg
-fly/er3/mid.mp4	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261217_111514_6461035a-df76-4298-8e37-f5f022c1bf1e.mp4	fly:img/er3/floor_mid.jpg:5:1.8:img/er3/home.jpg
-fly/er3/floor.mp4	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261217_111511_dadd7985-a15c-4abe-9363-dd288949c66d.mp4	fly:img/er3/floor.jpg:5:1.8:img/er3/home.jpg
-fly/er3/ph.mp4	https://d8j0ntlcm91z4.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/hf_20261217_111512_384f0cf9-5151-4b1a-967f-c401ed18c921.mp4	fly:img/er3/floor_ph.jpg:5:1.8:img/er3/home.jpg
+fly/er3/low.mp4	https://d2ol7oe51mr4n9.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/57dbca25-0e28-4c35-a1f6-307987c1829a.mp4	fly:img/er3/floor_low.jpg:10:1:img/er3/home.jpg
+fly/er3/mid.mp4	https://d2ol7oe51mr4n9.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/bff72aa4-8e9e-4133-b02a-fb33a0043a8f.mp4	fly:img/er3/floor_mid.jpg:10:1:img/er3/home.jpg
+fly/er3/floor.mp4	https://d2ol7oe51mr4n9.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/53f2a4f7-82e9-4935-848f-530da4df2914.mp4	fly:img/er3/floor.jpg:10:1:img/er3/home.jpg
+fly/er3/ph.mp4	https://d2ol7oe51mr4n9.cloudfront.net/user_3KXs4GUTt01aKFgydxDk0mn9qU6/de1d3c75-207b-4aff-a48f-c0e7184fb287.mp4	fly:img/er3/floor_ph.jpg:10:1:img/er3/home.jpg
