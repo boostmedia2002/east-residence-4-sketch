@@ -41,7 +41,7 @@ footer{grid-column:1/-1;padding:4mm 13mm 8mm;font-size:8pt;color:#666;display:fl
 <header><div><b>${esc(d.cfg.name).toUpperCase()}</b><h1>${u.ph ? (k === 'PA' ? 'פנטהאוז 1' : 'פנטהאוז 2') : 'דירה מדגם ' + k} · ${esc(u.name)}</h1></div><span>${esc(u.beds)}</span></header>
 <div class="pic" style="background-image:url(${(x => x.startsWith('data:') ? x : base + x)(pdfImg(d.ip[k]))})"></div>
 <aside><ul><li><span>חדרים</span><b>${esc(u.beds)}</b></li><li><span>שטח הדירה</span><b>${u.int} מ״ר</b></li><li><span>מרפסת</span><b>${u.ter} מ״ר</b></li><li><span>כיוון</span><b>${esc(u.face)}</b></li><li><span>נוף</span><b>${esc(u.view.replace('נוף ל', 'ל'))}</b></li><li><span>קומות</span><b>${u.ph ? d.top : '1 עד ' + (d.pht > 0 ? d.top - 1 : d.top)}</b></li></ul>
-${kp ? '<h2>מיקום הדירה בקומה · צפון למעלה</h2><div class="kp">' + kp + '</div>' : ''}
+${kp ? '<h2>מיקום הדירה בקומה · ' + (B==='er2'||B==='er1'?'מערב למעלה':'צפון למעלה') + '</h2><div class="kp">' + kp + '</div>' : ''}
 <h2>מפרט טכני</h2><div class="sp">${(d.cfg.spec || []).map(g => '<b>' + esc(g.title) + ':</b> ' + (g.items || []).map(esc).join(' · ')).join('<br>')}</div></aside>
 <footer><span>${esc(d.cfg.spec_note || '')} התמונה היא הדמיה להמחשה בלבד${u.ph ? ' של איחוד דירות, לא מתוכניות היזם' : ''}.</span><span>סקיצת תרגול פרטית · לא מסמך רשמי של הפרויקט</span></footer>
 </body></html>`;

@@ -86,7 +86,7 @@ if(BLD==='er4'){if(!location.hash||location.hash==='#district'||/^#(b|site)-/.te
 (function(){if(window.BLD==='er4')return;const $=id=>document.getElementById(id);
   document.querySelector('#homeStage>img').src=IP('img/home.jpg');document.querySelector('#homeStage>img').alt='מגדל '+BLDN+' מהחזית';
   $('bname').textContent=BLDN.toUpperCase();const fi=FIMG[band(floor)];$('flrD').src=IP('img/'+fi+'.jpg');$('flrN').src=IP('img/'+fi+'_n.jpg');
-  if(window.BD&&BD.UP){const e=document.getElementById('lgReg');if(e)e.innerHTML=e.innerHTML.replace('צפון למעלה',BD.UP)}
+  if(window.BD&&BD.UP){const e=document.getElementById('lgReg');if(e)e.innerHTML=e.innerHTML.replace('צפון למעלה',BD.UP);document.querySelectorAll('.kpn').forEach(p=>{p.innerHTML=p.innerHTML.replace('צפון למעלה',BD.UP)})}
   if(window.BD&&BD.ARR){document.querySelectorAll('#arrStage>img').forEach(i=>{i.src=IP(i.getAttribute('src'))});const st=document.createElement('style');st.textContent='.chip i{background-image:url('+IP('img/arrival.jpg')+')}';document.head.appendChild(st)}
   if(window.BD){$('tPh').hidden=!BD.PH;$('sub').textContent=BD.sub;$('fcL1').textContent=NU+' דירות בקומה'}})();
 /* Light hints: one short line per screen telling what to do here and how to go back.

@@ -60,7 +60,7 @@ let toastT=0;
 function toast(t){let e=document.getElementById('sToast');if(!e){e=el('div','stoast');e.id='sToast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),3200)}
 const CUR={AED:'דירהם',ILS:'₪',USD:'$',EUR:'€'};
 const money=p=>new Intl.NumberFormat('he-IL').format(Math.round(p))+' '+(cfg.currency_label||CUR[cfg.currency]||cfg.currency||'');
-const nb=k=>UNITS[k].ph?3:/^חדר שינה אחד/.test(UNITS[k].sh)?1:parseInt(UNITS[k].sh,10)||2;
+const nb=k=>/^חדר שינה אחד/.test(UNITS[k].sh||'')?1:parseInt(UNITS[k].sh,10)||(UNITS[k].ph?3:2);
 const title=(f,k)=>(UNITS[k].ph?'':'דירה ')+no(f,k);
 const fk=(f,k)=>f+'-'+k;
 const parseFk=s=>{const m=/^(\d{1,2})-(\w{1,4})$/.exec(s||'');if(!m)return null;const f=+m[1];return f>=1&&f<=TOP&&keys(f).includes(m[2])?{f,k:m[2]}:null};
