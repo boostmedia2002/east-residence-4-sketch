@@ -37,3 +37,9 @@ body[data-s=dist] .dn,body[data-s=bld] .dn,body[data-s=dist] .pill,body[data-s=b
   .dtag{padding:4px 7px}.dtag b{font-size:10px}.dtag span{display:none}
   .bcard{left:12px;right:12px;width:auto;top:auto;bottom:14px;transform:none}
 }
+
+.dswipe{display:none}
+@media (orientation:portrait){.dswipe{display:block;margin-top:6px;font-size:13px;opacity:.85}.dswipe::before{content:'‹ ';}.dswipe::after{content:' ›'}}
+.dnav{display:none}
+@media (orientation:portrait){body[data-s=dist] .dnav{display:flex;direction:ltr;unicode-bidi:isolate;position:fixed;top:44%;z-index:6;width:44px;height:44px;border-radius:50%;border:0;align-items:center;justify-content:center;font-size:18px;line-height:1;color:#fff;background:rgba(20,20,22,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+ body[data-s=dist] .dnav.dl{left:10px}body[data-s=dist] .dnav.dr{right:10px}}

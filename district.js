@@ -22,13 +22,16 @@ const T={
 const ST={open:'לצפייה בדירות ←',soon:'הדירות: בקרוב',build:'אתר הבנייה ב-\u2066360°\u2069 ←'};
 const BLD=window.BLD||'er4';
 const BN=document.getElementById('bname'),SB=document.getElementById('sub'),SB0=SB.textContent;
-new MutationObserver(()=>{if(document.body.dataset.s!=='bld'){BN.textContent=(window.BLDN||'East Residence 4').toUpperCase();SB.textContent=SB0}}).observe(document.body,{attributes:true,attributeFilter:['data-s']});
+let prevS=document.body.dataset.s;
+new MutationObserver(()=>{const st=document.body.dataset.s;if(prevS==='bld'&&st!=='bld'){BN.textContent=(window.BLDN||'East Residence 4').toUpperCase();SB.textContent=SB0}prevS=st}).observe(document.body,{attributes:true,attributeFilter:['data-s']});
 
 /* ---------- screens ---------- */
 const dist=document.createElement('section');dist.className='screen';dist.id='dist';dist.setAttribute('aria-label','השכונה');
 dist.innerHTML='<div class="stage" id="distStage"><img src="img/district.jpg" alt="שכונת Serenia District: שבעה מגדלים של אותו יזם לאורך אגם Serenity" width="3840" height="2160">'+
   '<svg id="dseg" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-label="מגדלי השכונה"></svg></div><div class="shade"></div>'+
-  '<div class="dhead"><span class="eyebrow">Serenia District · ג׳ומיירה איילנדס, דובאי</span><h1>בחרו מגדל</h1><p>שבעה מגדלים של אותו יזם סביב אגם Serenity</p></div>';
+  '<div class="dhead"><span class="eyebrow">Serenia District · ג׳ומיירה איילנדס, דובאי</span><h1>בחרו מגדל</h1><p>שבעה מגדלים של אותו יזם סביב אגם Serenity</p><p class="dswipe">החליקו לצדדים כדי לראות את כל המגדלים</p></div>';
+['l','r'].forEach(d=>{const b=document.createElement('button');b.className='dnav d'+d;b.setAttribute('aria-label',d==='l'?'עוד מגדלים משמאל':'עוד מגדלים מימין');b.textContent=d==='l'?'❮':'❯';
+  b.addEventListener('click',()=>dist.scrollBy({left:(d==='l'?-1:1)*innerWidth*0.7,behavior:'smooth'}));dist.appendChild(b)});
 const bld=document.createElement('section');bld.className='screen';bld.id='bld';bld.setAttribute('aria-label','מגדל');
 bld.innerHTML='<div class="stage"><img id="bldI" alt="" width="3840" height="2160"></div><div class="shade"></div>'+
   '<aside class="bcard"><span class="eyebrow" id="bE">מגדל בשכונה</span><h2 id="bN"></h2><ul id="bF"></ul><p class="soon">תוכניות הדירות וסיור \u2066360°\u2069 במגדל הזה: <b>בקרוב</b></p>'+
@@ -57,7 +60,9 @@ function showBld(k){const t=T[k];hideMain();where='bld';document.body.dataset.s=
   $('bN').textContent=t.n;BN.textContent=t.n.toUpperCase();SB.textContent='Serenia District · '+t.h;$('bF').innerHTML=t.f.map(s=>'<li>'+s+'</li>').join('');bld.dataset.k=k;bld.classList.add('on');push('#b-'+k)}
 function openPano(k){const t=T[k];if(!window.SALES||!SALES.openDrone)return;const c=SALES.cfg,old=c.drone;
   c.drone={key:t.pano+'_day',night:t.pano+'_night',title:'אתר הבנייה · '+t.n,sub:'גררו כדי להסתובב · המגדל בבנייה, צפי מסירה בקרוב',hotspots:[]};
-  SALES.openDrone();c.drone=old;const cap=$('rCap');if(cap)cap.textContent='Serenia District · '+t.n}
+  SALES.openDrone();c.drone=old;const cap=$('rCap');if(cap)cap.textContent='Serenia District · '+t.n;
+  /* the 360 has its own place in the history: browser Back closes it, closing it with X steps back */
+  push('#site-'+k);const tour=$('tour'),mo=new MutationObserver(()=>{if(tour.classList.contains('on'))return;mo.disconnect();if(location.hash==='#site-'+k&&!popping)history.back()});mo.observe(tour,{attributes:true,attributeFilter:['class']})}
 function openT(k){const t=T[k];if(!t)return;
   if(t.go==='er4'){if(BLD!=='er4'){location.href=location.pathname+'#er4';return}hideMain();where='home';show('home');pick(floor);push('#er4');return}
   if(t.go){location.href=location.pathname+t.go;return}
@@ -71,9 +76,10 @@ $('bLead').addEventListener('click',()=>{$('book').click();const c=$('dlgCtx');i
 window.DIST={route(){const h=location.hash;
   if(BLD!=='er4')return h==='#district'?(location.href=location.pathname,true):false;
   if(!h||h==='#district'){showDist();return true}
+  const sm=/^#site-(\w+)$/.exec(h);if(sm&&T[sm[1]]&&T[sm[1]].pano){popping=1;showDist();popping=0;if(!$('tour').classList.contains('on'))openPano(sm[1]);return true}
   const m=/^#b-(\w+)$/.exec(h);if(m&&T[m[1]]&&T[m[1]].img){popping=1;showBld(m[1]);popping=0;return true}
   return false}};
-if(BLD==='er4'){if(!location.hash||location.hash==='#district'||/^#b-/.test(location.hash)){popping=1;DIST.route();popping=0}}
+if(BLD==='er4'){if(!location.hash||location.hash==='#district'||/^#(b|site)-/.test(location.hash)){popping=1;DIST.route();popping=0}}
 })();
 /* tower 3: same app, its own pictures */
 (function(){if(window.BLD!=='er3')return;const $=id=>document.getElementById(id);
