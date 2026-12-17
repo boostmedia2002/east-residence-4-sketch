@@ -1,0 +1,81 @@
+/* District opening screen: the whole Serenia District (7 towers of one developer).
+   Click a tower: East Residence 4 opens the full tower on this page, East Residence 3 opens the same
+   app with its own pictures (?b=er3), the narrow towers and West Residence open their tower picture
+   with "coming soon", the two construction sites open a 360 of the site. */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const SV='http://www.w3.org/2000/svg';
+/* outlines in the 1600x900 picture (traced from the Blender district model and checked on img/district.jpg) */
+const T={
+  west:{n:'West Residence',h:'30 קומות',s:'soon',poly:'190,343 215,328 322,320 403,332 404,343 410,545 412,599 408,626 328,647 211,645 204,620 203,603 198,508 191,364',
+        img:'img/b_west.jpg',f:['המגדל הגבוה בשכונה, 30 קומות','דירות 1 עד 4 חדרי שינה ושני פנטהאוזים','מועדון דיירים עגול וחזית לאגם']},
+  er2:{n:'East Residence 2',h:'5 דירות בקומה',s:'soon',poly:'464,473 473,459 501,444 576,450 578,494 580,611 581,642 574,680 543,705 475,696 470,669 465,483',
+        img:'img/b_er2.jpg',f:['מגדל צר, 20 קומות','5 דירות בקומה: שתיים עם 2 חדרי שינה, שתיים עם 3 ואחת עם 4','פונה לאגם Serenity']},
+  er3:{n:'East Residence 3',h:'8 דירות בקומה',s:'open',poly:'622,419 625,411 673,398 752,404 758,412 758,519 758,570 756,604 702,617 629,614 624,583 622,448',go:'?b=er3'},
+  er4:{n:'East Residence 4',h:'8 דירות בקומה',s:'open',poly:'789,404 790,396 834,383 908,390 917,401 918,406 917,423 917,458 917,501 916,544 916,569 863,593 792,590 789,526',go:'er4'},
+  er5:{n:'East Residence 5',h:'בבנייה',s:'build',poly:'967,367 1133,367 1133,417 1095,433 1093,597 967,597',pano:'site_er5'},
+  er6:{n:'East Residence 6',h:'בבנייה',s:'build',poly:'1133,462 1237,462 1238,607 1133,607',pano:'site_er6'},
+  er1:{n:'East Residence 1',h:'5 דירות בקומה',s:'soon',poly:'1297,421 1417,421 1417,675 1297,675',
+        img:'img/b_er1.jpg',f:['מגדל צר, 20 קומות','5 דירות בקומה, כמו East Residence 2','בצד המזרחי של האגם']}
+};
+const ST={open:'לצפייה בדירות ←',soon:'הדירות: בקרוב',build:'אתר הבנייה ב-\u2066360°\u2069 ←'};
+const BLD=window.BLD||'er4';
+const BN=document.getElementById('bname'),SB=document.getElementById('sub'),SB0=SB.textContent;
+new MutationObserver(()=>{if(document.body.dataset.s!=='bld'){BN.textContent=(window.BLDN||'East Residence 4').toUpperCase();SB.textContent=SB0}}).observe(document.body,{attributes:true,attributeFilter:['data-s']});
+
+/* ---------- screens ---------- */
+const dist=document.createElement('section');dist.className='screen';dist.id='dist';dist.setAttribute('aria-label','השכונה');
+dist.innerHTML='<div class="stage" id="distStage"><img src="img/district.jpg" alt="שכונת Serenia District: שבעה מגדלים של אותו יזם לאורך אגם Serenity" width="3840" height="2160">'+
+  '<svg id="dseg" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-label="מגדלי השכונה"></svg></div><div class="shade"></div>'+
+  '<div class="dhead"><span class="eyebrow">Serenia District · ג׳ומיירה איילנדס, דובאי</span><h1>בחרו מגדל</h1><p>שבעה מגדלים של אותו יזם סביב אגם Serenity</p></div>';
+const bld=document.createElement('section');bld.className='screen';bld.id='bld';bld.setAttribute('aria-label','מגדל');
+bld.innerHTML='<div class="stage"><img id="bldI" alt="" width="3840" height="2160"></div><div class="shade"></div>'+
+  '<aside class="bcard"><span class="eyebrow" id="bE">מגדל בשכונה</span><h2 id="bN"></h2><ul id="bF"></ul><p class="soon">תוכניות הדירות וסיור \u2066360°\u2069 במגדל הזה: <b>בקרוב</b></p>'+
+  '<button class="cta2" id="bLead">השאירו פרטים ונעדכן ראשונים</button><button class="lnk" id="bBack">‹ חזרה לשכונה</button></aside>';
+const home=$('home');home.parentNode.insertBefore(dist,home);home.parentNode.insertBefore(bld,home);
+const back=document.createElement('button');back.className='dback';back.id='dback';back.textContent='‹ כל השכונה';
+document.querySelector('header .brand').appendChild(back);
+
+const svg=$('dseg');
+Object.entries(T).forEach(([k,t])=>{
+  const g=document.createElementNS(SV,'g');g.setAttribute('class','dt '+t.s);g.dataset.k=k;g.setAttribute('role','button');g.setAttribute('tabindex','0');g.setAttribute('aria-label',t.n+' · '+ST[t.s]);
+  const p=document.createElementNS(SV,'polygon');p.setAttribute('points',t.poly);g.appendChild(p);svg.appendChild(g);
+  const pts=t.poly.split(' ').map(s=>s.split(',').map(Number)),x=pts.reduce((a,b)=>a+b[0],0)/pts.length,y=Math.min(...pts.map(b=>b[1]));
+  const tag=document.createElement('button');tag.className='dtag '+t.s;tag.dataset.k=k;tag.style.left=(x/16)+'%';tag.style.top=(y/9)+'%';
+  tag.innerHTML='<b>'+t.n.replace('East Residence','ER').replace('West Residence','West')+'</b><span>'+(t.s==='open'?t.h:ST[t.s].replace(' ←',''))+'</span>';
+  tag.setAttribute('aria-hidden','true');tag.tabIndex=-1;$('distStage').appendChild(tag);
+  const go=()=>openT(k);g.addEventListener('click',go);tag.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  const hv=on=>{g.classList.toggle('hv',on);tag.classList.toggle('hv',on)};
+  [g,tag].forEach(e=>{e.addEventListener('pointerenter',()=>hv(true));e.addEventListener('pointerleave',()=>hv(false))})});
+
+function hideMain(){if($('tour').classList.contains('on'))closeRoom();try{stopFly()}catch(e){}try{closePanel()}catch(e){}
+  ['home','fly','flr','apt','arr','dist','bld'].forEach(s=>$(s).classList.remove('on'))}
+function push(h){if(popping)return;const u=h||location.pathname+location.search;if((h||'')!==location.hash||h===''&&location.hash){try{history.pushState(null,'',u)}catch(e){}}}
+function showDist(){hideMain();where='dist';document.body.dataset.s='dist';dist.classList.add('on');push('');if(matchMedia('(orientation:portrait)').matches)requestAnimationFrame(()=>{dist.scrollLeft=(dist.scrollWidth-dist.clientWidth)*-0.5;if(dist.scrollLeft===0)dist.scrollLeft=(dist.scrollWidth-dist.clientWidth)*0.5})}
+function showBld(k){const t=T[k];hideMain();where='bld';document.body.dataset.s='bld';$('bldI').src=t.img;$('bldI').alt=t.n+' בשכונת Serenia District';
+  $('bN').textContent=t.n;BN.textContent=t.n.toUpperCase();SB.textContent='Serenia District · '+t.h;$('bF').innerHTML=t.f.map(s=>'<li>'+s+'</li>').join('');bld.dataset.k=k;bld.classList.add('on');push('#b-'+k)}
+function openPano(k){const t=T[k];if(!window.SALES||!SALES.openDrone)return;const c=SALES.cfg,old=c.drone;
+  c.drone={key:t.pano+'_day',night:t.pano+'_night',title:'אתר הבנייה · '+t.n,sub:'גררו כדי להסתובב · המגדל בבנייה, צפי מסירה בקרוב',hotspots:[]};
+  SALES.openDrone();c.drone=old;const cap=$('rCap');if(cap)cap.textContent='Serenia District · '+t.n}
+function openT(k){const t=T[k];if(!t)return;
+  if(t.go==='er4'){if(BLD!=='er4'){location.href=location.pathname+'#er4';return}hideMain();where='home';show('home');pick(floor);push('#er4');return}
+  if(t.go){location.href=location.pathname+t.go;return}
+  if(t.pano){openPano(k);return}
+  showBld(k)}
+back.addEventListener('click',()=>{if(BLD!=='er4'){location.href=location.pathname;return}showDist()});
+$('bBack').addEventListener('click',showDist);
+$('bLead').addEventListener('click',()=>{$('book').click();const c=$('dlgCtx');if(c)c.textContent=T[bld.dataset.k].n+' · בקרוב'});
+
+/* routes: '' or #district = district, #b-<tower> = tower picture, #er4 = tower 4 (other hashes belong to the tower app) */
+window.DIST={route(){const h=location.hash;
+  if(BLD!=='er4')return h==='#district'?(location.href=location.pathname,true):false;
+  if(!h||h==='#district'){showDist();return true}
+  const m=/^#b-(\w+)$/.exec(h);if(m&&T[m[1]]&&T[m[1]].img){popping=1;showBld(m[1]);popping=0;return true}
+  return false}};
+if(BLD==='er4'){if(!location.hash||location.hash==='#district'||/^#b-/.test(location.hash)){popping=1;DIST.route();popping=0}}
+})();
+/* tower 3: same app, its own pictures */
+(function(){if(window.BLD!=='er3')return;const $=id=>document.getElementById(id);
+  document.querySelector('#homeStage>img').src=IP('img/home.jpg');document.querySelector('#homeStage>img').alt='מגדל East Residence 3 מהחזית';
+  $('bname').textContent='EAST RESIDENCE 3';const fi=FIMG[band(floor)];$('flrD').src=IP('img/'+fi+'.jpg');$('flrN').src=IP('img/'+fi+'_n.jpg');})();
