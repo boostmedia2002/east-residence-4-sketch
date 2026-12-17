@@ -11,7 +11,7 @@ const B = process.argv[3] || '';   /* e.g. er3: writes pdf/ER3-*.pdf with that t
   const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox'] });
   const p = await b.newPage();
   await p.goto(base + 'index.html' + (B ? '?b=' + B : '')); await p.waitForFunction(() => window.SALES && SALES.cfg && SALES.cfg.pdf && Object.keys(SALES.cfg.pdf).length);
-  const d = await p.evaluate(() => { const h = document.createElement('div'); drawKP(h, null); const ip = {}; for (const k in UNITS) ip[k] = window.IP ? IP('img/apt_' + k + '.jpg') : 'img/apt_' + k + '.jpg'; return { U: UNITS, cfg: SALES.cfg, top: TOP, kp: h.innerHTML, ip }; });
+  const d = await p.evaluate(() => { const h = document.createElement('div'); drawKP(h, null); const ip = {}; for (const k in UNITS) ip[k] = window.IP ? IP('img/apt_' + k + '.jpg') : 'img/apt_' + k + '.jpg'; return { U: UNITS, cfg: SALES.cfg, top: TOP, pht: PHT, kp: h.innerHTML, ip }; });
   /* the PDF embeds the picture as it is; a 2000 px copy keeps each page near 0.5 MB (the Pages site must stay under 1 GB) */
   const pdfImg = p => { const src = path.join(__dirname, '..', p), dst = path.join(require('os').tmpdir(), 'pdfimg', p);
     if (!fs.existsSync(src)) return p; fs.mkdirSync(path.dirname(dst), { recursive: true });
@@ -31,6 +31,7 @@ aside{padding:0 0 0 13mm;display:flex;flex-direction:column;gap:4mm;min-height:0
 ul{list-style:none}li{display:flex;justify-content:space-between;gap:6mm;padding:2mm 0;border-top:.2mm solid #cfc8b9;font-size:10pt}li span{color:#666;flex:none}li b{text-align:left}
 h2{font-size:10pt;letter-spacing:.06em;color:#666;font-weight:600;margin-top:1mm}
 .kp{background:#1b1b1e;border-radius:3mm;padding:2mm}.kp svg{display:block;width:100%;height:auto}
+.kp svg{max-height:48mm!important;width:auto!important;margin:0 auto}
 .kp .ku{fill:rgba(241,236,226,.14);stroke:rgba(255,255,255,.6);stroke-width:5}.kp .ku.cur{fill:#c9832f;stroke:#fff}
 .kp .kc{fill:rgba(0,0,0,.3);stroke:rgba(255,255,255,.3);stroke-width:2}.kp .kl{fill:#b98a5e;stroke:#fff;stroke-width:2}.kp .ks{fill:rgba(255,255,255,.2);stroke:rgba(255,255,255,.5);stroke-width:2}.kp .kd{display:none}
 .kp text{font-family:inherit;font-size:60px;font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central}.kp text.s{font-size:34px;font-weight:600}.kp text.d{font-size:40px;font-weight:600;fill:rgba(255,255,255,.75)}
@@ -39,7 +40,7 @@ footer{grid-column:1/-1;padding:4mm 13mm 8mm;font-size:8pt;color:#666;display:fl
 </style></head><body>
 <header><div><b>${esc(d.cfg.name).toUpperCase()}</b><h1>${u.ph ? (k === 'PA' ? 'פנטהאוז 1' : 'פנטהאוז 2') : 'דירה מדגם ' + k} · ${esc(u.name)}</h1></div><span>${esc(u.beds)}</span></header>
 <div class="pic" style="background-image:url(${(x => x.startsWith('data:') ? x : base + x)(pdfImg(d.ip[k]))})"></div>
-<aside><ul><li><span>חדרים</span><b>${esc(u.beds)}</b></li><li><span>שטח הדירה</span><b>${u.int} מ״ר</b></li><li><span>מרפסת</span><b>${u.ter} מ״ר</b></li><li><span>כיוון</span><b>${esc(u.face)}</b></li><li><span>נוף</span><b>${esc(u.view.replace('נוף ל', 'ל'))}</b></li><li><span>קומות</span><b>${u.ph ? d.top : '1 עד ' + (d.top - 1)}</b></li></ul>
+<aside><ul><li><span>חדרים</span><b>${esc(u.beds)}</b></li><li><span>שטח הדירה</span><b>${u.int} מ״ר</b></li><li><span>מרפסת</span><b>${u.ter} מ״ר</b></li><li><span>כיוון</span><b>${esc(u.face)}</b></li><li><span>נוף</span><b>${esc(u.view.replace('נוף ל', 'ל'))}</b></li><li><span>קומות</span><b>${u.ph ? d.top : '1 עד ' + (d.pht > 0 ? d.top - 1 : d.top)}</b></li></ul>
 ${kp ? '<h2>מיקום הדירה בקומה · צפון למעלה</h2><div class="kp">' + kp + '</div>' : ''}
 <h2>מפרט טכני</h2><div class="sp">${(d.cfg.spec || []).map(g => '<b>' + esc(g.title) + ':</b> ' + (g.items || []).map(esc).join(' · ')).join('<br>')}</div></aside>
 <footer><span>${esc(d.cfg.spec_note || '')} התמונה היא הדמיה להמחשה בלבד${u.ph ? ' של איחוד דירות, לא מתוכניות היזם' : ''}.</span><span>סקיצת תרגול פרטית · לא מסמך רשמי של הפרויקט</span></footer>
