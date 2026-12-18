@@ -152,7 +152,7 @@ D.ip=p=>{if(p==='img/home.jpg')return D.home;
   if(B==='er1'&&/^img\/(apt|th)_\d/.test(p))return p.replace('img/','img/er2/');
   q=/^pano\/(P[AB]_\w+?)_(day|night)\.jpg$/.exec(p);if(q&&D.PH)return p;
   let m=/^img\/floor(_low|_mid|_ph)?(_n)?\.jpg$/.exec(p);if(m)return 'img/'+B+'/floor'+(D.FIMG?(m[1]||''):'')+(m[2]||'')+'.jpg';
-  if(/^img\/(apt|th)_/.test(p))return p.replace('img/','img/'+B+'/');
+  if(/^img\/(apt|th)_/.test(p))return p.replace('img/','img/'+B+'/').replace(/_10(_n)?\.jpg$/,B==='west'?'_09$1.jpg':'_10$1.jpg');
   m=/^pano\/(\d\d_\w+?)_(day|night)\.jpg$/.exec(p);if(m&&D.AL&&D.AL[m[1].slice(0,2)]&&!D.PA[m[1]])m[1]=D.AL[m[1].slice(0,2)]+m[1].slice(2);if(m)return D.PA[m[1]]?'pano/'+D.PA[m[1]]+'_'+m[2]+'.jpg':'pano/'+B+'/'+m[1]+'_'+m[2]+'.jpg';
   return p};
 window.BD=D;
