@@ -1,6 +1,6 @@
 /**
  * Sales back end for the building site: one Google Sheet + this script.
- * The sheet is the developer's admin panel. Sales staff edit the "Units" tab, the site reads it.
+ * The sheet is the developer's admin panel. Sales staff edit each tower's Units tab (Units, Units ER3, Units ER2, Units ER1, Units West), the site reads it.
  * Leads from the site's form are written to the "Leads" tab.
  *
  * First time: run setup() once from the editor, then Deploy > New deployment > Web app
