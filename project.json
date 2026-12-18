@@ -43,7 +43,7 @@
     { "src": "img/apt_04.jpg", "cap": "דירה מדגם 04 · המגדל" },
     { "src": "img/apt_07.jpg", "cap": "דירה מדגם 07 · המגדלים" },
     { "src": "img/floor_ph.jpg", "cap": "קומת הפנטהאוזים" },
-    { "src": "img/apt_PA.jpg", "cap": "פנטהאוז 1 · הפנורמה" },
+    { "src": "img/apt_PB.jpg", "cap": "פנטהאוז 2 · הפנורמה" },
     { "src": "fly/floor.mp4", "type": "video", "poster": "img/floor.jpg", "cap": "סרטון: טיסה אל הקומה" }
   ],
   "spec_note": "מפרט לדוגמה בלבד (הדגמה). זה לא המפרט של היזם.",

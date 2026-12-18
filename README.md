@@ -11,7 +11,7 @@ How the media gets here
   had been edited by hand (spare lift bay covered, lift banks on the same side), with only the surroundings changed to the real
   inland location (Jumeirah Islands villas and lakes). Their lines in `assets.tsv` are live again.
   `tools/cap.py` is the old one-time edit script; do not run it on the new pictures.
-  `img/apt_PA*.jpg` is on purpose the same file as `img/floor_ph*.jpg`.
+  `img/apt_PA*.jpg` (ER4, ER3) and `img/west/apt_10*`/`th_10` were deleted as duplicates: `IP()` maps apt_PA to `floor_ph`, `bld.js` maps West 10 to 09.
 - All views (360 panoramas, cutaways, floor pictures) follow the real map: Serenia District at the north-west
   tip of Jumeirah Islands, next to JLT. No sea or beach next to the building.
 - `img/th_*.jpg` are small copies of `img/apt_*.jpg` for the hover cards (480 px wide), made by hand:
