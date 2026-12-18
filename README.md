@@ -16,7 +16,7 @@ How the media gets here
   tip of Jumeirah Islands, next to JLT. No sea or beach next to the building.
 - `img/th_*.jpg` are small copies of `img/apt_*.jpg` for the hover cards (480 px wide), made by hand:
   remake them after re-fetching an apartment picture. `img/lobby_th.jpg` is a hand-made small copy of the lobby panorama.
-- `deploy-site` publishes only `index.html`, `robots.txt`, `sales.js`, `sales.css`, `project.json`, `img/`, `pano/`, `fly/`, `pdf/` and `vendor/`.
+- `deploy-site` publishes only `index.html`, `robots.txt`, `sales.js`, `sales.css`, `district.js`, `district.css`, `bld.js`, `project.json`, `img/`, `pano/`, `fly/`, `pdf/` and `vendor/`.
 
 Sales layer (everything a sales team needs on top of the tour)
 - `sales.js` + `sales.css`: live availability (free / on hold / sold), search with filters shown on the tower,
