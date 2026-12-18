@@ -130,6 +130,12 @@ D.FIMG={ph:'floor_ph',top:'floor',mid:'floor',low:'floor'};D.FLY=1;D.ARR=1;
        :{PA:ph('PA',N[0],'דרום',180,418,46,[30,60],[45.8,47],{living:[31,60],kitchen:[44.5,63],bedroom:[37,30],bedroom2:[43,28],bathroom:[40,43],terrace:[22,47]}),
          PB:ph('PB',N[1],'צפון',0,402,44,[68,62],[58.8,47],{living:[70,62],kitchen:[54,62],bedroom:[53,31],bedroom2:[66,32],bathroom:[70,50],terrace:[79,47]})};
  D.PHZ={INFRA:[['לובי מעליות',W?[50,45.5]:[51.5,45],1]],EDGES:D.EDGES,DIM:{PA:D.ZN.PB,PB:D.ZN.PA},size:W?'488 עד 496 מ״ר':'402 עד 418 מ״ר'}}
+/* narrow towers: the floor pictures were cropped closer (box 13,16,74 %) so the floor fills the screen like tower 4: move every floor-picture point into the crop */
+if(B!=='west'){const G=([x,y])=>[+((x-13)/.74).toFixed(1),+((y-16)/.74).toFixed(1)],Gc=q=>G(q).map(v=>Math.min(96,Math.max(4,v))),GP=a=>a.map(G);
+ Object.values(D.UNITS).forEach(u=>u.pos=G(u.pos));Object.values(D.PH).forEach(u=>{u.pos=G(u.pos);u.door=G(u.door)});
+ D.INFRA.forEach(r=>r[1]=G(r[1]));D.PHZ.INFRA.forEach(r=>r[1]=G(r[1]));D.EDGES.forEach(r=>r[2]=Gc(r[2]));
+ Object.keys(D.DOORS).forEach(k=>D.DOORS[k]=G(D.DOORS[k]));
+ const Z=D.ZN;['lob','foot','lobP','PA','PB'].forEach(k=>{if(Z[k])Z[k]=GP(Z[k])});Object.keys(Z.u).forEach(k=>Z.u[k]=GP(Z.u[k]));}
 /* the penthouse screen shows the top floor closer, like tower 4 (img/<t>/apt_ph = floor_ph cropped to the box below): move the room markers and the dim mask into the crop */
 {const [x0,y0,w]=B==='west'?[6,8,92]:[14,15,75],F=([x,y])=>[+((x-x0)/w*100).toFixed(1),+((y-y0)/w*100).toFixed(1)];
  Object.values(D.PH).forEach(u=>Object.keys(u.hs).forEach(r=>u.hs[r]=F(u.hs[r])));/* dim mask = the other penthouse, drawn on the cropped picture so it follows the floor edge and stays off the street */
