@@ -5,7 +5,7 @@
    Then open the site with  ?backend=http://localhost:8790/
      GET  /                      what the site reads (doGet)
      POST /                      a lead (doPost)
-     GET  /admin?unit=15-04&status=שמורה&price=1500000&show=1     edit one row of the Units tab
+     GET  /admin?unit=15-04&status=שמורה&price=1500000&show=1[&tab=Units West]     edit one row of a units tab
      GET  /admin?config=ga4_id&value=G-TEST12345                  edit one row of the Config tab
      GET  /dump                  all tabs as JSON
    Like Apps Script, it does not answer CORS preflight (OPTIONS) requests. */
@@ -18,6 +18,7 @@ function mkSheet(name) {
   const range = (r, c, nr, nc) => new Proxy({
     getValues: () => { const o = []; for (let i = 0; i < nr; i++) { const row = []; for (let j = 0; j < nc; j++) row.push((rows[r - 1 + i] || [])[c - 1 + j] ?? ''); o.push(row); } return o; },
     setValues(v) { v.forEach((row, i) => { rows[r - 1 + i] = rows[r - 1 + i] || []; row.forEach((x, j) => { rows[r - 1 + i][c - 1 + j] = x; }); }); return this; },
+    getValue: () => (rows[r - 1] || [])[c - 1] ?? '',
     setValue(v) { rows[r - 1] = rows[r - 1] || []; rows[r - 1][c - 1] = v; return this; },
     setFormula(v) { rows[r - 1] = rows[r - 1] || []; rows[r - 1][c - 1] = v; return this; }
   }, { get: (t, p, rcv) => (p in t ? t[p] : () => rcv) });
@@ -74,7 +75,7 @@ http.createServer((req, res) => {
     let done = false;
     if (u.searchParams.get('unit')) {
       const [f, k] = u.searchParams.get('unit').split('-');
-      sheets.Units.rows.forEach((r, i) => { if (i && String(r[0]) === f && String(r[1]) === k) {
+      (sheets[u.searchParams.get('tab') || 'Units'] || { rows: [] }).rows.forEach((r, i) => { if (i && String(r[0]) === f && String(r[1]) === k) {
         if (u.searchParams.has('status')) r[2] = u.searchParams.get('status');
         if (u.searchParams.has('price')) r[3] = Number(u.searchParams.get('price'));
         if (u.searchParams.has('show')) r[4] = u.searchParams.get('show') === '1';

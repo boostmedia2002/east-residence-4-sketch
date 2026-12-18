@@ -15,6 +15,14 @@
 var FLOORS = 20;                                             // number of residential floors
 var UNIT_KEYS = ['01', '02', '03', '04', '05', '06', '07', '08']; // homes on a regular floor
 var TOP_KEYS = ['PA', 'PB'];                                 // homes on the top floor (empty array = same as the other floors)
+/* the other towers of the site: each one has its own tab, built by setup(). key = the site's ?b= name */
+function keys_(n) { var a = []; for (var i = 1; i <= n; i++) a.push((i < 10 ? '0' : '') + i); return a; }
+var TOWERS = {
+  er3:  { tab: 'Units ER3',  name: 'East Residence 3', floors: 20, keys: keys_(8),  top: ['PA', 'PB'] },
+  er2:  { tab: 'Units ER2',  name: 'East Residence 2', floors: 20, keys: keys_(5),  top: ['PA', 'PB'] },
+  er1:  { tab: 'Units ER1',  name: 'East Residence 1', floors: 20, keys: keys_(5),  top: ['PA', 'PB'] },
+  west: { tab: 'Units West', name: 'West Residence',   floors: 30, keys: keys_(10), top: ['PA', 'PB'] }
+};
 var CACHE_SECONDS = 30;                                      // how long the public answer is kept
 var MAX_LEADS_PER_PHONE_PER_HOUR = 3;
 var MAX_LEADS_PER_HOUR = 120;                               // for the whole site, against a flood
@@ -47,19 +55,9 @@ function config_() {
 
 /* ---- what the site reads: availability, prices that may be shown, points of interest, public settings ---- */
 function build_() {
-  var ss = ss_(), units = {}, poi = [], cfg = config_(), pub = {};
-  var us = ss.getSheetByName('Units');
-  if (us && us.getLastRow() > 1) {
-    us.getRange(2, 1, us.getLastRow() - 1, 5).getValues().forEach(function (r) {
-      var f = parseInt(r[0], 10), k = unitKey_(r[1]);
-      if (!f || !k) return;
-      var word = String(r[2] == null ? '' : r[2]).trim().toLowerCase();
-      var st = Object.prototype.hasOwnProperty.call(STATUS, word) ? STATUS[word] : 'free';
-      var u = { s: st }, price = Number(r[3]);
-      if ((r[4] === true || String(r[4]).toUpperCase() === 'TRUE') && price > 0) u.p = price;
-      units[f + '-' + k] = u;                       // the "notes" column is never sent to the site
-    });
-  }
+  var ss = ss_(), poi = [], cfg = config_(), pub = {}, towers = {};
+  var units = readUnits_(ss.getSheetByName('Units')) || {};
+  Object.keys(TOWERS).forEach(function (t) { var u = readUnits_(ss.getSheetByName(TOWERS[t].tab)); if (u) towers[t] = u; });
   var ps = ss.getSheetByName('POI');
   if (ps && ps.getLastRow() > 1) {
     ps.getRange(2, 1, ps.getLastRow() - 1, 4).getValues().forEach(function (r) {
@@ -70,7 +68,22 @@ function build_() {
     });
   }
   PUBLIC_CONFIG.forEach(function (k) { if (cfg[k]) pub[k] = cfg[k]; });
-  return { ok: true, ts: Date.now(), units: units, poi: poi, config: pub };
+  return { ok: true, ts: Date.now(), units: units, towers: towers, poi: poi, config: pub };
+}
+/* one tower's tab -> { "floor-home": {s: status, p: price if it may be shown} }; null when the tab is missing or empty */
+function readUnits_(us) {
+  if (!us || us.getLastRow() < 2) return null;
+  var units = {}, n = 0;
+  us.getRange(2, 1, us.getLastRow() - 1, 5).getValues().forEach(function (r) {
+    var f = parseInt(r[0], 10), k = unitKey_(r[1]);
+    if (!f || !k) return;
+    var word = String(r[2] == null ? '' : r[2]).trim().toLowerCase();
+    var st = Object.prototype.hasOwnProperty.call(STATUS, word) ? STATUS[word] : 'free';
+    var u = { s: st }, price = Number(r[3]);
+    if ((r[4] === true || String(r[4]).toUpperCase() === 'TRUE') && price > 0) u.p = price;
+    units[f + '-' + k] = u; n++;                    // the "notes" column is never sent to the site
+  });
+  return n ? units : null;
 }
 
 function doGet(e) {
@@ -156,11 +169,12 @@ function setup() {
     return sh;
   }
 
-  var us = tab('Units', ['קומה', 'דירה', 'סטטוס', 'מחיר', 'להציג מחיר באתר', 'הערות (פנימי, לא מוצג באתר)'], [70, 70, 110, 120, 130, 320]);
-  if (us.getLastRow() < 2) {
+  function unitsTab(name, floors, keys, top) {
+    var us = tab(name, ['קומה', 'דירה', 'סטטוס', 'מחיר', 'להציג מחיר באתר', 'הערות (פנימי, לא מוצג באתר)'], [70, 70, 110, 120, 130, 320]);
+    if (us.getLastRow() >= 2) return;              // a tab that already has rows is never touched
     var rows = [];
-    for (var f = FLOORS; f >= 1; f--) {
-      (f === FLOORS && TOP_KEYS.length ? TOP_KEYS : UNIT_KEYS).forEach(function (k) { rows.push([f, k, 'פנויה', '', false, '']); });
+    for (var f = floors; f >= 1; f--) {
+      (f === floors && top.length ? top : keys).forEach(function (k) { rows.push([f, k, 'פנויה', '', false, '']); });
     }
     us.getRange(2, 2, rows.length, 1).setNumberFormat('@');
     us.getRange(2, 1, rows.length, 6).setValues(rows);
@@ -174,6 +188,8 @@ function setup() {
       SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('שמורה').setBackground('#fbe7b5').setRanges([rng]).build(),
       SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('נמכרה').setBackground('#f6c9c4').setRanges([rng]).build()]);
   }
+  unitsTab('Units', FLOORS, UNIT_KEYS, TOP_KEYS);   // tower 4
+  Object.keys(TOWERS).forEach(function (t) { var T = TOWERS[t]; unitsTab(T.tab, T.floors, T.keys, T.top); });
 
   var ls = tab('Leads', ['זמן', 'שם', 'טלפון', 'דירה', 'קומה', 'איש מכירות', 'עמוד', 'מקור', 'מדיום', 'קמפיין', 'דירות שנשמרו', 'הקשר', 'אישור לחזרה'],
     [150, 140, 120, 80, 60, 110, 180, 100, 100, 120, 160, 180, 90]);
@@ -209,6 +225,18 @@ function setup() {
     ds.getRange('J1').setValue('פניות לפי יום').setFontWeight('bold');
     ds.getRange('J2').setFormula('=IFERROR(QUERY(Leads!A2:M,"select toDate(A), count(B) where A is not null group by toDate(A) order by toDate(A) desc label toDate(A) \'יום\', count(B) \'פניות\'",0),"אין פניות עדיין")');
     ds.setColumnWidths(1, 11, 120);
+  }
+  if (String(ds.getRange('A8').getValue()) === '') {
+    ds.getRange('A8:D8').setValues([['מגדל', 'פנויות', 'שמורות', 'נמכרו']]).setFontWeight('bold');
+    var list = [['East Residence 4', 'Units']];
+    Object.keys(TOWERS).forEach(function (t) { list.push([TOWERS[t].name, TOWERS[t].tab]); });
+    list.forEach(function (x, i) {
+      var r = 9 + i, q = "'" + x[1] + "'!C2:C";
+      ds.getRange(r, 1).setValue(x[0]);
+      ds.getRange(r, 2).setFormula('=COUNTIF(' + q + ',"פנויה")');
+      ds.getRange(r, 3).setFormula('=COUNTIF(' + q + ',"שמורה")');
+      ds.getRange(r, 4).setFormula('=COUNTIF(' + q + ',"נמכרה")');
+    });
   }
   var first = ss.getSheetByName('Sheet1') || ss.getSheetByName('גיליון1');
   if (first && first.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(first);
