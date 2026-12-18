@@ -14,10 +14,12 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 function cleanInv(u){const o={};let n=0;if(!u||typeof u!=='object'||Array.isArray(u))return null;
   for(const k in u){if(!/^\d{1,2}-\w{1,4}$/.test(k)||n>=2000)continue;const v=u[k]||{},s=v.s==='hold'||v.s==='sold'?v.s:'free',p=Number(v.p);o[k]=isFinite(p)&&p>0?{s,p}:{s};n++}return n?o:null}
 const kiosk=qs.get('kiosk')==='1';
-const cache=LS.get('er4_inv'),cInv=cache&&typeof cache.url==='string'?cleanInv(cache.units):null;
+/* every tower has its own tab in the sheet: tower 4 = "units", the others = "towers"[er3|er2|er1|west] */
+const TW=window.BLD&&window.BLD!=='er4'?window.BLD:'',pick=d=>d?(TW?(d.towers&&typeof d.towers==='object'?d.towers[TW]:null):d.units):null;
+const cache=LS.get('er4_inv'),cInv=cache&&typeof cache.url==='string'?cleanInv(pick(cache)):null;
 if(cInv){S.inv=cInv;S.live=true;S.ts=+cache.ts||0;S.fresh=false}
-S.status=(f,k)=>{if(!S.live||window.BD)return null;const u=S.inv[f+'-'+k];return u&&u.s||'free'};
-S.price=(f,k)=>{const u=S.live&&!window.BD&&S.inv[f+'-'+k];return u&&u.p>0?u.p:0};
+S.status=(f,k)=>{if(!S.live)return null;const u=S.inv[f+'-'+k];return u&&u.s||'free'};
+S.price=(f,k)=>{const u=S.live&&S.inv[f+'-'+k];return u&&u.p>0?u.p:0};
 
 /* ---------- who brought the visitor: ?agent=<id> and utm_* ---------- */
 const okId=/^[A-Za-z0-9_-]{1,32}$/;
@@ -87,7 +89,7 @@ const shareUnit=(f,k,src)=>wa(uText(f,k)+'\n\nלצפייה בדירה ובסיו
 const talkUnit=(f,k,src)=>wa('שלום, אשמח לקבל פרטים על '+title(f,k)+' ב-'+cfg.name+'.\n'+link('#f'+f+'-'+k),true,src);
 
 /* ---------- favourites ---------- */
-const FAVK=window.BD?'er4_fav_'+BLD:'er4_fav';let favs=kiosk?[]:(LS.get(FAVK)||[]).filter(x=>typeof x==='string').slice(0,30),cmpSel=[],cmpInit=false;
+const FAVK=window.BLD&&BLD!=='er4'?'er4_fav_'+BLD:'er4_fav';let favs=kiosk?[]:(LS.get(FAVK)||[]).filter(x=>typeof x==='string').slice(0,30),cmpSel=[],cmpInit=false;
 const saveFav=()=>{if(!kiosk)LS.set(FAVK,favs)};
 const isFav=(f,k)=>favs.includes(fk(f,k));
 function toggleFav(f,k){const id=fk(f,k),i=favs.indexOf(id);if(i>=0)favs.splice(i,1);else{if(favs.length>=30){toast('אפשר לשמור עד 30 דירות.');return}favs.push(id);track('favourite_add',{unit:no(f,k)})}
@@ -215,6 +217,18 @@ function openCompare(){const L=cmpSel.map(parseFk).filter(Boolean).slice(0,3);if
   $('spI').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='back'){closePage();openFavs();return}const u=parseFk(b.dataset.go||b.dataset.wa);if(!u)return;if(b.dataset.go)goUnit(u.f,u.k);else shareUnit(u.f,u.k,'compare')}}
 
 /* ---------- project page: about, map, gallery ---------- */
+/* the other towers: the project page tells this tower's own facts and shows this tower's own pictures */
+function towerCfg(){const nm=window.BLDN||cfg.name,ks=Object.keys(UNITS),R=ks.filter(k=>!UNITS[k].ph),P=ks.filter(k=>UNITS[k].ph),sz=R.map(k=>+UNITS[k].int).filter(isFinite),
+  types=[...new Set(R.map(k=>UNITS[k].sh))].join(', '),h=Math.round(6+TOP*3.6)+8,a=cfg.about||{},I=p=>window.IP?IP(p):p;
+  cfg.about=Object.assign({},a,{lead:nm+' הוא מגדל של '+TOP+' קומות בגובה של כ-'+h+' מ׳, עם '+NU+' דירות בקומה'+(P.length?' ושני פנטהאוזים בקומה העליונה (הפנטהאוזים הם הדמיה).':'.'),
+    paragraphs:['כל דירה פונה לכיוון אחר ורואה נוף אחר: אגמי השכונה, מגדלי JLT וקו הרקיע של המרינה, או הווילות של ג׳ומיירה איילנדס. באתר אפשר לבחור קומה, לראות את הקומה מלמעלה, להיכנס לכל דירה ולהסתובב בחדרים בתצוגת 360.',(a.paragraphs||[])[1]||''].filter(Boolean),
+    facts:[['קומות',String(TOP)],['גובה','כ-'+h+' מ׳'],['דירות בקומה',String(NU)],['סוגי דירות',types]].concat(P.length?[['פנטהאוזים',P.length+' (הדמיה)']]:[]).concat(sz.length?[['שטח דירה',Math.min(...sz)+' עד '+Math.max(...sz)+' מ״ר']]:[])});
+  if(cfg.location)cfg.location=Object.assign({},cfg.location,{label:nm+' (מיקום משוער)'});
+  const a1=ORDER[0],a2=ORDER[Math.floor(NU/2)];
+  cfg.gallery=[{src:I('img/home.jpg'),cap:'המגדל מהחזית'},{src:I('img/arrival.jpg'),cap:'רחבת הכניסה'},{src:I('img/floor.jpg'),cap:'קומה שלמה מלמעלה'},
+    {src:I('img/apt_'+a1+'.jpg'),cap:'דירה מדגם '+a1},{src:I('img/apt_'+a2+'.jpg'),cap:'דירה מדגם '+a2}]
+    .concat(P.length?[{src:I('img/floor_ph.jpg'),cap:'קומת הפנטהאוזים'},{src:I('img/apt_PA.jpg'),cap:'פנטהאוז 1'}]:[])
+    .concat([{src:I('fly/floor.mp4'),type:'video',poster:I('img/floor.jpg'),cap:'סרטון: טיסה אל הקומה'}])}
 let mapObj=null,leafP=null;
 function leaflet(){if(leafP)return leafP;leafP=new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='vendor/leaflet/leaflet.css';document.head.appendChild(c);
   const s=document.createElement('script');s.src='vendor/leaflet/leaflet.js';s.onload=()=>ok(window.L);s.onerror=()=>{leafP=null;no()};document.head.appendChild(s)});return leafP}
@@ -274,11 +288,12 @@ S.lead=function(form,msg){const n=form.n.value.trim(),p=form.p.value.trim(),btn=
 
 /* ---------- live data ---------- */
 function useCfg(c){c=c&&typeof c==='object'?c:{};['sales_whatsapp','ga4_id','privacy_url'].forEach(k=>{if(typeof c[k]==='string'&&c[k])cfg[k]=c[k].slice(0,300)});paintCfg();consent()}
-function applyInv(d){const units=cleanInv(d&&d.units),ts=+d.ts;if(!d||d.ok!==true||!units||!isFinite(ts)||ts<=0)throw new Error('bad answer');
+function applyInv(d){const units=cleanInv(pick(d)),ts=+(d&&d.ts);if(!d||d.ok!==true||!isFinite(ts)||ts<=0)throw new Error('bad answer');
+  if(!units){if(S.live){S.live=false;S.inv={};S._sig='';refreshUI()}return}   /* the sheet has no tab for this tower yet: stay on demo */
   if(S.fresh&&ts<S.ts)return;                                   /* an older answer that arrived late */
   const sig=JSON.stringify(units),ch=!S.live||sig!==S._sig||!S.fresh;S._sig=sig;S.inv=units;S.live=true;S.ts=ts;S.fresh=true;
   const c=d.config&&typeof d.config==='object'?{sales_whatsapp:d.config.sales_whatsapp,ga4_id:d.config.ga4_id,privacy_url:d.config.privacy_url}:{};
-  LS.set('er4_inv',{url:cfg.backend_url,ts,units,config:c});useCfg(c);
+  LS.set('er4_inv',{url:cfg.backend_url,ts,units:d.units,towers:d.towers,config:c});useCfg(c);
   if(Array.isArray(d.poi)){const P=d.poi.filter(p=>p&&typeof p.name==='string'&&p.name&&isFinite(p.lat)&&isFinite(p.lng)).slice(0,40).map(p=>({name:p.name.slice(0,80),type:String(p.type||'').slice(0,80),lat:+p.lat,lng:+p.lng}));if(P.length){cfg.poi=P;S.poiLive=true}}
   if(ch)refreshUI()}
 let pulling=false;
@@ -341,7 +356,7 @@ function init(){
   addEventListener('keydown',e=>{if(!lb||lb.hidden)return;if(e.key==='ArrowLeft')showLb(lbI+1);else if(e.key==='ArrowRight')showLb(lbI-1)});
   addEventListener('popstate',()=>{if(S.spBack){setTimeout(flushQ,0);return}try{if(dlg.open)dlg.close()}catch(e){}closeLb();closeDrawer(1);closePage(1)});
   if(kiosk)mkKiosk();
-  fetch('project.json?v=4',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})).then(j=>{Object.assign(cfg,j||{});if(window.BLD==='er3'){cfg.name='East Residence 3';const q={};for(const k in cfg.pdf||{})q[k]=String(cfg.pdf[k]).replace('ER4-','ER3-');cfg.pdf=q}if(window.BD){cfg.name=BLDN;const q={};Object.keys(UNITS).forEach(k=>{q[k]='pdf/'+BLD.toUpperCase()+'-'+k+'.pdf'});cfg.pdf=q}const o=qs.get('backend');if(o&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(o))cfg.backend_url=o;   /* local testing only */
+  fetch('project.json?v=4',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})).then(j=>{Object.assign(cfg,j||{});if(window.BLD==='er3'){cfg.name='East Residence 3';const q={};for(const k in cfg.pdf||{})q[k]=String(cfg.pdf[k]).replace('ER4-','ER3-');cfg.pdf=q}if(window.BD){cfg.name=BLDN;const q={};Object.keys(UNITS).forEach(k=>{q[k]='pdf/'+BLD.toUpperCase()+'-'+k+'.pdf'});cfg.pdf=q}if(window.BLD&&BLD!=='er4')towerCfg();const o=qs.get('backend');if(o&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(o))cfg.backend_url=o;   /* local testing only */
     if(S.live&&(!cfg.backend_url||!cache||cache.url!==cfg.backend_url)){S.live=false;S.inv={};S._sig='';refreshUI()}else if(S.live&&cache)useCfg(cache.config);
     paintCfg();consent();if(inc.length)openFavs();
     if(cfg.backend_url){pull();setInterval(pull,Math.max(20,+cfg.poll_seconds||60)*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})}})}

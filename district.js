@@ -105,7 +105,7 @@ const H={
 };
 const hint=document.createElement('div');hint.id='hint';hint.setAttribute('aria-hidden','true');body.appendChild(hint);
 const sr=document.createElement('div');sr.className='sr';sr.setAttribute('role','status');sr.setAttribute('aria-live','polite');body.appendChild(sr);
-const seen=k=>{try{return sessionStorage.getItem('hint_'+k)}catch(e){return hint['s_'+k]}},mark=k=>{try{sessionStorage.setItem('hint_'+k,'1')}catch(e){}hint['s_'+k]=1};
+const seen=k=>{try{return sessionStorage.getItem('hint_'+(k==='dist'?'':(window.BLD||'er4')+'_')+k)}catch(e){return hint['s_'+k]}},mark=k=>{try{sessionStorage.setItem('hint_'+(k==='dist'?'':(window.BLD||'er4')+'_')+k,'1')}catch(e){}hint['s_'+k]=1};
 const state=()=>$('tour')&&$('tour').classList.contains('on')?'tour':body.dataset.s||($('home')&&$('home').classList.contains('on')?'home':'');
 const busy=()=>body.classList.contains('sdo')||body.classList.contains('spg')||($('dlg')&&$('dlg').open);
 const txt=e=>e?e.textContent.trim():'';

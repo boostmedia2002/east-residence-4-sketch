@@ -8,15 +8,15 @@ const R5=['living','kitchen','bedroom','bedroom2','bedroom3','bathroom','balcony
 function narrow(V){
  const U={
   '01':{name:V['01'][0],face:'מזרח',view:V['01'][1],beds:'3 חדרי שינה + חדר עזרה',sh:'3 חדרי שינה',int:189,ter:20,head:90,pos:[64,70],
-    rooms:R5,hs:{living:[88.4,59.3],kitchen:[82.6,12.8],bedroom:[7,65.1],bedroom2:[58.1,65.1],bedroom3:[33.7,61.6],bathroom:[12.8,24.4],balcony:[33.7,95]}},
+    rooms:R5,hs:{living:[55,65],kitchen:[53,84],bedroom:[59,13],bedroom2:[60,34],bedroom3:[60,45],bathroom:[45,12],balcony:[72,40]}},
   '02':{name:V['02'][0],face:'דרום ומזרח',view:V['02'][1],beds:'4 חדרי שינה + חדר עזרה',sh:'4 חדרי שינה',int:231,ter:32,head:180,rh:{bedroom:90,bedroom2:90,bedroom3:90,bedroom4:90},pos:[30,60],
-    rooms:['living','kitchen','bedroom','bedroom2','bedroom3','bedroom4','bathroom','balcony'],hs:{living:[16.5,65.9],kitchen:[42.9,39.6],bedroom:[75.8,81.3],bedroom2:[92.5,81.3],bedroom3:[18.7,39.6],bedroom4:[18.7,11],bathroom:[86.8,57.1],balcony:[54.9,90.1]}},
+    rooms:['living','kitchen','bedroom','bedroom2','bedroom3','bedroom4','bathroom','balcony'],hs:{living:[52,72],kitchen:[27,75],bedroom:[63,13],bedroom2:[65,28],bedroom3:[65,40],bedroom4:[66,52],bathroom:[53,15],balcony:[50,91]}},
   '03':{name:V['03'][0],face:'דרום-מערב',view:V['03'][1],beds:'3 חדרי שינה + חדר עזרה',sh:'3 חדרי שינה',int:197,ter:17,head:225,pos:[39,33],
-    rooms:R5,hs:{living:[15.7,32.6],kitchen:[89.9,48.3],bedroom:[60.7,34.8],bedroom2:[43.8,34.8],bedroom3:[86.5,29.2],bathroom:[55.1,77.5],balcony:[38.2,5.6]}},
+    rooms:R5,hs:{living:[37,72],kitchen:[66,75],bedroom:[37,17],bedroom2:[35,32],bedroom3:[35,49],bathroom:[50,13],balcony:[22,82]}},
   '04':{name:V['04'][0],face:'מערב',view:V['04'][1],beds:'2 חדרי שינה',sh:'2 חדרי שינה',int:114,ter:11,head:270,pos:[60,33],
-    rooms:['living','kitchen','bedroom','bedroom2','bathroom','balcony'],hs:{living:[49.4,60.2],kitchen:[54.2,21.7],bedroom:[10.8,60.2],bedroom2:[90.4,60.2],bathroom:[15.7,13.3],balcony:[47,95]}},
+    rooms:['living','kitchen','bedroom','bedroom2','bathroom','balcony'],hs:{living:[38,85],kitchen:[79.7,69.6],bedroom:[44.3,11.4],bedroom2:[41.8,31.6],bathroom:[77.2,21.5],balcony:[17.7,59.5]}},
   '05':{name:V['05'][0],face:'צפון',view:V['05'][1],beds:'2 חדרי שינה',sh:'2 חדרי שינה',int:116,ter:16,head:0,pos:[76,45],
-    rooms:['living','kitchen','bedroom','bedroom2','bathroom','balcony'],hs:{living:[21.8,62.1],kitchen:[29.9,31],bedroom:[77,25.3],bedroom2:[78.2,73.6],bathroom:[56.3,69],balcony:[27.6,95]}}};
+    rooms:['living','kitchen','bedroom','bedroom2','bathroom','balcony'],hs:{living:[75,28],kitchen:[76,66],bedroom:[24,40],bedroom2:[43,32],bathroom:[60,65],balcony:[27,18]}}};
  return {TOP:20,ORDER:['04','05','01','02','03'],UNITS:U,RX:{},KY:{},
   GEO:{x0:535,x1:785,yTop:197,yBot:748},UP:'מערב למעלה',
   sub:'דובאי · ג׳ומיירה איילנדס · 20 קומות · 5 דירות בקומה · 2 פנטהאוזים בקומה 20',
@@ -75,9 +75,9 @@ if(B==='west'){
   fcL2:'1 עד 3 חדרי שינה',
   UNITS:{
    '01':{name:'מגדלי השכונה',face:'מזרח',view:'נוף למזרח (מגדלי השכונה ואגם Serenity)',beds:'3 חדרי שינה',sh:'3 חדרי שינה',int:222,ter:22,head:90,pos:[79,55],
-     rooms:R5,hs:{living:[69.3,62.5],kitchen:[51.1,17],bedroom:[68.2,13.6],bedroom2:[13.6,68.2],bedroom3:[47.7,68.2],bathroom:[8,36.4],balcony:[85.2,93.2]}},
+     rooms:R5,hs:{living:[70,55],kitchen:[56,37],bedroom:[70,18],bedroom2:[16,78],bedroom3:[39,72],bathroom:[20,52],balcony:[80,80]}},
    '02':{name:'המועדון',face:'דרום',view:'נוף לדרום (המועדון וג׳ומיירה איילנדס)',beds:'2 חדרי שינה',sh:'2 חדרי שינה',int:108,ter:17,head:180,pos:[53,66],
-     rooms:R3,hs:{living:[54.7,64],kitchen:[72.1,26.7],bedroom:[16.3,66.3],bedroom2:[43,66.3],bathroom:[19.8,20.9],balcony:[37.2,93]}},
+     rooms:R3,hs:{living:[28,60],kitchen:[33,23],bedroom:[80,60],bedroom2:[53,60],bathroom:[78,23],balcony:[50,88]}},
    '03':{name:'האיים',face:'דרום',view:'נוף לדרום (ג׳ומיירה איילנדס ומגדל אפטאון)',beds:'2 חדרי שינה',sh:'2 חדרי שינה',int:112,ter:16,head:180,pos:[31,68],
      rooms:R3,hs:{living:[85.9,60.9],kitchen:[69.6,28.3],bedroom:[13,66.3],bedroom2:[34.8,66.3],bathroom:[22.8,22.8],balcony:[50,95]}},
    '04':{name:'אפטאון',face:'דרום-מערב',view:'נוף לדרום-מערב (מגדל אפטאון)',beds:'2 חדרי שינה',sh:'2 חדרי שינה',int:122,ter:9,head:225,pos:[14,55],
@@ -121,7 +121,7 @@ if(B!=='west'){const K=D.KP,[x0,y0,w,h]=K.vb.split(' ').map(Number),P=([x,y])=>[
   txt:K.txt.map(([x,y,t])=>[...P([x,y]),t]),door:dr,d:[[-(y0+h/2),x0+30],[-(y0+h/2),x0+w-10],[-y0-30,x0+w/2],[-(y0+h)+30,x0+w/2]],dt:['מערב ▲','מזרח ▼','צפון','דרום']};}
 /* tower 4's screens for this tower too: own floor pictures (regular floors share one picture, the top floor is the penthouse floor),
    four floor flights, own arrival picture and two penthouses on the top floor, whose 360 rooms are tower 4's penthouse rooms */
-D.FIMG={ph:'floor_ph',top:'floor',mid:'floor',low:'floor'};D.FLY=1;D.ARR=1;
+D.FIMG={ph:'floor_ph',top:'floor',mid:'floor',low:'floor_low'};D.FLY=1;D.ARR=1;
 {const W=B==='west',N=D.PHN,R7=['living','kitchen','bedroom','bedroom2','bedroom3','bathroom','terrace'],
   rn={living:['הסלון הגדול','סלון, פינת אוכל ומטבח פתוח עם אי'],kitchen:['המטבח','אי שיש מול פינת האוכל והבריכה'],bedroom:['סוויטת ההורים','אמבט וחדר ארונות'],bedroom2:['חדר שינה שני',null],bedroom3:['חדר שינה שלישי',null],bathroom:['חדר הרחצה של ההורים','אמבט עומד ומקלחון'],terrace:['מרפסת עם בריכה פרטית',null]},
   ph=(k,n,face,head,int,ter,pos,door,hs)=>({ph:1,name:n[0],face,view:n[1],beds:W?'סוויטת הורים ועוד 2 חדרי שינה · בריכה פרטית':'סוויטת הורים, חדר שינה נוסף וחדר משפחה · בריכה פרטית',sh:W?'3 חדרי שינה':'2 חדרי שינה',int,ter,head,pos,door,rooms:W?R7:R7.filter(r=>r!=='bedroom3'),hs,rn});
