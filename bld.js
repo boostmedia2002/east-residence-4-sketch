@@ -162,7 +162,7 @@ D.ip=p=>{if(p==='img/home.jpg')return D.home;
   /* each tower opens its own entrance lobby in 360 (and its own thumbnail) */
   if(/^pano\/lobby_(day|night)\.jpg$/.test(p)||p==='img/lobby_th.jpg')return p.replace(/^(pano|img)\//,'$1/'+B+'/');
   let q=/^img\/apt_P[AB](_n)?\.jpg$/.exec(p);if(q&&D.PH)return 'img/'+B+'/apt_ph'+(q[1]||'')+'.jpg';
-  if(D.FLY&&/^fly\/\w+\.mp4$/.test(p))return p.replace('fly/','fly/'+B+'/').replace('_m.mp4','.mp4')+'?v=52';
+  if(D.FLY&&/^fly\/\w+\.mp4$/.test(p))return p.replace('fly/','fly/'+B+'/').replace('_m.mp4','.mp4')+'?v=53';
   if(D.ARR&&/^img\/arrival(_n)?\.jpg$/.test(p))return p.replace('img/','img/'+(B==='er1'?'er2':B)+'/');
   if(B==='er1'&&/^img\/(apt|th)_\d/.test(p))return p.replace('img/','img/er2/');
   q=/^pano\/(P[AB]_\w+?)_(day|night)\.jpg$/.exec(p);if(q&&D.PH)return p;
