@@ -121,7 +121,7 @@ if(B!=='west'){const K=D.KP,[x0,y0,w,h]=K.vb.split(' ').map(Number),P=([x,y])=>[
   txt:K.txt.map(([x,y,t])=>[...P([x,y]),t]),door:dr,d:[[-(y0+h/2),x0+30],[-(y0+h/2),x0+w-10],[-y0-30,x0+w/2],[-(y0+h)+30,x0+w/2]],dt:['מערב ▲','מזרח ▼','צפון','דרום']};}
 /* tower 4's screens for this tower too: own floor pictures (regular floors share one picture, the top floor is the penthouse floor),
    four floor flights, own arrival picture and two penthouses on the top floor, whose 360 rooms are tower 4's penthouse rooms */
-D.FIMG={ph:'floor_ph',top:'floor',mid:'floor',low:'floor_low'};D.FLY=1;D.ARR=1;
+D.FIMG={ph:'floor_ph',top:'floor',mid:'floor',low:'floor_low'};D.lobSub='הדמיה של לובי הכניסה של המגדל הזה · נוצרה בבינה מלאכותית על בסיס תוכנית הלובי של השכונה';D.FLY=1;D.ARR=1;
 {const W=B==='west',N=D.PHN,R7=['living','kitchen','bedroom','bedroom2','bedroom3','bathroom','terrace'],
   rn={living:['הסלון הגדול','סלון, פינת אוכל ומטבח פתוח עם אי'],kitchen:['המטבח','אי שיש מול פינת האוכל והבריכה'],bedroom:['סוויטת ההורים','אמבט וחדר ארונות'],bedroom2:['חדר שינה שני',null],bedroom3:['חדר שינה שלישי',null],bathroom:['חדר הרחצה של ההורים','אמבט עומד ומקלחון'],terrace:['מרפסת עם בריכה פרטית',null]},
   ph=(k,n,face,head,int,ter,pos,door,hs)=>({ph:1,name:n[0],face,view:n[1],beds:W?'סוויטת הורים ועוד 2 חדרי שינה · בריכה פרטית':'סוויטת הורים, חדר שינה נוסף וחדר משפחה · בריכה פרטית',sh:W?'3 חדרי שינה':'2 חדרי שינה',int,ter,head,pos,door,rooms:W?R7:R7.filter(r=>r!=='bedroom3'),hs,rn});
@@ -130,8 +130,8 @@ D.FIMG={ph:'floor_ph',top:'floor',mid:'floor',low:'floor_low'};D.FLY=1;D.ARR=1;
        :{PA:ph('PA',N[0],'דרום',180,418,46,[30,60],[45.8,47],{living:[31,60],kitchen:[44.5,63],bedroom:[37,30],bedroom2:[43,28],bathroom:[40,43],terrace:[22,47]}),
          PB:ph('PB',N[1],'צפון',0,402,44,[68,62],[58.8,47],{living:[70,62],kitchen:[54,62],bedroom:[53,31],bedroom2:[66,32],bathroom:[70,50],terrace:[79,47]})};
  D.PHZ={INFRA:[['לובי מעליות',W?[50,45.5]:[51.5,45],1]],EDGES:D.EDGES,DIM:{PA:D.ZN.PB,PB:D.ZN.PA},size:W?'488 עד 496 מ״ר':'402 עד 418 מ״ר'}}
-/* narrow towers: the floor pictures were cropped closer (box 13,16,74 %) so the floor fills the screen like tower 4: move every floor-picture point into the crop */
-if(B!=='west'){const G=([x,y])=>[+((x-13)/.74).toFixed(1),+((y-16)/.74).toFixed(1)],Gc=q=>G(q).map(v=>Math.min(96,Math.max(4,v))),GP=a=>a.map(G);
+/* narrow towers: the floor pictures are framed like tower 4 (box 5.8,8.4,88 % of the original picture: the whole floor with a margin, under the header): move every floor-picture point into that frame */
+if(B!=='west'){const G=([x,y])=>[+((x-5.8)/.88).toFixed(1),+((y-8.4)/.88).toFixed(1)],Gc=q=>G(q).map(v=>Math.min(96,Math.max(4,v))),GP=a=>a.map(G);
  Object.values(D.UNITS).forEach(u=>u.pos=G(u.pos));Object.values(D.PH).forEach(u=>{u.pos=G(u.pos);u.door=G(u.door)});
  D.INFRA.forEach(r=>r[1]=G(r[1]));D.PHZ.INFRA.forEach(r=>r[1]=G(r[1]));D.EDGES.forEach(r=>r[2]=Gc(r[2]));
  Object.keys(D.DOORS).forEach(k=>D.DOORS[k]=G(D.DOORS[k]));
@@ -151,12 +151,16 @@ if(B!=='west'){const G=([x,y])=>[+((x-13)/.74).toFixed(1),+((y-16)/.74).toFixed(
  D.INFRA=W?[['מעליות',[50,38.6]],['מעליות',[50,51.3]],['לובי קומתי · מעליות ומדרגות',[50,45],1],['מדרגות',[31,54.5]],['מדרגות',[67,48]]]
   :[['מעליות',[49,33]],['מעליות',[49,47.5]],['לובי קומתי · מעליות ומדרגות',[60,42],1],['מדרגות',[38,46.5]],['מדרגות',[73,46]],['מסדרון',[35,40]]];
  D.PH.PA.door=W?[39.3,46]:[45,45];D.PH.PB.door=W?[77,47]:[62,46];
+ /* the traces above were made on the earlier, closer crop (box 13,16,74): move them into the new frame */
+ if(!W){const H=([x,y])=>[+((7.2+.74*x)/.88).toFixed(1),+((7.6+.74*y)/.88).toFixed(1)],HP=a=>a.map(H),ZZ=D.ZN;['lob','foot','lobP','PA','PB'].forEach(k=>{if(ZZ[k])ZZ[k]=HP(ZZ[k])});Object.keys(ZZ.u).forEach(k=>ZZ.u[k]=HP(ZZ.u[k]));Object.keys(D.DOORS).forEach(k=>D.DOORS[k]=H(D.DOORS[k]));D.INFRA.forEach(r=>r[1]=H(r[1]));D.PH.PA.door=H(D.PH.PA.door);D.PH.PB.door=H(D.PH.PB.door);Object.keys(Z).forEach(k=>{Z[k]=ZZ[k]})}
  /* the dark mask on a penthouse screen = the other penthouse, same shape as on the floor screen, moved into the cropped picture */
- {const [x0,y0,w]=W?[6,8,92]:[14,15,75],F=([x,y])=>[+((x-x0)/w*100).toFixed(1),+((y-y0)/w*100).toFixed(1)];D.PHZ.DIM={PA:Z.PB.map(F),PB:Z.PA.map(F)}}}
+ {const [x0,y0,w]=W?[6,8,92]:[14,15,75],Gi=([x,y])=>W?[x,y]:[x*.88+5.8,y*.88+8.4],F=q=>{const [x,y]=Gi(q);return[+((x-x0)/w*100).toFixed(1),+((y-y0)/w*100).toFixed(1)]};D.PHZ.DIM={PA:Z.PB.map(F),PB:Z.PA.map(F)}}}
 D.PA=B==='west'?{'01_bathroom':'01_bathroom','02_bathroom':'02_bathroom','03_bathroom':'04_bathroom','04_bathroom':'05_bathroom','05_bathroom':'08_bathroom','06_bathroom':'08_bathroom','07_bathroom':'06_bathroom','08_bathroom':'06_bathroom','09_bathroom':'07_bathroom','10_bathroom':'07_bathroom'}:PANO_BATH;
 /* the same screens as tower 4: a floor picture per height (D.FIMG), four floor flights (D.FLY), own arrival picture (D.ARR) and
    two penthouses on the top floor (D.PH, D.PHZ) */
 D.ip=p=>{if(p==='img/home.jpg')return D.home;
+  /* each tower opens its own entrance lobby in 360 (and its own thumbnail) */
+  if(/^pano\/lobby_(day|night)\.jpg$/.test(p)||p==='img/lobby_th.jpg')return p.replace(/^(pano|img)\//,'$1/'+B+'/');
   let q=/^img\/apt_P[AB](_n)?\.jpg$/.exec(p);if(q&&D.PH)return 'img/'+B+'/apt_ph'+(q[1]||'')+'.jpg';
   if(D.FLY&&/^fly\/\w+\.mp4$/.test(p))return p.replace('fly/','fly/'+B+'/').replace('_m.mp4','.mp4');
   if(D.ARR&&/^img\/arrival(_n)?\.jpg$/.test(p))return p.replace('img/','img/'+(B==='er1'?'er2':B)+'/');
