@@ -196,6 +196,7 @@ dialog .row .no{border:1px solid var(--line)}
 
 /* ===== round 7: like the reel. full-screen picture, numbers only, details in a hover card ===== */
 #flr.fph .noph,#flr:not(.fph) .onlyph{display:none!important}
+.zone.gap polyline{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:butt;stroke-linejoin:miter;filter:none}.zone.gap .gr{stroke:rgba(238,232,222,.95);stroke-width:6.5px}.zone.gap .gs{stroke:rgba(40,36,32,.85);stroke-width:3px}
 .zone{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .zone polygon{fill:rgba(226,160,74,.36);stroke:#ffd596;stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 6px rgba(255,200,120,.55))}
 #flr.zoom .zone{opacity:0;transition:opacity .2s}
@@ -320,7 +321,7 @@ window.BLD=(q=>['er3','er2','er1','west'].includes(q)?q:'er4')(new URLSearchPara
 window.ER3F=new Set(['01','02','03','04','06','07','08','PB'].flatMap(k=>['img/apt_'+k+'.jpg','img/apt_'+k+'_n.jpg','img/th_'+k+'.jpg']).concat(['fly/ph.mp4','fly/floor.mp4','fly/mid.mp4','fly/low.mp4','fly/ph_m.mp4','fly/floor_m.mp4','fly/mid_m.mp4','fly/low_m.mp4','img/home.jpg','img/apt_PA.jpg','img/apt_PA_n.jpg','img/th_PA.jpg'].concat(['floor','floor_low','floor_mid','floor_ph'].flatMap(f=>['img/'+f+'.jpg','img/'+f+'_n.jpg']),'01_balcony 01_bedroom 01_bedroom2 01_kitchen 01_living 02_balcony 02_bedroom 02_bedroom2 02_kitchen 02_living 03_balcony 03_bedroom 03_bedroom2 03_kitchen 03_living 04_balcony 04_bedroom 04_bedroom2 04_kitchen 04_living 05_balcony 05_bedroom 05_kitchen 05_living 06_balcony 06_bedroom 06_kitchen 06_living 07_balcony 07_bedroom 07_bedroom2 07_kitchen 07_living 08_balcony 08_bedroom 08_bedroom2 08_kitchen 08_living PA_bedroom PA_bedroom2 PA_bedroom3 PA_kitchen PA_living PA_terrace PB_bedroom PB_bedroom2 PB_bedroom3 PB_kitchen PB_living PB_terrace'.split(' ').flatMap(k=>['pano/'+k+'_day.jpg','pano/'+k+'_night.jpg']))));
 window.IP=p=>{if(window.BD)return BD.ip(p);if(BLD==='er3'&&ER3F.has(p))p=p.replace(/^(img|pano|fly)\//,'$1/er3/');return p.replace(/\/apt_PA(_n)?\.jpg$/,'/floor_ph$1.jpg')};
 if(BLD!=='er4')document.title=BLDN+' · סקיצת תרגול';</script>
-<script src="bld.js?v=25"></script>
+<script src="bld.js?v=26"></script>
 </head>
 <body>
 
@@ -613,7 +614,7 @@ fv.onerror=()=>{$('homeStage').classList.remove('in');if(where==='fly'||where===
 
 /* ---------- whole floor: 8 residences (2 penthouses on floor 20) around the core ---------- */
 const tagEls={},doorEls={};
-$('flrStage').insertAdjacentHTML('beforeend','<svg class="zone noph" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="'+(BD?BD.ZN.lob.join(' '):'27,40.5 55.8,40.5 55.8,35.8 65.6,35.8 65.6,40.5 77,40.5 77,47.5 76.6,54.3 56.6,54.3 56.6,57.6 35.2,57.6 35.2,53.6 26.3,53.6 26.3,44 27,44')+'"/></svg><svg class="zone onlyph" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="'+(BD&&BD.PHZ?BD.ZN.lobP.join(' '):'56.2,20.5 65.5,20.5 66.2,40.3 56.4,40.3 56.4,38 51.8,38 51.8,26.7 56.2,26.7')+'"/></svg>');
+$('flrStage').insertAdjacentHTML('beforeend','<svg class="zone noph" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="'+(BD?BD.ZN.lob.join(' '):'27,40.5 55.8,40.5 55.8,35.8 65.6,35.8 65.6,40.5 77,40.5 77,47.5 76.6,54.3 56.6,54.3 56.6,57.6 35.2,57.6 35.2,53.6 26.3,53.6 26.3,44 27,44')+'"/></svg><svg class="zone onlyph" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="'+(BD&&BD.PHZ?BD.ZN.lobP.join(' '):'56.2,20.5 65.5,20.5 66.2,40.3 56.4,40.3 56.4,38 51.8,38 51.8,26.7 56.2,26.7')+'"/></svg>'+(BD&&BD.GAP?['f','p'].map(t=>'<svg class="zone gap '+(t=='f'?'noph':'onlyph')+'" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+BD.GAP[t].map(l=>'<polyline class="gr" points="'+l.join(' ')+'"/><polyline class="gs" points="'+l.join(' ')+'"/>').join('')+'</svg>').join(''):''));
 if(BD&&BD.UP){$('lgUp').textContent=BD.UP;document.querySelectorAll('.upT').forEach(e=>e.textContent=BD.UP)}
 const INFRA_PH=BD&&BD.PHZ?BD.PHZ.INFRA:[['לובי מעליות',[61,30.5],1]];
 INFRA.map(a=>[a[0],a[1],a[2]||0,'noph']).concat(INFRA_PH.map(a=>[a[0],a[1],a[2]||0,'onlyph'])).forEach(([t,[x,y],m,cl])=>{const e=document.createElement('span');e.className='itag '+cl+(m?' main':'');e.textContent=t;e.style.left=x+'%';e.style.top=y+'%';$('flrStage').appendChild(e)});
