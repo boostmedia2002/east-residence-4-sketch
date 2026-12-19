@@ -320,7 +320,7 @@ window.BLD=(q=>['er3','er2','er1','west'].includes(q)?q:'er4')(new URLSearchPara
 window.ER3F=new Set(['01','02','03','04','06','07','08','PB'].flatMap(k=>['img/apt_'+k+'.jpg','img/apt_'+k+'_n.jpg','img/th_'+k+'.jpg']).concat(['fly/ph.mp4','fly/floor.mp4','fly/mid.mp4','fly/low.mp4','fly/ph_m.mp4','fly/floor_m.mp4','fly/mid_m.mp4','fly/low_m.mp4','img/home.jpg','img/apt_PA.jpg','img/apt_PA_n.jpg','img/th_PA.jpg'].concat(['floor','floor_low','floor_mid','floor_ph'].flatMap(f=>['img/'+f+'.jpg','img/'+f+'_n.jpg']),'01_balcony 01_bedroom 01_bedroom2 01_kitchen 01_living 02_balcony 02_bedroom 02_bedroom2 02_kitchen 02_living 03_balcony 03_bedroom 03_bedroom2 03_kitchen 03_living 04_balcony 04_bedroom 04_bedroom2 04_kitchen 04_living 05_balcony 05_bedroom 05_kitchen 05_living 06_balcony 06_bedroom 06_kitchen 06_living 07_balcony 07_bedroom 07_bedroom2 07_kitchen 07_living 08_balcony 08_bedroom 08_bedroom2 08_kitchen 08_living PA_bedroom PA_bedroom2 PA_bedroom3 PA_kitchen PA_living PA_terrace PB_bedroom PB_bedroom2 PB_bedroom3 PB_kitchen PB_living PB_terrace'.split(' ').flatMap(k=>['pano/'+k+'_day.jpg','pano/'+k+'_night.jpg']))));
 window.IP=p=>{if(window.BD)return BD.ip(p);if(BLD==='er3'&&ER3F.has(p))p=p.replace(/^(img|pano|fly)\//,'$1/er3/');return p.replace(/\/apt_PA(_n)?\.jpg$/,'/floor_ph$1.jpg')};
 if(BLD!=='er4')document.title=BLDN+' · סקיצת תרגול';</script>
-<script src="bld.js?v=19"></script>
+<script src="bld.js?v=20"></script>
 </head>
 <body>
 
