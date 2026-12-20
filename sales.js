@@ -40,6 +40,8 @@ if(agent&&qs.get('agent')!==agent){try{const u=new URL(location.href);u.searchPa
 /* the towers of the district that have homes; every link, favourite and lead names its tower */
 const TWN={er4:'East Residence 4',er3:'East Residence 3',er2:'East Residence 2',er1:'East Residence 1',west:'West Residence'};
 const TWC=window.BLD&&TWN[window.BLD]?window.BLD:'er4',TWNM=TWN[TWC];
+/* short tower names (as on the district tags) and one tower order for every list: ER4, ER3, ER2, ER1, West */
+const TWS={er4:'ER4',er3:'ER3',er2:'ER2',er1:'ER1',west:'West'},TWO=['er4','er3','er2','er1','west'];
 const TWI={er4:'img/home.jpg',er3:'img/er3/home.jpg',er2:'img/b_er2.jpg',er1:'img/b_er1.jpg',west:'img/b_west.jpg'};   /* a tower picture where a saved home has no picture yet */
 const twH=t=>'<bdi class="stn">'+esc((TWN[t]||'').replace(/ /g,'\u00a0'))+'</bdi>';
 /* a link to a tower: ER4 gets #er4 (without it the address opens the district screen) */
@@ -131,7 +133,10 @@ function toggleFav(f,k){const id=qid(f,k),i=favs.indexOf(id);if(i>=0)favs.splice
   cmpSel=cmpSel.filter(x=>favs.includes(x));saveFav();paintFav()}
 function rmFav(id){const i=favs.indexOf(id);if(i<0)return;favs.splice(i,1);cmpSel=cmpSel.filter(x=>x!==id);saveFav();paintFav()}
 /* one saved home, from this tower's own data or from the copy kept with it (another tower) */
-function favInfo(id){const q=parseQ(id);if(!q)return null;const here=q.t===TWC,D=here?snap(q.f,q.k):favD[id]||null;
+/* homes of other towers with no copy saved on this device (they came in a shared link): their fixed facts from units.json */
+let UJ=null,UJp=null;function loadUJ(){if(UJ||UJp)return;UJp=fetch('units.json?v=1').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{UJ=j&&typeof j==='object'?j:{};if(drawerMode==='favs')renderFavs();if(pageMode==='cmp')openCompare()})}
+const ujSnap=(t,f,k)=>{const T=UJ&&UJ[t],U=T&&T.u&&T.u[k];if(!U||f<1||f>T.top||(!!U.ph)!==(f===T.top))return null;const n=U.ph?(k==='PA'?'פנטהאוז 1':'פנטהאוז 2'):String(f)+k;return Object.assign({},U,{no:n,ti:(U.ph?'':'דירה ')+n,up:Math.round(6+f*3.6)})};
+function favInfo(id){const q=parseQ(id);if(!q)return null;const here=q.t===TWC;let D=here?snap(q.f,q.k):favD[id]||ujSnap(q.t,q.f,q.k);if(!D&&!here)loadUJ();
   let s='free',p=0,demo=false;
   if(here){s=stat(q.f,q.k);p=S.price(q.f,q.k);demo=!S.live}
   else{const L=S.all[q.t],u=L&&L[q.f+'-'+q.k];if(L){s=u&&u.s||'free';p=u&&u.p>0&&s!=='sold'?u.p:0}
@@ -223,7 +228,7 @@ function paintMatch(){const on=fActive(),per={};let tot=0;if(on)allUnits().filte
   for(let f=1;f<=TOP;f++){const r=rects[f];r.classList.toggle('fm',!!per[f]);r.classList.toggle('fx',on&&!per[f]);
     if(per[f]){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('class','fmn');t.setAttribute('x',GEO.x0-12);t.setAttribute('y',GEO.yBot-(f-.5)*BH);t.textContent=per[f];seg.appendChild(t)}}
   let c=$('sChip');if(!c){c=el('div','schip');c.id='sChip';c.innerHTML='<span></span><button class="slk" data-a="edit">שינוי</button><button class="slk" data-a="clr">ניקוי</button>';c.onclick=e=>{const a=e.target.dataset.a;if(a==='edit')openList();if(a==='clr'){fReset();paintMatch();renderList()}};document.body.appendChild(c)}
-  c.hidden=!on;c.dataset.n=tot;paintChip();
+  const was=c.hidden;c.hidden=!on;c.dataset.n=tot;paintChip();if(was!==c.hidden&&window.lay)requestAnimationFrame(()=>lay());/* the tower picture makes room for the chip (phone upright) */
   for(const k in tagEls)tagEls[k].classList.toggle('mt',on&&!!shownF&&keys(shownF).includes(k)&&match({f:shownF,k}))}
 function paintChip(){const c=$('sChip');if(!c||c.hidden)return;const tot=+c.dataset.n,fl=where==='flr',sm=innerWidth<=900||innerHeight<500,n=fl?keys(floor).filter(k=>match({f:floor,k})).length:0;
   c.firstChild.textContent=fl?(n?(n===1?'דירה אחת בקומה מתאימה':nUnits(n)+' בקומה מתאימות')+(sm?'':' לסינון')+' · מסומנות בצהוב':'אין בקומה דירות מתאימות'):(tot===1?'דירה אחת מתאימה':nUnits(tot)+' מתאימות')+(sm?'':' לסינון · ליד כל קומה: כמה דירות מתאימות')}
@@ -233,7 +238,7 @@ let cardSig='';
 function openCard(){const f=floor,k=unit,U=UNITS[k],s=stat(f,k),p=S.price(f,k),pdf=kiosk?null:(cfg.pdf||{})[k],id=qid(f,k),on=favs.includes(id);cardSig=fk(f,k)+s+p+S.live;
   openDrawer('unit',(U.ph?'פנטהאוז · ':'דירה · ')+U.name,no(f,k));
   $('sdB').innerHTML='<div class="scs"><u class="sst big'+stCls(s)+'"><i class="dot'+stCls(s)+'"></i>'+stN(k,s)+(S.live?'':' (הדגמה)')+'</u>'+(p?'<b class="spr">'+money(p)+'</b>':'')+'</div>'+
-    '<ul class="sfx"><li><span>חדרים</span><b>'+U.beds+'</b></li><li><span>שטח</span><b>'+U.int+' מ״ר + מרפסת '+U.ter+' מ״ר</b></li><li><span>קומה</span><b>'+f+' מתוך '+TOP+' · בגובה '+up(f)+' מ׳</b></li><li><span>כיוון</span><b>'+U.face+'</b></li><li><span>נוף</span><b>'+U.view.replace('נוף ל','ל')+'</b></li></ul>'+
+    '<ul class="sfx"><li><span>חדרים</span><b>'+U.beds+'</b></li><li><span>שטח</span><b>'+U.int+' מ״ר + מרפסת '+U.ter+' מ״ר</b></li><li><span>קומה</span><b>'+f+' מתוך '+TOP+' · בגובה '+up(f)+' מ׳</b></li><li><span>כיוון</span><b>'+U.face+'</b></li><li><span>נוף</span><b>'+U.view.replace('נוף ל','ל')+'</b></li>'+(U.tw?'<li><span>תכנון</span><b>זהה לדירה '+U.tw+' (אותה הדמיה)</b></li>':'')+'</ul>'+
     (U.ph?'<p class="sdn">הדמיה של איחוד דירות, לא מתוכניות היזם.</p>':'')+
     '<div class="sac"><button class="sbtn wa" data-a="share">'+IC.wa+'שליחת הדירה בוואטסאפ</button><button class="sbtn" data-a="talk">'+IC.wa+'דברו איתנו בוואטסאפ</button><button class="sbtn go" data-a="book">תיאום ביקור</button>'+
     '<button class="sbtn fv'+(on?' on':'')+'" data-a="fav" data-fav="'+id+'" aria-pressed="'+on+'">'+IC.heart+'<span class="t0">שמירה במועדפים</span><span class="t1">נשמרה במועדפים</span></button>'+
@@ -250,19 +255,19 @@ function paintBar(){const inApt=where==='apt';bars.forEach(b=>{b.hidden=!inApt;i
 
 /* ---------- favourites and compare ---------- */
 function openFavs(){openDrawer('favs','הדירות ששמרתי · כל המגדלים','מועדפים');renderFavs()}
-function renderFavs(){const L=favs.map(favInfo).filter(Boolean),ok=new Set(L.filter(x=>x.D).map(x=>x.id));cmpSel=cmpSel.filter(x=>ok.has(x));if(!cmpInit&&favs.length){cmpInit=true;if(!cmpSel.length)cmpSel=favs.filter(x=>ok.has(x)).slice(0,3)}
+function renderFavs(){const L=favs.map(favInfo).filter(Boolean),ok=new Set(L.filter(x=>x.D).map(x=>x.id));/* facts of other towers still loading: keep the choice */if(UJ||L.every(x=>x.D))cmpSel=cmpSel.filter(x=>ok.has(x));if(!cmpInit&&favs.length){cmpInit=true;if(!cmpSel.length)cmpSel=favs.filter(x=>ok.has(x)).slice(0,3)}
   /* this tower's homes first, then the other towers */
-  L.sort((x,y)=>(y.here-x.here)||(x.t===y.t?0:x.t<y.t?-1:1));
+  L.sort((x,y)=>(y.here-x.here)||(TWO.indexOf(x.t)-TWO.indexOf(y.t)));
   const cmpTxt=()=>'השוואה בין '+(cmpSel.length<2?'2 או 3 דירות':nUnits(cmpSel.length));
   $('sdB').innerHTML=L.length?'<div class="sls">'+L.map(x=>{const D=x.D||{},num=D.no||(x.ph?(x.k==='PA'?'פנטהאוז 1':'פנטהאוז 2'):x.f+x.k),nm=(x.ph?'':'דירה ')+num;
       return '<div class="srow" data-q="'+esc(x.id)+'"><button class="srm" aria-label="'+esc(nm+', '+TWN[x.t]+(D.sh?', '+D.sh:'')+', '+favStN(x)+(x.here?'':', פתיחה בעמוד המגדל'))+'">'+
       rowH(D.th||TWI[x.t],num,twH(x.t)+(x.here?'':' ↗'),D.sh||'',D.int||0,x.s,favStN(x)+(x.demo?' (הדגמה)':''),D.face||'',x.p)+'</button>'+
       '<label class="scm"><input type="checkbox" data-act="cmp"'+(cmpSel.includes(x.id)?' checked':'')+(x.D?'':' disabled')+'><span>להשוואה</span></label><button class="sib" data-act="rm" aria-label="הסרת '+esc(nm)+' מהמועדפים">'+IC.x+'</button></div>'}).join('')+'</div>'+
     '<div class="sac"><button class="sbtn go" data-a="cmp"'+(cmpSel.length<2?' disabled':'')+'>'+cmpTxt()+'</button><button class="sbtn wa" data-a="share">'+IC.wa+'שליחת הרשימה בוואטסאפ</button></div><p class="sdn">המועדפים נשמרים רק במכשיר הזה, מכל המגדלים יחד. דירה ממגדל אחר נפתחת בעמוד של המגדל שלה. להשוואה מסמנים 2 או 3 דירות.</p>'
-    :'<p class="sem">עוד לא שמרתם דירות. לחיצה על הלב ליד דירה שומרת אותה כאן, ואז אפשר להשוות בין דירות ולשלוח את הרשימה בוואטסאפ.</p><div class="sac"><button class="sbtn go" data-a="find">חיפוש דירה ב-\u2068'+esc(TWNM)+'\u2069</button></div>';
+    :'<p class="sem">עוד לא שמרתם דירות. לחיצה על הלב ליד דירה שומרת אותה כאן, ואז אפשר להשוות בין דירות ולשלוח את הרשימה בוואטסאפ.</p><div class="sac"><button class="sbtn go" data-a="find">'+(where==='dist'?'בחירת מגדל':'חיפוש דירה ב-\u2068'+esc(TWNM)+'\u2069')+'</button></div>';
   $('sdB').onclick=e=>{const a=e.target.closest('[data-a]'),act=e.target.closest('[data-act]'),r=e.target.closest('[data-q]');
-    if(a){const x=a.dataset.a;if(x==='find')openList();else if(x==='cmp')openCompare();else if(x==='share'){const L2=favs.map(favInfo).filter(Boolean);
-      wa('הדירות ששמרתי ב-Serenia District:\n'+L2.map(u=>{const D=u.D||{};return '• '+TWN[u.t]+' · '+(D.ti||(u.f+u.k))+(D.sh?' · '+D.sh:'')+(D.int?' · '+D.int+' מ״ר':'')+(D.face?' · פונה ל'+D.face:'')}).join('\n')+'\n\nלצפייה ברשימה:\n'+link('',favs),false,'favs')}return}
+    if(a){const x=a.dataset.a;if(x==='find'){if(where==='dist')closeDrawer();else openList()}else if(x==='cmp')openCompare();else if(x==='share'){const L2=favs.map(favInfo).filter(Boolean).sort((x,y)=>TWO.indexOf(x.t)-TWO.indexOf(y.t)),many=new Set(L2.map(u=>u.t)).size>1;
+      wa('הדירות ששמרתי ב-Serenia District:\n'+L2.map(u=>{const D=u.D||{};return '• '+TWN[u.t]+' · '+(D.ti||(u.f+u.k))+(D.sh?' · '+D.sh:'')+(D.int?' · '+D.int+' מ״ר':'')+(D.face?' · פונה ל'+D.face:'')}).join('\n')+'\n\nלצפייה ברשימה:\n'+(many?towerLink('er4','#district',favs):link('',favs)),false,'favs')}return}
     if(!r)return;const id=r.dataset.q,x=favInfo(id);if(!x)return;
     if(act&&act.dataset.act==='rm'){rmFav(id);return}
     if(act&&act.dataset.act==='cmp'){if(act.checked){if(cmpSel.length>=3){act.checked=false;toast('אפשר להשוות עד 3 דירות.');return}cmpSel.push(id)}else cmpSel=cmpSel.filter(y=>y!==id);
@@ -282,9 +287,14 @@ function openCompare(){const L=cmpSel.map(favInfo).filter(x=>x&&x.D).slice(0,3);
 /* ---------- project page: about, map, gallery ---------- */
 /* the project page tells each tower's own facts: types of homes, views by direction (from the homes' own data), map point and pictures */
 const LOC={er4:[25.0662,55.1455],er3:[25.0662,55.1445],er2:[25.0649,55.1442],er1:[25.0647,55.1470],west:[25.0652,55.1427]};   /* approximate */
-function viewsText(){const by={};Object.keys(UNITS).filter(k=>!UNITS[k].ph).forEach(k=>{const U=UNITS[k],m=/\(([^)]*)\)/.exec(U.view||''),v=m?m[1]:'';if(!v)return;const d=(/^נוף ל(.+?)\s*\(/.exec(U.view)||[])[1]||U.face;(by[d]=by[d]||[]).includes(v)||by[d].push(v)});   /* grouped by the direction the view text itself names */
-  const fs=Object.keys(by).sort((a,b)=>cmpI(a.split(' ')[0])-cmpI(b.split(' ')[0]));if(!fs.length)return '';
-  return 'הנוף משתנה לפי הכיוון של הדירה: '+fs.map(f=>'ל'+f+' – '+by[f].join('; ')).join(' · ')+'. באתר אפשר לבחור קומה, לראות את הקומה מלמעלה, להיכנס לכל דירה ולהסתובב בחדרים בתצוגת 360.'}
+function viewsText(){const by={},items=t=>String(t).split(/,\s*|;\s*|\s+ו-?(?=\S)/).map(x=>x.trim()).filter(Boolean);
+  /* every home and penthouse, grouped by the direction its own view text names; each place once per direction (no "JLT; JLT; JLT") */
+  Object.keys(UNITS).forEach(k=>{const U=UNITS[k],m=/\(([^)]*)\)/.exec(U.view||''),v=m?m[1]:'';if(!v)return;const d=(/^נוף ל(.+?)\s*\(/.exec(U.view)||[])[1]||U.face;const L=by[d]=by[d]||[];items(v).forEach(x=>{if(!L.includes(x))L.push(x)})});
+  let fs=Object.keys(by).sort((a,b)=>cmpI(a.split(' ')[0])-cmpI(b.split(' ')[0]));if(!fs.length)return '';
+  /* a direction that only repeats places already named for another direction joins it ("למזרח ולצפון-מזרח – …") */
+  const grp=fs.map(f=>({d:[f],L:by[f]}));for(let i=grp.length-1;i>=0;i--){const g=grp[i],o=!/\s/.test(g.d[0])&&grp.find(h=>h!==g&&!/\s/.test(h.d[0])&&g.L.every(x=>h.L.includes(x)));if(o){o.d.push(...g.d);grp.splice(i,1)}}
+  const and=x=>/^[A-Za-z0-9]/.test(x)?'ו-'+x:'ו'+x,list=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' '+and(L[L.length-1]);
+  return 'הנוף משתנה לפי הכיוון של הדירה: '+grp.map(g=>g.d.map((f,i)=>(i?'ול':'ל')+f).join(' ')+' – '+list(g.L)).join(' · ')+'. באתר אפשר לבחור קומה, לראות את הקומה מלמעלה, להיכנס לכל דירה ולהסתובב בחדרים בתצוגת 360.'}
 function towerCfg(){const nm=TWNM,ks=Object.keys(UNITS),R=ks.filter(k=>!UNITS[k].ph),P=ks.filter(k=>UNITS[k].ph),sz=R.map(k=>+UNITS[k].int).filter(isFinite),
   h=Math.round(6+TOP*3.6)+8,a=cfg.about||{},I=p=>window.IP?IP(p):p,vt=viewsText();
   cfg.about=Object.assign({},a,{lead:nm+' הוא מגדל של '+TOP+' קומות בגובה של כ-'+h+' מ׳, עם '+NU+' דירות בקומה'+(P.length?' ושני פנטהאוזים בקומה העליונה (הפנטהאוזים הם הדמיה).':'.'),
@@ -298,7 +308,7 @@ function towerCfg(){const nm=TWNM,ks=Object.keys(UNITS),R=ks.filter(k=>!UNITS[k]
   [cand[0],cand[Math.floor(cand.length/2)]].forEach(k=>{if(k)add(I('img/apt_'+k+'.jpg'),'דירה '+k+' · '+UNITS[k].name)});
   if(P.length){if(window.BD)add(I('img/apt_PA.jpg'),'הפנטהאוזים · '+UNITS.PA.name+' ו'+UNITS.PB.name);
     else add(I('img/floor_ph.jpg'),'קומת הפנטהאוזים')}
-  g.push({src:I('fly/floor.mp4'),type:'video',poster:I('img/floor.jpg'),cap:'סרטון: טיסה אל הקומה'});cfg.gallery=g}
+  g.push({src:I('fly/floor.mp4'),type:'video',poster:(TWC==='er4'?'img/':'img/'+TWC+'/')+'fly_poster.jpg',cap:'סרטון: טיסה אל הקומה'});/* a frame of the film, not the floor picture next to it */cfg.gallery=g}
 /* tower 4 (the settings file holds its texts): the views line also comes from the homes' data, so it can never disagree with them */
 function er4Cfg(){const a=cfg.about||{},vt=viewsText();if(vt&&a.paragraphs&&a.paragraphs.length)cfg.about=Object.assign({},a,{paragraphs:[vt].concat(a.paragraphs.slice(1))})}
 let mapObj=null,leafP=null;
@@ -355,8 +365,9 @@ S.openDrone=openDrone;
 S.lead=function(form,msg){const n=form.n.value.trim(),p=form.p.value.trim(),btn=form.querySelector('.go');
   if(!n){msg.textContent='נא למלא שם.';form.n.focus();return}if(!/^[0-9+()\-\s]{7,20}$/.test(p)||p.replace(/\D/g,'').length<7){msg.textContent='נא למלא מספר טלפון תקין.';form.p.focus();return}
   if(!form.c.checked){msg.textContent='כדי שנוכל לחזור אליכם צריך לסמן את האישור.';form.c.focus();return}
-  const inU=where==='apt'&&!pageMode,inF=!pageMode&&(inU||where==='flr'),dist=where==='dist'||where==='bld'||/^#site-/.test(location.hash),ctx=$('dlgCtx').textContent.trim(),
-    d={name:n.slice(0,80),phone:p,consent:true,tower:dist?'':TWNM,unit:inU?TWNM+' · '+no(floor,unit):'',floor:inF?floor:'',context:(dist||/Residence|Serenia/.test(ctx)?ctx:TWNM+' · '+ctx).slice(0,160),agent:agent,path:(location.pathname+location.search+location.hash).slice(0,200),utm:utm,favs:favs.slice(0,30).join(','),hp:form.w.value};
+  const inU=where==='apt'&&!pageMode,inF=!pageMode&&(inU||where==='flr'),dist=where==='dist'||where==='bld'||/^#site-/.test(location.hash),ctx=$('dlgCtx').textContent.replace(/[\u2066-\u2069]/g,'').trim(),
+    cL=pageMode==='cmp'?cmpSel.map(favInfo).filter(x=>x&&x.D).slice(0,3):[],cT=[...new Set(cL.map(x=>TWN[x.t]))],
+    d={name:n.slice(0,80),phone:p,consent:true,tower:cL.length?(cT.length===1?cT[0]:'Serenia District'):dist?'':TWNM,unit:inU?TWS[TWC]+' · '+no(floor,unit):'',floor:inF?floor:'',context:(cL.length||dist||/Residence|Serenia/.test(ctx)?ctx:TWNM+' · '+ctx).slice(0,160),agent:agent,path:(location.pathname+location.search+location.hash).slice(0,200),utm:utm,favs:favs.slice(0,30).join(','),hp:form.w.value};
   const done=mode=>{track('lead_submit',{mode,unit:d.unit,floor:String(d.floor)});form.reset()};
   if(form.w.value){msg.textContent='תודה! הפרטים התקבלו.';form.reset();return}
   if(!cfg.backend_url){msg.textContent='מצב הדגמה: הפרטים לא נשלחו.';done('demo');return}
@@ -401,7 +412,7 @@ function mkHeader(){const tabs=document.querySelector('.tabs');
   ['tRes','tPh','tArr'].forEach(i=>$(i).addEventListener('click',closeAll,true));
   const w=el('div','shx'),b=el('button','sfb');b.id='sFavBtn';b.innerHTML=IC.heart+'<b></b>';b.onclick=()=>{if(drawerMode==='favs')closeDrawer();else openFavs()};
   const cta=$('book');cta.parentNode.insertBefore(w,cta);w.appendChild(b);w.appendChild(cta);
-  cta.addEventListener('click',()=>{if(pageMode)$('dlgCtx').textContent=cfg.name});
+  cta.addEventListener('click',()=>{if(pageMode==='cmp'){const L=cmpSel.map(favInfo).filter(x=>x&&x.D).slice(0,3);if(L.length){$('dlgCtx').textContent='השוואה · '+L.map(x=>'\u2067'+TWS[x.t]+' '+x.D.no+'\u2069').join(' · ');return}}if(pageMode)$('dlgCtx').textContent=cfg.name});
   new MutationObserver(()=>{if(dlg.open)pushSp();else if(!drawerMode&&!pageMode)dropSp()}).observe(dlg,{attributes:true,attributeFilter:['open']});
   $('pill').addEventListener('click',()=>closeDrawer(),true)}
 
@@ -439,7 +450,7 @@ function init(){
   addEventListener('popstate',()=>{if(S.spBack){setTimeout(flushQ,0);return}try{if(dlg.open)dlg.close()}catch(e){}closeLb();closeDrawer(1);closePage(1);
     const st=history.state;if(st&&st.sl){try{history.replaceState({sp:1},'')}catch(e){}openList();const y=+st.y||0;$('sdB').scrollTop=y;requestAnimationFrame(()=>{if(drawerMode==='list')$('sdB').scrollTop=y})}});
   if(kiosk)mkKiosk();
-  fetch('project.json?v=7',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})).then(j=>{Object.assign(cfg,j||{});if(window.BLD==='er3'){cfg.name='East Residence 3';const q={};for(const k in cfg.pdf||{})q[k]=String(cfg.pdf[k]).replace('ER4-','ER3-');cfg.pdf=q}if(window.BD){cfg.name=BLDN;const q={};Object.keys(UNITS).forEach(k=>{q[k]='pdf/'+BLD.toUpperCase()+'-'+k+'.pdf'});cfg.pdf=q}if(window.BLD&&BLD!=='er4')towerCfg();else er4Cfg();const o=qs.get('backend');if(o&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(o))cfg.backend_url=o;   /* local testing only */
+  fetch('project.json?v=8',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})).then(j=>{Object.assign(cfg,j||{});if(window.BLD==='er3'){cfg.name='East Residence 3';const q={};for(const k in cfg.pdf||{})q[k]=String(cfg.pdf[k]).replace('ER4-','ER3-');cfg.pdf=q}if(window.BD){cfg.name=BLDN;const q={};Object.keys(UNITS).forEach(k=>{q[k]='pdf/'+BLD.toUpperCase()+'-'+k+'.pdf'});cfg.pdf=q}if(window.BLD&&BLD!=='er4')towerCfg();else er4Cfg();const o=qs.get('backend');if(o&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(o))cfg.backend_url=o;   /* local testing only */
     if(S.live&&(!cfg.backend_url||!cache||cache.url!==cfg.backend_url)){S.live=false;S.inv={};S._sig='';refreshUI()}else if(S.live&&cache)useCfg(cache.config);
     paintCfg();consent();if(inc.length)openFavs();
     if(cfg.backend_url){pull();setInterval(pull,Math.max(20,+cfg.poll_seconds||60)*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})}})}

@@ -61,7 +61,7 @@ function showDist(){hideMain();where='dist';{const i=dist.querySelector('img');i
 function showBld(k){const t=T[k];hideMain();where='bld';document.body.dataset.s='bld';$('bldI').src=t.img;$('bldI').alt=t.n+' בשכונת Serenia District';
   $('bN').textContent=t.n;BN.textContent=t.n.toUpperCase();SB.textContent='Serenia District · '+t.h;$('bF').innerHTML=t.f.map(s=>'<li>'+s+'</li>').join('');bld.dataset.k=k;bld.classList.add('on');push('#b-'+k)}
 function openPano(k){const t=T[k];if(!window.SALES||!SALES.openDrone)return;const c=SALES.cfg,old=c.drone;
-  c.drone={key:t.pano+'_day',night:t.pano+'_night',title:'אתר הבנייה · '+t.n,sub:'גררו כדי להסתובב · המגדל בבנייה',hotspots:[]};
+  c.drone={key:t.pano+'_day',night:t.pano+'_night',title:'אתר הבנייה · '+String(t.n).replace(/ /g,'\u00a0'),sub:'גררו כדי להסתובב · המגדל בבנייה',hotspots:[]};
   SALES.openDrone();c.drone=old;const cap=$('rCap');if(cap)cap.textContent='Serenia District · '+t.n;
   /* the site 360 has a day and a night picture: the day/night slider is there too, at the hour the buyer chose; the visit form knows which site */
   window.SITE360=t.n;try{$('dn').hidden=false;if(wantMix!==mixv)setMix(wantMix,1)}catch(e){}
@@ -115,7 +115,7 @@ const H={
   flr:()=>{const ph=typeof floor!=='undefined'&&floor===PHT,w=ph?' על פנטהאוז כדי לראות אותו':' על דירה כדי לראות אותה';return sm()?'הקישו'+w:tap()+w+' · חזרה למגדל: ״דירות״'},
   apt:()=>sm()?'הקישו על מספר כדי להיכנס לחדר':tap()+' על מספר בתמונה כדי להיכנס לחדר ב-'+T360+' · חזרה: ״חזרה לקומה״',
   arr:()=>sm()?'הקישו על נקודה כדי להיכנס אליה':tap()+' על נקודה כדי להיכנס אליה ב-'+T360+' · חזרה למגדל: ״דירות״',
-  tour:()=>touch()?'✕ למעלה סוגר את התצוגה':'✕ או Esc סוגרים את התצוגה'
+  tour:()=>touch()?'לסגירה הקישו על ✕ למעלה':'✕ או Esc סוגרים את התצוגה'
 };
 const hint=document.createElement('div');hint.id='hint';hint.setAttribute('aria-hidden','true');body.appendChild(hint);
 const sr=document.createElement('div');sr.className='sr';sr.setAttribute('role','status');sr.setAttribute('aria-live','polite');body.appendChild(sr);
@@ -133,7 +133,10 @@ const NAME={dist:()=>'השכונה, בחירת מגדל',home:()=>txt($('bname')
 function place(k){let top=0;const z=parseFloat(getComputedStyle(hint).zoom)||1,l=innerWidth/2-150,r=innerWidth/2+150,hh=()=>hint.getBoundingClientRect().height,vis=e=>{if(!e||e.hidden)return false;const cs=getComputedStyle(e);return cs.display!=='none'&&cs.visibility!=='hidden'};
   const set=(t,x)=>{hint.style.top=(t/z)+'px';hint.style.left=x==null?'':(x/z)+'px'};hint.style.top='0px';hint.style.left='';
   const safeB=()=>{const p=document.createElement('i');p.style.cssText='position:fixed;bottom:0;height:env(safe-area-inset-bottom,0px)';body.appendChild(p);const v=p.getBoundingClientRect().height;p.remove();return v};
-  if(k==='tour'){const c=$('gl'),b=c?c.getBoundingClientRect():null;top=(b&&b.height?b.bottom:innerHeight*.7)-hh()-16;set(top);return}
+  if(k==='tour'){const c=$('gl'),b=c?c.getBoundingClientRect():null,f=document.querySelector('.rfoot'),bk=$('rBook'),w=hint.getBoundingClientRect().width;
+    /* in the dark strip under the picture, between the button and the room name, when there is room: never on the picture */
+    if(f&&vis(bk)){const fb=f.getBoundingClientRect(),kb=bk.getBoundingClientRect(),tx=[...f.querySelectorAll('h3,p')].filter(vis).map(e=>e.getBoundingClientRect()).filter(r=>r.width),x0=kb.right+12,x1=(tx.length?Math.min(...tx.map(r=>r.left)):fb.right)-12;if(fb.height&&x1-x0>=w){set(fb.top+(fb.height-hh())/2,(x0+x1)/2);return}}
+    top=(b&&b.height?b.bottom:innerHeight*.7)-hh()-16;set(top);return}
   if(port()){
     if(k==='flr'||k==='apt'){const d=$('dn').getBoundingClientRect();set((d.height?d.top:innerHeight-60)-6-hh());body.classList.add('hon');return}
     if(k==='arr'){const p=document.querySelector('.arrbar'),b=(vis(p)?p:$('pill')).getBoundingClientRect();set((b.height?b.bottom:120)+10);return}
@@ -142,7 +145,7 @@ function place(k){let top=0;const z=parseFloat(getComputedStyle(hint).zoom)||1,l
   if(side()){const d=$('dn').getBoundingClientRect(),n=document.querySelector('.note').getBoundingClientRect(),w=hint.getBoundingClientRect().width;
     if(k==='home'){set(innerHeight-safeB()-10-hh());return}
     if(k==='arr'){const h=document.querySelector('header').getBoundingClientRect();set(h.bottom+8);return}
-    const x0=d.width&&vis($('dn'))?d.right+10:20,x1=n.width?n.left-10:innerWidth-20;set((d.height?d.top+d.height/2:innerHeight-30)-hh()/2,Math.max(x0,(x0+x1)/2-w/2)+w/2);return}
+    const sd=[...document.querySelectorAll('.side')].filter(vis).map(e=>e.getBoundingClientRect()).filter(b=>b.width&&b.bottom>innerHeight-90)[0],x0=d.width&&vis($('dn'))?d.right+10:20,x1=Math.min(n.width?n.left-10:innerWidth-20,sd?sd.left-10:1e9);set((d.height?d.top+d.height/2:innerHeight-30)-hh()/2,Math.max(x0,(x0+x1)/2-w/2)+w/2);return}
   if(k==='home'){const c=document.querySelector('.schip:not([hidden])'),cb=c&&vis(c)?c.getBoundingClientRect():null;set((cb&&cb.height?cb.top-8:innerHeight-22*z)-hh());return}
   [document.querySelector('header'),$('pill'),$('back2')].forEach(e=>{if(!vis(e))return;
     const b=e.getBoundingClientRect();if(b.height&&b.top<innerHeight/3&&b.right>l&&b.left<r)top=Math.max(top,b.bottom)});set(top+12)}
@@ -151,7 +154,7 @@ function hide(){clearTimeout(tHide);hint.classList.remove('on');body.classList.r
 function on(){const k=state();if(k===last)return;last=k;clearTimeout(tShow);hide();
   if(NAME[k])setTimeout(()=>{if(state()===k)sr.textContent=NAME[k]()+(H[k]&&!seen(k)?'. '+H[k]():'')},400);
   if(!H[k]||seen(k))return;
-  tShow=setTimeout(()=>{if(state()!==k||busy())return;mark(k);
+  tShow=setTimeout(function go(){if(state()!==k||busy())return;/* the cookie strip is open: wait for the answer, so the hint is never under or over it */if(body.classList.contains('ck')){tShow=setTimeout(go,600);return}mark(k);
     /* phone held upright, tower screen: the hint takes the floor card's small title, so nothing covers the tower */
     if(k==='home'&&port()&&touch()){const e=eb();if(e){e.dataset.t=e.textContent;e.textContent=H[k]();e.classList.add('hint');tHide=setTimeout(hide,8000)}return}
     hint.textContent=H[k]();place(k);hint.classList.add('on');tHide=setTimeout(hide,6500)},k==='tour'?1200:900)}
@@ -159,5 +162,7 @@ new MutationObserver(on).observe(body,{attributes:true,attributeFilter:['data-s'
 if($('tour'))new MutationObserver(on).observe($('tour'),{attributes:true,attributeFilter:['class']});
 ['pointerdown','keydown','wheel','scroll'].forEach(e=>addEventListener(e,()=>{if(hint.classList.contains('on')||body.classList.contains('hon'))hide()},{capture:true,passive:true}));
 addEventListener('resize',()=>{if(hint.classList.contains('on'))place(state())});
+/* turning the phone: a hint written for the other way of holding it goes away */
+matchMedia('(orientation:portrait)').addEventListener('change',()=>{const e=eb();if(hint.classList.contains('on')||body.classList.contains('hon')||(e&&e.dataset.t))hide()});
 on();
 })();

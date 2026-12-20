@@ -44,7 +44,7 @@ body.tour .pill,body.tour .panel{visibility:hidden}
   .pill{top:calc((var(--tb,110px) + 8px)/var(--zs,1))}
   .panel{top:calc((var(--tb,110px) + 8px)/var(--zs,1) + 52px);max-height:calc((100vh - var(--tb,110px) - 24px - var(--sab))/var(--zs,1) - 52px)}
   #flrStage,#aptStage{margin-top:var(--stt)}
-  body[data-s=flr] header::before,body[data-s=apt] header::before{height:var(--stt)}
+  body[data-s=flr] header::before,body[data-s=apt] header::before{height:calc(var(--stt)/var(--z,1))}/* the header is zoomed by --z (tablets): its dark band must end where the picture starts */
   /* the bottom bar keeps clear of the home bar */
   #flr.on::after,#apt.on::after{height:calc(100px + var(--sab))}
   body[data-s=flr] .dn,body[data-s=apt] .dn{bottom:calc(8px + var(--sab))}
@@ -114,3 +114,84 @@ body.hon .note{visibility:hidden}
   .pill,.backf{top:max(76px,calc(var(--sat) + 56px))}.panel{top:max(124px,calc(var(--sat) + 104px))}
   .note{bottom:calc(10px + var(--sab))}
 }
+
+/* ===== fix-w11 (round 2 audit) ===== */
+/* the small print never sits on other text: hidden during the flight film and, on touch screens, while the cookie strip is open */
+body[data-s=fly] .note{visibility:hidden}
+@media (hover:none){body.ck .note{visibility:hidden}}
+/* district opening screen: the title card ends above the small print (upright), the small print moves to the free left corner (sideways) */
+@media (orientation:portrait){body[data-s=dist] .dhead{bottom:calc(30px + var(--sab))}}
+@media (orientation:landscape) and (max-height:499px){body[data-s=dist] .dhead{bottom:calc(56px + var(--sab))}}
+/* upright: the scroll arrows sit below the tower tags, never on one */
+@media (orientation:portrait){body[data-s=dist] .dnav{top:62%}}
+/* district tower tags: finger size on touch screens (40 px high, 11 px text) */
+@media (hover:none){.dtag{min-height:40px;justify-content:center}.dtag b{font-size:11px}.dtag span{font-size:11px}}
+/* phone held sideways (also 740x360 and narrower): ONE header row, the brand shrinks instead of pushing the tabs to a second row */
+@media (orientation:landscape) and (max-height:499px){
+  header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .tabs{grid-row:auto;grid-column:auto;justify-self:center;max-width:none;overflow:visible}
+  /* the 360: the whole screen, the header steps aside while it is open, the caption is one line */
+  body.tour header{visibility:hidden}
+  .frame{height:calc(100vh - 12px - var(--sab));margin-top:6px}
+  .rfoot{padding-top:7px;padding-bottom:7px}.rfoot .eyebrow{display:none}
+  .rfoot>div{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rfoot h3,.rfoot p{display:inline}
+}
+@media (orientation:landscape) and (max-height:499px) and (max-width:800px){
+  .tabs button{padding:8px 7px}.brand span{max-width:100%}
+}
+@media (orientation:landscape) and (max-height:499px){
+  /* side column: a small "back" button, and a fade at its bottom edge that tells the column scrolls */
+  .side .back{min-height:34px;padding:6px 10px;margin-bottom:8px}
+  .side{padding-bottom:26px}
+  .side::after{content:'';position:sticky;z-index:2;bottom:-26px;display:block;height:30px;margin:-4px -10px -26px;background:linear-gradient(rgba(16,16,18,0),rgba(16,16,18,.96));pointer-events:none}
+}
+@media (orientation:landscape) and (max-height:499px){
+  /* the cookie strip is open: the picture shrinks above the slider row, which moved up over the strip */
+  body.ck #flrStage,body.ck #aptStage{--ah:calc(100vh - var(--tb,56px) - 66px - var(--ckh))}
+}
+@media (orientation:landscape) and (max-height:499px){
+  .rfoot p{margin:0;margin-inline-start:9px}
+  body.tour .note{visibility:hidden}
+}
+/* the floor legend: the colour dots on one line, the demo note on its own line under them */
+.side .legend{flex-wrap:wrap;row-gap:3px}.side .legend .dm{flex:0 0 100%;white-space:nowrap}
+/* floor tags close together (West, 10 homes): the finger pads around them never overlap a neighbour's pad */
+@media (hover:none) and (max-width:380px){#flrStage .utag::before{inset:-9px -5px}}
+@media (hover:none) and (orientation:landscape) and (max-height:499px){#flrStage .utag{padding:4px 6px}#flrStage .utag::before{inset:-9px -1px}}
+/* short screens (phone held sideways): the visit form fits the screen: name and phone side by side, a wider card */
+@media (max-height:499px){
+  dialog{width:min(620px,calc(100vw - 24px));padding:12px 20px}
+  #dlgForm{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}#dlgForm>*{grid-column:1/-1}
+  #dlgForm>label:nth-of-type(1),#dlgForm>label:nth-of-type(2){grid-column:auto}
+  dialog label.ck{margin-top:10px}dialog p.pl{margin-top:6px}#dlgMsg{margin-top:4px}dialog .row{margin-top:8px}
+}
+/* phone held sideways: the floor and home screens never scroll as a page (the side column scrolls on its own), so the picture can never slide under the header */
+@media (orientation:landscape) and (max-height:499px){#flr,#apt{overflow:clip}}
+/* phone held sideways: when the whole tower is narrower than the screen, a soft copy of the picture fills the sides (no black bars) */
+@media (orientation:landscape) and (max-height:499px){#home::before{content:'';position:absolute;inset:-40px;background:var(--hbg) center/cover no-repeat;filter:blur(24px) brightness(.45)}}
+/* upright phones and tablets: the search result chip and the project / compare page start under the real header (notch included) */
+@media (orientation:portrait),(max-width:760px),(max-height:499px){
+  .schip{top:calc(var(--tb,118px) + 8px)!important}
+  .sps{top:calc(var(--tb,118px) + 4px)!important}
+}
+@media (orientation:portrait){body[data-s=flr] .schip{top:calc(var(--tb,118px) + 62px)!important}}
+@media (hover:none){.schip button{min-height:40px;min-width:40px;padding:0 6px}}
+/* five tabs fit a 360 px phone without being cut */
+@media (max-width:380px){.tabs button{padding:10px 6px}}
+/* the floor / home list ends above the bottom bar (slider and small print never lie on its last rows) */
+@media (orientation:portrait){.panel{max-height:calc((100vh - var(--tb,110px) - 60px - 108px - var(--sab))/var(--zs,1))}}
+/* ER4 / ER3 top floor on an upright phone: the "penthouse 2" tag steps away from the lift-lobby label */
+@media (orientation:portrait){html[data-b=er4] #flr.fph #flrStage .utag[data-k=PB],html[data-b=er3] #flr.fph #flrStage .utag[data-k=PB]{translate:-20px -10px}}
+/* touch screens: finger-size controls and text of at least 11 px in the drawers, the form and the cookie strip */
+@media (hover:none){
+  .sch button{min-height:40px}.sfl select{min-height:40px}
+  .sck .sbtn{min-height:40px;font-size:12px}
+  .fskip{min-height:40px}
+  .grp li button{min-height:40px}
+  .sfb b{font-size:11px;min-width:18px;height:18px;line-height:18px}
+  .scm{font-size:11px!important;min-height:40px;padding:0 4px}.stx>small{font-size:11px}
+  .dm,.side .legend .dm{font-size:11px}
+  dialog p.pl a{display:inline-block;padding:10px 2px;margin:-10px 0}
+}
+/* upright: while a 360 is open the slider takes the bottom row, the small print steps aside */
+@media (orientation:portrait){body.tour .note{visibility:hidden}}

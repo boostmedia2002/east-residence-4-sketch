@@ -39,7 +39,7 @@ bdi{white-space:nowrap}
 <p>רק כדי שצוות המכירות של הפרויקט יחזור אליכם בטלפון או בוואטסאפ בעניין הפרויקט. הפרטים לא נמכרים ולא מועברים לגורם אחר לשיווק.</p>
 
 <h2>איפה הפרטים נשמרים</h2>
-<p>בגיליון של צוות המכירות (<bdi>Google Sheets</bdi>), ובהודעת מייל לצוות. הם נשמרים רק כל עוד הם נחוצים לטיפול בפנייה.</p>
+<p>בגיליון של צוות המכירות (<bdi>Google Sheets</bdi>), ובהודעת מייל לצוות. אם צוות המכירות עובד עם מערכת לניהול לקוחות (<bdi>CRM</bdi>), הפנייה נשמרת גם בה. הם נשמרים רק כל עוד הם נחוצים לטיפול בפנייה.</p>
 
 <h2>מה נשמר רק במכשיר שלכם</h2>
 <p>הדירות ששמרתם במועדפים, ההסכמה (או הסירוב) למדידה, וכמה הגדרות תצוגה. הן נשמרות בדפדפן שלכם בלבד. רשימת המועדפים נשלחת אלינו רק יחד עם טופס תיאום הביקור, או אם שלחתם אותה בעצמכם בוואטסאפ.</p>
@@ -48,10 +48,16 @@ bdi{white-space:nowrap}
 <p>אם אישרתם, האתר משתמש ב-<bdi>Google Analytics</bdi> כדי להבין אילו דירות מעניינות את הגולשים, בלי שם ובלי טלפון. בלי אישור לא נטען כלום. אפשר לשנות את הבחירה בכל זמן: בעמוד ״הפרויקט״, בתחתית, ״הגדרות עוגיות״.</p>
 
 <h2>מה אפשר לבקש</h2>
-<p>לראות אילו פרטים שלכם נשמרו, לתקן אותם או למחוק אותם. כתבו לצוות המכירות בוואטסאפ: <a href="https://wa.me/972556677843" rel="noopener">שליחת הודעה</a>.</p>
+<p>לראות אילו פרטים שלכם נשמרו, לתקן אותם או למחוק אותם. כתבו לצוות המכירות בוואטסאפ: <a id="wa" href="https://wa.me/972556677843" rel="noopener">שליחת הודעה</a>.</p>
 
 <p class="note">התמונות והסרטונים באתר הם הדמיות להמחשה בלבד.</p>
 <a class="back" href="./">חזרה לאתר</a>
 </main>
+<script>
+/* the WhatsApp number follows the site's settings; "back" returns to the screen the visitor came from (this page opens in a new tab) */
+fetch('project.json?v=8').then(r=>r.json()).then(j=>{const n=String(j&&j.sales_whatsapp||'').replace(/\D/g,'');if(n)document.getElementById('wa').href='https://wa.me/'+n}).catch(()=>{});
+document.querySelector('a.back').addEventListener('click',e=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(x){}
+  if(history.length>1&&same){e.preventDefault();history.back()}else if(same&&window.opener!==undefined){e.preventDefault();window.close();setTimeout(()=>{location.href='./'},300)}});
+</script>
 </body>
 </html>
