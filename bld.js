@@ -175,10 +175,11 @@ D.ip=p=>{if(p==='img/home.jpg')return D.home;
   if(D.FLY&&/^fly\/\w+\.mp4$/.test(p))return p.replace('fly/','fly/'+B+'/').replace('_m.mp4','.mp4')+'?v=57';
   if(D.ARR&&/^img\/arrival(_n)?\.jpg$/.test(p))return p.replace('img/','img/'+(B==='er1'?'er2':B)+'/');
   if(B==='er1'&&/^img\/(apt|th)_\d/.test(p))return p.replace('img/','img/er2/');
-  q=/^pano\/(P[AB]_\w+?)_(day|night)\.jpg$/.exec(p);if(q&&D.PH)return p;
+  q=/^pano\/(P[AB]_\w+?)_(day|night)\.jpg$/.exec(p);if(q&&D.PH)return (D.OWNPH||[]).includes(q[1])?'pano/'+B+'/'+q[1]+'_'+q[2]+'.jpg':p; /* penthouse rooms with this tower's own window view (ER4 twin interior, own outside) */
   let m=/^img\/floor(_low|_mid|_ph)?(_n)?\.jpg$/.exec(p);if(m)return 'img/'+B+'/floor'+(D.FIMG?(m[1]||''):'')+(m[2]||'')+'.jpg';
   if(/^img\/(apt|th)_/.test(p))return p.replace('img/','img/'+B+'/').replace(/_10(_n)?\.jpg$/,B==='west'?'_09$1.jpg':'_10$1.jpg');
   m=/^pano\/(\d\d_\w+?)_(day|night)\.jpg$/.exec(p);if(m&&D.AL&&D.AL[m[1].slice(0,2)]&&!D.PA[m[1]])m[1]=D.AL[m[1].slice(0,2)]+m[1].slice(2);if(m)return D.PA[m[1]]?'pano/'+D.PA[m[1]]+'_'+m[2]+'.jpg':'pano/'+B+'/'+m[1]+'_'+m[2]+'.jpg';
   return p};
+D.OWNPH={er2:['PA_terrace'],er1:['PA_terrace']}[B]||[];
 window.BD=D;
 })();
