@@ -75,3 +75,5 @@ body[data-s=dist] .brand .bd{overflow:visible!important;max-width:none!important
 .dhead .eyebrow{color:rgba(255,255,255,.9)}
 /* upright phone / tablet: the district picture scrolls sideways, the shade must stay on the screen, not on the first screen width */
 @media (orientation:portrait){#dist>.shade{position:fixed}.dhead{margin:0}}
+/* the construction-site 360 has its own night picture: the day/night slider shows while it is open */
+body[data-s=dist].tour .dn{display:flex!important}

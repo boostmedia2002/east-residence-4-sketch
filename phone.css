@@ -193,3 +193,5 @@ body[data-s=fly] .note{visibility:hidden}
   .dm,.side .legend .dm{font-size:11px}
   dialog p.pl a{display:inline-block;padding:10px 2px;margin:-10px 0}
 }
+/* upright: while a 360 is open the slider takes the bottom row, the small print steps aside */
+@media (orientation:portrait){body.tour .note{visibility:hidden}}
