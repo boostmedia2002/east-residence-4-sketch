@@ -43,7 +43,7 @@ const TWC=window.BLD&&TWN[window.BLD]?window.BLD:'er4',TWNM=TWN[TWC];
 const TWI={er4:'img/home.jpg',er3:'img/er3/home.jpg',er2:'img/b_er2.jpg',er1:'img/b_er1.jpg',west:'img/b_west.jpg'};   /* a tower picture where a saved home has no picture yet */
 const twH=t=>'<bdi class="stn">'+esc((TWN[t]||'').replace(/ /g,'\u00a0'))+'</bdi>';
 /* a link to a tower: ER4 gets #er4 (without it the address opens the district screen) */
-function towerLink(t,hash,favs,abs){const p=new URLSearchParams();if(agent)p.set('agent',agent);if(favs&&favs.length)p.set('fav',favs.join(','));if(t!=='er4')p.set('b',t);
+function towerLink(t,hash,favs,abs){const p=new URLSearchParams();if(agent)p.set('agent',agent);if(favs&&favs.length)p.set('fav',favs.join(','));if(t!=='er4')p.set('b',t);if(kiosk)p.set('kiosk','1');
   const bk=qs.get('backend');if(bk&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))p.set('backend',bk);   /* local testing only */
   const q=p.toString();return (abs===false?'':location.origin)+location.pathname+(q?'?'+q:'')+(hash||(t==='er4'?'#er4':''))}
 function link(hash,favs){return towerLink(TWC,hash,favs)}

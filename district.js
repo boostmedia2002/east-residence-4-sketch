@@ -64,22 +64,24 @@ function openPano(k){const t=T[k];if(!window.SALES||!SALES.openDrone)return;cons
   /* the 360 has its own place in the history: browser Back closes it, closing it with X steps back */
   const own=location.hash!=='#site-'+k;push('#site-'+k);const tour=$('tour'),mo=new MutationObserver(()=>{if(tour.classList.contains('on'))return;mo.disconnect();if(location.hash==='#site-'+k&&!popping){if(own)history.back();else try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});mo.observe(tour,{attributes:true,attributeFilter:['class']})}
 function openT(k){const t=T[k];if(!t)return;if(t.go==='er4'&&BLD==='er4'&&window.preFly)try{preFly()}catch(e){}
-  if(t.go==='er4'){if(BLD!=='er4'){location.href=location.pathname+'#er4';return}hideMain();where='home';show('home');pick(floor);push('#er4');return}
-  if(t.go){location.href=location.pathname+t.go;return}
+  if(t.go==='er4'){if(BLD!=='er4'){location.href=toPage('','#er4');return}hideMain();where='home';show('home');pick(floor);push('#er4');return}
+  if(t.go){location.href=toPage(t.go);return}
   if(t.pano){openPano(k);return}
   showBld(k)}
-back.addEventListener('click',()=>{if(BLD!=='er4'){location.href=location.pathname;return}showDist()});
+back.addEventListener('click',()=>{if(BLD!=='er4'){location.href=toPage('');return}showDist()});
 $('bBack').addEventListener('click',showDist);
 $('bLead').addEventListener('click',()=>{$('book').click();const c=$('dlgCtx');if(c)c.textContent=T[bld.dataset.k].n+' · בקרוב'});
 
 /* routes: '' or #district = district, #b-<tower> = tower picture, #er4 = tower 4 (other hashes belong to the tower app) */
 /* district hashes on another tower's page (?b=er2#district, ?b=er3#b-west, #site-er5, #er4) belong to the district page */
+/* go to another tower page and keep the visitor's own settings (kiosk, agent, utm, local backend): only b changes */
+const toPage=(go,h)=>{const p=new URLSearchParams(location.search);p.delete('b');const b=/[?&]b=(\w+)/.exec(go||'');if(b)p.set('b',b[1]);const q=p.toString();return location.pathname+(q?'?'+q:'')+(h||'')};
 const distHash=h=>h==='#district'||h==='#er4'||/^#(b|site)-\w+$/.test(h);
 window.DIST={route(){const h=location.hash;
-  if(BLD!=='er4'){if(!distHash(h))return false;location.replace(location.pathname+(h==='#district'?'':h));return true}
+  if(BLD!=='er4'){if(!distHash(h))return false;location.replace(toPage('',h==='#district'?'':h));return true}
   if(!h||h==='#district'){showDist();return true}
   const sm=/^#site-(\w+)$/.exec(h);if(sm&&T[sm[1]]&&T[sm[1]].pano){popping=1;showDist();popping=0;if(!$('tour').classList.contains('on'))openPano(sm[1]);return true}
-  const m=/^#b-(\w+)$/.exec(h);if(m&&T[m[1]]&&T[m[1]].go&&T[m[1]].go[0]==='?'){location.replace(location.pathname+T[m[1]].go);return true}
+  const m=/^#b-(\w+)$/.exec(h);if(m&&T[m[1]]&&T[m[1]].go&&T[m[1]].go[0]==='?'){location.replace(toPage(T[m[1]].go));return true}
   if(m&&T[m[1]]&&T[m[1]].img){popping=1;showBld(m[1]);popping=0;return true}
   return false}};
 if(BLD==='er4'){if(!location.hash||location.hash==='#district'||/^#(b|site)-/.test(location.hash)){popping=1;DIST.route();popping=0}}
