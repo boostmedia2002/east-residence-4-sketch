@@ -151,7 +151,7 @@ function hide(){clearTimeout(tHide);hint.classList.remove('on');body.classList.r
 function on(){const k=state();if(k===last)return;last=k;clearTimeout(tShow);hide();
   if(NAME[k])setTimeout(()=>{if(state()===k)sr.textContent=NAME[k]()+(H[k]&&!seen(k)?'. '+H[k]():'')},400);
   if(!H[k]||seen(k))return;
-  tShow=setTimeout(()=>{if(state()!==k||busy())return;mark(k);
+  tShow=setTimeout(function go(){if(state()!==k||busy())return;/* the cookie strip is open: wait for the answer, so the hint is never under or over it */if(body.classList.contains('ck')){tShow=setTimeout(go,600);return}mark(k);
     /* phone held upright, tower screen: the hint takes the floor card's small title, so nothing covers the tower */
     if(k==='home'&&port()&&touch()){const e=eb();if(e){e.dataset.t=e.textContent;e.textContent=H[k]();e.classList.add('hint');tHide=setTimeout(hide,8000)}return}
     hint.textContent=H[k]();place(k);hint.classList.add('on');tHide=setTimeout(hide,6500)},k==='tour'?1200:900)}

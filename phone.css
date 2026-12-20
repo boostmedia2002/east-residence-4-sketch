@@ -114,3 +114,15 @@ body.hon .note{visibility:hidden}
   .pill,.backf{top:max(76px,calc(var(--sat) + 56px))}.panel{top:max(124px,calc(var(--sat) + 104px))}
   .note{bottom:calc(10px + var(--sab))}
 }
+
+/* ===== fix-w11 (round 2 audit) ===== */
+/* the small print never sits on other text: hidden during the flight film and, on touch screens, while the cookie strip is open */
+body[data-s=fly] .note{visibility:hidden}
+@media (hover:none){body.ck .note{visibility:hidden}}
+/* district opening screen: the title card ends above the small print (upright), the small print moves to the free left corner (sideways) */
+@media (orientation:portrait){body[data-s=dist] .dhead{bottom:calc(30px + var(--sab))}}
+@media (orientation:landscape) and (max-height:499px){body[data-s=dist] .dhead{bottom:calc(56px + var(--sab))}}
+/* upright: the scroll arrows sit below the tower tags, never on one */
+@media (orientation:portrait){body[data-s=dist] .dnav{top:62%}}
+/* district tower tags: finger size on touch screens (40 px high, 11 px text) */
+@media (hover:none){.dtag{min-height:40px;justify-content:center}.dtag b{font-size:11px}.dtag span{font-size:11px}}
