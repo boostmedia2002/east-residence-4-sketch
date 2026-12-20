@@ -185,8 +185,14 @@ D.PA=B==='west'?{'01_bathroom':'01_bathroom','02_bathroom':'02_bathroom','03_bat
   '03':{living:[23,40],kitchen:[75,52],bedroom:[44,42],bedroom2:[57,42],bedroom3:[58,58],bathroom:[53,72],balcony:[50,22]},
   '04':{living:[55,45],kitchen:[55,72],bedroom:[30,45],bedroom2:[70,47],bathroom:[33,72],balcony:[55,30]},
   '05':{living:[44,42],kitchen:[48,57],bedroom:[60,22],bedroom2:[60,75],bathroom:[52,45],balcony:[66,47]}};
- D.NA=D.NA||{};Object.keys(H).forEach(k=>{if(D.UNITS[k]){D.UNITS[k].hs=H[k];D.NA[k]=W?0:90;delete D.UNITS[k].tw}});}
-D.ip=p=>{if(p==='img/home.jpg')return D.home;
+ D.NA=D.NA||{};Object.keys(H).forEach(k=>{if(D.UNITS[k]){D.UNITS[k].hs=H[k];D.NA[k]=W?0:90;delete D.UNITS[k].tw}});
+ /* only the rooms that the floor picture really draws get a marker (narrow towers: 01 has a family room, 03 a dressing room, 05 no living room or kitchen in the picture) */
+ if(!W){const U=D.UNITS;U['01'].rooms=U['01'].rooms.filter(r=>r!=='bedroom3');U['01'].beds='2 חדרי שינה + חדר משפחה';U['01'].sh='2 חדרי שינה';
+  U['03'].rooms=U['03'].rooms.filter(r=>r!=='bedroom3');U['03'].beds='2 חדרי שינה + חדר ארונות';U['03'].sh='2 חדרי שינה';
+  U['05'].rooms=U['05'].rooms.filter(r=>r!=='living'&&r!=='kitchen');}}
+D.ip=p=>{/* low floors show the low-floor picture, so their homes are cut from it too */
+  {const q=/^img\/apt_(\d\d)(_n)?\.jpg$/.exec(p);if(q&&typeof band==='function'&&typeof floor!=='undefined'&&band(floor)==='low')return 'img/'+B+'/apt_'+q[1]+'_low'+(q[2]||'')+'.jpg';}
+  if(p==='img/home.jpg')return D.home;
   /* each tower opens its own entrance lobby in 360 (and its own thumbnail) */
   if(/^pano\/lobby_(day|night)\.jpg$/.test(p)||p==='img/lobby_th.jpg')return p.replace(/^(pano|img)\//,'$1/'+B+'/');
   let q=/^img\/apt_P[AB](_n)?\.jpg$/.exec(p);if(q&&D.PH)return 'img/'+B+'/apt_ph'+(q[1]||'')+'.jpg';
