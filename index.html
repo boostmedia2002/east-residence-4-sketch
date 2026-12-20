@@ -575,7 +575,7 @@ const FIMG=BD?(BD.FIMG||{ph:'floor',top:'floor',mid:'floor',low:'floor'}):{ph:'f
 const up=f=>Math.round(6+f*3.6);
 const kind=f=>f===PHT?'פנטהאוז':'דירה';
 /* the tower line under the name: the same pattern on every tower (a narrow phone shows the short half) */
-const TSUB=()=>(innerWidth<=760?'':'דובאי · ג׳ומיירה איילנדס · ')+TOP+' קומות · '+NU+' דירות בקומה'+(PHK.length?' · 2 פנטהאוזים'+(innerWidth<=760?'':' בקומה '+PHT):'');
+const TSUB=()=>(innerWidth<=760?'':'דובאי · ג׳ומיירה איילנדס · ')+TOP+' קומות · '+NU+' דירות בקומה'+(PHK.length&&innerWidth>=380?' · 2 פנטהאוזים'+(innerWidth<=760?'':' בקומה '+PHT):'');/* narrow phones: the line fits without dots (the penthouses have their own tab) */
 /* pictures of the tower screens load only once a tower screen is really opened (the district opening screen stays light) */
 let armed=0;
 function arm(){if(armed)return;armed=1;document.body.classList.add('armed');document.querySelectorAll('img[data-src]').forEach(i=>{if(!i.getAttribute('src'))i.src=i.dataset.src})}
@@ -591,7 +591,7 @@ function show(id){if(id==='apt')requestAnimationFrame(()=>requestAnimationFrame(
   $('tRes').setAttribute('aria-selected',String(id==='home'||(deep&&floor!==PHT)));
   $('tPh').setAttribute('aria-selected',String(deep&&floor===PHT));
   $('tArr').setAttribute('aria-selected',String(inArr));
-  {const U=UNITS[unit],st=stat(floor,unit)!=='free'?' · '+stT(floor,unit):'';
+  {const U=UNITS[unit],st=stat(floor,unit)!=='free'?' · '+(innerWidth<380?stT(floor,unit).replace(/ \(הדגמה\)$/,''):stT(floor,unit)):'';
    $('sub').textContent=id==='home'?TSUB():inArr?'קומת הקרקע · לובי וכניסה':inApt?(port.matches?no(floor,unit)+st+' · פונה ל'+U.face:no(floor,unit)+' · '+U.sh+' · '+U.int+' מ״ר + מרפסת '+U.ter+' מ״ר'+st+(U.ph?' · הדמיה, לא מתוכניות היזם':'')):'קומה '+floor+' · '+(floor===PHT?(port.matches?cnt(floor):cnt(floor)+' · '+AI):cnt(floor));
    if(inApt){const li=$('asL').lastChild;if(li&&li.lastChild)li.lastChild.textContent=stT(floor,unit)}}
   /* the tower picture is daytime only; the floor, home and lobby screens come back to the hour the buyer chose */
@@ -1023,7 +1023,8 @@ function lay(){const H=document.querySelector('header').getBoundingClientRect();
 /* the tower picture on a phone: the whole tower between the header and the floor card (upright) or the bottom edge (sideways), centred */
 function homeFit(){const r=document.documentElement.style,W=innerWidth,Hh=innerHeight;if(!r.getPropertyValue('--hbg'))r.setProperty('--hbg','url('+IP('img/home.jpg')+')');if(!(port.matches||SH())){['--htx','--hty','--hs'].forEach(k=>r.removeProperty(k));return}
   const fW=Math.max(W,Hh*16/9),fH=fW*9/16,tb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tb'))||100,S=safe(),fc=$('fcard').getBoundingClientRect();
-  const bot=(port.matches?(fc.height&&fc.top>Hh/2?fc.top:Hh-200):Hh-S.b)-8,top=tb+8,y0=(GEO.yTop-RF)/900,sp=GEO.yBot/900-y0,s=Math.min(1,(bot-top)/(sp*fH)),sw=fW*s,sh=fH*s;
+  const cp=document.querySelector('.schip:not([hidden])'),cb=port.matches&&cp&&getComputedStyle(cp).display!=='none'?cp.getBoundingClientRect():null,
+    bot=(port.matches?(fc.height&&fc.top>Hh/2?fc.top:Hh-200):Hh-S.b)-8,top=(cb&&cb.height&&cb.bottom<Hh/2?Math.max(tb,cb.bottom):tb)+8,y0=(GEO.yTop-RF)/900,sp=GEO.yBot/900-y0,s=Math.min(1,(bot-top)/(sp*fH)),sw=fW*s,sh=fH*s;
   let Lx=W/2-(GEO.x0+GEO.x1)/3200*sw;Lx=sw>=W?Math.min(0,Math.max(W-sw,Lx)):(W-sw)/2;let Ly=top-y0*sh;if(!port.matches&&sh>=Hh)Ly=Math.min(0,Math.max(Hh-sh,Ly));
   r.setProperty('--htx',(Lx+sw/2-W/2).toFixed(1)+'px');r.setProperty('--hty',(Ly+sh/2-Hh/2).toFixed(1)+'px');r.setProperty('--hs',s.toFixed(4))}
 /* floor and penthouse pictures on a phone: zoom in on the floor plate (or on the penthouse's own rooms) so the tags and room points are far enough apart for a finger; the rest of the picture is cut off */

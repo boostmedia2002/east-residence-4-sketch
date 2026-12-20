@@ -228,7 +228,7 @@ function paintMatch(){const on=fActive(),per={};let tot=0;if(on)allUnits().filte
   for(let f=1;f<=TOP;f++){const r=rects[f];r.classList.toggle('fm',!!per[f]);r.classList.toggle('fx',on&&!per[f]);
     if(per[f]){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('class','fmn');t.setAttribute('x',GEO.x0-12);t.setAttribute('y',GEO.yBot-(f-.5)*BH);t.textContent=per[f];seg.appendChild(t)}}
   let c=$('sChip');if(!c){c=el('div','schip');c.id='sChip';c.innerHTML='<span></span><button class="slk" data-a="edit">שינוי</button><button class="slk" data-a="clr">ניקוי</button>';c.onclick=e=>{const a=e.target.dataset.a;if(a==='edit')openList();if(a==='clr'){fReset();paintMatch();renderList()}};document.body.appendChild(c)}
-  c.hidden=!on;c.dataset.n=tot;paintChip();
+  const was=c.hidden;c.hidden=!on;c.dataset.n=tot;paintChip();if(was!==c.hidden&&window.lay)requestAnimationFrame(()=>lay());/* the tower picture makes room for the chip (phone upright) */
   for(const k in tagEls)tagEls[k].classList.toggle('mt',on&&!!shownF&&keys(shownF).includes(k)&&match({f:shownF,k}))}
 function paintChip(){const c=$('sChip');if(!c||c.hidden)return;const tot=+c.dataset.n,fl=where==='flr',sm=innerWidth<=900||innerHeight<500,n=fl?keys(floor).filter(k=>match({f:floor,k})).length:0;
   c.firstChild.textContent=fl?(n?(n===1?'דירה אחת בקומה מתאימה':nUnits(n)+' בקומה מתאימות')+(sm?'':' לסינון')+' · מסומנות בצהוב':'אין בקומה דירות מתאימות'):(tot===1?'דירה אחת מתאימה':nUnits(tot)+' מתאימות')+(sm?'':' לסינון · ליד כל קומה: כמה דירות מתאימות')}

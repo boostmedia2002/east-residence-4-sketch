@@ -169,3 +169,14 @@ body[data-s=fly] .note{visibility:hidden}
 @media (orientation:landscape) and (max-height:499px){#flr,#apt{overflow:clip}}
 /* phone held sideways: when the whole tower is narrower than the screen, a soft copy of the picture fills the sides (no black bars) */
 @media (orientation:landscape) and (max-height:499px){#home::before{content:'';position:absolute;inset:-40px;background:var(--hbg) center/cover no-repeat;filter:blur(24px) brightness(.45)}}
+/* upright phones and tablets: the search result chip and the project / compare page start under the real header (notch included) */
+@media (orientation:portrait),(max-width:760px),(max-height:499px){
+  .schip{top:calc(var(--tb,118px) + 8px)!important}
+  .sps{top:calc(var(--tb,118px) + 4px)!important}
+}
+@media (orientation:portrait){body[data-s=flr] .schip{top:calc(var(--tb,118px) + 62px)!important}}
+@media (hover:none){.schip button{min-height:40px;min-width:40px;padding:0 6px}}
+/* five tabs fit a 360 px phone without being cut */
+@media (max-width:380px){.tabs button{padding:10px 6px}}
+/* the floor / home list ends above the bottom bar (slider and small print never lie on its last rows) */
+@media (orientation:portrait){.panel{max-height:calc((100vh - var(--tb,110px) - 60px - 108px - var(--sab))/var(--zs,1))}}
