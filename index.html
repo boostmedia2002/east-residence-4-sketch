@@ -347,9 +347,9 @@ body:not(.armed) #flr::before,body:not(.armed) #apt::before{background:none}body
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
-<link rel="stylesheet" href="sales.css?v=6">
-<link rel="stylesheet" href="district.css?v=7">
-<link rel="stylesheet" href="phone.css?v=5">
+<link rel="stylesheet" href="sales.css?v=7">
+<link rel="stylesheet" href="district.css?v=8">
+<link rel="stylesheet" href="phone.css?v=6">
 <script>/* which tower of the district this page shows: er4 (default) or er3 (?b=er3, same homes, own pictures) */
 window.BLD=(q=>['er3','er2','er1','west'].includes(q)?q:'er4')(String(new URLSearchParams(location.search).get('b')||'').trim().toLowerCase());
 /* a tower link with capitals (?b=ER2) or an unknown tower (?b=er5) gets the address of the page that really opens */
@@ -482,7 +482,7 @@ if(BLD!=='er4')document.title=BLDN+' · סקיצת תרגול';</script>
   </form>
 </dialog>
 
-<script src="sales.js?v=18"></script>
+<script src="sales.js?v=19"></script>
 <script>
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 /* touch screens never shrink the interface below its real size (text stays readable, buttons stay big enough for a finger) */
@@ -551,7 +551,7 @@ const KP=BD?BD.KP:{u:{'05':['198,468 330,468 330,505 397,505 397,585 414,585 414
  lifts:[[940,522],[1004,522],[940,688],[1004,688]],stairs:[[555,598,135,82],[1110,672,135,74]],
  door:{'05':[414,640],'06':[560,585],'07':[790,585],'08':[1098,585],'01':[1250,620],'02':[917,775],'03':[896,803],'04':[500,735]}};
 const DOORS=BD?BD.DOORS:{'05':[26.5,43.5],'06':[28.3,41.2],'07':[54.6,40.7],'08':[67.5,40],'01':[77.1,45.8],'02':[57.5,54.6],'03':[54.6,59.2],'04':[30.2,54.4]};
-/* what lies beyond each side of the floor (master plan, /home/user/audit/fix/neighbours.md): tower 3 has its own neighbours */
+/* what lies beyond each side of the floor (from the master plan): tower 3 has its own neighbours */
 const EDG4=window.BLD==='er3'?{'צפון':'מגדלי JLT, המרינה ברקע','דרום':'ג׳ומיירה איילנדס ו-East Residence 2','מערב':'West Residence ומגדל אלמס','מזרח':'East Residence 4 ואתרי הבנייה'}:{'צפון':'מגדלי JLT, המרינה ברקע','דרום':'ג׳ומיירה איילנדס','מערב':'East Residence 3 ומגדל אלמס','מזרח':'אתרי הבנייה והמדוז'};
 const EDGES=BD?BD.EDGES:[['צפון',EDG4['צפון'],[50,16]],['דרום',EDG4['דרום'],[60,94]],['מערב',EDG4['מערב'],[11.5,52]],['מזרח',EDG4['מזרח'],[90,25]]];
 let floor=15, unit='04', room='living', mixv=0, where='home';
@@ -1066,6 +1066,6 @@ setTimeout(()=>{if(window.SALES&&SALES.live)return;if($('tour').classList.contai
 /* every screen that is not the district opening screen loads its pictures at once */
 if(!(BLD==='er4'&&(!location.hash||location.hash==='#district'||/^#(b|site)-/.test(location.hash))))arm();
 </script>
-<script src="district.js?v=14"></script>
+<script src="district.js?v=15"></script>
 </body>
 </html>
