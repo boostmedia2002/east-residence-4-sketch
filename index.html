@@ -57,6 +57,8 @@ header>*{pointer-events:auto}
 /* floor */
 #flrStage,#aptStage{--rw:calc(100vw - var(--sw) - 44px);--rh:calc(100vh - var(--hd) - 62px*var(--z));width:min(var(--rw),var(--rh)*1.7778);height:min(var(--rh),var(--rw)*.5625);left:calc(12px + var(--rw)/2);top:calc(var(--hd) + var(--rh)/2)}
 #flr::before,#apt::before{content:"";position:absolute;inset:-60px;background:var(--bg) center/cover no-repeat;filter:blur(28px) brightness(.5)}
+/* the soft backdrop around the picture follows the hour (night picture past the middle of the slider) */
+body.nbg #flr::before,body.nbg #apt::before{background-image:var(--bgn,var(--bg))}
 #flrList{display:none}
 #flr.snap,#flr.snap.on{transition:none}
 #flrStage{transition:transform .6s cubic-bezier(.4,.1,.2,1)}
@@ -139,6 +141,7 @@ header>*{pointer-events:auto}
 .hs .pv{position:absolute;left:44px;top:50%;width:208px;transform:translateY(-50%) translateX(-6px);padding:8px;border-radius:13px;background:rgba(14,14,16,.88);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;text-align:start;letter-spacing:0}
 .hs.left .pv{left:auto;right:44px}
 .hs:hover .pv,.hs:focus-visible .pv{opacity:1;transform:translateY(-50%)}
+.hs.ret:not(:hover) .pv{opacity:0!important}
 .hs.low .pv,.hs.low:hover .pv,.hs.low:focus-visible .pv{top:auto;bottom:-6px;transform:none}.hs.hi .pv,.hs.hi:hover .pv,.hs.hi:focus-visible .pv{top:-6px;transform:none}
 .pv i{display:block;height:106px;border-radius:8px;background-color:#222;background-repeat:no-repeat}
 .pv b{display:block;margin-top:8px;font-size:12px;font-weight:600}
@@ -793,7 +796,7 @@ function kpInset(){const I=$('kpI');if(!I)return;const on=where==='apt'&&!port.m
   /* keep a clear gap between the key plan and the picture (measure the real box, zoom and padding included) */
   {const r=I.getBoundingClientRect(),over=r.right-(a.left-14);if(over>0){const w=parseFloat(I.style.width)-over/z;if(w*z<100){I.classList.add('off');return}I.style.width=w+'px'}}}
 addEventListener('resize',()=>{if(where==='apt')kpInset()});
-function setFloor(f){floor=f;shownF=f;$('flr').classList.toggle('fph',f===PHT);const fi=FIMG[band(f)],fu=IP('img/'+fi+'.jpg');$('flr').style.setProperty('--bg','url('+fu+')');if($('flrD').dataset.src!==fu){setImg($('flrD'),fu);setImg($('flrN'),IP('img/'+fi+'_n.jpg'));$('flrD').alt=f===PHT?'מבט מלמעלה על קומה '+TOP+': שני פנטהאוזים ולובי מעליות במרכז':'מבט מלמעלה על קומה שלמה: הדירות סביב לובי המעליות'}
+function setFloor(f){floor=f;shownF=f;$('flr').classList.toggle('fph',f===PHT);const fi=FIMG[band(f)],fu=IP('img/'+fi+'.jpg');$('flr').style.setProperty('--bg','url('+fu+')');$('flr').style.setProperty('--bgn','url('+IP('img/'+fi+'_n.jpg')+')');if($('flrD').dataset.src!==fu){setImg($('flrD'),fu);setImg($('flrN'),IP('img/'+fi+'_n.jpg'));$('flrD').alt=f===PHT?'מבט מלמעלה על קומה '+TOP+': שני פנטהאוזים ולובי מעליות במרכז':'מבט מלמעלה על קומה שלמה: הדירות סביב לובי המעליות'}
   Object.keys(tagEls).forEach(k=>{const on=keys(f).includes(k);tagEls[k].hidden=!on;doorEls[k].hidden=!on});
   const sx=k=>known()&&stat(f,k)!=='free';
   keys(f).forEach(k=>{const u=UNITS[k],b=tagEls[k];doorEls[k].title='כניסה ל'+(u.ph?'':'דירה ')+no(f,k);
@@ -839,7 +842,7 @@ function placeNA(){const n=$('aptNA'),S=$('aptStage');if(!n||!S.offsetWidth)retu
   C=[[vx+m,vy+m],[vx+vw-m-d,vy+m],[vx+m,vy+vh-m-d],[vx+vw-m-d,vy+vh-m-d]],gap=([x,y])=>Math.min(1e9,...P.map(([a,b,r])=>Math.hypot(a-x-d/2,b-y-d/2)-r-d/2));
   let best=C[0],bg=-1e9;for(const c of C){const g=gap(c);if(g>=4){best=c;break}if(g>bg){bg=g;best=c}}n.style.left=best[0].toFixed(1)+'px';n.style.top=best[1].toFixed(1)+'px'}
 addEventListener('resize',()=>{if(where==='apt')requestAnimationFrame(spreadHS)});
-function setApt(k){$('apt').style.setProperty('--bg','url('+IP('img/apt_'+k+'.jpg')+')');$('aptD').src=IP('img/apt_'+k+'.jpg');$('aptN').src=IP('img/apt_'+k+'_n.jpg');
+function setApt(k){$('apt').style.setProperty('--bg','url('+IP('img/apt_'+k+'.jpg')+')');$('apt').style.setProperty('--bgn','url('+IP('img/apt_'+k+'_n.jpg')+')');$('aptD').src=IP('img/apt_'+k+'.jpg');$('aptN').src=IP('img/apt_'+k+'_n.jpg');
   $('aptD').alt='מבט מלמעלה על '+(UNITS[k].ph?'פנטהאוז ':'דירה מדגם '+k+', ')+UNITS[k].name;
   hsEls.splice(0).forEach(e=>e.remove());
   /* one rule on every tower: the other penthouse (with its pool terrace) and the floor lobby are dimmed (the lobby is moved into this picture with the same scale that maps the other penthouse onto it) */
@@ -849,7 +852,9 @@ function setApt(k){$('apt').style.setProperty('--bg','url('+IP('img/apt_'+k+'.jp
     b.style.left=x+'%';b.style.top=y+'%';const n=String(i+1).padStart(2,'0');
     b.setAttribute('aria-label',n+' '+rn(k,r)[0]);
     const u=pvu(k,r);
-    b.dataset.r=r;b.innerHTML=n+'<em class="hn">'+rn(k,r)[0]+'</em><span class="pv"><i style="background-image:url('+IP('pano/'+k+'_'+r+'_day.jpg').replace(/\.jpg$/,'_m.jpg')+');background-size:752px 376px;background-repeat:repeat-x;background-position:'+(-(u*752-96))+'px '+(r==='bathroom'?-205:-135)+'px'+(MIR(k)?';transform:scaleX(-1)':'')+'"></i><b>'+n+' · '+rn(k,r)[0]+'</b><span>'+(rn(k,r)[1]||UNITS[k].view)+'</span><em>לחצו לכניסה · תצוגת ⁦360°⁩</em></span>';
+    /* the small preview follows the hour: the night picture when the slider is past the middle */
+    const pvD=IP('pano/'+k+'_'+r+'_day.jpg').replace(/\.jpg$/,'_m.jpg'),pvN=IP('pano/'+k+'_'+r+'_night.jpg').replace(/\.jpg$/,'_m.jpg');
+    b.dataset.r=r;b.innerHTML=n+'<em class="hn">'+rn(k,r)[0]+'</em><span class="pv"><i data-d="'+pvD+'" data-n="'+pvN+'" style="background-image:url('+(mixv>.5?pvN:pvD)+');background-size:752px 376px;background-repeat:repeat-x;background-position:'+(-(u*752-96))+'px '+(r==='bathroom'?-205:-135)+'px'+(MIR(k)?';transform:scaleX(-1)':'')+'"></i><b>'+n+' · '+rn(k,r)[0]+'</b><span>'+(rn(k,r)[1]||UNITS[k].view)+'</span><em>לחצו לכניסה · תצוגת ⁦360°⁩</em></span>';
     b.onclick=()=>openRoom(r);$('aptStage').appendChild(b);hsEls.push(b)});requestAnimationFrame(spreadHS);
   const U=UNITS[k],sd=sold(floor,k);$('asE').textContent=(ph?'פנטהאוז · ':'דירה · ')+U.name;$('rmH').textContent=ph?'החדרים בפנטהאוז · לחצו כדי להיכנס':'החדרים בדירה · לחצו כדי להיכנס';$('asT').textContent=no(floor,k);
   $('asL').innerHTML='<li><span>חדרים</span><b>'+U.beds+'</b></li><li><span>שטח</span><b>'+U.int+' מ״ר + מרפסת '+U.ter+' מ״ר</b></li><li><span>כיוון</span><b>'+U.face+'</b></li><li><span>נוף</span><b>'+U.view.replace('נוף ל','ל')+'</b></li>'+(U.tw?'<li><span>תכנון</span><b>זהה לדירה '+U.tw+' (אותה הדמיה)</b></li>':'')+'<li><span>מצב</span><b>'+stT(floor,k)+'</b></li>';$('asN').hidden=!ph;
@@ -919,7 +924,7 @@ function openArr(){if(spot>=0)zoomArr(spot);show('arr');arrFit();loadTex('lobby_
 
 /* ---------- day / night ---------- */
 /* the pictures show a mood, not a clock time: day, sunset, night */
-$('dnRange').oninput=e=>{mixv=e.target.value/100;document.body.style.setProperty('--mix',mixv);
+$('dnRange').oninput=e=>{mixv=e.target.value/100;{const nt=mixv>.5;document.body.classList.toggle('nbg',nt);if(nt!==window.PVN){window.PVN=nt;document.querySelectorAll('.pv i[data-n]').forEach(i=>i.style.backgroundImage='url('+(nt?i.dataset.n:i.dataset.d)+')')}}document.body.style.setProperty('--mix',mixv);
   const t=mixv<.34?'יום':mixv<.67?'שקיעה':'לילה';if($('dnTime').textContent!==t)$('dnTime').textContent=t;e.target.setAttribute('aria-valuetext',t)};
 $('dnRange').addEventListener('input',()=>{wantMix=mixv;saveMix()});
 $('dnRange').oninput({target:$('dnRange')});
@@ -974,7 +979,7 @@ function openRoom(r){room=r;Object.keys(tex).forEach(k=>{if(k.indexOf(unit+'_'+r
   $('rCap').textContent=BLDNB+' · '+no(floor,unit)+' · '+u.name+' · '+String(rk(unit).indexOf(r)+1).padStart(2,'0')+(u.ph?' · הדמיה, לא מתוכניות היזם':'');
   $('rName').textContent=rn(unit,r)[0];$('rSub').textContent=rn(unit,r)[1]||u.view;
   $('tour').classList.remove('lob');$('tour').classList.toggle('nodir',NODIR(unit,r));flipv=MIR(unit)?1:0;win=(flipv?-1:1)*winOf(unit,r);yaw=(flipv?-1:1)*openOf(unit,r); /* West mirror-twin homes 06/08 show the 05/07 rooms mirrored (left and right swapped, like their cutaway); the compass follows the mirrored room */pitch=(!BD&&!u.ph&&r==='bathroom')?(['02','03','06','07'].includes(unit)?-.3:0):0;auto=false; /* opens facing the window: the compass reads the home's own direction; no turning by itself */$('tour').classList.add('on');document.body.classList.add('tour');cancelAnimationFrame(raf);loop();$('rClose').focus();if(window.SALES&&SALES.pushSp&&!popping)SALES.pushSp()}
-function closeRoom(){flipv=0;const wasOn=$('tour').classList.contains('on');$('tour').classList.remove('on');if(wasOn&&!popping&&window.SALES&&SALES.dropSp&&!$('dlg').open&&!document.body.classList.contains('sdo')&&!document.body.classList.contains('spg'))SALES.dropSp();document.body.classList.remove('tour');cancelAnimationFrame(raf);if(room==='lobby'){if(spot>=0)zoomArr(spot);return}const h=hsEls[rk(unit).indexOf(room)];if(h)h.focus({preventScroll:true})}
+function closeRoom(){flipv=0;const wasOn=$('tour').classList.contains('on');$('tour').classList.remove('on');if(wasOn&&!popping&&window.SALES&&SALES.dropSp&&!$('dlg').open&&!document.body.classList.contains('sdo')&&!document.body.classList.contains('spg'))SALES.dropSp();document.body.classList.remove('tour');cancelAnimationFrame(raf);if(room==='lobby'){if(spot>=0)zoomArr(spot);return}const h=hsEls[rk(unit).indexOf(room)];if(h){/* focus goes back to the point, but its hover card stays closed until the mouse or the Tab key asks for it */h.classList.add('ret');h.addEventListener('blur',()=>h.classList.remove('ret'),{once:true});h.focus({preventScroll:true})}}
 $('rClose').onclick=closeRoom; $('tour').addEventListener('pointerdown',e=>{if(e.target!==$('tour'))return;closeRoom();/* a click on a button behind the card also does what that button does */const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest('header button,#pill,#back2');if(b)setTimeout(()=>b.click(),0)});
 addEventListener('keydown',e=>{if(e.key!=='Escape'||$('dlg').open)return;if($('tour').classList.contains('on'))closeRoom();else closePanel()});
 function loop(){

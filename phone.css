@@ -126,3 +126,30 @@ body[data-s=fly] .note{visibility:hidden}
 @media (orientation:portrait){body[data-s=dist] .dnav{top:62%}}
 /* district tower tags: finger size on touch screens (40 px high, 11 px text) */
 @media (hover:none){.dtag{min-height:40px;justify-content:center}.dtag b{font-size:11px}.dtag span{font-size:11px}}
+/* phone held sideways (also 740x360 and narrower): ONE header row, the brand shrinks instead of pushing the tabs to a second row */
+@media (orientation:landscape) and (max-height:499px){
+  header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .tabs{grid-row:auto;grid-column:auto;justify-self:center;max-width:none;overflow:visible}
+  /* the 360: the whole screen, the header steps aside while it is open, the caption is one line */
+  body.tour header{visibility:hidden}
+  .frame{height:calc(100vh - 12px - var(--sab));margin-top:6px}
+  .rfoot{padding-top:7px;padding-bottom:7px}.rfoot .eyebrow{display:none}
+  .rfoot>div{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rfoot h3,.rfoot p{display:inline}
+}
+@media (orientation:landscape) and (max-height:499px) and (max-width:800px){
+  .tabs button{padding:8px 7px}.brand span{max-width:100%}
+}
+@media (orientation:landscape) and (max-height:499px){
+  /* side column: a small "back" button, and a fade at its bottom edge that tells the column scrolls */
+  .side .back{min-height:34px;padding:6px 10px;margin-bottom:8px}
+  .side{padding-bottom:26px}
+  .side::after{content:'';position:sticky;z-index:2;bottom:-26px;display:block;height:30px;margin:-4px -10px -26px;background:linear-gradient(rgba(16,16,18,0),rgba(16,16,18,.96));pointer-events:none}
+}
+@media (orientation:landscape) and (max-height:499px){
+  /* the cookie strip is open: the picture shrinks above the slider row, which moved up over the strip */
+  body.ck #flrStage,body.ck #aptStage{--ah:calc(100vh - var(--tb,56px) - 66px - var(--ckh))}
+}
+@media (orientation:landscape) and (max-height:499px){
+  .rfoot p{margin:0;margin-inline-start:9px}
+  body.tour .note{visibility:hidden}
+}

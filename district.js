@@ -115,7 +115,7 @@ const H={
   flr:()=>{const ph=typeof floor!=='undefined'&&floor===PHT,w=ph?' על פנטהאוז כדי לראות אותו':' על דירה כדי לראות אותה';return sm()?'הקישו'+w:tap()+w+' · חזרה למגדל: ״דירות״'},
   apt:()=>sm()?'הקישו על מספר כדי להיכנס לחדר':tap()+' על מספר בתמונה כדי להיכנס לחדר ב-'+T360+' · חזרה: ״חזרה לקומה״',
   arr:()=>sm()?'הקישו על נקודה כדי להיכנס אליה':tap()+' על נקודה כדי להיכנס אליה ב-'+T360+' · חזרה למגדל: ״דירות״',
-  tour:()=>touch()?'✕ למעלה סוגר את התצוגה':'✕ או Esc סוגרים את התצוגה'
+  tour:()=>touch()?'לסגירה הקישו על ✕ למעלה':'✕ או Esc סוגרים את התצוגה'
 };
 const hint=document.createElement('div');hint.id='hint';hint.setAttribute('aria-hidden','true');body.appendChild(hint);
 const sr=document.createElement('div');sr.className='sr';sr.setAttribute('role','status');sr.setAttribute('aria-live','polite');body.appendChild(sr);
@@ -133,7 +133,10 @@ const NAME={dist:()=>'השכונה, בחירת מגדל',home:()=>txt($('bname')
 function place(k){let top=0;const z=parseFloat(getComputedStyle(hint).zoom)||1,l=innerWidth/2-150,r=innerWidth/2+150,hh=()=>hint.getBoundingClientRect().height,vis=e=>{if(!e||e.hidden)return false;const cs=getComputedStyle(e);return cs.display!=='none'&&cs.visibility!=='hidden'};
   const set=(t,x)=>{hint.style.top=(t/z)+'px';hint.style.left=x==null?'':(x/z)+'px'};hint.style.top='0px';hint.style.left='';
   const safeB=()=>{const p=document.createElement('i');p.style.cssText='position:fixed;bottom:0;height:env(safe-area-inset-bottom,0px)';body.appendChild(p);const v=p.getBoundingClientRect().height;p.remove();return v};
-  if(k==='tour'){const c=$('gl'),b=c?c.getBoundingClientRect():null;top=(b&&b.height?b.bottom:innerHeight*.7)-hh()-16;set(top);return}
+  if(k==='tour'){const c=$('gl'),b=c?c.getBoundingClientRect():null,f=document.querySelector('.rfoot'),bk=$('rBook'),w=hint.getBoundingClientRect().width;
+    /* in the dark strip under the picture, between the button and the room name, when there is room: never on the picture */
+    if(f&&vis(bk)){const fb=f.getBoundingClientRect(),kb=bk.getBoundingClientRect(),tx=[...f.querySelectorAll('h3,p')].filter(vis).map(e=>e.getBoundingClientRect()).filter(r=>r.width),x0=kb.right+12,x1=(tx.length?Math.min(...tx.map(r=>r.left)):fb.right)-12;if(fb.height&&x1-x0>=w){set(fb.top+(fb.height-hh())/2,(x0+x1)/2);return}}
+    top=(b&&b.height?b.bottom:innerHeight*.7)-hh()-16;set(top);return}
   if(port()){
     if(k==='flr'||k==='apt'){const d=$('dn').getBoundingClientRect();set((d.height?d.top:innerHeight-60)-6-hh());body.classList.add('hon');return}
     if(k==='arr'){const p=document.querySelector('.arrbar'),b=(vis(p)?p:$('pill')).getBoundingClientRect();set((b.height?b.bottom:120)+10);return}
@@ -142,7 +145,7 @@ function place(k){let top=0;const z=parseFloat(getComputedStyle(hint).zoom)||1,l
   if(side()){const d=$('dn').getBoundingClientRect(),n=document.querySelector('.note').getBoundingClientRect(),w=hint.getBoundingClientRect().width;
     if(k==='home'){set(innerHeight-safeB()-10-hh());return}
     if(k==='arr'){const h=document.querySelector('header').getBoundingClientRect();set(h.bottom+8);return}
-    const x0=d.width&&vis($('dn'))?d.right+10:20,x1=n.width?n.left-10:innerWidth-20;set((d.height?d.top+d.height/2:innerHeight-30)-hh()/2,Math.max(x0,(x0+x1)/2-w/2)+w/2);return}
+    const sd=[...document.querySelectorAll('.side')].filter(vis).map(e=>e.getBoundingClientRect()).filter(b=>b.width&&b.bottom>innerHeight-90)[0],x0=d.width&&vis($('dn'))?d.right+10:20,x1=Math.min(n.width?n.left-10:innerWidth-20,sd?sd.left-10:1e9);set((d.height?d.top+d.height/2:innerHeight-30)-hh()/2,Math.max(x0,(x0+x1)/2-w/2)+w/2);return}
   if(k==='home'){const c=document.querySelector('.schip:not([hidden])'),cb=c&&vis(c)?c.getBoundingClientRect():null;set((cb&&cb.height?cb.top-8:innerHeight-22*z)-hh());return}
   [document.querySelector('header'),$('pill'),$('back2')].forEach(e=>{if(!vis(e))return;
     const b=e.getBoundingClientRect();if(b.height&&b.top<innerHeight/3&&b.right>l&&b.left<r)top=Math.max(top,b.bottom)});set(top+12)}
