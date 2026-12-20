@@ -637,8 +637,10 @@ pick(15);
 /* ---------- flight to the floor ---------- */
 const fv=$('flyv');
 /* phones get the lighter 720p films only when held sideways; held upright the film is cropped and enlarged, so they get the 1080p film (sharp) */
-const SMALL=matchMedia('(hover:none)').matches&&Math.max(screen.width,screen.height)<1100, FX=SMALL&&innerWidth>innerHeight?'_m.mp4':'.mp4';
-const FV=n=>IP(('fly/'+n+'.mp4').replace(/\.mp4$/,FX))+(window.BD?'':'?v=57'), FLY=BD&&!BD.FLY?{}:{ph:FV('ph'),top:FV('floor'),mid:FV('mid'),low:FV('low')}, flyB={};
+/* which flight film: the light 720p copy (_m, ER4/ER3) only where the screen shows the film with no more than about 960 device pixels
+   from top to bottom (720p then needs no visible enlarging); otherwise the 1080p film. Decided again when the phone is turned. */
+const SMALL=matchMedia('(hover:none)').matches&&Math.max(screen.width,screen.height)<1100, FXf=()=>SMALL&&(innerHeight>innerWidth?innerHeight:Math.max(innerHeight,innerWidth*9/16))*(devicePixelRatio||1)<=960?'_m.mp4':'.mp4';
+const FV=n=>IP(('fly/'+n+'.mp4').replace(/\.mp4$/,FXf()))+(window.BD?'':'?v=57'), FLY=BD&&!BD.FLY?{}:{ph:FV('ph'),top:FV('floor'),mid:FV('mid'),low:FV('low')}, flyB={};
 function getFly(k){if(!FLY[k]||flyB[k]!==undefined)return Promise.resolve();flyB[k]=null;return fetch(FLY[k]).then(r=>r.ok?r.blob():null).then(b=>{if(b)flyB[k]=URL.createObjectURL(b);else delete flyB[k]}).catch(()=>{delete flyB[k]})}
 /* only the film of the height band the buyer points at is fetched (never all four at load); on a data-saving or mobile connection none is fetched ahead, the film streams on the click */
 const lean=(()=>{const c=navigator.connection;return !!(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')||c.type==='cellular'))})();
@@ -1017,7 +1019,7 @@ $('dlgForm').onsubmit=e=>{e.preventDefault();if(window.SALES&&SALES.lead)SALES.l
 /* ---------- phones and tablets: fit the pictures to the screen ---------- */
 const SH=()=>!port.matches&&innerHeight<500&&innerWidth>innerHeight; /* phone held sideways */
 let probe=null;function safe(){if(!probe){probe=document.createElement('i');probe.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';document.body.appendChild(probe)}const c=getComputedStyle(probe);return {t:parseFloat(c.paddingTop)||0,r:parseFloat(c.paddingRight)||0,b:parseFloat(c.paddingBottom)||0,l:parseFloat(c.paddingLeft)||0}}
-function lay(){const H=document.querySelector('header').getBoundingClientRect();document.documentElement.style.setProperty('--tb',Math.round(H.bottom)+'px');homeFit();kzoom();if(where==='arr')arrFit();
+function lay(){try{const m={ph:'ph',top:'floor',mid:'mid',low:'low'};for(const k in m)if(FLY[k]&&flyB[k]===undefined)FLY[k]=FV(m[k])}catch(e){}const H=document.querySelector('header').getBoundingClientRect();document.documentElement.style.setProperty('--tb',Math.round(H.bottom)+'px');homeFit();kzoom();if(where==='arr')arrFit();
   /* the floor card is placed against the tower picture: again once the picture has finished moving to its new size (turning the phone) */
   clearTimeout(lay.t);lay.t=setTimeout(()=>{if(where==='home'&&!busy){homeFit();pick(floor)}},520)}
 /* the tower picture on a phone: the whole tower between the header and the floor card (upright) or the bottom edge (sideways), centred */
