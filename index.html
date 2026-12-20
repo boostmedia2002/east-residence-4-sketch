@@ -947,7 +947,7 @@ function goHash(){if(window.SALES&&SALES.spBack)return;const m=/^#f(\d+)(?:-(\w+
   else if(m&&+m[1]>=1&&+m[1]<=TOP){const f=+m[1];floor=f;setFloor(f);if(m[2]&&keys(f).includes(m[2])){unit=m[2];setApt(unit);openApt()}else openFloor()}
   else{$('homeStage').classList.remove('dive','in');$('home').classList.remove('hold','snap');show('home');pick(floor)}
   /* a link to a floor or home that does not exist (#f0, #f21, #f12-99) gets the address of the screen that really opened */
-  {const h=hashOf();if(h!==location.hash&&(h||location.hash))try{history.replaceState(history.state,'',h||location.pathname+location.search)}catch(e){}}
+  {const h=hashOf();if(h!==location.hash&&(h||location.hash)&&!/^#(district$|b-|site-)/.test(location.hash))try{history.replaceState(history.state,'',h||location.pathname+location.search)}catch(e){}}
   popping=0}
 addEventListener('popstate',goHash);if(location.hash)goHash();
 /* the browser tab says where the buyer is */
