@@ -229,6 +229,8 @@ dialog .row .no{border:1px solid var(--line)}
   /* a regular home: the whole picture sits between the top buttons and the bottom bar, nothing covers it */
   #aptStage,#flr.fph #flrStage{--at:calc(122px*var(--z));--ab:calc(76px*var(--z));--ah:min(calc(100vh - var(--at) - var(--ab)),calc((100vw - 48px)*.5625));width:calc(var(--ah)*1.7778);height:var(--ah);top:calc(var(--at) + (100vh - var(--at) - var(--ab))/2)}
   #aptStage>img,#flr.fph #flrStage>img{border-radius:14px}#apt .shade,#flr.fph .shade{display:none}
+  /* a regular home on a laptop: keep a margin on each side wide enough for the small key plan (where the home sits on the floor) */
+  #aptStage{--ah:min(calc(100vh - var(--at) - var(--ab)),calc((100vw - 48px)*.5625),calc((100vw - 2*(max(26px,3.2vw) + 122px*var(--z) + 16px))*.5625))}
   body.tour .backf,body.tour .pill{visibility:hidden}
   .pill{zoom:var(--z);right:var(--pad);top:76px;width:auto;min-width:190px;padding:11px 15px;border-radius:12px}
   .panel{zoom:var(--z);right:var(--pad);top:124px;width:250px;max-height:calc(100vh/var(--z) - 150px)}
@@ -592,7 +594,7 @@ function show(id){if(id==='apt')requestAnimationFrame(()=>requestAnimationFrame(
   $('tPh').setAttribute('aria-selected',String(deep&&floor===PHT));
   $('tArr').setAttribute('aria-selected',String(inArr));
   {const U=UNITS[unit],st=stat(floor,unit)!=='free'?' · '+(innerWidth<380?stT(floor,unit).replace(/ \(הדגמה\)$/,''):stT(floor,unit)):'';
-   $('sub').textContent=id==='home'?TSUB():inArr?'קומת הקרקע · לובי וכניסה':inApt?(port.matches?no(floor,unit)+st+' · פונה ל'+U.face:no(floor,unit)+' · '+U.sh+' · '+U.int+' מ״ר + מרפסת '+U.ter+' מ״ר'+st+(U.ph?' · הדמיה, לא מתוכניות היזם':'')):'קומה '+floor+' · '+(floor===PHT?(port.matches?cnt(floor):cnt(floor)+' · '+AI):cnt(floor));
+   $('sub').textContent=id==='home'?TSUB():inArr?'קומת הקרקע · לובי וכניסה':inApt?(port.matches?no(floor,unit)+st+' · פונה ל'+U.face:no(floor,unit)+' · '+U.sh+' · '+U.int+' מ״ר + מרפסת '+U.ter+' מ״ר'+st+(U.ph?' · הדמיה, לא מתוכניות היזם':'')+(U.tw?' · הדמיה זהה לדירה '+U.tw:'')):'קומה '+floor+' · '+(floor===PHT?(port.matches?cnt(floor):cnt(floor)+' · '+AI):cnt(floor));
    if(inApt){const li=$('asL').lastChild;if(li&&li.lastChild)li.lastChild.textContent=stT(floor,unit)}}
   /* the tower picture is daytime only; the floor, home and lobby screens come back to the hour the buyer chose */
   if(id==='home'){if(mixv)setMix(0,1)}else if(id!=='fly'&&mixv!==wantMix)fadeMix(wantMix);
@@ -797,7 +799,7 @@ function kpInset(){const I=$('kpI');if(!I)return;const on=where==='apt'&&!port.m
   if(gap<110){I.classList.add('off');return}I.style.width=Math.min(190,gap)/z+'px';
   /* keep a clear gap between the key plan and the picture (measure the real box, zoom and padding included) */
   {const r=I.getBoundingClientRect(),over=r.right-(a.left-14);if(over>0){const w=parseFloat(I.style.width)-over/z;if(w*z<100){I.classList.add('off');return}I.style.width=w+'px'}}}
-addEventListener('resize',()=>{if(where==='apt')kpInset()});
+addEventListener('resize',()=>{if(where==='apt')kpInset()});$('aptStage').addEventListener('transitionend',e=>{if(e.target===$('aptStage')&&where==='apt')kpInset()});/* measured again once the picture has its final size */
 function setFloor(f){floor=f;shownF=f;$('flr').classList.toggle('fph',f===PHT);const fi=FIMG[band(f)],fu=IP('img/'+fi+'.jpg');$('flr').style.setProperty('--bg','url('+fu+')');$('flr').style.setProperty('--bgn','url('+IP('img/'+fi+'_n.jpg')+')');if($('flrD').dataset.src!==fu){setImg($('flrD'),fu);setImg($('flrN'),IP('img/'+fi+'_n.jpg'));$('flrD').alt=f===PHT?'מבט מלמעלה על קומה '+TOP+': שני פנטהאוזים ולובי מעליות במרכז':'מבט מלמעלה על קומה שלמה: הדירות סביב לובי המעליות'}
   Object.keys(tagEls).forEach(k=>{const on=keys(f).includes(k);tagEls[k].hidden=!on;doorEls[k].hidden=!on});
   const sx=k=>known()&&stat(f,k)!=='free';

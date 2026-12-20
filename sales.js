@@ -238,7 +238,7 @@ let cardSig='';
 function openCard(){const f=floor,k=unit,U=UNITS[k],s=stat(f,k),p=S.price(f,k),pdf=kiosk?null:(cfg.pdf||{})[k],id=qid(f,k),on=favs.includes(id);cardSig=fk(f,k)+s+p+S.live;
   openDrawer('unit',(U.ph?'פנטהאוז · ':'דירה · ')+U.name,no(f,k));
   $('sdB').innerHTML='<div class="scs"><u class="sst big'+stCls(s)+'"><i class="dot'+stCls(s)+'"></i>'+stN(k,s)+(S.live?'':' (הדגמה)')+'</u>'+(p?'<b class="spr">'+money(p)+'</b>':'')+'</div>'+
-    '<ul class="sfx"><li><span>חדרים</span><b>'+U.beds+'</b></li><li><span>שטח</span><b>'+U.int+' מ״ר + מרפסת '+U.ter+' מ״ר</b></li><li><span>קומה</span><b>'+f+' מתוך '+TOP+' · בגובה '+up(f)+' מ׳</b></li><li><span>כיוון</span><b>'+U.face+'</b></li><li><span>נוף</span><b>'+U.view.replace('נוף ל','ל')+'</b></li></ul>'+
+    '<ul class="sfx"><li><span>חדרים</span><b>'+U.beds+'</b></li><li><span>שטח</span><b>'+U.int+' מ״ר + מרפסת '+U.ter+' מ״ר</b></li><li><span>קומה</span><b>'+f+' מתוך '+TOP+' · בגובה '+up(f)+' מ׳</b></li><li><span>כיוון</span><b>'+U.face+'</b></li><li><span>נוף</span><b>'+U.view.replace('נוף ל','ל')+'</b></li>'+(U.tw?'<li><span>תכנון</span><b>זהה לדירה '+U.tw+' (אותה הדמיה)</b></li>':'')+'</ul>'+
     (U.ph?'<p class="sdn">הדמיה של איחוד דירות, לא מתוכניות היזם.</p>':'')+
     '<div class="sac"><button class="sbtn wa" data-a="share">'+IC.wa+'שליחת הדירה בוואטסאפ</button><button class="sbtn" data-a="talk">'+IC.wa+'דברו איתנו בוואטסאפ</button><button class="sbtn go" data-a="book">תיאום ביקור</button>'+
     '<button class="sbtn fv'+(on?' on':'')+'" data-a="fav" data-fav="'+id+'" aria-pressed="'+on+'">'+IC.heart+'<span class="t0">שמירה במועדפים</span><span class="t1">נשמרה במועדפים</span></button>'+
