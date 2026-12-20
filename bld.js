@@ -7,16 +7,16 @@ const R5=['living','kitchen','bedroom','bedroom2','bedroom3','bathroom','balcony
 /* narrow tower: one plate for ER2 and ER1 (booklet even floor). Key plan KP: north up; floor and penthouse pictures: seen from the east, west up */
 function narrow(V){
  const U={
-  '01':{name:V['01'][0],face:'מזרח',view:V['01'][1],beds:'3 חדרי שינה + חדר עזרה',sh:'3 חדרי שינה',int:189,ter:20,head:90,pos:[64,70],
+  '01':{name:V['01'][0],face:'מזרח',view:V['01'][1],beds:'3 חדרי שינה + חדר עזרה',sh:'3 חדרי שינה',int:189,ter:20,head:90,pos:[64,70],rn:{bedroom:['חדר שינה הורים','חדר ארונות וחדר רחצה צמוד']},
     rooms:R5,hs:{living:[55,65],kitchen:[53,84],bedroom:[59,13],bedroom2:[60,34],bedroom3:[60,45],bathroom:[45,12],balcony:[72,40]}},
-  '02':{name:V['02'][0],face:'דרום ומזרח',view:V['02'][1],beds:'4 חדרי שינה + חדר עזרה',sh:'4 חדרי שינה',int:231,ter:32,head:180,rh:{bedroom:90,bedroom2:90,bedroom3:90,bedroom4:90},pos:[30,60],
+  '02':{name:V['02'][0],face:'דרום ומזרח',view:V['02'][1],beds:'4 חדרי שינה + חדר עזרה',sh:'4 חדרי שינה',int:231,ter:32,head:180,rh:{bedroom:90,bedroom2:90,bedroom3:90,bedroom4:90},rn:{bedroom3:['חדר שינה שלישי',V['01'][1]],bedroom4:['חדר שינה רביעי',V['01'][1]]},pos:[30,60],
     rooms:['living','kitchen','bedroom','bedroom2','bedroom3','bedroom4','bathroom','balcony'],hs:{living:[52,72],kitchen:[27,75],bedroom:[63,13],bedroom2:[65,28],bedroom3:[65,40],bedroom4:[66,52],bathroom:[53,15],balcony:[50,91]}},
-  '03':{name:V['03'][0],face:'דרום-מערב',view:V['03'][1],beds:'3 חדרי שינה + חדר עזרה',sh:'3 חדרי שינה',int:197,ter:17,head:225,pos:[39,33],
+  '03':{name:V['03'][0],face:'דרום-מערב',view:V['03'][1],beds:'3 חדרי שינה + חדר עזרה',sh:'3 חדרי שינה',int:197,ter:17,head:225,pos:[39,33],rn:{bedroom:['חדר שינה הורים','חדר ארונות וחדר רחצה צמוד']},
     rooms:R5,hs:{living:[37,72],kitchen:[66,75],bedroom:[37,17],bedroom2:[35,32],bedroom3:[35,49],bathroom:[50,13],balcony:[22,82]}},
-  '04':{name:V['04'][0],face:'מערב',view:V['04'][1],beds:'2 חדרי שינה',sh:'2 חדרי שינה',int:114,ter:11,head:270,pos:[60,33],
+  '04':{name:V['04'][0],face:'מערב',view:V['04'][1],beds:'2 חדרי שינה',sh:'2 חדרי שינה',int:114,ter:11,head:270,pos:[60,33],rn:{bedroom:['חדר שינה הורים','חדר ארונות וחדר רחצה צמוד']},
     rooms:['living','kitchen','bedroom','bedroom2','bathroom','balcony'],hs:{living:[38,85],kitchen:[79.7,69.6],bedroom:[44.3,11.4],bedroom2:[41.8,31.6],bathroom:[77.2,21.5],balcony:[17.7,59.5]}},
-  '05':{name:V['05'][0],face:'צפון',view:V['05'][1],beds:'2 חדרי שינה',sh:'2 חדרי שינה',int:116,ter:16,head:0,pos:[76,45],
-    rooms:['living','kitchen','bedroom','bedroom2','bathroom','balcony'],hs:{living:[75,28],kitchen:[76,66],bedroom:[24,40],bedroom2:[43,32],bathroom:[60,65],balcony:[27,18]}}};
+  '05':{name:V['05'][0],face:'צפון ומזרח',view:V['05'][1],beds:'2 חדרי שינה',sh:'2 חדרי שינה',int:116,ter:16,head:0,pos:[76,45],rn:{bedroom:['חדר שינה הורים','חדר ארונות וחדר רחצה צמוד']},
+    rooms:['living','kitchen','bedroom','bedroom2','bathroom','balcony'],hs:{living:[75,28],kitchen:[76,66],bedroom:[24,40],bedroom2:[43,32],bathroom:[60,65],balcony:[88.5,36]}}};
  return {TOP:20,ORDER:['04','05','01','02','03'],UNITS:U,RX:{},KY:{},
   GEO:{x0:535,x1:785,yTop:197,yBot:748},UP:'מערב למעלה',
   sub:'דובאי · ג׳ומיירה איילנדס · 20 קומות · 5 דירות בקומה · 2 פנטהאוזים בקומה 20',
@@ -42,7 +42,7 @@ function narrow(V){
     '03':['165,668 345,668 345,835 405,835 405,965 258,965 258,1055 138,1055 138,940 165,940',[255,860]],
     '02':['513,685 560,685 560,718 675,718 675,780 710,780 710,915 675,915 675,1010 578,1010 578,1168 462,1168 462,1120 355,1120 355,968 480,968 480,890 513,890',[565,950]]},
    core:'395,385 503,385 503,330 558,330 560,685 513,685 513,890 480,890 480,968 405,968 405,835 345,835 345,668 395,668',
-   lifts:[[405,518],[405,565],[518,518],[518,565],[455,690]],stairs:[[398,398,48,90],[452,790,50,100]],txt:[[481,625,'לובי']],
+   lifts:[[405,518],[405,565],[518,518],[518,565]],svc:[[455,690]],stairs:[[398,398,48,90],[452,790,50,100]],txt:[[481,625,'לובי']],
    door:{'05':[450,385],'01':[560,450],'04':[395,600],'03':[345,740],'02':[496,890]},
    d:[[450,200],[450,1190],[780,700],[130,700]]}};
 }
@@ -53,7 +53,7 @@ if(B==='er2')D=Object.assign(narrow({
   '02':['הלגונות','נוף לדרום ולמזרח (הלגונות של ג׳ומיירה איילנדס ואגם Serenity)'],
   '03':['אפטאון','נוף לדרום-מערב (המועדון ומגדל אפטאון)'],
   '04':['השקיעה','נוף למערב (West Residence ומגדלי JLT)'],
-  '05':['הצפון','נוף לצפון (East Residence 3 ומגדלי JLT)']}),{home:'img/b_er2.jpg',
+  '05':['המגדלים','נוף לצפון ולמזרח (East Residence 3, מגדלי JLT ואגם Serenity)']}),{home:'img/b_er2.jpg',
   EDGES:[['מערב','West Residence ומגדלי JLT',[45,3]],['צפון','הכביש הראשי',[92,30]],['דרום','ג׳ומיירה איילנדס ואגם Serenity',[7,42]],['מזרח','אגם Serenity ובתי הטרסות',[88,90]]],
   PHN:[['האגם','נוף לדרום (ג׳ומיירה איילנדס ואגם Serenity)'],['קו הרקיע','נוף לצפון (מגדלי JLT והכביש הראשי)']]});
 if(B==='er1')D=Object.assign(narrow({
@@ -61,7 +61,7 @@ if(B==='er1')D=Object.assign(narrow({
   '02':['הלגונות','נוף לדרום ולמזרח (ג׳ומיירה איילנדס והמדוז)'],
   '03':['שפת האגם','נוף לדרום-מערב (אגם Serenity ומגדל East Residence 2)'],
   '04':['השכונה','נוף למערב (אגם Serenity ומגדל East Residence 2)'],
-  '05':['האופק','נוף לצפון (East Residence 6 בבנייה ומגדלי JLT)']}),{home:'img/b_er1.jpg',
+  '05':['האופק','נוף לצפון ולמזרח (East Residence 6 בבנייה והמדוז)']}),{home:'img/b_er1.jpg',
   EDGES:[['מערב','אגם Serenity ו-East Residence 2',[45,3]],['צפון','East Residence 6 בבנייה',[92,30]],['דרום','ג׳ומיירה איילנדס',[7,42]],['מזרח','המדוז',[88,90]]],
   PHN:[['האיים','נוף לדרום (ג׳ומיירה איילנדס ואגם Serenity)'],['הכתר','נוף לצפון (East Residence 6 ומגדלי JLT)']]});
 /* West Residence: 30 floors, 10 homes a floor (developer plan wph-24, north up). Homes 06, 08 and 10 are mirror twins of 05, 07 and 09
@@ -86,8 +86,8 @@ if(B==='west'){
    '06':one('הכיכר','נוף לצפון (מגדלי JLT ומגדל אלמס)',70,8,[35,33],{living:[69.4,43.5],kitchen:[87.1,85.9],bedroom:[27.1,43.5],bathroom:[27.1,78.8],balcony:[54.1,8.2]}),
    '07':one('המרינה','נוף לצפון (מגדלי JLT והמרינה ברקע)',70,9,[44.5,30],{living:[36,40.7],kitchen:[24.4,87.2],bedroom:[70.9,40.7],bathroom:[73.3,79.1],balcony:[50,14]}),
    '08':one('המגדלים','נוף לצפון (מגדלי JLT והמרינה ברקע)',70,8,[54,30],{living:[64,40.7],kitchen:[75.6,87.2],bedroom:[29.1,40.7],bathroom:[26.7,79.1],balcony:[50,14]}),
-   '09':one('העיר','נוף לצפון (מגדלי JLT ומגדל East Residence 3)',71,6,[63.5,28],{living:[54.7,43],kitchen:[74.4,81.4],bedroom:[29.1,39.5],bathroom:[25.6,83.7],balcony:[60,16]},20),
-   '10':one('האורות','נוף לצפון (מגדלי JLT ומגדל East Residence 3)',73,8,[73,28],{living:[54.7,43],kitchen:[74.4,81.4],bedroom:[29.1,39.5],bathroom:[25.6,83.7],balcony:[60,16]},20)},
+   '09':one('העיר','נוף לצפון (מגדלי JLT ומגדל East Residence 3)',71,6,[63.5,28],{living:[54.7,43],kitchen:[74.4,81.4],bedroom:[29.1,39.5],bathroom:[25.6,83.7],balcony:[60,16]}),
+   '10':one('האורות','נוף לצפון (מגדלי JLT ומגדל East Residence 3)',73,8,[73,28],{living:[54.7,43],kitchen:[74.4,81.4],bedroom:[29.1,39.5],bathroom:[25.6,83.7],balcony:[60,16]})},
   INFRA:[['מעליות',[50,51]],['לובי קומתי · מעליות ומדרגות',[50,45.5],1],['מדרגות',[29,54.5]],['מדרגות',[66,48.5]]],
   DOORS:{'01':[79.5,40],'02':[53,55.5],'03':[31,58],'04':[23,45],'05':[25,40],'06':[35,40],'07':[40.3,37.5],'08':[59.5,37.5],'09':[63,32.5],'10':[72.4,39.3]},
   ZN:{lob:[[24,40],[40,40],[40,36.5],[59,36.5],[59,40],[78,40],[78,52],[60,52],[60,54],[41,54],[41,58],[22,58],[22,51],[24,51]],
@@ -100,13 +100,13 @@ if(B==='west'){
    PAp:[[0,0],[0,0],[0,0]],PBp:[[0,0],[0,0],[0,0]]},
   /* key plan traced from the developer's even-floor plan (wph-24, north up): L-shaped home 01, 8 lifts + 2 service lifts, 2 stairs */
   KP:{vb:'700 240 1000 600',ls:36,
-   u:{'01':['1465,402 1607,402 1607,652 1515,652 1515,712 1302,712 1302,575 1507,575 1507,462 1465,462',[1560,520]],
+   u:{'01':['1465,402 1607,402 1607,652 1515,652 1515,712 1302,712 1302,575 1507,575 1507,462 1465,462',[1561,610]],
     '02':['1117,600 1302,600 1302,722 1117,722',[1210,668]],'03':['937,632 1117,632 1117,757 937,757',[1027,700]],
     '04':['790,497 937,497 937,683 790,683',[863,595]],'05':['848,378 965,378 965,497 848,497',[906,440]],'06':['965,378 1088,378 1088,497 965,497',[1026,440]],
     '07':['1088,335 1206,335 1206,462 1088,462',[1147,400]],'08':['1206,335 1322,335 1322,462 1206,462',[1264,400]],
     '09':['1322,293 1438,293 1438,437 1322,437',[1380,368]],'10':['1438,293 1565,293 1565,402 1465,402 1465,437 1438,437',[1502,350]]},
    core:'937,497 1088,497 1088,462 1322,462 1322,437 1465,437 1465,462 1507,462 1507,575 1302,575 1302,600 1117,600 1117,632 937,632',
-   lifts:[[1125,467],[1172,467],[1219,467],[1266,467],[1125,555],[1172,555],[1219,555],[1266,555],[1460,490],[1460,532]],stairs:[[1330,490,80,75],[945,588,90,40]],txt:[[1040,540,'לובי']],
+   lifts:[[1125,467],[1172,467],[1219,467],[1266,467],[1125,555],[1172,555],[1219,555],[1266,555]],svc:[[1460,490],[1460,532]],stairs:[[1330,490,80,75],[945,588,90,40]],txt:[[1040,540,'לובי']],
    door:{'01':[1507,520],'02':[1210,600],'03':[1027,632],'04':[937,560],'05':[906,497],'06':[1026,497],'07':[1147,462],'08':[1264,462],'09':[1380,437],'10':[1452,437]},
    d:[[1200,268],[1200,820],[1650,540],[750,540]]},
   EDGES:[['צפון','הכביש הראשי ומגדלי JLT',[50,3]],['מזרח','East Residence 2 ואגם Serenity',[94,45]],['דרום','המועדון וג׳ומיירה איילנדס',[50,95]],['מערב','מגדל אלמס ואפטאון',[6,30]]],
@@ -117,18 +117,18 @@ if(!D)return;
 /* narrow towers: the floor picture is seen from the east (west up), so turn the key plan the same way: west up, north right */
 if(B!=='west'){const K=D.KP,[x0,y0,w,h]=K.vb.split(' ').map(Number),P=([x,y])=>[-y,x],S=s=>s.split(' ').map(p=>P(p.split(',').map(Number)).join(',')).join(' '),ls=K.ls||52;
  const u={};Object.entries(K.u).forEach(([k,[p,c]])=>u[k]=[S(p),P(c)]);const dr={};Object.entries(K.door).forEach(([k,c])=>dr[k]=P(c));
- D.KP={vb:[-(y0+h),x0,h,w].join(' '),ls,u,core:S(K.core),lifts:K.lifts.map(([x,y])=>[-(y+ls),x]),stairs:K.stairs.map(([x,y,a,b])=>[-(y+b),x,b,a]),
+ D.KP={vb:[-(y0+h),x0,h,w].join(' '),ls,u,core:S(K.core),lifts:K.lifts.map(([x,y])=>[-(y+ls),x]),svc:(K.svc||[]).map(([x,y])=>[-(y+ls),x]),stairs:K.stairs.map(([x,y,a,b])=>[-(y+b),x,b,a]),
   txt:K.txt.map(([x,y,t])=>[...P([x,y]),t]),door:dr,d:[[-(y0+h/2),x0+30],[-(y0+h/2),x0+w-10],[-y0-30,x0+w/2],[-(y0+h)+30,x0+w/2]],dt:['מערב ▲','מזרח ▼','צפון','דרום']};}
 /* tower 4's screens for this tower too: own floor pictures (regular floors share one picture, the top floor is the penthouse floor),
    four floor flights, own arrival picture and two penthouses on the top floor, whose 360 rooms are tower 4's penthouse rooms */
 D.FIMG={ph:'floor_ph',top:'floor',mid:'floor',low:'floor_low'};D.lobSub='הדמיה של לובי הכניסה של המגדל הזה · נוצרה בבינה מלאכותית על בסיס תוכנית הלובי של השכונה';D.FLY=1;D.ARR=1;
 {const W=B==='west',N=D.PHN,R7=['living','kitchen','bedroom','bedroom2','bedroom3','bathroom','terrace'],
-  rn={living:['הסלון הגדול','סלון, פינת אוכל ומטבח פתוח עם אי'],kitchen:['המטבח','אי שיש מול פינת האוכל והבריכה'],bedroom:['סוויטת ההורים','אמבט וחדר ארונות'],bedroom2:['חדר שינה שני',null],bedroom3:['חדר שינה שלישי',null],bathroom:['חדר הרחצה של ההורים','אמבט עומד ומקלחון'],terrace:['מרפסת עם בריכה פרטית',null]},
+  rn={living:['הסלון הגדול',W?'סלון, פינת אוכל ומטבח פתוח עם אי':'סלון, פינת אוכל ומטבח פתוח עם אי · חדר משפחה נפרד בכנף החדרים'],kitchen:['המטבח','אי שיש מול פינת האוכל והבריכה'],bedroom:['סוויטת ההורים','אמבט וחדר ארונות'],bedroom2:['חדר שינה שני',null],bedroom3:['חדר שינה שלישי',null],bathroom:['חדר הרחצה של ההורים','אמבט עומד ומקלחון'],terrace:['מרפסת עם בריכה פרטית',null]},
   ph=(k,n,face,head,int,ter,pos,door,hs)=>({ph:1,name:n[0],face,view:n[1],beds:W?'סוויטת הורים ועוד 2 חדרי שינה · בריכה פרטית':'סוויטת הורים, חדר שינה נוסף וחדר משפחה · בריכה פרטית',sh:W?'3 חדרי שינה':'2 חדרי שינה',int,ter,head,pos,door,rooms:W?R7:R7.filter(r=>r!=='bedroom3'),hs,rn});
- D.PH=W?{PA:ph('PA',N[0],'מערב',270,496,58,[27,62],[40,46],{living:[27,47],kitchen:[45,58],bedroom:[29,73],bedroom2:[21,73],bedroom3:[28.3,34.5],bathroom:[36,32],terrace:[16,52]}),
-         PB:ph('PB',N[1],'מזרח',90,488,56,[72,62],[60,46],{living:[66,62],kitchen:[74,57],bedroom:[58,70],bedroom2:[75.8,28],bedroom3:[70.3,28],bathroom:[73.3,35],terrace:[82,50]})}
-       :{PA:ph('PA',N[0],'דרום',180,418,46,[30,60],[45.8,47],{living:[31,60],kitchen:[44.5,63],bedroom:[37,30],bedroom2:[43,28],bathroom:[40,43],terrace:[22,47]}),
-         PB:ph('PB',N[1],'צפון',0,402,44,[68,62],[58.8,47],{living:[70,62],kitchen:[54,62],bedroom:[53,31],bedroom2:[66,32],bathroom:[70,50],terrace:[79,47]})};
+ D.PH=W?{PA:ph('PA',N[0],'מערב',270,496,58,[27,62],[40,46],{living:[27,47],kitchen:[45,58],bedroom:[29,73],bedroom2:[21,73],bedroom3:[28,37.6],bathroom:[36,32],terrace:[16,52]}),
+         PB:ph('PB',N[1],'מזרח',90,488,56,[72,62],[60,46],{living:[66,62],kitchen:[74,57],bedroom:[58,70],bedroom2:[75.8,31.2],bedroom3:[70.3,31.2],bathroom:[52.4,57.4],terrace:[82,50]})}
+       :{PA:ph('PA',N[0],'דרום',180,418,46,[30,60],[45.8,47],{living:[31,60],kitchen:[44.5,63],bedroom:[37.85,32.3],bedroom2:[43.5,31.65],bathroom:[36.65,40.35],terrace:[22,47]}),
+         PB:ph('PB',N[1],'צפון',0,402,44,[68,62],[58.8,47],{living:[70,62],kitchen:[54,62],bedroom:[54.9,35.25],bedroom2:[65.4,35.25],bathroom:[70,50],terrace:[79,47]})};
  D.PHZ={INFRA:[['לובי מעליות',W?[50,45.5]:[51.5,45],1]],EDGES:D.EDGES,DIM:{PA:D.ZN.PB,PB:D.ZN.PA},size:W?'488 עד 496 מ״ר':'402 עד 418 מ״ר'}}
 /* narrow towers: the floor pictures are framed like tower 4 (box 5.8,8.4,88 % of the original picture: the whole floor with a margin, under the header): move every floor-picture point into that frame */
 if(B!=='west'){const G=([x,y])=>[+((x-5.8)/.88).toFixed(1),+((y-8.4)/.88).toFixed(1)],Gc=q=>G(q).map(v=>Math.min(96,Math.max(4,v))),GP=a=>a.map(G);
