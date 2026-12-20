@@ -251,3 +251,9 @@ body.ck .sps{bottom:var(--ckh)}
 .sct th small{display:block;margin-top:.2em;font-size:.78em;color:var(--mute);font-weight:400}
 @media (max-width:760px){.stx>span,.stx>em{white-space:normal}.srm>i{width:3.6em;height:2.8em}.srm{gap:.6em}}
 @media (max-width:760px),(orientation:portrait),(max-height:499px){body.ck .sdr{bottom:var(--ckh)!important}}
+
+/* fix-w11 */
+/* search rows: the type line wraps instead of losing the size ("…123") */
+.stx>span{white-space:normal;text-wrap:balance}
+/* a drawer is open: no white floor outline left on the tower behind it */
+body.sdo #seg rect.sel{fill:rgba(255,255,255,0);stroke:rgba(255,255,255,0);filter:none}

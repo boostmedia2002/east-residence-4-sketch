@@ -287,9 +287,14 @@ function openCompare(){const L=cmpSel.map(favInfo).filter(x=>x&&x.D).slice(0,3);
 /* ---------- project page: about, map, gallery ---------- */
 /* the project page tells each tower's own facts: types of homes, views by direction (from the homes' own data), map point and pictures */
 const LOC={er4:[25.0662,55.1455],er3:[25.0662,55.1445],er2:[25.0649,55.1442],er1:[25.0647,55.1470],west:[25.0652,55.1427]};   /* approximate */
-function viewsText(){const by={};Object.keys(UNITS).filter(k=>!UNITS[k].ph).forEach(k=>{const U=UNITS[k],m=/\(([^)]*)\)/.exec(U.view||''),v=m?m[1]:'';if(!v)return;const d=(/^נוף ל(.+?)\s*\(/.exec(U.view)||[])[1]||U.face;(by[d]=by[d]||[]).includes(v)||by[d].push(v)});   /* grouped by the direction the view text itself names */
-  const fs=Object.keys(by).sort((a,b)=>cmpI(a.split(' ')[0])-cmpI(b.split(' ')[0]));if(!fs.length)return '';
-  return 'הנוף משתנה לפי הכיוון של הדירה: '+fs.map(f=>'ל'+f+' – '+by[f].join('; ')).join(' · ')+'. באתר אפשר לבחור קומה, לראות את הקומה מלמעלה, להיכנס לכל דירה ולהסתובב בחדרים בתצוגת 360.'}
+function viewsText(){const by={},items=t=>String(t).split(/,\s*|;\s*|\s+ו-?(?=\S)/).map(x=>x.trim()).filter(Boolean);
+  /* every home and penthouse, grouped by the direction its own view text names; each place once per direction (no "JLT; JLT; JLT") */
+  Object.keys(UNITS).forEach(k=>{const U=UNITS[k],m=/\(([^)]*)\)/.exec(U.view||''),v=m?m[1]:'';if(!v)return;const d=(/^נוף ל(.+?)\s*\(/.exec(U.view)||[])[1]||U.face;const L=by[d]=by[d]||[];items(v).forEach(x=>{if(!L.includes(x))L.push(x)})});
+  let fs=Object.keys(by).sort((a,b)=>cmpI(a.split(' ')[0])-cmpI(b.split(' ')[0]));if(!fs.length)return '';
+  /* a direction that only repeats places already named for another direction joins it ("למזרח ולצפון-מזרח – …") */
+  const grp=fs.map(f=>({d:[f],L:by[f]}));for(let i=grp.length-1;i>=0;i--){const g=grp[i],o=!/\s/.test(g.d[0])&&grp.find(h=>h!==g&&!/\s/.test(h.d[0])&&g.L.every(x=>h.L.includes(x)));if(o){o.d.push(...g.d);grp.splice(i,1)}}
+  const and=x=>/^[A-Za-z0-9]/.test(x)?'ו-'+x:'ו'+x,list=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' '+and(L[L.length-1]);
+  return 'הנוף משתנה לפי הכיוון של הדירה: '+grp.map(g=>g.d.map((f,i)=>(i?'ול':'ל')+f).join(' ')+' – '+list(g.L)).join(' · ')+'. באתר אפשר לבחור קומה, לראות את הקומה מלמעלה, להיכנס לכל דירה ולהסתובב בחדרים בתצוגת 360.'}
 function towerCfg(){const nm=TWNM,ks=Object.keys(UNITS),R=ks.filter(k=>!UNITS[k].ph),P=ks.filter(k=>UNITS[k].ph),sz=R.map(k=>+UNITS[k].int).filter(isFinite),
   h=Math.round(6+TOP*3.6)+8,a=cfg.about||{},I=p=>window.IP?IP(p):p,vt=viewsText();
   cfg.about=Object.assign({},a,{lead:nm+' הוא מגדל של '+TOP+' קומות בגובה של כ-'+h+' מ׳, עם '+NU+' דירות בקומה'+(P.length?' ושני פנטהאוזים בקומה העליונה (הפנטהאוזים הם הדמיה).':'.'),
@@ -303,7 +308,7 @@ function towerCfg(){const nm=TWNM,ks=Object.keys(UNITS),R=ks.filter(k=>!UNITS[k]
   [cand[0],cand[Math.floor(cand.length/2)]].forEach(k=>{if(k)add(I('img/apt_'+k+'.jpg'),'דירה '+k+' · '+UNITS[k].name)});
   if(P.length){if(window.BD)add(I('img/apt_PA.jpg'),'הפנטהאוזים · '+UNITS.PA.name+' ו'+UNITS.PB.name);
     else add(I('img/floor_ph.jpg'),'קומת הפנטהאוזים')}
-  g.push({src:I('fly/floor.mp4'),type:'video',poster:I('img/floor.jpg'),cap:'סרטון: טיסה אל הקומה'});cfg.gallery=g}
+  g.push({src:I('fly/floor.mp4'),type:'video',poster:(TWC==='er4'?'img/':'img/'+TWC+'/')+'fly_poster.jpg',cap:'סרטון: טיסה אל הקומה'});/* a frame of the film, not the floor picture next to it */cfg.gallery=g}
 /* tower 4 (the settings file holds its texts): the views line also comes from the homes' data, so it can never disagree with them */
 function er4Cfg(){const a=cfg.about||{},vt=viewsText();if(vt&&a.paragraphs&&a.paragraphs.length)cfg.about=Object.assign({},a,{paragraphs:[vt].concat(a.paragraphs.slice(1))})}
 let mapObj=null,leafP=null;
@@ -445,7 +450,7 @@ function init(){
   addEventListener('popstate',()=>{if(S.spBack){setTimeout(flushQ,0);return}try{if(dlg.open)dlg.close()}catch(e){}closeLb();closeDrawer(1);closePage(1);
     const st=history.state;if(st&&st.sl){try{history.replaceState({sp:1},'')}catch(e){}openList();const y=+st.y||0;$('sdB').scrollTop=y;requestAnimationFrame(()=>{if(drawerMode==='list')$('sdB').scrollTop=y})}});
   if(kiosk)mkKiosk();
-  fetch('project.json?v=7',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})).then(j=>{Object.assign(cfg,j||{});if(window.BLD==='er3'){cfg.name='East Residence 3';const q={};for(const k in cfg.pdf||{})q[k]=String(cfg.pdf[k]).replace('ER4-','ER3-');cfg.pdf=q}if(window.BD){cfg.name=BLDN;const q={};Object.keys(UNITS).forEach(k=>{q[k]='pdf/'+BLD.toUpperCase()+'-'+k+'.pdf'});cfg.pdf=q}if(window.BLD&&BLD!=='er4')towerCfg();else er4Cfg();const o=qs.get('backend');if(o&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(o))cfg.backend_url=o;   /* local testing only */
+  fetch('project.json?v=8',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})).then(j=>{Object.assign(cfg,j||{});if(window.BLD==='er3'){cfg.name='East Residence 3';const q={};for(const k in cfg.pdf||{})q[k]=String(cfg.pdf[k]).replace('ER4-','ER3-');cfg.pdf=q}if(window.BD){cfg.name=BLDN;const q={};Object.keys(UNITS).forEach(k=>{q[k]='pdf/'+BLD.toUpperCase()+'-'+k+'.pdf'});cfg.pdf=q}if(window.BLD&&BLD!=='er4')towerCfg();else er4Cfg();const o=qs.get('backend');if(o&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(o))cfg.backend_url=o;   /* local testing only */
     if(S.live&&(!cfg.backend_url||!cache||cache.url!==cfg.backend_url)){S.live=false;S.inv={};S._sig='';refreshUI()}else if(S.live&&cache)useCfg(cache.config);
     paintCfg();consent();if(inc.length)openFavs();
     if(cfg.backend_url){pull();setInterval(pull,Math.max(20,+cfg.poll_seconds||60)*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})}})}
