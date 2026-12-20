@@ -282,8 +282,8 @@ function openCompare(){const L=cmpSel.map(favInfo).filter(x=>x&&x.D).slice(0,3);
 /* ---------- project page: about, map, gallery ---------- */
 /* the project page tells each tower's own facts: types of homes, views by direction (from the homes' own data), map point and pictures */
 const LOC={er4:[25.0662,55.1455],er3:[25.0662,55.1445],er2:[25.0649,55.1442],er1:[25.0647,55.1470],west:[25.0652,55.1427]};   /* approximate */
-function viewsText(){const by={};Object.keys(UNITS).filter(k=>!UNITS[k].ph).forEach(k=>{const U=UNITS[k],m=/\(([^)]*)\)/.exec(U.view||''),v=m?m[1]:'';if(!v)return;(by[U.face]=by[U.face]||[]).includes(v)||by[U.face].push(v)});
-  const fs=Object.keys(by).sort((a,b)=>cmpI(a)-cmpI(b));if(!fs.length)return '';
+function viewsText(){const by={};Object.keys(UNITS).filter(k=>!UNITS[k].ph).forEach(k=>{const U=UNITS[k],m=/\(([^)]*)\)/.exec(U.view||''),v=m?m[1]:'';if(!v)return;const d=(/^נוף ל(.+?)\s*\(/.exec(U.view)||[])[1]||U.face;(by[d]=by[d]||[]).includes(v)||by[d].push(v)});   /* grouped by the direction the view text itself names */
+  const fs=Object.keys(by).sort((a,b)=>cmpI(a.split(' ')[0])-cmpI(b.split(' ')[0]));if(!fs.length)return '';
   return 'הנוף משתנה לפי הכיוון של הדירה: '+fs.map(f=>'ל'+f+' – '+by[f].join('; ')).join(' · ')+'. באתר אפשר לבחור קומה, לראות את הקומה מלמעלה, להיכנס לכל דירה ולהסתובב בחדרים בתצוגת 360.'}
 function towerCfg(){const nm=TWNM,ks=Object.keys(UNITS),R=ks.filter(k=>!UNITS[k].ph),P=ks.filter(k=>UNITS[k].ph),sz=R.map(k=>+UNITS[k].int).filter(isFinite),
   h=Math.round(6+TOP*3.6)+8,a=cfg.about||{},I=p=>window.IP?IP(p):p,vt=viewsText();
