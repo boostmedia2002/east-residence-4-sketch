@@ -168,16 +168,33 @@ D.GAP=B==='west'?null
 D.PA=B==='west'?{'01_bathroom':'01_bathroom','02_bathroom':'02_bathroom','03_bathroom':'04_bathroom','04_bathroom':'05_bathroom','05_bathroom':'08_bathroom','06_bathroom':'08_bathroom','07_bathroom':'06_bathroom','08_bathroom':'06_bathroom','09_bathroom':'07_bathroom','10_bathroom':'07_bathroom'}:PANO_BATH;
 /* the same screens as tower 4: a floor picture per height (D.FIMG), four floor flights (D.FLY), own arrival picture (D.ARR) and
    two penthouses on the top floor (D.PH, D.PHZ) */
+/* every home picture is now the home cut straight out of this tower's own floor picture (img/<t>/apt_KK = floor crop, the rest of the floor dimmed),
+   so the home that opens is exactly the home seen on the floor; same orientation as the floor, so north is the floor's north; room markers re-placed on it */
+{const W=B==='west',H=W?{'01':{living:[66,52],kitchen:[28,62],bedroom:[45,70],bedroom2:[53,70],bedroom3:[65,25],bathroom:[47,57],balcony:[70,80]},
+  '02':{living:[32,62],kitchen:[33,23],bedroom:[48,62],bedroom2:[78,62],bathroom:[53,23],balcony:[50,85]},
+  '03':{living:[72,62],kitchen:[65,30],bedroom:[27,58],bedroom2:[45,58],bathroom:[43,28],balcony:[55,80]},
+  '04':{living:[33,58],kitchen:[42,65],bedroom:[33,22],bedroom2:[30,45],bathroom:[42,32],balcony:[25,85]},
+  '05':{living:[37,48],kitchen:[35,72],bedroom:[63,45],bathroom:[62,65],balcony:[45,28]},
+  '06':{living:[55,45],kitchen:[52,60],bedroom:[35,45],bathroom:[42,70],balcony:[45,27]},
+  '07':{living:[38,45],kitchen:[38,70],bedroom:[63,45],bathroom:[62,68],balcony:[45,25]},
+  '08':{living:[60,45],kitchen:[62,70],bedroom:[35,45],bathroom:[40,68],balcony:[50,25]},
+  '09':{living:[58,40],kitchen:[60,57],bedroom:[37,38],bathroom:[37,55],balcony:[45,22]},
+  '10':{living:[58,38],kitchen:[55,48],bedroom:[38,35],bathroom:[55,65],balcony:[50,22]}}
+ :{'01':{living:[73,63],kitchen:[72,22],bedroom:[18,72],bedroom2:[55,70],bedroom3:[38,60],bathroom:[38,35],balcony:[60,88]},
+  '02':{living:[25,62],kitchen:[42,42],bedroom:[25,20],bedroom2:[25,40],bedroom3:[66,72],bedroom4:[78,72],bathroom:[40,15],balcony:[30,80]},
+  '03':{living:[23,40],kitchen:[75,52],bedroom:[44,42],bedroom2:[57,42],bedroom3:[58,58],bathroom:[53,72],balcony:[50,22]},
+  '04':{living:[55,45],kitchen:[55,72],bedroom:[30,45],bedroom2:[70,47],bathroom:[33,72],balcony:[55,30]},
+  '05':{living:[44,42],kitchen:[48,57],bedroom:[60,22],bedroom2:[60,75],bathroom:[52,45],balcony:[66,47]}};
+ D.NA=D.NA||{};Object.keys(H).forEach(k=>{if(D.UNITS[k]){D.UNITS[k].hs=H[k];D.NA[k]=W?0:90;delete D.UNITS[k].tw}});}
 D.ip=p=>{if(p==='img/home.jpg')return D.home;
   /* each tower opens its own entrance lobby in 360 (and its own thumbnail) */
   if(/^pano\/lobby_(day|night)\.jpg$/.test(p)||p==='img/lobby_th.jpg')return p.replace(/^(pano|img)\//,'$1/'+B+'/');
   let q=/^img\/apt_P[AB](_n)?\.jpg$/.exec(p);if(q&&D.PH)return 'img/'+B+'/apt_ph'+(q[1]||'')+'.jpg';
   if(D.FLY&&/^fly\/\w+\.mp4$/.test(p))return p.replace('fly/','fly/'+B+'/').replace('_m.mp4','.mp4')+'?v=61';
   if(D.ARR&&/^img\/arrival(_n)?\.jpg$/.test(p))return p.replace('img/','img/'+(B==='er1'?'er2':B)+'/');
-  if(B==='er1'&&/^img\/(apt|th)_\d/.test(p))return p.replace('img/','img/er2/');
   q=/^pano\/(P[AB]_\w+?)_(day|night)\.jpg$/.exec(p);if(q&&D.PH)return (D.OWNPH||[]).includes(q[1])?'pano/'+B+'/'+q[1]+'_'+q[2]+'.jpg':p; /* penthouse rooms with this tower's own window view (ER4 twin interior, own outside) */
   let m=/^img\/floor(_low|_mid|_ph)?(_n)?\.jpg$/.exec(p);if(m)return 'img/'+B+'/floor'+(D.FIMG?(m[1]||''):'')+(m[2]||'')+'.jpg';
-  if(/^img\/(apt|th)_/.test(p))return p.replace('img/','img/'+B+'/').replace(/_10(_n)?\.jpg$/,B==='west'?'_09$1.jpg':'_10$1.jpg');
+  if(/^img\/(apt|th)_/.test(p))return p.replace('img/','img/'+B+'/');
   m=/^pano\/(\d\d_\w+?)_(day|night)\.jpg$/.exec(p);if(m&&D.AL&&D.AL[m[1].slice(0,2)]&&!D.PA[m[1]])m[1]=D.AL[m[1].slice(0,2)]+m[1].slice(2);if(m)return D.PA[m[1]]?'pano/'+D.PA[m[1]]+'_'+m[2]+'.jpg':'pano/'+B+'/'+m[1]+'_'+m[2]+'.jpg';
   return p};
 D.OWNPH={er2:['PA_terrace'],er1:['PA_terrace']}[B]||[];
