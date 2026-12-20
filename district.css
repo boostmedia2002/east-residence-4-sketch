@@ -71,7 +71,7 @@ body[data-s=dist] .brand .bd{overflow:visible!important;max-width:none!important
 @media (max-width:380px){body[data-s=dist] .brand .bd{font-size:14px;letter-spacing:.12em}}
 
 /* district title block: a soft dark patch under it so the small lines stay readable on light roofs */
-.dhead{padding:16px 20px 14px;margin:-16px -20px -14px;border-radius:24px;background:radial-gradient(ellipse 85% 90% at 60% 60%,rgba(8,8,10,.62),rgba(8,8,10,.35) 55%,rgba(8,8,10,0) 100%)}
+.dhead{padding:12px 18px 12px;margin:-12px -18px -12px;border-radius:18px;background:rgba(14,14,16,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .dhead .eyebrow{color:rgba(255,255,255,.9)}
 /* upright phone / tablet: the district picture scrolls sideways, the shade must stay on the screen, not on the first screen width */
-@media (orientation:portrait){#dist>.shade{position:fixed}}
+@media (orientation:portrait){#dist>.shade{position:fixed}.dhead{margin:0}}

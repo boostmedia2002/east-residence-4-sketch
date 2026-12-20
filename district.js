@@ -84,6 +84,8 @@ window.DIST={route(){const h=location.hash;
   return false}};
 if(BLD==='er4'){if(!location.hash||location.hash==='#district'||/^#(b|site)-/.test(location.hash)){popping=1;DIST.route();popping=0}}
 else if(distHash(location.hash))DIST.route();   /* the tower page read its hash before this file was loaded */
+/* Back / Forward from the district to a tower screen (#f12, #f12-04, #lobby): the tower app shows that screen, the district screens are closed */
+if(BLD==='er4')addEventListener('popstate',()=>{const h=location.hash;if(h&&h!=='#district'&&!/^#(b|site)-/.test(h)){dist.classList.remove('on');bld.classList.remove('on')}});
 })();
 /* the other towers: same app, their own pictures (East Residence 3 has the same homes as 4; ER2, ER1 and West use bld.js) */
 (function(){if(window.BLD==='er4')return;const $=id=>document.getElementById(id);
