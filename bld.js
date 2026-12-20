@@ -19,6 +19,9 @@ function narrow(V){
     rooms:['living','kitchen','bedroom','bedroom2','bathroom','balcony'],hs:{living:[75,28],kitchen:[76,66],bedroom:[24,40],bedroom2:[43,32],bathroom:[60,65],balcony:[88.5,36]}}};
  return {TOP:20,ORDER:['04','05','01','02','03'],UNITS:U,RX:{},KY:{},
   GEO:{x0:535,x1:785,yTop:197,yBot:748},UP:'מערב למעלה',
+  /* where north points on each home picture (degrees clockwise from up): the home cutaways are drawn north up like the developer sheets,
+     the penthouse picture is cut from the west-up penthouse floor (north on the right); KPN: north on the floor key plan (west up) */
+  NA:{PA:90,PB:90},KPN:90,
   sub:'דובאי · ג׳ומיירה איילנדס · 20 קומות · 5 דירות בקומה · 2 פנטהאוזים בקומה 20',
   fcL2:'2 עד 4 חדרי שינה',
   INFRA:[['מעליות',[50,51.5]],['לובי קומתי · מעליות ומדרגות',[56,47.5],1],['מדרגות',[43,50]],['מדרגות',[67,50]]],
