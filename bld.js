@@ -170,13 +170,13 @@ D.PA=B==='west'?{'01_bathroom':'01_bathroom','02_bathroom':'02_bathroom','03_bat
    two penthouses on the top floor (D.PH, D.PHZ) */
 /* every home picture is now the home cut straight out of this tower's own floor picture (img/<t>/apt_KK = floor crop, the rest of the floor dimmed),
    so the home that opens is exactly the home seen on the floor; same orientation as the floor, so north is the floor's north; room markers re-placed on it */
-{const W=B==='west',H=W?{'01':{living:[66,52],kitchen:[28,62],bedroom:[45,70],bedroom2:[53,70],bedroom3:[64,28],bathroom:[48,60],balcony:[70,80]},
+{const W=B==='west',H=W?{'01':{living:[66,52],kitchen:[28,62],bedroom:[45,70],bedroom2:[53,70],bedroom3:[65,30],bathroom:[48,60],balcony:[70,80]},
   '02':{living:[32,62],kitchen:[33,23],bedroom:[48,62],bedroom2:[78,62],bathroom:[53,23],balcony:[57,87.5]},
   '03':{living:[72,62],kitchen:[65,30],bedroom:[27,58],bedroom2:[45,58],bathroom:[43,28],balcony:[51.4,85]},
   '04':{living:[33,58],kitchen:[42,65],bedroom:[33,22],bedroom2:[30,45],bathroom:[39,36],balcony:[20,83]},
   '05':{living:[37,48],kitchen:[35,72],bedroom:[63,45],bathroom:[62,65],balcony:[47,30]},
   '06':{living:[55,45],kitchen:[52,60],bedroom:[35,45],bathroom:[45,74],balcony:[37,27]},
-  '07':{living:[38,45],kitchen:[38,70],bedroom:[63,45],bathroom:[62,68],balcony:[60,28]},
+  '07':{living:[38,45],kitchen:[38,70],bedroom:[63,45],bathroom:[62,68],balcony:[64.5,28]},
   '08':{living:[60,45],kitchen:[62,70],bedroom:[35,45],bathroom:[40,68],balcony:[38,28]},
   '09':{living:[58,40],kitchen:[60,57],bedroom:[37,38],bathroom:[37,55],balcony:[56,27]},
   '10':{living:[58,38],kitchen:[55,48],bedroom:[38,35],bathroom:[62,62],balcony:[41.5,23.5]}}
@@ -192,7 +192,7 @@ D.PA=B==='west'?{'01_bathroom':'01_bathroom','02_bathroom':'02_bathroom','03_bat
   U['05'].rooms=U['05'].rooms.filter(r=>r!=='living'&&r!=='kitchen');U['04'].rooms=U['04'].rooms.filter(r=>r!=='kitchen'&&r!=='balcony');}
  if(W){const U=D.UNITS;U['02'].rooms=U['02'].rooms.filter(r=>r!=='bedroom2');U['02'].sh='חדר שינה אחד';U['02'].beds='חדר שינה אחד + חדר משפחה';['06','10'].forEach(k=>U[k].rooms=U[k].rooms.filter(r=>r!=='kitchen'));}}
 D.ip=p=>{/* low floors show the low-floor picture, so their homes are cut from it too */
-  {const q=/^img\/apt_(\d\d)(_n)?\.jpg$/.exec(p);if(q&&typeof band==='function'&&typeof floor!=='undefined'&&band(floor)==='low')return 'img/'+B+'/apt_'+q[1]+'_low'+(q[2]||'')+'.jpg';}
+  {const q=/^img\/(apt|th)_(\d\d)(_n)?\.jpg$/.exec(p);if(q&&typeof band==='function'&&typeof floor!=='undefined'&&band(floor)==='low')return 'img/'+B+'/'+q[1]+'_'+q[2]+'_low'+(q[3]||'')+'.jpg';}
   if(p==='img/home.jpg')return D.home;
   /* each tower opens its own entrance lobby in 360 (and its own thumbnail) */
   if(/^pano\/lobby_(day|night)\.jpg$/.test(p)||p==='img/lobby_th.jpg')return p.replace(/^(pano|img)\//,'$1/'+B+'/');
