@@ -471,7 +471,7 @@ if(BLD!=='er4')document.title=BLDN+' · סקיצת תרגול';</script>
   <p id="dlgNote">השאירו פרטים ונחזור אליכם לתיאום ביקור.</p>
   <form id="dlgForm" novalidate>
     <label>שם<input name="n" autocomplete="name" required></label>
-    <label>טלפון<input name="p" type="tel" dir="ltr" style="text-align:right" autocomplete="tel" required></label>
+    <label>טלפון<input name="p" type="tel" inputmode="tel" dir="ltr" style="text-align:right" autocomplete="tel" placeholder="050-1234567" required></label>
     <input class="hp" name="w" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="ck"><input type="checkbox" name="c"><span>אני מסכים/ה שצוות המכירות של הפרויקט יחזור אליי בטלפון או בוואטסאפ בעניין הפרויקט.</span></label>
     <p class="pl" id="dlgPriv">הפרטים נמסרים לצוות המכירות של הפרויקט בלבד, כדי לחזור אליכם.</p>
@@ -1017,9 +1017,11 @@ $('dlgForm').onsubmit=e=>{e.preventDefault();if(window.SALES&&SALES.lead)SALES.l
 /* ---------- phones and tablets: fit the pictures to the screen ---------- */
 const SH=()=>!port.matches&&innerHeight<500&&innerWidth>innerHeight; /* phone held sideways */
 let probe=null;function safe(){if(!probe){probe=document.createElement('i');probe.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';document.body.appendChild(probe)}const c=getComputedStyle(probe);return {t:parseFloat(c.paddingTop)||0,r:parseFloat(c.paddingRight)||0,b:parseFloat(c.paddingBottom)||0,l:parseFloat(c.paddingLeft)||0}}
-function lay(){const H=document.querySelector('header').getBoundingClientRect();document.documentElement.style.setProperty('--tb',Math.round(H.bottom)+'px');homeFit();kzoom();if(where==='arr')arrFit()}
+function lay(){const H=document.querySelector('header').getBoundingClientRect();document.documentElement.style.setProperty('--tb',Math.round(H.bottom)+'px');homeFit();kzoom();if(where==='arr')arrFit();
+  /* the floor card is placed against the tower picture: again once the picture has finished moving to its new size (turning the phone) */
+  clearTimeout(lay.t);lay.t=setTimeout(()=>{if(where==='home'&&!busy){homeFit();pick(floor)}},520)}
 /* the tower picture on a phone: the whole tower between the header and the floor card (upright) or the bottom edge (sideways), centred */
-function homeFit(){const r=document.documentElement.style,W=innerWidth,Hh=innerHeight;if(!(port.matches||SH())){['--htx','--hty','--hs'].forEach(k=>r.removeProperty(k));return}
+function homeFit(){const r=document.documentElement.style,W=innerWidth,Hh=innerHeight;if(!r.getPropertyValue('--hbg'))r.setProperty('--hbg','url('+IP('img/home.jpg')+')');if(!(port.matches||SH())){['--htx','--hty','--hs'].forEach(k=>r.removeProperty(k));return}
   const fW=Math.max(W,Hh*16/9),fH=fW*9/16,tb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tb'))||100,S=safe(),fc=$('fcard').getBoundingClientRect();
   const bot=(port.matches?(fc.height&&fc.top>Hh/2?fc.top:Hh-200):Hh-S.b)-8,top=tb+8,y0=(GEO.yTop-RF)/900,sp=GEO.yBot/900-y0,s=Math.min(1,(bot-top)/(sp*fH)),sw=fW*s,sh=fH*s;
   let Lx=W/2-(GEO.x0+GEO.x1)/3200*sw;Lx=sw>=W?Math.min(0,Math.max(W-sw,Lx)):(W-sw)/2;let Ly=top-y0*sh;if(!port.matches&&sh>=Hh)Ly=Math.min(0,Math.max(Hh-sh,Ly));

@@ -44,7 +44,7 @@ body.tour .pill,body.tour .panel{visibility:hidden}
   .pill{top:calc((var(--tb,110px) + 8px)/var(--zs,1))}
   .panel{top:calc((var(--tb,110px) + 8px)/var(--zs,1) + 52px);max-height:calc((100vh - var(--tb,110px) - 24px - var(--sab))/var(--zs,1) - 52px)}
   #flrStage,#aptStage{margin-top:var(--stt)}
-  body[data-s=flr] header::before,body[data-s=apt] header::before{height:var(--stt)}
+  body[data-s=flr] header::before,body[data-s=apt] header::before{height:calc(var(--stt)/var(--z,1))}/* the header is zoomed by --z (tablets): its dark band must end where the picture starts */
   /* the bottom bar keeps clear of the home bar */
   #flr.on::after,#apt.on::after{height:calc(100px + var(--sab))}
   body[data-s=flr] .dn,body[data-s=apt] .dn{bottom:calc(8px + var(--sab))}
@@ -158,3 +158,14 @@ body[data-s=fly] .note{visibility:hidden}
 /* floor tags close together (West, 10 homes): the finger pads around them never overlap a neighbour's pad */
 @media (hover:none) and (max-width:380px){#flrStage .utag::before{inset:-9px -5px}}
 @media (hover:none) and (orientation:landscape) and (max-height:499px){#flrStage .utag{padding:4px 6px}#flrStage .utag::before{inset:-9px -1px}}
+/* short screens (phone held sideways): the visit form fits the screen: name and phone side by side, a wider card */
+@media (max-height:499px){
+  dialog{width:min(620px,calc(100vw - 24px));padding:12px 20px}
+  #dlgForm{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}#dlgForm>*{grid-column:1/-1}
+  #dlgForm>label:nth-of-type(1),#dlgForm>label:nth-of-type(2){grid-column:auto}
+  dialog label.ck{margin-top:10px}dialog p.pl{margin-top:6px}#dlgMsg{margin-top:4px}dialog .row{margin-top:8px}
+}
+/* phone held sideways: the floor and home screens never scroll as a page (the side column scrolls on its own), so the picture can never slide under the header */
+@media (orientation:landscape) and (max-height:499px){#flr,#apt{overflow:clip}}
+/* phone held sideways: when the whole tower is narrower than the screen, a soft copy of the picture fills the sides (no black bars) */
+@media (orientation:landscape) and (max-height:499px){#home::before{content:'';position:absolute;inset:-40px;background:var(--hbg) center/cover no-repeat;filter:blur(24px) brightness(.45)}}

@@ -162,5 +162,7 @@ new MutationObserver(on).observe(body,{attributes:true,attributeFilter:['data-s'
 if($('tour'))new MutationObserver(on).observe($('tour'),{attributes:true,attributeFilter:['class']});
 ['pointerdown','keydown','wheel','scroll'].forEach(e=>addEventListener(e,()=>{if(hint.classList.contains('on')||body.classList.contains('hon'))hide()},{capture:true,passive:true}));
 addEventListener('resize',()=>{if(hint.classList.contains('on'))place(state())});
+/* turning the phone: a hint written for the other way of holding it goes away */
+matchMedia('(orientation:portrait)').addEventListener('change',()=>{const e=eb();if(hint.classList.contains('on')||body.classList.contains('hon')||(e&&e.dataset.t))hide()});
 on();
 })();
