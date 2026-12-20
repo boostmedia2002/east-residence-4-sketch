@@ -107,13 +107,14 @@ if(BLD==='er4')addEventListener('popstate',()=>{const h=location.hash;if(h&&h!==
    A hidden live region also tells screen readers which screen opened. */
 (function(){
 const $=id=>document.getElementById(id),body=document.body,T360='\u2066360°\u2069';
-const touch=()=>matchMedia('(hover:none)').matches,tap=()=>touch()?'הקישו':'לחצו';
+const touch=()=>matchMedia('(hover:none)').matches,tap=()=>touch()?'הקישו':'לחצו',sm=()=>touch()&&matchMedia('(max-width:760px),(max-height:499px)').matches,
+  port=()=>matchMedia('(orientation:portrait)').matches,side=()=>!port()&&innerHeight<500,eb=()=>document.querySelector('#fcard .eyebrow');
 const H={
   dist:()=>touch()?'הקישו על מגדל כדי להיכנס אליו':'לחצו על מגדל כדי להיכנס אליו',
-  home:()=>(touch()?'החליקו אצבע על המגדל ובחרו קומה':'עברו עם העכבר על המגדל ולחצו על קומה')+' · חזרה: ״כל השכונה״',
-  flr:()=>(typeof floor!=='undefined'&&floor===PHT?tap()+' על פנטהאוז כדי לראות אותו':tap()+' על דירה כדי לראות אותה')+' · חזרה למגדל: ״דירות״',
-  apt:()=>tap()+' על מספר בתמונה כדי להיכנס לחדר ב-'+T360+' · חזרה: ״חזרה לקומה״',
-  arr:()=>tap()+' על נקודה כדי להיכנס אליה ב-'+T360+' · חזרה למגדל: ״דירות״',
+  home:()=>sm()?'החליקו אצבע על המגדל ובחרו קומה':(touch()?'החליקו אצבע על המגדל ובחרו קומה':'עברו עם העכבר על המגדל ולחצו על קומה')+' · חזרה: ״כל השכונה״',
+  flr:()=>{const ph=typeof floor!=='undefined'&&floor===PHT,w=ph?' על פנטהאוז כדי לראות אותו':' על דירה כדי לראות אותה';return sm()?'הקישו'+w:tap()+w+' · חזרה למגדל: ״דירות״'},
+  apt:()=>sm()?'הקישו על מספר כדי להיכנס לחדר':tap()+' על מספר בתמונה כדי להיכנס לחדר ב-'+T360+' · חזרה: ״חזרה לקומה״',
+  arr:()=>sm()?'הקישו על נקודה כדי להיכנס אליה':tap()+' על נקודה כדי להיכנס אליה ב-'+T360+' · חזרה למגדל: ״דירות״',
   tour:()=>touch()?'✕ למעלה סוגר את התצוגה':'✕ או Esc סוגרים את התצוגה'
 };
 const hint=document.createElement('div');hint.id='hint';hint.setAttribute('aria-hidden','true');body.appendChild(hint);
@@ -125,25 +126,38 @@ const state=()=>$('tour')&&$('tour').classList.contains('on')?'tour':body.datase
 const busy=()=>body.classList.contains('sdo')||body.classList.contains('spg')||($('dlg')&&$('dlg').open);
 const txt=e=>e?e.textContent.trim():'';
 const NAME={dist:()=>'השכונה, בחירת מגדל',home:()=>txt($('bname'))+', בחירת קומה',bld:()=>txt($('bN')),flr:()=>txt($('fsT')),apt:()=>(document.body.classList.contains('ph')?'':'דירה ')+txt($('asT')),arr:()=>'לובי וכניסה',tour:()=>'תצוגת '+T360+', '+txt($('rName'))};
-function place(k){let top=0;const z=parseFloat(getComputedStyle(hint).zoom)||1,l=innerWidth/2-150,r=innerWidth/2+150;
-  if(k==='tour'){const c=$('gl'),b=c?c.getBoundingClientRect():null;hint.style.top='0px';top=(b&&b.height?b.bottom:innerHeight*.7)-hint.getBoundingClientRect().height-16;hint.style.top=(top/z)+'px';return}
-  else if(matchMedia('(orientation:portrait) and (max-width:760px)').matches){
-    /* phone held upright: sit just above the lowest controls, away from the picture's markers and the top menus */
-    let bot=innerHeight-12;['dn','fcard'].concat(k==='dist'?['dhd']:[]).forEach(id=>{const e=id==='dhd'?document.querySelector('.dhead'):$(id);if(!e||e.hidden)return;const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')return;
-      const b=e.getBoundingClientRect();if(b.height&&b.top>innerHeight/2)bot=Math.min(bot,b.top-10)});
-    hint.style.top='0px';top=bot-hint.getBoundingClientRect().height;hint.style.top=(top/z)+'px';return}
-  else{[document.querySelector('header'),$('pill'),$('back2')].forEach(e=>{if(!e||e.hidden)return;const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')return;
-    const b=e.getBoundingClientRect();if(b.height&&b.top<innerHeight/3&&b.right>l&&b.left<r)top=Math.max(top,b.bottom)});top+=12}
-  hint.style.top=(top/z)+'px'}
+/* where the hint goes: never on the picture's points, the tags, the tower's floors or the buttons
+   - desktop: under the header (tower screen: at the bottom, under the tower)
+   - held upright: in the bottom bar above the slider, in place of the small print (floor, home), above the picture (arrival)
+   - held sideways: in the bottom row, between the slider and the small print */
+function place(k){let top=0;const z=parseFloat(getComputedStyle(hint).zoom)||1,l=innerWidth/2-150,r=innerWidth/2+150,hh=()=>hint.getBoundingClientRect().height,vis=e=>{if(!e||e.hidden)return false;const cs=getComputedStyle(e);return cs.display!=='none'&&cs.visibility!=='hidden'};
+  const set=(t,x)=>{hint.style.top=(t/z)+'px';hint.style.left=x==null?'':(x/z)+'px'};hint.style.top='0px';hint.style.left='';
+  const safeB=()=>{const p=document.createElement('i');p.style.cssText='position:fixed;bottom:0;height:env(safe-area-inset-bottom,0px)';body.appendChild(p);const v=p.getBoundingClientRect().height;p.remove();return v};
+  if(k==='tour'){const c=$('gl'),b=c?c.getBoundingClientRect():null;top=(b&&b.height?b.bottom:innerHeight*.7)-hh()-16;set(top);return}
+  if(port()){
+    if(k==='flr'||k==='apt'){const d=$('dn').getBoundingClientRect();set((d.height?d.top:innerHeight-60)-6-hh());body.classList.add('hon');return}
+    if(k==='arr'){const p=document.querySelector('.arrbar'),b=(vis(p)?p:$('pill')).getBoundingClientRect();set((b.height?b.bottom:120)+10);return}
+    let bot=innerHeight-12;['dn','fcard'].concat(k==='dist'?['dhd']:[]).forEach(id=>{const e=id==='dhd'?document.querySelector('.dhead'):$(id);if(!vis(e))return;
+      const b=e.getBoundingClientRect();if(b.height&&b.top>innerHeight/2)bot=Math.min(bot,b.top-10)});set(bot-hh());return}
+  if(side()){const d=$('dn').getBoundingClientRect(),n=document.querySelector('.note').getBoundingClientRect(),w=hint.getBoundingClientRect().width;
+    if(k==='home'){set(innerHeight-safeB()-10-hh());return}
+    if(k==='arr'){const h=document.querySelector('header').getBoundingClientRect();set(h.bottom+8);return}
+    const x0=d.width&&vis($('dn'))?d.right+10:20,x1=n.width?n.left-10:innerWidth-20;set((d.height?d.top+d.height/2:innerHeight-30)-hh()/2,Math.max(x0,(x0+x1)/2-w/2)+w/2);return}
+  if(k==='home'){const c=document.querySelector('.schip:not([hidden])'),cb=c&&vis(c)?c.getBoundingClientRect():null;set((cb&&cb.height?cb.top-8:innerHeight-22*z)-hh());return}
+  [document.querySelector('header'),$('pill'),$('back2')].forEach(e=>{if(!vis(e))return;
+    const b=e.getBoundingClientRect();if(b.height&&b.top<innerHeight/3&&b.right>l&&b.left<r)top=Math.max(top,b.bottom)});set(top+12)}
 let tShow=0,tHide=0,last='';
-function hide(){clearTimeout(tHide);hint.classList.remove('on')}
+function hide(){clearTimeout(tHide);hint.classList.remove('on');body.classList.remove('hon');const e=eb();if(e&&e.dataset.t){e.textContent=e.dataset.t;delete e.dataset.t;e.classList.remove('hint')}}
 function on(){const k=state();if(k===last)return;last=k;clearTimeout(tShow);hide();
   if(NAME[k])setTimeout(()=>{if(state()===k)sr.textContent=NAME[k]()+(H[k]&&!seen(k)?'. '+H[k]():'')},400);
   if(!H[k]||seen(k))return;
-  tShow=setTimeout(()=>{if(state()!==k||busy())return;mark(k);hint.textContent=H[k]();place(k);hint.classList.add('on');tHide=setTimeout(hide,6500)},k==='tour'?1200:900)}
+  tShow=setTimeout(()=>{if(state()!==k||busy())return;mark(k);
+    /* phone held upright, tower screen: the hint takes the floor card's small title, so nothing covers the tower */
+    if(k==='home'&&port()&&touch()){const e=eb();if(e){e.dataset.t=e.textContent;e.textContent=H[k]();e.classList.add('hint');tHide=setTimeout(hide,8000)}return}
+    hint.textContent=H[k]();place(k);hint.classList.add('on');tHide=setTimeout(hide,6500)},k==='tour'?1200:900)}
 new MutationObserver(on).observe(body,{attributes:true,attributeFilter:['data-s']});
 if($('tour'))new MutationObserver(on).observe($('tour'),{attributes:true,attributeFilter:['class']});
-['pointerdown','keydown','wheel'].forEach(e=>addEventListener(e,()=>{if(hint.classList.contains('on'))hide()},{capture:true,passive:true}));
+['pointerdown','keydown','wheel','scroll'].forEach(e=>addEventListener(e,()=>{if(hint.classList.contains('on')||body.classList.contains('hon'))hide()},{capture:true,passive:true}));
 addEventListener('resize',()=>{if(hint.classList.contains('on'))place(state())});
 on();
 })();
