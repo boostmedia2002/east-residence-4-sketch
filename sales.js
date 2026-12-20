@@ -211,7 +211,7 @@ function renderList(){if(drawerMode!=='list')return;const B=$('sdB');
   $('sLs').innerHTML=r.length?r.map(u=>{const U=UNITS[u.k],s=stat(u.f,u.k),p=S.price(u.f,u.k),id=fk(u.f,u.k),q=qid(u.f,u.k),on=favs.includes(q);
     return '<div class="srow" data-u="'+id+'"><button class="srm" aria-label="'+title(u.f,u.k)+', '+U.beds+', '+U.int+' מ״ר, '+stN(u.k,s)+(p?', '+money(p):'')+'">'+rowH(window.IP?IP('img/th_'+u.k+'.jpg'):'img/th_'+u.k+'.jpg',no(u.f,u.k),'',U.sh,U.int,s,stN(u.k,s),U.face,p)+'</button>'+
       '<button class="sib'+(on?' on':'')+'" data-act="fav" data-fav="'+q+'" aria-pressed="'+on+'" aria-label="שמירת '+title(u.f,u.k)+'">'+IC.heart+'</button><button class="sib wa" data-act="wa" aria-label="שליחת '+title(u.f,u.k)+' בוואטסאפ">'+IC.wa+'</button></div>'}).join(''):'<p class="sem">אין דירות שמתאימות לסינון הזה. נסו להסיר אחד מהתנאים.</p>';
-  {const n=liveNote().split(' · ');$('sLn').innerHTML=esc(n[0])+n.slice(1).map(x=>' · <span class="nw">'+esc(x)+'</span>').join('')}}
+  {const n=liveNote().split(' · ');$('sLn').innerHTML=esc(n[0])+n.slice(1).map(x=>' <span class="nw">· '+esc(x)+'</span>').join('')}}
 const liveNote=()=>{if(!S.live)return 'הזמינות להדגמה בלבד';const d=new Date(S.ts),ok=S.ts>1e11&&!isNaN(d),today=ok&&d.toDateString()===new Date().toDateString(),t=ok?(today?'':d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})+' ')+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}):'';
   return S.fresh?'הזמינות מתעדכנת ממשרד המכירות'+(t?' · עודכן ב-'+t:''):'אין כרגע חיבור לעדכון'+(t?' · הזמינות נכונה ל-'+t:'')};
 /* one row of a list: picture, number, (tower), type and size, status and direction, and the price on a line of its own */
@@ -388,7 +388,7 @@ function refreshUI(){document.body.classList.toggle('live',S.live);if($('tour').
   paintMatch();if(drawerMode==='unit'&&where==='apt'&&cardSig!==fk(floor,unit)+stat(floor,unit)+S.price(floor,unit)+S.live){const y=$('sdB').scrollTop,o=[...$('sdB').querySelectorAll('details')].map(x=>x.open);openCard();$('sdB').querySelectorAll('details').forEach((x,i)=>{x.open=!!o[i]});$('sdB').scrollTop=y}
   if(drawerMode==='favs')renderFavs();if(pageMode==='cmp'){const y=$('spS').scrollTop;openCompare();$('spS').scrollTop=y}}
 function paintCfg(){const demo=!cfg.backend_url,n=$('dlgNote'),p=$('dlgPriv');if(n)n.textContent='השאירו פרטים ונחזור אליכם לתיאום ביקור.'+(cfg.site_note?' '+cfg.site_note+'.':'')+(demo?' מצב הדגמה: שום דבר לא נשלח.':'');
-  if(p){p.textContent='הפרטים נמסרים לצוות המכירות של הפרויקט בלבד, כדי לחזור אליכם. ';if(/^https:\/\//.test(cfg.privacy_url||'')){const a=el('a');a.href=cfg.privacy_url;a.target='_blank';a.rel='noopener';a.textContent='מדיניות הפרטיות';p.appendChild(a)}}}
+  if(p){p.textContent='הפרטים נמסרים לצוות המכירות של הפרויקט בלבד, כדי לחזור אליכם. ';if(/^https:\/\/|^[\w-]+\.html$/.test(cfg.privacy_url||'')){const a=el('a');a.href=cfg.privacy_url;a.target='_blank';a.rel='noopener';a.textContent='מדיניות הפרטיות';p.appendChild(a)}}}
 
 /* ---------- header: two more tabs and the favourites button ---------- */
 let tFind,tProj;

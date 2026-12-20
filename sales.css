@@ -224,7 +224,7 @@ body.ck .sps{bottom:var(--ckh)}
 /* upright phone and tablet: the bottom bar, the floor card and the slider stay out of the home-indicator area */
 @media (orientation:portrait){
   .fcard{bottom:calc(30px + env(safe-area-inset-bottom,0px))}body:has(#sCk) .fcard{bottom:calc(30px + env(safe-area-inset-bottom,0px))}
-  body.ck .fcard{bottom:calc(30px + var(--ckh))}
+  body.ck .fcard,body.ck:has(#sCk) .fcard{bottom:calc(30px + var(--ckh))}
   #flr.on::after,#apt.on::after{height:calc(96px + env(safe-area-inset-bottom,0px))}
   body.ck #flr.on::after,body.ck #apt.on::after{height:calc(96px + var(--ckh))}
   body[data-s=flr] .dn,body[data-s=apt] .dn{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
