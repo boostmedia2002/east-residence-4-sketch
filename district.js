@@ -99,7 +99,7 @@ if(BLD==='er4')addEventListener('popstate',()=>{const h=location.hash;if(h&&h!==
 (function(){if(window.BLD==='er4')return;const $=id=>document.getElementById(id);
   document.querySelector('#homeStage>img').alt='מגדל '+BLDN+' מהחזית';
   $('bname').textContent=BLDN.toUpperCase();
-  if(window.BD&&BD.UP){const e=document.getElementById('lgReg');if(e)e.innerHTML=e.innerHTML.replace('צפון למעלה',BD.UP);document.querySelectorAll('.kpn').forEach(p=>{p.innerHTML=p.innerHTML.replace('צפון למעלה',BD.UP)})}
+  if(window.BD&&BD.UP){const e=document.getElementById('lgReg');if(e)e.innerHTML=e.innerHTML.replace('צפון למעלה',BD.UP);document.querySelectorAll('.kpn').forEach(p=>{if(p.closest('#apt,#kpI'))return;/* the home screen says its own picture's orientation */p.innerHTML=p.innerHTML.replace('צפון למעלה',BD.UP)})}
   if(window.BD&&BD.ARR){const st=document.createElement('style');st.textContent='.chip i{background-image:url('+IP('img/arrival.jpg')+')}';document.head.appendChild(st)}
   if(window.BD){$('tPh').hidden=!BD.PH}if(typeof where==='undefined'||where!=='apt')$('sub').textContent=TSUB()})();
 /* Light hints: one short line per screen telling what to do here and how to go back.

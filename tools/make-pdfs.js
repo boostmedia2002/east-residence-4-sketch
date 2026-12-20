@@ -14,7 +14,7 @@ const B = process.argv[3] || '';   /* e.g. er3: writes pdf/ER3-*.pdf with that t
   /* the sheet's live data is not needed for the pages (no prices or status are printed): nothing leaves the local server */
   await p.route(u => !String(u).startsWith(base), r => r.abort());
   await p.goto(base + 'index.html' + (B ? '?b=' + B : '')); await p.waitForFunction(() => window.SALES && SALES.cfg && SALES.cfg.pdf && Object.keys(SALES.cfg.pdf).length);
-  const d = await p.evaluate(() => { const h = document.createElement('div'); drawKP(h, null); const ip = {}; for (const k in UNITS) ip[k] = window.IP ? IP('img/apt_' + k + '.jpg') : 'img/apt_' + k + '.jpg'; return { U: UNITS, cfg: SALES.cfg, top: TOP, pht: PHT, kp: h.innerHTML, ip, dim: typeof DIM !== 'undefined' ? DIM : {}, dx: Object.fromEntries(Object.keys(UNITS).filter(k => UNITS[k].ph && typeof lobDim === 'function').map(k => [k, [lobDim(k), lobDim(k, 1)].filter(Boolean)])) }; });
+  const d = await p.evaluate(() => { const h = document.createElement('div'); drawKP(h, null); const ip = {}; for (const k in UNITS) ip[k] = window.IP ? IP('img/apt_' + k + '.jpg') : 'img/apt_' + k + '.jpg'; const kps = {}, na = {}, up = {}; for (const k in UNITS) { const a = typeof naOf === 'function' ? naOf(k) : 0; na[k] = a; up[k] = typeof upOf === 'function' ? upOf(a) : 'צפון למעלה'; if (!UNITS[k].ph) { const e = document.createElement('div'); drawKP(e, k, typeof KPN !== 'undefined' ? a - KPN : 0); kps[k] = e.innerHTML; } } return { kps, na, up, U: UNITS, cfg: SALES.cfg, top: TOP, pht: PHT, kp: h.innerHTML, ip, dim: typeof DIM !== 'undefined' ? DIM : {}, dx: Object.fromEntries(Object.keys(UNITS).filter(k => UNITS[k].ph && typeof lobDim === 'function').map(k => [k, [lobDim(k), lobDim(k, 1)].filter(Boolean)])) }; });
   /* the PDF embeds the picture as it is; a 2000 px copy keeps each page near 0.5 MB (the Pages site must stay under 1 GB) */
   const pdfImg = p => { const src = path.join(__dirname, '..', p), dst = path.join(require('os').tmpdir(), 'pdfimg', p);
     if (!fs.existsSync(src)) return p; fs.mkdirSync(path.dirname(dst), { recursive: true });
@@ -30,8 +30,8 @@ const B = process.argv[3] || '';   /* e.g. er3: writes pdf/ER3-*.pdf with that t
     /* the picture: an SVG so that, in a penthouse picture of the whole roof, the other penthouse can be dimmed exactly where the site dims it */
     const [W, H] = imgSize(d.ip[k]), dm = u.ph && d.dim[k];
     const pic = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="${u.ph ? 'xMidYMid meet' : 'xMidYMid slice'}" xmlns="http://www.w3.org/2000/svg"><image href="${(x => x.startsWith('data:') ? x : base + x)(pdfImg(d.ip[k]))}" width="${W}" height="${H}" preserveAspectRatio="none"/>` +
-      (dm ? [dm, ...(d.dx[k] || [])].map(a => `<polygon points="${a.map(q => (q[0] * W / 100).toFixed(1) + ',' + (q[1] * H / 100).toFixed(1)).join(' ')}" fill="rgba(12,12,16,.62)"/>`).join('') : '') + '</svg>';
-    const kp = u.ph ? '' : d.kp.replace(new RegExp('class="ku"( points="[^"]*" data-k="' + k + '")'), 'class="ku cur"$1');
+      (dm ? [dm, ...(d.dx[k] || [])].map(a => `<polygon points="${a.map(q => (q[0] * W / 100).toFixed(1) + ',' + (q[1] * H / 100).toFixed(1)).join(' ')}" fill="rgba(12,12,16,.62)"/>`).join('') : '') + /* north arrow: the picture keeps its own orientation, the arrow and the key plan say where north is */ (() => { const r = H * .045, cx = r * 1.35, cy = r * 1.35; return `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})"><circle r="${r.toFixed(1)}" fill="rgba(14,14,16,.74)" stroke="#fff" stroke-width="${(r * .04).toFixed(1)}"/><g transform="rotate(${d.na[k] || 0}) scale(${(r / 24.5).toFixed(3)})"><path d="M0-23 7.5-10 0-13-7.5-10Z" fill="#f1ece2"/></g><text y="${(r * .06).toFixed(1)}" fill="#fff" font-size="${(r * .6).toFixed(1)}" font-weight="700" text-anchor="middle" dominant-baseline="central">צ</text></g>`; })() + '</svg>';
+    const kp = u.ph ? '' : d.kps[k];
     const html = `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>${esc(d.cfg.name)} · ${ttl}</title><style>
 @page{size:A4 landscape;margin:0}*{box-sizing:border-box;margin:0;padding:0}
 body{width:297mm;height:210mm;font-family:Heebo,Arial,"Liberation Sans","DejaVu Sans",sans-serif;color:#151517;background:#f6f2ea;display:grid;grid-template-columns:1fr 92mm;grid-template-rows:auto 1fr auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -54,7 +54,7 @@ footer{grid-column:1/-1;padding:4mm 13mm 8mm;font-size:8pt;color:#666;display:fl
 <div class="pic${u.ph ? ' ph' : ''}">${pic}</div>
 <aside><ul><li><span>חדרים</span><b>${esc(u.beds)}</b></li><li><span>שטח הדירה</span><b>${u.int} מ״ר</b></li><li><span>מרפסת</span><b>${u.ter} מ״ר</b></li><li><span>כיוון</span><b>${esc(u.face)}</b></li><li><span>נוף</span><b>${lat(u.view.replace('נוף ל', 'ל'))}</b></li><li><span>${u.ph ? 'קומה' : 'קומות'}</span><b>${u.ph ? d.top : '1 עד ' + (d.pht > 0 ? d.top - 1 : d.top)}</b></li></ul>
 ${u.ph ? '<h2>מיקום הפנטהאוז בקומה</h2><p class="note">' + (dm ? 'בתמונה כל הקומה העליונה: ' + ttl + ' מואר, הפנטהאוז השני מוחשך.' : 'הפנטהאוז תופס חצי מהקומה העליונה.') + '</p>' : ''}
-${kp ? '<h2>מיקום הדירה בקומה · ' + (B==='er2'||B==='er1'?'מערב למעלה':'צפון למעלה') + '</h2><div class="kp">' + kp + '</div>' : ''}
+${kp ? '<h2>מיקום הדירה בקומה · ' + d.up[k] + ' (כמו בתמונה)</h2><div class="kp">' + kp + '</div>' : ''}
 <h2>מפרט טכני</h2><div class="sp">${(d.cfg.spec || []).map(g => '<b>' + esc(g.title) + ':</b> ' + (g.items || []).map(esc).join(' · ')).join('<br>')}</div></aside>
 <footer><span>${esc(d.cfg.spec_note || '')} התמונה היא הדמיה להמחשה בלבד${u.ph ? ' של איחוד דירות, לא מתוכניות היזם' : ''}.</span><span>סקיצת תרגול פרטית · לא מסמך רשמי של הפרויקט</span></footer>
 </body></html>`;
