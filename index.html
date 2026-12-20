@@ -742,11 +742,17 @@ function zoomArr(i){spot=(spot===i)?-1:i;const st=$('arrStage');
 /* the arrival picture (zoomed on a place or not) is moved just enough that all three points stay on the screen, clear of the header, the slider and the phone's rounded corners */
 function arrFit(){const st=$('arrStage'),cs=getComputedStyle(st),w=st.offsetWidth,h=st.offsetHeight;if(!w)return;
   const pc=(v,b)=>/%$/.test(v.trim())?parseFloat(v)/100*b:parseFloat(v)||0,L0=st.offsetLeft+pc(cs.getPropertyValue('--ax')||'-50%',w),T0=st.offsetTop+pc(cs.getPropertyValue('--ay')||'-50%',h);
-  const sc=spot>=0&&!port.matches?1.3:1,o=spot>=0?SPOTS[spot][1]:[50,50],ox=L0+o[0]/100*w,oy=T0+o[1]/100*h,S=safe(),tb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tb'))||90;
-  let a=1e9,b=-1e9,c=1e9,d=-1e9;document.querySelectorAll('#arrStage .hs').forEach((e,i)=>{const p=SPOTS[i][1],cx=ox+sc*(L0+p[0]/100*w-ox),cy=oy+sc*(T0+p[1]/100*h-oy),r=e.getBoundingClientRect(),q=e.querySelector('.hn'),n=q&&getComputedStyle(q).display!=='none'?q.getBoundingClientRect():null,ecx=(r.left+r.right)/2,ecy=(r.top+r.bottom)/2,
-    x0=Math.min(r.left,n?n.left:1e9)-ecx,x1=Math.max(r.right,n?n.right:-1e9)-ecx,y0=r.top-ecy,y1=r.bottom-ecy;a=Math.min(a,cx+x0);b=Math.max(b,cx+x1);c=Math.min(c,cy+y0);d=Math.max(d,cy+y1)});
-  const dn=$('dn').getBoundingClientRect(),lim=innerHeight-S.b-8,bot=!$('dn').hidden&&dn.height&&a<dn.right&&b>dn.left?Math.min(lim,dn.top-8):lim,lft=S.l+8,rgt=innerWidth-S.r-8,top=tb+8;
-  const dx=a<lft?lft-a:b>rgt?rgt-b:0,dy=c<top?top-c:d>bot?bot-d:0;st.style.setProperty('--tx',Math.round(dx)+'px');st.style.setProperty('--ty',Math.round(dy)+'px');st.style.setProperty('--as',sc)}
+  const o=spot>=0?SPOTS[spot][1]:[50,50],ox=L0+o[0]/100*w,oy=T0+o[1]/100*h,S=safe(),tb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tb'))||90;
+  const R=sc=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;document.querySelectorAll('#arrStage .hs').forEach((e,i)=>{const p=SPOTS[i][1],cx=ox+sc*(L0+p[0]/100*w-ox),cy=oy+sc*(T0+p[1]/100*h-oy),r=e.getBoundingClientRect(),q=e.querySelector('.hn'),n=q&&getComputedStyle(q).display!=='none'?q.getBoundingClientRect():null,ecx=(r.left+r.right)/2,ecy=(r.top+r.bottom)/2,
+    x0=Math.min(r.left,n?n.left:1e9)-ecx,x1=Math.max(r.right,n?n.right:-1e9)-ecx,y0=r.top-ecy,y1=r.bottom-ecy;a=Math.min(a,cx+x0);b=Math.max(b,cx+x1);c=Math.min(c,cy+y0);d=Math.max(d,cy+y1)});return [a,b,c,d]};
+  let sc=spot>=0&&!port.matches?1.3:1,[a,b,c,d]=R(sc);
+  const dn=$('dn').getBoundingClientRect(),dnOn=!$('dn').hidden&&dn.height,lim=innerHeight-S.b-8,ck=$('sCk'),kb=ck&&!ck.hidden&&getComputedStyle(ck).display!=='none'?ck.getBoundingClientRect():null,
+    lft=S.l+8,top=tb+8,ab=document.querySelector('.arrbar').getBoundingClientRect();
+  /* zoom in 1.3x on the chosen point, less if the points would not all fit: clear of the title and list on the right, the slider and the cookie card below */
+  let dx=0,bot=lim;for(;;){const rgt=ab.width&&ab.left>innerWidth/2&&d>ab.top&&c<ab.bottom?Math.min(innerWidth-S.r-8,ab.left-8):innerWidth-S.r-8;
+    dx=a<lft?lft-a:b>rgt?rgt-b:0;const A=a+dx,B=b+dx;bot=Math.min(dnOn&&A<dn.right&&B>dn.left?Math.min(lim,dn.top-8):lim,kb&&kb.height&&A<kb.right&&B>kb.left?kb.top-8:1e9);
+    if(sc<=1||(d-c<=bot-top&&b-a<=rgt-lft))break;sc=Math.max(1,sc-.05);[a,b,c,d]=R(sc)}
+  const dy=c<top?top-c:d>bot?bot-d:0;st.style.setProperty('--tx',Math.round(dx)+'px');st.style.setProperty('--ty',Math.round(dy)+'px');st.style.setProperty('--as',sc)}
 SPOTS.forEach(([name,[x,y],lob],i)=>{const n=String(i+1).padStart(2,'0');const act=()=>lob?enterLobby():zoomArr(i);
   const c=document.createElement('button');c.className='chip';c.innerHTML='<i style="background-position:'+(-(x/100*320-27))+'px '+(-(y/100*180-19))+'px"></i><b>'+n+'</b>'+name;if(lob){c.classList.add('go');c.firstChild.style.cssText='background:url('+IP('img/lobby_th.jpg')+') center/cover'}c.onclick=act;$('chips').appendChild(c);
   const h=document.createElement('button');h.className='hs';h.style.left=x+'%';h.style.top=y+'%';h.textContent=n;h.setAttribute('aria-label',n+' '+name);h.innerHTML=n+'<em class="hn">'+(lob?'כניסה ללובי':name)+'</em>';if(lob)h.classList.add('go','left');h.onclick=act;$('arrStage').appendChild(h);});
@@ -865,7 +871,7 @@ function kzoom(){const P=port.matches,S=SH();[[$('flrStage'),flrBox()],[$('aptSt
   const W2=W*z,H2=H*z,cl=(v,a,c)=>Math.max(a,Math.min(c,v)),kx=cl((x0+x1)/200*W2-W/2,0,W2-W),Hv=P?cl((y1-y0)/100*H2,H,H2):H,ky=cl((y0+y1)/200*H2-Hv/2,0,H2-Hv);
   y.width=W2+'px';y.height=H2+'px';y.clipPath='inset('+ky.toFixed(1)+'px '+(W2-kx-W).toFixed(1)+'px '+(H2-ky-Hv).toFixed(1)+'px '+kx.toFixed(1)+'px)';st.classList.add('kz');
   if(P){y.marginRight=-(W2-kx-W).toFixed(1)+'px';/* the page reads right to left: the wide picture hangs off the left edge */y.marginTop='calc(var(--stt) - '+ky.toFixed(1)+'px)';y.marginBottom=-(H2-ky-Hv).toFixed(1)+'px'}else{y.left=(r.left-kx)+'px';y.top=(r.top-ky)+'px'}})}
-new ResizeObserver(()=>lay()).observe(document.querySelector('header'));addEventListener('load',()=>lay());window.KZ=1;
+new ResizeObserver(()=>lay()).observe(document.querySelector('header'));new MutationObserver(()=>{if(where==='arr')arrFit()}).observe(document.body,{childList:true});/* the cookie card comes and goes */addEventListener('load',()=>lay());window.KZ=1;
 /* ---------- the browser's Back button and refresh keep the place ---------- */
 function goHash(){if(window.SALES&&SALES.spBack)return;const m=/^#f(\d+)(?:-(\w+))?$/.exec(location.hash);popping=1;stopFly();busy=0;clearTimeout(busyT);closePanel();if(dlg.open)dlg.close();
   if(window.DIST&&DIST.route()){popping=0;return}
