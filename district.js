@@ -61,7 +61,7 @@ function showDist(){hideMain();where='dist';{const i=dist.querySelector('img');i
 function showBld(k){const t=T[k];hideMain();where='bld';document.body.dataset.s='bld';$('bldI').src=t.img;$('bldI').alt=t.n+' בשכונת Serenia District';
   $('bN').textContent=t.n;BN.textContent=t.n.toUpperCase();SB.textContent='Serenia District · '+t.h;$('bF').innerHTML=t.f.map(s=>'<li>'+s+'</li>').join('');bld.dataset.k=k;bld.classList.add('on');push('#b-'+k)}
 function openPano(k){const t=T[k];if(!window.SALES||!SALES.openDrone)return;const c=SALES.cfg,old=c.drone;
-  c.drone={key:t.pano+'_day',night:t.pano+'_night',title:'אתר הבנייה · '+t.n,sub:'גררו כדי להסתובב · המגדל בבנייה',hotspots:[]};
+  c.drone={key:t.pano+'_day',night:t.pano+'_night',title:'אתר הבנייה · '+String(t.n).replace(/ /g,'\u00a0'),sub:'גררו כדי להסתובב · המגדל בבנייה',hotspots:[]};
   SALES.openDrone();c.drone=old;const cap=$('rCap');if(cap)cap.textContent='Serenia District · '+t.n;
   /* the site 360 has a day and a night picture: the day/night slider is there too, at the hour the buyer chose; the visit form knows which site */
   window.SITE360=t.n;try{$('dn').hidden=false;if(wantMix!==mixv)setMix(wantMix,1)}catch(e){}

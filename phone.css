@@ -180,3 +180,16 @@ body[data-s=fly] .note{visibility:hidden}
 @media (max-width:380px){.tabs button{padding:10px 6px}}
 /* the floor / home list ends above the bottom bar (slider and small print never lie on its last rows) */
 @media (orientation:portrait){.panel{max-height:calc((100vh - var(--tb,110px) - 60px - 108px - var(--sab))/var(--zs,1))}}
+/* ER4 / ER3 top floor on an upright phone: the "penthouse 2" tag steps away from the lift-lobby label */
+@media (orientation:portrait){html[data-b=er4] #flr.fph #flrStage .utag[data-k=PB],html[data-b=er3] #flr.fph #flrStage .utag[data-k=PB]{translate:-20px -10px}}
+/* touch screens: finger-size controls and text of at least 11 px in the drawers, the form and the cookie strip */
+@media (hover:none){
+  .sch button{min-height:40px}.sfl select{min-height:40px}
+  .sck .sbtn{min-height:40px;font-size:12px}
+  .fskip{min-height:40px}
+  .grp li button{min-height:40px}
+  .sfb b{font-size:11px;min-width:18px;height:18px;line-height:18px}
+  .scm{font-size:11px!important;min-height:40px;padding:0 4px}.stx>small{font-size:11px}
+  .dm,.side .legend .dm{font-size:11px}
+  dialog p.pl a{display:inline-block;padding:10px 2px;margin:-10px 0}
+}
