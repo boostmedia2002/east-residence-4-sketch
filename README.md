@@ -5,8 +5,10 @@ How the media gets here
 - The workflow `fetch-assets` downloads and converts them, commits them, then starts `deploy-site`.
   Modes: `jpg:<width>:<quality>`, `pano:<width>:<quality>`, `fly:<final picture>[:<seconds of the clip to use>[:<speed>]]`, `mp4:<width>:<crf>`, `copy`.
   Each flight film also gets a smaller `_m.mp4` copy for phones. Each 360 panorama (`pano` mode) also gets
-  a 4096 px `_l.jpg` copy (shown on phones and tablets) and a 2048 px `_m.jpg` copy (small previews).
+  a 4096 px `_l.jpg` copy (shown on phones and tablets) and a 2048 px `_m.jpg` copy (small previews)
+  Note: many day `_m.jpg` previews are 1536 px wide; they were made by hand before the workflow made them, and both sizes work.
 - A line that starts with `#` is a comment and is not fetched.
+  Lines that start with `#manual` list files that were made by hand or by a tool (not fetched), with how they were made.
 - The four floor pictures (`img/floor*.jpg`) (day and night) were regenerated on 2026-12-16 from the earlier pictures, some of which
   had been edited by hand (spare lift bay covered, lift banks on the same side), with only the surroundings changed to the real
   inland location (Jumeirah Islands villas and lakes). Their lines in `assets.tsv` are live again.
@@ -16,7 +18,7 @@ How the media gets here
   tip of Jumeirah Islands, next to JLT. No sea or beach next to the building.
 - `img/th_*.jpg` are small copies of `img/apt_*.jpg` for the hover cards (480 px wide), made by hand:
   remake them after re-fetching an apartment picture. `img/lobby_th.jpg` is a hand-made small copy of the lobby panorama.
-- `deploy-site` publishes only `index.html`, `robots.txt`, `sales.js`, `sales.css`, `district.js`, `district.css`, `bld.js`, `project.json`, `img/`, `pano/`, `fly/`, `pdf/` and `vendor/`.
+- `deploy-site` publishes only `index.html`, `privacy.html` (Hebrew privacy page, linked from the lead form), `robots.txt`, `sales.js`, `sales.css`, `district.js`, `district.css`, `bld.js`, `project.json`, `img/`, `pano/`, `fly/`, `pdf/` and `vendor/`.
 
 Sales layer (everything a sales team needs on top of the tour)
 - `sales.js` + `sales.css`: live availability (free / on hold / sold), search with filters shown on the tower,
@@ -28,5 +30,6 @@ Sales layer (everything a sales team needs on top of the tour)
   The homes' own data (sizes, views, positions on the pictures) is still inside `index.html`.
 - `backend/`: the Google Sheet + Apps Script behind `backend_url` (Hebrew guide in `backend/README.md`).
   Without `backend_url` the site runs in demo mode: demo availability, and the form sends nothing and says so.
-- `tools/mock-backend.js` runs `backend/Code.gs` against a fake sheet for local tests; `tools/make-pdfs.js` rebuilds `pdf/`.
+- `tools/mock-backend.js` runs `backend/Code.gs` against a fake sheet for local tests; `tools/make-pdfs.js` rebuilds `pdf/`
+  (`node tools/make-pdfs.js http://localhost:8000/ [er3|er2|er1|west]`: no tower = ER4; run once per tower).
 - `vendor/leaflet/`: Leaflet 1.9.4 (BSD-2). Map tiles are OpenStreetMap's public tiles: fine for a demo, a real client needs a tile plan.
