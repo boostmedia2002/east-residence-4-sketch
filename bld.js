@@ -64,8 +64,8 @@ if(B==='er1')D=Object.assign(narrow({
   '05':['האופק','נוף לצפון ולמזרח (East Residence 6 בבנייה והמדוז)']}),{home:'img/b_er1.jpg',
   EDGES:[['מערב','אגם Serenity ו-East Residence 2',[45,3]],['צפון','East Residence 6 בבנייה',[92,30]],['דרום','ג׳ומיירה איילנדס',[7,42]],['מזרח','המדוז',[88,90]]],
   PHN:[['האיים','נוף לדרום (ג׳ומיירה איילנדס ואגם Serenity)'],['הכתר','נוף לצפון (East Residence 6 ומגדלי JLT)']]});
-/* West Residence: 30 floors, 10 homes a floor (developer plan wph-24, north up). Homes 06, 08 and 10 are mirror twins of 05, 07 and 09
-   and face the same way, so their 360 rooms are the same pictures (D.AL). */
+/* West Residence: 30 floors, 10 homes a floor (developer plan wph-24, north up). Homes 06 and 08 are mirror twins of 05 and 07, and 10 is the same as 09;
+   they face the same way, so their 360 rooms are the same pictures (D.AL), shown mirrored for 06 and 08 (D.MIR). */
 if(B==='west'){
  const R3=['living','kitchen','bedroom','bedroom2','bathroom','balcony'],R1=['living','kitchen','bedroom','bathroom','balcony'];
  const one=(name,view,int,ter,pos,hs,head)=>({name,face:'צפון',view,beds:'חדר שינה אחד',sh:'חדר שינה אחד',int,ter,head:head||0,pos,rooms:R1,hs,rn:{bedroom:['חדר שינה','ארון קיר ויציאה למרפסת']}});
@@ -111,7 +111,7 @@ if(B==='west'){
    d:[[1200,268],[1200,820],[1650,540],[750,540]]},
   EDGES:[['צפון','הכביש הראשי ומגדלי JLT',[50,3]],['מזרח','East Residence 2 ואגם Serenity',[94,45]],['דרום','המועדון וג׳ומיירה איילנדס',[50,95]],['מערב','מגדל אלמס ואפטאון',[6,30]]],
   PHN:[['השקיעה','נוף למערב (מגדל אלמס ואפטאון)'],['הזריחה','נוף למזרח (East Residence 2 ואגם Serenity)']]};
- D.AL={'06':'05','08':'07','10':'09'};
+ D.AL={'06':'05','08':'07','10':'09'};D.MIR=['06','08']; /* 06 and 08 are mirror images of 05 and 07: the viewer shows their rooms flipped left to right */
 }
 if(!D)return;
 /* narrow towers: the floor picture is seen from the east (west up), so turn the key plan the same way: west up, north right */
