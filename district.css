@@ -69,3 +69,9 @@ body[data-s=dist] .brand .bd::after{content:'';display:block;width:44px;height:1
 body[data-s=dist] .brand .bd{overflow:visible!important;max-width:none!important;white-space:nowrap}
 @media (orientation:landscape) and (max-height:499px){body[data-s=dist] .brand .bd{font-size:16px;letter-spacing:.18em}}
 @media (max-width:380px){body[data-s=dist] .brand .bd{font-size:14px;letter-spacing:.12em}}
+
+/* district title block: a soft dark patch under it so the small lines stay readable on light roofs */
+.dhead{padding:12px 18px 12px;margin:-12px -18px -12px;border-radius:18px;background:rgba(14,14,16,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.dhead .eyebrow{color:rgba(255,255,255,.9)}
+/* upright phone / tablet: the district picture scrolls sideways, the shade must stay on the screen, not on the first screen width */
+@media (orientation:portrait){#dist>.shade{position:fixed}.dhead{margin:0}}

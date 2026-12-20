@@ -6,7 +6,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const SV='http://www.w3.org/2000/svg';
-/* outlines in the 1600x900 picture (traced from the Blender district model and checked on img/district.jpg) */
+/* tower outlines in the 1600x900 picture (checked on img/district.jpg) */
 const T={
   west:{n:'West Residence',h:'10 דירות בקומה',s:'open',go:'?b=west',poly:'190,343 215,328 322,320 403,332 404,343 410,545 412,599 408,626 328,647 211,645 204,620 203,603 198,508 191,364',
         img:'img/b_west.jpg',f:['המגדל הגבוה בשכונה, 30 קומות','10 דירות בקומה: 1 עד 3 חדרי שינה','מועדון דיירים עגול וחזית לאגם']},
@@ -29,7 +29,7 @@ new MutationObserver(()=>{const st=document.body.dataset.s;if(prevS==='bld'&&st!
 const dist=document.createElement('section');dist.className='screen';dist.id='dist';dist.setAttribute('aria-label','השכונה');
 dist.innerHTML='<div class="stage" id="distStage"><img src="img/district.jpg" alt="שכונת Serenia District: שבעה מגדלים של אותו יזם לאורך אגם Serenity" width="3840" height="2160">'+
   '<svg id="dseg" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-label="מגדלי השכונה"></svg></div><div class="shade"></div>'+
-  '<div class="dhead"><span class="eyebrow">Serenia District · ג׳ומיירה איילנדס, דובאי</span><h1>בחרו מגדל</h1><p>שבעה מגדלים של אותו יזם סביב אגם Serenity</p><p class="dswipe">החליקו לצדדים כדי לראות את כל המגדלים</p></div>';
+  '<div class="dhead"><span class="eyebrow">Serenia District · ג׳ומיירה איילנדס, דובאי</span><h1>בחרו מגדל</h1><p>שבעה מגדלים של אותו יזם לאורך אגם Serenity</p><p class="dswipe">החליקו לצדדים כדי לראות את כל המגדלים</p></div>';
 ['l','r'].forEach(d=>{const b=document.createElement('button');b.className='dnav d'+d;b.setAttribute('aria-label',d==='l'?'עוד מגדלים משמאל':'עוד מגדלים מימין');b.textContent=d==='l'?'❮':'❯';
   b.addEventListener('click',()=>dist.scrollBy({left:(d==='l'?-1:1)*innerWidth*0.7,behavior:'smooth'}));dist.appendChild(b)});
 const bld=document.createElement('section');bld.className='screen';bld.id='bld';bld.setAttribute('aria-label','מגדל');
@@ -59,28 +59,35 @@ function showDist(){hideMain();where='dist';document.body.dataset.s='dist';dist.
 function showBld(k){const t=T[k];hideMain();where='bld';document.body.dataset.s='bld';$('bldI').src=t.img;$('bldI').alt=t.n+' בשכונת Serenia District';
   $('bN').textContent=t.n;BN.textContent=t.n.toUpperCase();SB.textContent='Serenia District · '+t.h;$('bF').innerHTML=t.f.map(s=>'<li>'+s+'</li>').join('');bld.dataset.k=k;bld.classList.add('on');push('#b-'+k)}
 function openPano(k){const t=T[k];if(!window.SALES||!SALES.openDrone)return;const c=SALES.cfg,old=c.drone;
-  c.drone={key:t.pano+'_day',night:t.pano+'_night',title:'אתר הבנייה · '+t.n,sub:'גררו כדי להסתובב · המגדל בבנייה, צפי מסירה בקרוב',hotspots:[]};
+  c.drone={key:t.pano+'_day',night:t.pano+'_night',title:'אתר הבנייה · '+t.n,sub:'גררו כדי להסתובב · המגדל בבנייה',hotspots:[]};
   SALES.openDrone();c.drone=old;const cap=$('rCap');if(cap)cap.textContent='Serenia District · '+t.n;
   /* the 360 has its own place in the history: browser Back closes it, closing it with X steps back */
   const own=location.hash!=='#site-'+k;push('#site-'+k);const tour=$('tour'),mo=new MutationObserver(()=>{if(tour.classList.contains('on'))return;mo.disconnect();if(location.hash==='#site-'+k&&!popping){if(own)history.back();else try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});mo.observe(tour,{attributes:true,attributeFilter:['class']})}
 function openT(k){const t=T[k];if(!t)return;if(t.go==='er4'&&BLD==='er4'&&window.preFly)try{preFly()}catch(e){}
-  if(t.go==='er4'){if(BLD!=='er4'){location.href=location.pathname+'#er4';return}hideMain();where='home';show('home');pick(floor);push('#er4');return}
-  if(t.go){location.href=location.pathname+t.go;return}
+  if(t.go==='er4'){if(BLD!=='er4'){location.href=toPage('','#er4');return}hideMain();where='home';show('home');pick(floor);push('#er4');return}
+  if(t.go){location.href=toPage(t.go);return}
   if(t.pano){openPano(k);return}
   showBld(k)}
-back.addEventListener('click',()=>{if(BLD!=='er4'){location.href=location.pathname;return}showDist()});
+back.addEventListener('click',()=>{if(BLD!=='er4'){location.href=toPage('');return}showDist()});
 $('bBack').addEventListener('click',showDist);
 $('bLead').addEventListener('click',()=>{$('book').click();const c=$('dlgCtx');if(c)c.textContent=T[bld.dataset.k].n+' · בקרוב'});
 
 /* routes: '' or #district = district, #b-<tower> = tower picture, #er4 = tower 4 (other hashes belong to the tower app) */
+/* district hashes on another tower's page (?b=er2#district, ?b=er3#b-west, #site-er5, #er4) belong to the district page */
+/* go to another tower page and keep the visitor's own settings (kiosk, agent, utm, local backend): only b changes */
+const toPage=(go,h)=>{const p=new URLSearchParams(location.search);p.delete('b');const b=/[?&]b=(\w+)/.exec(go||'');if(b)p.set('b',b[1]);const q=p.toString();return location.pathname+(q?'?'+q:'')+(h||'')};
+const distHash=h=>h==='#district'||h==='#er4'||/^#(b|site)-\w+$/.test(h);
 window.DIST={route(){const h=location.hash;
-  if(BLD!=='er4')return h==='#district'?(location.href=location.pathname,true):false;
+  if(BLD!=='er4'){if(!distHash(h))return false;location.replace(toPage('',h==='#district'?'':h));return true}
   if(!h||h==='#district'){showDist();return true}
   const sm=/^#site-(\w+)$/.exec(h);if(sm&&T[sm[1]]&&T[sm[1]].pano){popping=1;showDist();popping=0;if(!$('tour').classList.contains('on'))openPano(sm[1]);return true}
-  const m=/^#b-(\w+)$/.exec(h);if(m&&T[m[1]]&&T[m[1]].go&&T[m[1]].go[0]==='?'){location.replace(location.pathname+T[m[1]].go);return true}
+  const m=/^#b-(\w+)$/.exec(h);if(m&&T[m[1]]&&T[m[1]].go&&T[m[1]].go[0]==='?'){location.replace(toPage(T[m[1]].go));return true}
   if(m&&T[m[1]]&&T[m[1]].img){popping=1;showBld(m[1]);popping=0;return true}
   return false}};
 if(BLD==='er4'){if(!location.hash||location.hash==='#district'||/^#(b|site)-/.test(location.hash)){popping=1;DIST.route();popping=0}}
+else if(distHash(location.hash))DIST.route();   /* the tower page read its hash before this file was loaded */
+/* Back / Forward from the district to a tower screen (#f12, #f12-04, #lobby): the tower app shows that screen, the district screens are closed */
+if(BLD==='er4')addEventListener('popstate',()=>{const h=location.hash;if(h&&h!=='#district'&&!/^#(b|site)-/.test(h)){dist.classList.remove('on');bld.classList.remove('on')}});
 })();
 /* the other towers: same app, their own pictures (East Residence 3 has the same homes as 4; ER2, ER1 and West use bld.js) */
 (function(){if(window.BLD==='er4')return;const $=id=>document.getElementById(id);
@@ -98,14 +105,16 @@ const touch=()=>matchMedia('(hover:none)').matches,tap=()=>touch()?'הקישו':
 const H={
   dist:()=>touch()?'הקישו על מגדל כדי להיכנס אליו':'לחצו על מגדל כדי להיכנס אליו',
   home:()=>(touch()?'החליקו אצבע על המגדל ובחרו קומה':'עברו עם העכבר על המגדל ולחצו על קומה')+' · חזרה: ״כל השכונה״',
-  flr:()=>tap()+' על דירה כדי לראות אותה · חזרה למגדל: ״דירות״',
+  flr:()=>(typeof floor!=='undefined'&&floor===PHT?tap()+' על פנטהאוז כדי לראות אותו':tap()+' על דירה כדי לראות אותה')+' · חזרה למגדל: ״דירות״',
   apt:()=>tap()+' על מספר בתמונה כדי להיכנס לחדר ב-'+T360+' · חזרה: ״חזרה לקומה״',
   arr:()=>tap()+' על נקודה כדי להיכנס אליה ב-'+T360+' · חזרה למגדל: ״דירות״',
   tour:()=>touch()?'✕ למעלה סוגר את התצוגה':'✕ או Esc סוגרים את התצוגה'
 };
 const hint=document.createElement('div');hint.id='hint';hint.setAttribute('aria-hidden','true');body.appendChild(hint);
 const sr=document.createElement('div');sr.className='sr';sr.setAttribute('role','status');sr.setAttribute('aria-live','polite');body.appendChild(sr);
-const seen=k=>{try{return sessionStorage.getItem('hint_'+(k==='dist'?'':(window.BLD||'er4')+'_')+k)}catch(e){return hint['s_'+k]}},mark=k=>{try{sessionStorage.setItem('hint_'+(k==='dist'?'':(window.BLD||'er4')+'_')+k,'1')}catch(e){}hint['s_'+k]=1};
+/* once per visit for the whole site, not again in every tower; the penthouse floor has its own line */
+const hk=k=>k==='flr'&&typeof floor!=='undefined'&&floor===PHT?'flrph':k;
+const seen=k=>{k=hk(k);try{return sessionStorage.getItem('hint_'+k)}catch(e){return hint['s_'+k]}},mark=k=>{k=hk(k);try{sessionStorage.setItem('hint_'+k,'1')}catch(e){}hint['s_'+k]=1};
 const state=()=>$('tour')&&$('tour').classList.contains('on')?'tour':body.dataset.s||($('home')&&$('home').classList.contains('on')?'home':'');
 const busy=()=>body.classList.contains('sdo')||body.classList.contains('spg')||($('dlg')&&$('dlg').open);
 const txt=e=>e?e.textContent.trim():'';

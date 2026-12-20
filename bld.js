@@ -9,7 +9,7 @@ function narrow(V){
  const U={
   '01':{name:V['01'][0],face:'מזרח',view:V['01'][1],beds:'3 חדרי שינה + חדר עזרה',sh:'3 חדרי שינה',int:189,ter:20,head:90,pos:[64,70],
     rooms:R5,hs:{living:[55,65],kitchen:[53,84],bedroom:[59,13],bedroom2:[60,34],bedroom3:[60,45],bathroom:[45,12],balcony:[72,40]}},
-  '02':{name:V['02'][0],face:'דרום ומזרח',view:V['02'][1],beds:'4 חדרי שינה + חדר עזרה',sh:'4 חדרי שינה',int:231,ter:32,head:180,rh:{bedroom:90,bedroom2:90,bedroom3:90,bedroom4:90},pos:[30,60],
+  '02':{name:V['02'][0],face:'דרום-מזרח',view:V['02'][1],beds:'4 חדרי שינה + חדר עזרה',sh:'4 חדרי שינה',int:231,ter:32,head:180,rh:{bedroom:90,bedroom2:90,bedroom3:90,bedroom4:90},pos:[30,60],
     rooms:['living','kitchen','bedroom','bedroom2','bedroom3','bedroom4','bathroom','balcony'],hs:{living:[52,72],kitchen:[27,75],bedroom:[63,13],bedroom2:[65,28],bedroom3:[65,40],bedroom4:[66,52],bathroom:[53,15],balcony:[50,91]}},
   '03':{name:V['03'][0],face:'דרום-מערב',view:V['03'][1],beds:'3 חדרי שינה + חדר עזרה',sh:'3 חדרי שינה',int:197,ter:17,head:225,pos:[39,33],
     rooms:R5,hs:{living:[37,72],kitchen:[66,75],bedroom:[37,17],bedroom2:[35,32],bedroom3:[35,49],bathroom:[50,13],balcony:[22,82]}},
@@ -68,7 +68,7 @@ if(B==='er1')D=Object.assign(narrow({
    and face the same way, so their 360 rooms are the same pictures (D.AL). */
 if(B==='west'){
  const R3=['living','kitchen','bedroom','bedroom2','bathroom','balcony'],R1=['living','kitchen','bedroom','bathroom','balcony'];
- const one=(name,view,int,ter,pos,hs,head)=>({name,face:'צפון',view,beds:'חדר שינה אחד',sh:'חדר שינה',int,ter,head:head||0,pos,rooms:R1,hs});
+ const one=(name,view,int,ter,pos,hs,head)=>({name,face:'צפון',view,beds:'חדר שינה אחד',sh:'חדר שינה אחד',int,ter,head:head||0,pos,rooms:R1,hs,rn:{bedroom:['חדר שינה','ארון קיר ויציאה למרפסת']}});
  D={TOP:30,ORDER:['04','05','06','07','08','09','10','01','02','03'],RX:{},KY:{},home:'img/b_west.jpg',
   GEO:{x0:612,x1:993,yTop:152,yBot:715},
   sub:'דובאי · ג׳ומיירה איילנדס · 30 קומות · 10 דירות בקומה · 2 פנטהאוזים בקומה 30',

@@ -360,3 +360,544 @@ fly/er3/low.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-
 fly/er3/mid.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r16/e3mid.mp4	fly:img/er3/floor_mid.jpg:10:1:img/er3/home.jpg
 fly/er3/floor.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r16/e3top.mp4	fly:img/er3/floor.jpg:10:1:img/er3/home.jpg
 fly/er3/ph.mp4	https://raw.githubusercontent.com/boostmedia2002/east-residence-4-sketch/fly-src/r16/e3ph.mp4	fly:img/er3/floor_ph.jpg:10:1:img/er3/home.jpg
+
+# ---- files on the site that the workflow does not download (made or edited by hand). Kept here so every published picture,
+# ---- panorama and film has a line. These lines start with "#", so fetch-assets skips them; re-make such a file by hand.
+#manual	fly/er1/floor.mp4	made or edited by hand, no public download address
+#manual	fly/er1/low.mp4	made or edited by hand, no public download address
+#manual	fly/er1/mid.mp4	made or edited by hand, no public download address
+#manual	fly/er1/ph.mp4	made or edited by hand, no public download address
+#manual	fly/er2/floor.mp4	made or edited by hand, no public download address
+#manual	fly/er2/low.mp4	made or edited by hand, no public download address
+#manual	fly/er2/mid.mp4	made or edited by hand, no public download address
+#manual	fly/er2/ph.mp4	made or edited by hand, no public download address
+#manual	fly/west/floor.mp4	made or edited by hand, no public download address
+#manual	fly/west/low.mp4	made or edited by hand, no public download address
+#manual	fly/west/mid.mp4	made or edited by hand, no public download address
+#manual	fly/west/ph.mp4	made or edited by hand, no public download address
+#manual	img/b_er1.jpg	made or edited by hand, no public download address
+#manual	img/b_er2.jpg	made or edited by hand, no public download address
+#manual	img/b_west.jpg	made or edited by hand, no public download address
+#manual	img/district.jpg	made or edited by hand, no public download address
+#manual	img/er1/apt_ph.jpg	made or edited by hand, no public download address
+#manual	img/er1/apt_ph_n.jpg	made or edited by hand, no public download address
+#manual	img/er1/floor.jpg	made or edited by hand, no public download address
+#manual	img/er1/floor_low.jpg	made or edited by hand, no public download address
+#manual	img/er1/floor_low_n.jpg	made or edited by hand, no public download address
+#manual	img/er1/floor_n.jpg	made or edited by hand, no public download address
+#manual	img/er1/floor_ph.jpg	made or edited by hand, no public download address
+#manual	img/er1/floor_ph_n.jpg	made or edited by hand, no public download address
+#manual	img/er1/lobby_th.jpg	small copy of the lobby panorama, made by hand
+#manual	img/er1/th_PA.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/er1/th_PB.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/er2/apt_01.jpg	made or edited by hand, no public download address
+#manual	img/er2/apt_01_n.jpg	made or edited by hand, no public download address
+#manual	img/er2/apt_02.jpg	made or edited by hand, no public download address
+#manual	img/er2/apt_02_n.jpg	made or edited by hand, no public download address
+#manual	img/er2/apt_03.jpg	made or edited by hand, no public download address
+#manual	img/er2/apt_03_n.jpg	made or edited by hand, no public download address
+#manual	img/er2/apt_04.jpg	made or edited by hand, no public download address
+#manual	img/er2/apt_04_n.jpg	made or edited by hand, no public download address
+#manual	img/er2/apt_05.jpg	made or edited by hand, no public download address
+#manual	img/er2/apt_05_n.jpg	made or edited by hand, no public download address
+#manual	img/er2/apt_ph.jpg	made or edited by hand, no public download address
+#manual	img/er2/apt_ph_n.jpg	made or edited by hand, no public download address
+#manual	img/er2/arrival.jpg	made or edited by hand, no public download address
+#manual	img/er2/arrival_n.jpg	made or edited by hand, no public download address
+#manual	img/er2/floor.jpg	made or edited by hand, no public download address
+#manual	img/er2/floor_low.jpg	made or edited by hand, no public download address
+#manual	img/er2/floor_low_n.jpg	made or edited by hand, no public download address
+#manual	img/er2/floor_n.jpg	made or edited by hand, no public download address
+#manual	img/er2/floor_ph.jpg	made or edited by hand, no public download address
+#manual	img/er2/floor_ph_n.jpg	made or edited by hand, no public download address
+#manual	img/er2/lobby_th.jpg	small copy of the lobby panorama, made by hand
+#manual	img/er2/th_01.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/er2/th_02.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/er2/th_03.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/er2/th_04.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/er2/th_05.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/er2/th_PA.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/er2/th_PB.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/er3/apt_01.jpg	made or edited by hand, no public download address
+#manual	img/er3/apt_01_n.jpg	made or edited by hand, no public download address
+#manual	img/er3/apt_02.jpg	made or edited by hand, no public download address
+#manual	img/er3/apt_02_n.jpg	made or edited by hand, no public download address
+#manual	img/er3/apt_03.jpg	made or edited by hand, no public download address
+#manual	img/er3/apt_03_n.jpg	made or edited by hand, no public download address
+#manual	img/er3/apt_04.jpg	made or edited by hand, no public download address
+#manual	img/er3/apt_04_n.jpg	made or edited by hand, no public download address
+#manual	img/er3/apt_06.jpg	made or edited by hand, no public download address
+#manual	img/er3/apt_06_n.jpg	made or edited by hand, no public download address
+#manual	img/er3/apt_07.jpg	made or edited by hand, no public download address
+#manual	img/er3/apt_07_n.jpg	made or edited by hand, no public download address
+#manual	img/er3/apt_08.jpg	made or edited by hand, no public download address
+#manual	img/er3/apt_08_n.jpg	made or edited by hand, no public download address
+#manual	img/er3/apt_PB.jpg	made or edited by hand, no public download address
+#manual	img/er3/apt_PB_n.jpg	made or edited by hand, no public download address
+#manual	img/er3/floor.jpg	made or edited by hand, no public download address
+#manual	img/er3/floor_low.jpg	made or edited by hand, no public download address
+#manual	img/er3/floor_low_n.jpg	made or edited by hand, no public download address
+#manual	img/er3/floor_mid.jpg	made or edited by hand, no public download address
+#manual	img/er3/floor_mid_n.jpg	made or edited by hand, no public download address
+#manual	img/er3/floor_n.jpg	made or edited by hand, no public download address
+#manual	img/er3/floor_ph.jpg	made or edited by hand, no public download address
+#manual	img/er3/floor_ph_n.jpg	made or edited by hand, no public download address
+#manual	img/er3/home.jpg	made or edited by hand, no public download address
+#manual	img/er3/th_01.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/er3/th_02.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/er3/th_03.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/er3/th_04.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/er3/th_06.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/er3/th_07.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/er3/th_08.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/er3/th_PA.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/er3/th_PB.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/lobby_th.jpg	small copy of the lobby panorama, made by hand
+#manual	img/th_01.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/th_02.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/th_03.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/th_04.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/th_05.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/th_06.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/th_07.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/th_08.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/th_PA.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/th_PB.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/west/apt_01.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_01_n.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_02.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_02_n.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_03.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_03_n.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_04.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_04_n.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_05.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_05_n.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_06.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_06_n.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_07.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_07_n.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_08.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_08_n.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_09.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_09_n.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_ph.jpg	made or edited by hand, no public download address
+#manual	img/west/apt_ph_n.jpg	made or edited by hand, no public download address
+#manual	img/west/arrival.jpg	made or edited by hand, no public download address
+#manual	img/west/arrival_n.jpg	made or edited by hand, no public download address
+#manual	img/west/floor.jpg	made or edited by hand, no public download address
+#manual	img/west/floor_low.jpg	made or edited by hand, no public download address
+#manual	img/west/floor_low_n.jpg	made or edited by hand, no public download address
+#manual	img/west/floor_n.jpg	made or edited by hand, no public download address
+#manual	img/west/floor_ph.jpg	made or edited by hand, no public download address
+#manual	img/west/floor_ph_n.jpg	made or edited by hand, no public download address
+#manual	img/west/lobby_th.jpg	small copy of the lobby panorama, made by hand
+#manual	img/west/th_01.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/west/th_02.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/west/th_03.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/west/th_04.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/west/th_05.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/west/th_06.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/west/th_07.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/west/th_08.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/west/th_09.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/west/th_PA.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	img/west/th_PB.jpg	small copy (480 px) of the apt_ picture of the same home, made by hand
+#manual	pano/er1/01_balcony_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_balcony_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_balcony_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_balcony_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_bedroom2_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_bedroom2_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_bedroom2_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_bedroom2_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_bedroom3_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_bedroom3_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_bedroom3_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_bedroom3_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_bedroom_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_bedroom_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_bedroom_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_bedroom_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_kitchen_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_kitchen_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_kitchen_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_kitchen_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_living_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_living_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_living_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/01_living_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_balcony_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_balcony_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_balcony_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_balcony_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_bedroom2_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_bedroom2_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_bedroom2_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_bedroom2_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_bedroom3_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_bedroom3_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_bedroom3_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_bedroom3_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_bedroom4_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_bedroom4_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_bedroom4_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_bedroom4_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_bedroom_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_bedroom_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_bedroom_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_bedroom_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_kitchen_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_kitchen_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_kitchen_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_kitchen_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_living_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_living_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_living_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/02_living_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_balcony_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_balcony_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_balcony_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_balcony_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_bedroom2_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_bedroom2_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_bedroom2_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_bedroom2_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_bedroom3_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_bedroom3_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_bedroom3_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_bedroom3_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_bedroom_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_bedroom_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_bedroom_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_bedroom_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_kitchen_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_kitchen_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_kitchen_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_kitchen_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_living_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_living_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_living_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/03_living_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_balcony_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_balcony_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_balcony_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_balcony_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_bedroom2_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_bedroom2_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_bedroom2_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_bedroom2_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_bedroom_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_bedroom_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_bedroom_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_bedroom_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_kitchen_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_kitchen_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_kitchen_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_kitchen_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_living_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_living_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_living_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/04_living_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_balcony_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_balcony_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_balcony_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_balcony_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_bedroom2_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_bedroom2_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_bedroom2_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_bedroom2_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_bedroom_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_bedroom_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_bedroom_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_bedroom_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_kitchen_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_kitchen_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_kitchen_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_kitchen_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_living_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_living_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_living_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/05_living_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er1/lobby_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er1/lobby_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_balcony_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_balcony_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_balcony_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_balcony_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_bedroom2_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_bedroom2_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_bedroom2_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_bedroom2_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_bedroom3_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_bedroom3_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_bedroom3_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_bedroom3_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_bedroom_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_bedroom_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_bedroom_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_bedroom_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_kitchen_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_kitchen_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_kitchen_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_kitchen_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_living_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_living_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_living_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/01_living_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_balcony_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_balcony_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_balcony_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_balcony_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_bedroom2_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_bedroom2_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_bedroom2_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_bedroom2_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_bedroom3_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_bedroom3_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_bedroom3_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_bedroom3_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_bedroom4_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_bedroom4_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_bedroom4_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_bedroom4_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_bedroom_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_bedroom_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_bedroom_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_bedroom_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_kitchen_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_kitchen_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_kitchen_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_kitchen_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_living_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_living_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_living_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/02_living_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_balcony_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_balcony_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_balcony_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_balcony_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_bedroom2_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_bedroom2_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_bedroom2_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_bedroom2_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_bedroom3_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_bedroom3_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_bedroom3_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_bedroom3_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_bedroom_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_bedroom_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_bedroom_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_bedroom_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_kitchen_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_kitchen_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_kitchen_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_kitchen_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_living_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_living_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_living_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/03_living_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_balcony_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_balcony_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_balcony_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_balcony_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_bedroom2_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_bedroom2_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_bedroom2_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_bedroom2_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_bedroom_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_bedroom_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_bedroom_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_bedroom_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_kitchen_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_kitchen_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_kitchen_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_kitchen_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_living_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_living_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_living_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/04_living_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_balcony_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_balcony_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_balcony_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_balcony_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_bedroom2_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_bedroom2_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_bedroom2_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_bedroom2_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_bedroom_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_bedroom_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_bedroom_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_bedroom_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_kitchen_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_kitchen_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_kitchen_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_kitchen_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_living_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_living_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_living_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/05_living_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/er2/lobby_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/er2/lobby_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/site_er5_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/site_er5_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/site_er5_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/site_er5_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/site_er6_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/site_er6_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/site_er6_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/site_er6_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/vb/01_balcony_b1.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/01_balcony_b3.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/01_balcony_b4.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/01_balcony_n1.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/01_balcony_n3.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/01_balcony_n4.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/02_balcony_b1.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/02_balcony_b2.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/02_balcony_b5.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/03_balcony_b1.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/03_balcony_b3.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/03_balcony_b4.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/03_balcony_n1.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/03_balcony_n3.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/04_balcony_b1.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/04_balcony_b3.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/04_balcony_n1.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/05_balcony_b1.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/05_balcony_b3.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/vb/05_balcony_n1.jpg	balcony view patch per height, made by hand from the panoramas
+#manual	pano/west/01_balcony_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/01_balcony_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/01_balcony_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/01_balcony_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/01_bedroom2_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/01_bedroom2_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/01_bedroom2_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/01_bedroom2_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/01_bedroom3_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/01_bedroom3_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/01_bedroom3_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/01_bedroom3_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/01_bedroom_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/01_bedroom_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/01_bedroom_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/01_bedroom_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/01_kitchen_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/01_kitchen_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/01_kitchen_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/01_kitchen_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/01_living_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/01_living_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/01_living_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/01_living_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/02_balcony_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/02_balcony_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/02_balcony_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/02_balcony_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/02_bedroom2_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/02_bedroom2_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/02_bedroom2_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/02_bedroom2_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/02_bedroom_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/02_bedroom_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/02_bedroom_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/02_bedroom_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/02_kitchen_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/02_kitchen_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/02_kitchen_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/02_kitchen_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/02_living_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/02_living_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/02_living_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/02_living_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/03_balcony_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/03_balcony_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/03_balcony_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/03_balcony_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/03_bedroom2_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/03_bedroom2_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/03_bedroom2_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/03_bedroom2_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/03_bedroom_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/03_bedroom_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/03_bedroom_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/03_bedroom_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/03_kitchen_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/03_kitchen_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/03_kitchen_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/03_kitchen_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/03_living_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/03_living_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/03_living_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/03_living_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/04_balcony_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/04_balcony_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/04_balcony_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/04_balcony_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/04_bedroom2_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/04_bedroom2_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/04_bedroom2_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/04_bedroom2_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/04_bedroom_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/04_bedroom_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/04_bedroom_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/04_bedroom_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/04_kitchen_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/04_kitchen_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/04_kitchen_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/04_kitchen_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/04_living_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/04_living_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/04_living_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/04_living_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/05_balcony_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/05_balcony_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/05_balcony_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/05_balcony_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/05_bedroom_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/05_bedroom_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/05_bedroom_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/05_bedroom_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/05_kitchen_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/05_kitchen_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/05_kitchen_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/05_kitchen_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/05_living_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/05_living_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/05_living_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/05_living_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/07_balcony_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/07_balcony_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/07_balcony_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/07_balcony_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/07_bedroom_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/07_bedroom_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/07_bedroom_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/07_bedroom_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/07_kitchen_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/07_kitchen_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/07_kitchen_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/07_kitchen_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/07_living_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/07_living_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/07_living_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/07_living_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/09_balcony_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/09_balcony_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/09_balcony_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/09_balcony_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/09_bedroom_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/09_bedroom_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/09_bedroom_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/09_bedroom_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/09_kitchen_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/09_kitchen_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/09_kitchen_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/09_kitchen_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/09_living_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/09_living_day_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/09_living_night_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/09_living_night_m.jpg	smaller copy of the panorama of the same name, made by hand
+#manual	pano/west/lobby_day_l.jpg	4096 px copy of the panorama of the same name, made by hand
+#manual	pano/west/lobby_night_l.jpg	4096 px copy of the panorama of the same name, made by hand

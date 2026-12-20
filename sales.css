@@ -94,7 +94,7 @@ body.sdo #homeStage .fcard{opacity:0;pointer-events:none}
 .spm{display:grid;grid-template-columns:1fr 17em;gap:1em}
 .smap{height:27em;border-radius:1.1em;overflow:hidden;background:#1a1a1d;border:1px solid var(--line);z-index:0}
 .smap .sem{text-align:center;padding-top:5em;direction:rtl}
-.spo{list-style:none;max-height:27em;overflow-y:auto}
+.spo{list-style:none}
 .spo button{display:grid;grid-template-columns:auto 1fr;column-gap:.8em;width:100%;padding:.6em .7em;border-radius:.8em;text-align:start;align-items:center}
 .spo button:hover{background:rgba(255,255,255,.08)}
 .spo b{grid-row:1/3;width:2em;height:2em;border-radius:50%;background:var(--cream);color:#111;font-size:.85em;display:grid;place-items:center}
@@ -207,3 +207,47 @@ body.tour .sck{display:none}
   .sck{top:auto;bottom:4px;left:8px;right:auto;width:min(520px,calc(100vw - 16px));flex-direction:row;align-items:center;padding:6px 10px}.sck p{flex:1;font-size:11.5px;line-height:1.35}
   .sfc .sdn,.sdn{font-size:11px}
 }
+
+/* ---------- cookie bar: one slim strip along the bottom; while it is open everything at the bottom moves up above it (body.ck, --ckh = its height) ---------- */
+.sck{left:0;right:0;bottom:0;width:auto;flex-direction:row;align-items:center;gap:14px;padding:8px max(16px,var(--pad,16px)) calc(8px + env(safe-area-inset-bottom,0px));border-radius:0;border-width:1px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.45)}
+.sck p{flex:1;line-height:1.35}.sck .sbtn{white-space:nowrap}
+body.ck .dn,body.ck .note,body.ck .arrbar{translate:0 calc(-1*var(--ckh))}
+body.ck .lg,body.ck .sub.fix,body.ck .schip,body.ck .dhead{translate:0 calc(-1*var(--ckh)/var(--z,1))}
+body.ck .stoast{bottom:calc(84px + var(--ckh))}
+body.ck .side{bottom:calc((16px + var(--ckh))/var(--zs,1))}
+body.ck .sps{bottom:var(--ckh)}
+@media (min-width:761px) and (orientation:landscape) and (min-height:500px){
+  body.ck .sdr{bottom:calc(22px + var(--ckh)/var(--z,1))}
+  /* the home picture keeps its whole height above the strip */
+  body.ck #aptStage,body.ck #flr.fph #flrStage{--ab:calc(76px*var(--z) + var(--ckh))}
+}
+/* upright phone and tablet: the bottom bar, the floor card and the slider stay out of the home-indicator area */
+@media (orientation:portrait){
+  .fcard{bottom:calc(30px + env(safe-area-inset-bottom,0px))}body:has(#sCk) .fcard{bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+  body.ck .fcard,body.ck:has(#sCk) .fcard{bottom:calc(30px + var(--ckh))}
+  #flr.on::after,#apt.on::after{height:calc(96px + env(safe-area-inset-bottom,0px))}
+  body.ck #flr.on::after,body.ck #apt.on::after{height:calc(96px + var(--ckh))}
+  body[data-s=flr] .dn,body[data-s=apt] .dn{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  body[data-s=flr] .note,body[data-s=apt] .note{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  body.ck .side{padding-bottom:calc(140px + var(--ckh))}
+}
+@media (max-width:760px),(orientation:portrait),(max-height:499px){
+  .sck{font-size:11.5px;padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));gap:8px}
+}
+@media (max-height:499px){
+  .sck{left:0;right:0;bottom:0;width:auto;border-radius:0;padding:5px 10px}
+}
+/* the price of a home always shows whole, on its own line */
+.srm{display:flex;align-items:center;gap:.8em}
+.srm>i{flex:none;width:4.6em;height:3.2em}
+.srm>b{flex:none}
+.srm>.stx{flex:1;min-width:0;display:flex;flex-direction:column;gap:.12em}
+.stx>small{font-size:.74em;letter-spacing:.04em;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stx>span{font-size:.95em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stx>em{font-style:normal;font-size:.86em;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stx .sst{font-size:1em}
+.stx>.spp{font-size:.92em;font-weight:600;color:#fff;white-space:nowrap}
+.nw{white-space:nowrap}
+.sct th small{display:block;margin-top:.2em;font-size:.78em;color:var(--mute);font-weight:400}
+@media (max-width:760px){.stx>span,.stx>em{white-space:normal}.srm>i{width:3.6em;height:2.8em}.srm{gap:.6em}}
+@media (max-width:760px),(orientation:portrait),(max-height:499px){body.ck .sdr{bottom:var(--ckh)!important}}
