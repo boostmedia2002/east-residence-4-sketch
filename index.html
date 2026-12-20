@@ -137,7 +137,7 @@ body.nbg #flr::before,body.nbg #apt::before{background-image:var(--bgn,var(--bg)
 .grp li button span{color:var(--mute);flex:1}
 .grp li button[disabled]{opacity:.5;cursor:default}
 .hs{position:absolute;z-index:4;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(14,14,16,.74);border:1px solid rgba(255,255,255,.9);font-size:10.5px;font-weight:600;letter-spacing:.04em;display:grid;place-items:center;box-shadow:0 2px 14px rgba(0,0,0,.45);transition:transform .18s,background .18s}
-.hs:hover,.hs:focus-visible{transform:scale(1.12);background:#111}
+.hs:hover,.hs:focus-visible{transform:scale(1.12);background:#111;z-index:7}/* its preview card lies above the other room numbers */
 .hs .pv{position:absolute;left:44px;top:50%;width:208px;transform:translateY(-50%) translateX(-6px);padding:8px;border-radius:13px;background:rgba(14,14,16,.88);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;text-align:start;letter-spacing:0}
 .hs.left .pv{left:auto;right:44px}
 .hs:hover .pv,.hs:focus-visible .pv{opacity:1;transform:translateY(-50%)}
@@ -325,11 +325,9 @@ dialog .row .no{border:1px solid var(--line)}
 /* 360 without a known direction (lobby, site, rooms without a window): no lonely compass text */
 #tour.lob .compass,#tour.nodir .compass{display:none}
 /* the floor lobby colour follows the hour: warm gold by day, a dim amber glow at night */
-.zone:not(.gap):not(.hov) polygon{fill:rgb(226,160,74);fill-opacity:calc(.36 - .2*var(--mix));stroke-opacity:calc(1 - .4*var(--mix))}
+.zone:not(.gap) polygon{fill:rgb(226,160,74);fill-opacity:calc(.36 - .2*var(--mix));stroke-opacity:calc(1 - .4*var(--mix))}
 body.mixfade .stage>img.n{transition:opacity .6s ease}
-/* the home under the mouse gets a light outline on the floor picture */
-.zone.hov{z-index:2;opacity:0;transition:opacity .15s}.zone.hov.on{opacity:1}#flr.zoom .zone.hov{opacity:0}html.bd .zone.hov{display:none}
-.zone.hov polygon{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.92);stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px rgba(0,0,0,.6))}
+/* no outline on the floor picture for the home under the mouse (owner: exact or none); its tag lights up and the other tags dim */
 /* key plan of the penthouse floor */
 .kpph .ku{stroke-width:.35}.kpph .kl{stroke-width:.25}.kpph .kd{stroke-width:.35}.kpph text{font-size:4.6px}
 /* desktop: small key plan in the free margin beside the home picture */
@@ -352,7 +350,7 @@ body:not(.armed) #flr::before,body:not(.armed) #apt::before{background:none}body
 .navg button svg{width:11px;height:11px;flex:none}
 .navg button:hover,.navg button:focus-visible{background:var(--cream);color:#111;border-color:var(--cream)}
 .navg .ns{display:none}
-body[data-s=fly] .navg,body.spg .navg{display:none!important}
+body[data-s=fly]:not(.spg) .navg{display:none!important}
 .dback,#back2,#aptSide>#back,#bBack{display:none!important}
 @media (orientation:portrait){
   .navg{left:max(16px,var(--sal,0px));top:calc(var(--hb,110px) + 8px);gap:6px}
@@ -376,7 +374,7 @@ body[data-s=fly] .navg,body.spg .navg{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
-<link rel="stylesheet" href="sales.css?v=7">
+<link rel="stylesheet" href="sales.css?v=8">
 <link rel="stylesheet" href="district.css?v=9">
 <link rel="stylesheet" href="phone.css?v=7">
 <script>/* which tower of the district this page shows: er4 (default) or er3 (?b=er3, same homes, own pictures) */
@@ -512,7 +510,7 @@ if(BLD!=='er4')document.title=BLDN+' · סקיצת תרגול';</script>
   </form>
 </dialog>
 
-<script src="sales.js?v=20"></script>
+<script src="sales.js?v=21"></script>
 <script>
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 /* touch screens never shrink the interface below its real size (text stays readable, buttons stay big enough for a finger) */
@@ -747,7 +745,6 @@ const tagEls={},doorEls={};
 /* the wall between the two penthouses on the top floor (tower 4 and 3; the other towers bring their own lines in BD.GAP) */
 const GAPX=BD?BD.GAP:{p:[[[12.4,40.6],[25.6,40.6],[25.9,37.3],[51.8,37.3]],[[66.2,35],[76.3,35],[75.6,27.3],[83.8,27.3]]]};
 $('flrStage').insertAdjacentHTML('beforeend','<svg class="zone noph" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="'+(BD?BD.ZN.lob.join(' '):'27,40.5 55.8,40.5 55.8,35.8 65.6,35.8 65.6,40.5 77,40.5 77,47.5 76.6,54.3 56.6,54.3 56.6,57.6 55.7,57.6 55.7,59.3 53.5,59.3 53.5,57.6 35.2,57.6 35.2,53.6 26.3,53.6 26.3,44 27,44')+'"/></svg><svg class="zone onlyph" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="'+(BD&&BD.PHZ?BD.ZN.lobP.join(' '):'56.2,20.5 65.5,20.5 66.2,40.9 56.4,40.9 56.4,38 51.8,38 51.8,26.7 56.2,26.7')+'"/></svg>'+(GAPX?['f','p'].filter(t=>GAPX[t]).map(t=>'<svg class="zone gap '+(t=='f'?'noph':'onlyph')+'" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+GAPX[t].map(l=>'<polyline class="gr" points="'+l.join(' ')+'"/><polyline class="gs" points="'+l.join(' ')+'"/>').join('')+'</svg>').join(''):''));
-$('flrStage').insertAdjacentHTML('beforeend','<svg class="zone hov" id="hovZ" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0"/></svg>');
 if(BD&&BD.UP){$('lgUp').textContent=BD.UP;document.querySelectorAll('.upT').forEach(e=>e.textContent=BD.UP)}
 const INFRA_PH=BD&&BD.PHZ?BD.PHZ.INFRA:[['לובי מעליות',[61,30.5],1]];
 INFRA.map(a=>[a[0],a[1],a[2]||0,'noph']).concat(INFRA_PH.map(a=>[a[0],a[1],a[2]||0,'onlyph'])).forEach(([t,[x,y],m,cl])=>{const e=document.createElement('span');e.className='itag '+cl+(m?' main':'');e.textContent=t;if(m&&t.includes(' · ')){e.innerHTML='<span class="il">'+t+'</span><span class="is">'+t.split(' · ')[0]+'</span>'}e.style.left=x+'%';e.style.top=y+'%';$('flrStage').appendChild(e)});
@@ -777,21 +774,35 @@ function unitAt(ev){const r=$('flrStage').getBoundingClientRect(),x=(ev.clientX-
   st.addEventListener('click',e=>{if(where!=='flr'||busy||$('flr').classList.contains('zoom')||e.target.closest('.utag,button,a'))return;const k=unitAt(e);if(k){setH(null);openUnit(k)}})}
 /* hovering a residence anywhere (picture, map, list) lights it up everywhere */
 function hot(k,on){document.querySelectorAll('[data-k="'+k+'"]').forEach(e=>e.classList.toggle('hot',on));
-  /* the home itself gets a light outline on the floor picture, and its card opens on the side away from its door and the lobby */
-  const o=$('hovZ');if(o){const P=floor===PHT?ZN[k]:ZN.u&&ZN.u[k];if(on&&P&&where==='flr'){o.firstChild.setAttribute('points',P.map(p=>p.join(',')).join(' '));o.dataset.k=k;o.classList.add('on')}else if(!on&&o.dataset.k===k)o.classList.remove('on')}
+  /* its card opens beside the home, off the home itself, its door and the lobby */
   if(on&&tagEls[k])placeCard(tagEls[k])}
+/* area of a polygon (screen px) inside a box: the card may never lie on the home it describes */
+function polyIn(P,x0,y0,x1,y1){const cl=(p,i,v,lo)=>{const o=[];for(let j=0;j<p.length;j++){const a=p[j],c=p[(j+1)%p.length],ia=lo?a[i]<=v:a[i]>=v,ic=lo?c[i]<=v:c[i]>=v;if(ia)o.push(a);if(ia!==ic){const t=(v-a[i])/(c[i]-a[i]);o.push([a[0]+t*(c[0]-a[0]),a[1]+t*(c[1]-a[1])])}}return o};
+  let q=cl(cl(cl(cl(P,0,x0,0),0,x1,1),1,y0,0),1,y1,1),A=0;for(let j=0;j<q.length;j++){const a=q[j],c=q[(j+1)%q.length];A+=a[0]*c[1]-c[0]*a[1]}return Math.abs(A/2)}
 function placeCard(b){const c=b.querySelector('.uc');if(!c||port.matches||innerHeight<500||!b.offsetParent)return;
-  c.style.cssText='';const T=b.getBoundingClientRect(),C=c.getBoundingClientRect(),z=parseFloat(getComputedStyle(b).zoom)||1,W=C.width,H=C.height,g=10*z;
-  const av=[],door=doorEls[b.dataset.k];if(door&&!door.hidden){const d=door.getBoundingClientRect();av.push([d.left-8,d.top-8,d.right+8,d.bottom+8,1000])}
-  {const S=$('flrStage').getBoundingClientRect();[floor===PHT?ZN[b.dataset.k]:ZN.u&&ZN.u[b.dataset.k],floor===PHT?ZN.lobP:ZN.lob].forEach(P=>{if(P){const xs=P.map(q=>S.left+q[0]/100*S.width),ys=P.map(q=>S.top+q[1]/100*S.height);av.push([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys),1])}})}
+  c.style.cssText='';const T=b.getBoundingClientRect(),C=c.getBoundingClientRect(),z=parseFloat(getComputedStyle(b).zoom)||1,W=C.width,H=C.height,g=10*z,k=b.dataset.k,S=$('flrStage').getBoundingClientRect();
+  const scr=P=>P.map(q=>[S.left+q[0]/100*S.width,S.top+q[1]/100*S.height]),okP=P=>P&&P.length>2&&P.some(q=>q[0]||q[1]);
+  /* the home itself (all its parts), the other homes and the lobby, in screen px */
+  const own=(floor===PHT?[ZN[k],ZN[k+'p']]:[ZN.u&&ZN.u[k]]).filter(okP).map(scr),oth=[];
+  (floor===PHT?PHK:ORDER).forEach(o=>{if(o!==k)(floor===PHT?[ZN[o],ZN[o+'p']]:[ZN.u&&ZN.u[o]]).filter(okP).forEach(P=>oth.push(scr(P)))});
+  const lob=okP(floor===PHT?ZN.lobP:ZN.lob)?scr(floor===PHT?ZN.lobP:ZN.lob):null;
+  const av=[],door=doorEls[k];if(door&&!door.hidden){const d=door.getBoundingClientRect();av.push([d.left-8,d.top-8,d.right+8,d.bottom+8,1000])}
   /* the other homes' tags stay readable under the card */document.querySelectorAll('#flrStage .utag').forEach(e=>{if(e===b||!e.offsetParent||getComputedStyle(e).display==='none')return;const r=e.getBoundingClientRect();if(r.width)av.push([r.left-4,r.top-4,r.right+4,r.bottom+4,300])});
   ['pill','lg','dn','hint','sCk','navg'].forEach(id=>{const e=$(id);const cs=e&&getComputedStyle(e);if(e&&!e.hidden&&cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity>0){const r=e.getBoundingClientRect();if(r.width)av.push([r.left-6,r.top-6,r.right+6,r.bottom+6,400])}});
   document.querySelectorAll('#flrStage .itag.main').forEach(e=>{if(e.offsetParent&&getComputedStyle(e).display!=='none'){const r=e.getBoundingClientRect();av.push([r.left,r.top,r.right,r.bottom,200])}});
-  const top=$('tRes').getBoundingClientRect().bottom+6,bot=innerHeight-62*z,cx=(T.left+T.right)/2,cy=(T.top+T.bottom)/2;
-  const cand=[['L',T.left-g-W,cy-H/2],['R',T.right+g,cy-H/2],['Ld',T.left-g-W,T.top-8*z],['Rd',T.right+g,T.top-8*z],['Lu',T.left-g-W,T.bottom+8*z-H],['Ru',T.right+g,T.bottom+8*z-H],['A',cx-W/2,T.top-g-H],['B',cx-W/2,T.bottom+g]];
-  let best=null,bs=1e18;cand.forEach(([n,x,y],i)=>{let sc=i*.01;const r=[x,y,x+W,y+H];
-    sc+=(Math.max(0,8-r[0])+Math.max(0,r[2]-innerWidth+8)+Math.max(0,top-r[1])+Math.max(0,r[3]-bot))*1e6;
-    av.forEach(([a,b2,cc,d,w])=>{const ox=Math.max(0,Math.min(cc,r[2])-Math.max(a,r[0])),oy=Math.max(0,Math.min(d,r[3])-Math.max(b2,r[1]));sc+=ox*oy*w});
+  const top=$('tRes').getBoundingClientRect().bottom+6,bot=innerHeight-62*z,xs=[].concat(...own.map(P=>P.map(q=>q[0]))),ys=[].concat(...own.map(P=>P.map(q=>q[1])));
+  const hb=xs.length?[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]:[T.left,T.top,T.right,T.bottom];
+  /* tried places: beside the tag, beside the home's outer box on every side, and a fine grid over the whole screen as the last resort */
+  const cand=[[T.left-g-W,(T.top+T.bottom)/2-H/2],[T.right+g,(T.top+T.bottom)/2-H/2]];
+  for(let f=0;f<=1;f+=.25){cand.push([hb[0]-g-W,hb[1]+f*(hb[3]-hb[1])-f*H],[hb[2]+g,hb[1]+f*(hb[3]-hb[1])-f*H],[hb[0]+f*(hb[2]-hb[0])-f*W,hb[1]-g-H],[hb[0]+f*(hb[2]-hb[0])-f*W,hb[3]+g])}
+  for(let x=8;x+W<=innerWidth-8;x+=24)for(let y=top;y+H<=bot;y+=24)cand.push([x,y]);
+  let best=null,bs=1e18;cand.forEach(([x,y])=>{const r=[x,y,x+W,y+H];
+    let sc=(Math.max(0,8-r[0])+Math.max(0,r[2]-innerWidth+8)+Math.max(0,top-r[1])+Math.max(0,r[3]-bot))*1e7;
+    own.forEach(P=>{sc+=polyIn(P,r[0]-4,r[1]-4,r[2]+4,r[3]+4)*1e4});if(sc>=bs)return;
+    av.forEach(([a,b2,cc,d,w])=>{const ox=Math.max(0,Math.min(cc,r[2])-Math.max(a,r[0])),oy=Math.max(0,Math.min(d,r[3])-Math.max(b2,r[1]));sc+=ox*oy*w});if(sc>=bs)return;
+    /* toward free space: off the other homes and the lobby where it can, and close to the home */
+    oth.forEach(P=>{sc+=polyIn(P,r[0],r[1],r[2],r[3])*1.2});if(lob)sc+=polyIn(lob,r[0],r[1],r[2],r[3]);
+    const dx=Math.max(0,hb[0]-r[2],r[0]-hb[2]),dy=Math.max(0,hb[1]-r[3],r[1]-hb[3]);sc+=Math.hypot(dx,dy)*120;
     if(sc<bs){bs=sc;best=[x,y]}});
   c.style.cssText='left:'+((best[0]-T.left)/z).toFixed(1)+'px;top:'+((best[1]-T.top)/z).toFixed(1)+'px;right:auto;bottom:auto;transform:none'}
 ['pointerover','pointerout','focusin','focusout'].forEach(t=>document.addEventListener(t,e=>{const el=e.target.closest&&e.target.closest('[data-k]');if(el)hot(el.dataset.k,t==='pointerover'||t==='focusin')}));
@@ -1089,22 +1100,26 @@ new ResizeObserver(()=>lay()).observe(document.querySelector('header'));new Muta
   new MutationObserver(()=>{if(e.textContent===mine)return;e.dataset.full=e.textContent;fit()}).observe(e,{childList:true,characterData:true,subtree:true});addEventListener('resize',fit);addEventListener('load',fit)})();
 /* ---------- the back buttons: district, tower, floor (only the ones that apply on this screen), side by side on the left ---------- */
 var navK='';
+/* the project page scrolls below the back buttons, never under them */
+function spPad(){const g=$('navg'),p=$('spS');if(!g||!p)return;p.style.removeProperty('top');p.style.removeProperty('bottom');if(document.body.classList.contains('spg')&&!g.hidden){const r=g.getBoundingClientRect();if(r.height){if(r.top<innerHeight/2)p.style.setProperty('top',Math.round(r.bottom+8)+'px','important');else p.style.setProperty('bottom',Math.round(innerHeight-r.top+6)+'px','important')}}}
 function navPos(){const g=$('navg'),R=document.documentElement.style;if(!g)return;if(!SH()||g.hidden){g.style.left=g.style.top=g.style.bottom='';R.removeProperty('--ngr');return}
   /* phone held sideways: in the bottom row, right after the day/night slider */
   const d=$('dn'),r=!d.hidden&&getComputedStyle(d).display!=='none'?d.getBoundingClientRect():null;
   if(r&&r.width){g.style.bottom='auto';g.style.left=Math.round(r.right+8)+'px';g.style.top=Math.round(r.top+(r.height-g.offsetHeight)/2)+'px'}else{g.style.left=g.style.top='';g.style.bottom=document.body.classList.contains('ck')?'calc(var(--ckh,0px) + 6px)':''}
   R.setProperty('--ngr',Math.round(g.getBoundingClientRect().right)+'px')}
-function navUpd(){const g=$('navg');if(!g)return;const s=document.body.dataset.s||where,T=$('tour').classList.contains('on'),site=T&&!!window.SITE360;
-  const D=s!=='fly'&&(s!=='dist'||site),Tw=s==='flr'||s==='apt'||s==='arr',F=s==='apt';
+function navUpd(){const g=$('navg');if(!g)return;const s=document.body.dataset.s||where,T=$('tour').classList.contains('on'),site=T&&!!window.SITE360,pg=document.body.classList.contains('spg');
+  /* the project page: "all the district" and, inside a tower, "back to the tower" */
+  const D=pg||s!=='fly'&&(s!=='dist'||site),Tw=pg?s!=='dist'&&s!=='bld':s==='flr'||s==='apt'||s==='arr',F=!pg&&s==='apt';
   $('nvD').hidden=!D;$('nvT').hidden=!Tw;$('nvF').hidden=!F;g.hidden=!(D||Tw||F);
   if(F){$('nvFl').textContent='חזרה לקומה '+floor;$('nvFs').textContent='לקומה '+floor;$('nvF').setAttribute('aria-label','חזרה לקומה '+floor)}
-  const k=[g.hidden,D,Tw,F,floor,getComputedStyle(g).display].join();if(k!==navK){navK=k;if(port.matches)lay()}navPos()}
-$('nvD').onclick=()=>{if($('tour').classList.contains('on')&&window.SITE360){closeRoom();return}const b=$('dback');if(b)b.click()};
-$('nvT').onclick=()=>{stopFly();busy=0;$('homeStage').classList.remove('dive','in');show('home');pick(floor)};
+  const k=[g.hidden,D,Tw,F,floor,getComputedStyle(g).display].join();if(k!==navK){navK=k;if(port.matches)lay()}navPos();spPad()}
+const navPg=()=>{if(document.body.classList.contains('spg')&&window.SALES&&SALES.closeAll)SALES.closeAll()};
+$('nvD').onclick=()=>{navPg();if($('tour').classList.contains('on')&&window.SITE360){closeRoom();return}const b=$('dback');if(b)b.click()};
+$('nvT').onclick=()=>{navPg();stopFly();busy=0;$('homeStage').classList.remove('dive','in');show('home');pick(floor)};
 $('nvF').onclick=()=>$('back').onclick();
 $('nvT').setAttribute('aria-label','חזרה למגדל');$('nvD').setAttribute('aria-label','כל השכונה');
 new MutationObserver(navUpd).observe(document.body,{attributes:true,attributeFilter:['data-s','class']});new MutationObserver(navUpd).observe($('tour'),{attributes:true,attributeFilter:['class']});
-addEventListener('resize',navPos);addEventListener('load',navUpd);
+addEventListener('resize',()=>{navPos();spPad()});addEventListener('load',navUpd);
 /* ---------- the browser's Back button and refresh keep the place ---------- */
 function goHash(){if(window.SALES&&SALES.spBack)return;const m=/^#f(\d+)(?:-(\w+))?$/.exec(location.hash);popping=1;stopFly();busy=0;clearTimeout(busyT);closePanel();if(dlg.open)dlg.close();
   if(window.DIST&&DIST.route()){popping=0;return}

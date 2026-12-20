@@ -115,7 +115,7 @@ body.sdo #homeStage .fcard{opacity:0;pointer-events:none}
 .sct thead th i{display:block;aspect-ratio:16/10;border-radius:.7em;background:#222 center/cover no-repeat;margin-bottom:.6em}
 .sct thead th b{display:block;font-size:1.5em;font-weight:700}.sct thead th span{color:var(--mute);font-size:.9em}
 .sct td .sbtn{margin:0 0 .4em .4em}
-body.spg .dn,body.spg .pill,body.spg .backf,body.spg .lg,body.spg .sub.fix,body.spg .panel{visibility:hidden}
+body.spg .dn,body.spg .pill,body.spg .backf,body.spg .lg,body.spg .sub.fix,body.spg .panel,body.spg #hint{visibility:hidden}
 
 /* gallery viewer */
 .slb{position:fixed;inset:0;z-index:80;background:rgba(8,8,10,.96);display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:1fr auto;align-items:center;gap:10px;padding:56px 14px 18px}

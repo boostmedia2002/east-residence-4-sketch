@@ -163,7 +163,7 @@ function keepList(){if(drawerMode==='list')S.keepL={y:$('sdB').scrollTop}}
 function closeDrawer(keep){if(!drawer||drawer.hidden)return;const m=drawerMode;drawer.hidden=true;drawerMode='';document.body.classList.remove('sdo');
   if(keep!==1){if(m==='list'&&S.keepL&&!S.spBack&&history.state&&history.state.sp){try{history.replaceState({sl:1,y:S.keepL.y},'')}catch(e){dropSp()}}else dropSp()}S.keepL=null;paintTabs()}
 function closePage(keep){if(!page||page.hidden)return;page.hidden=true;pageMode='';document.body.classList.remove('spg');if(keep!==1)dropSp();try{if(where!=='fly'&&!$('tour').classList.contains('on'))show(where)}catch(e){}paintTabs()}
-function closeAll(){closeLb();closeDrawer();closePage()}
+function closeAll(){closeLb();closeDrawer();closePage()}S.closeAll=closeAll;
 S.closeAll=closeAll;
 
 /* ---------- go to a unit / floor from anywhere ---------- */
