@@ -40,6 +40,8 @@ if(agent&&qs.get('agent')!==agent){try{const u=new URL(location.href);u.searchPa
 /* the towers of the district that have homes; every link, favourite and lead names its tower */
 const TWN={er4:'East Residence 4',er3:'East Residence 3',er2:'East Residence 2',er1:'East Residence 1',west:'West Residence'};
 const TWC=window.BLD&&TWN[window.BLD]?window.BLD:'er4',TWNM=TWN[TWC];
+/* short tower names (as on the district tags) and one tower order for every list: ER4, ER3, ER2, ER1, West */
+const TWS={er4:'ER4',er3:'ER3',er2:'ER2',er1:'ER1',west:'West'},TWO=['er4','er3','er2','er1','west'];
 const TWI={er4:'img/home.jpg',er3:'img/er3/home.jpg',er2:'img/b_er2.jpg',er1:'img/b_er1.jpg',west:'img/b_west.jpg'};   /* a tower picture where a saved home has no picture yet */
 const twH=t=>'<bdi class="stn">'+esc((TWN[t]||'').replace(/ /g,'\u00a0'))+'</bdi>';
 /* a link to a tower: ER4 gets #er4 (without it the address opens the district screen) */
@@ -131,7 +133,10 @@ function toggleFav(f,k){const id=qid(f,k),i=favs.indexOf(id);if(i>=0)favs.splice
   cmpSel=cmpSel.filter(x=>favs.includes(x));saveFav();paintFav()}
 function rmFav(id){const i=favs.indexOf(id);if(i<0)return;favs.splice(i,1);cmpSel=cmpSel.filter(x=>x!==id);saveFav();paintFav()}
 /* one saved home, from this tower's own data or from the copy kept with it (another tower) */
-function favInfo(id){const q=parseQ(id);if(!q)return null;const here=q.t===TWC,D=here?snap(q.f,q.k):favD[id]||null;
+/* homes of other towers with no copy saved on this device (they came in a shared link): their fixed facts from units.json */
+let UJ=null,UJp=null;function loadUJ(){if(UJ||UJp)return;UJp=fetch('units.json?v=1').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{UJ=j&&typeof j==='object'?j:{};if(drawerMode==='favs')renderFavs();if(pageMode==='cmp')openCompare()})}
+const ujSnap=(t,f,k)=>{const T=UJ&&UJ[t],U=T&&T.u&&T.u[k];if(!U||f<1||f>T.top||(!!U.ph)!==(f===T.top))return null;const n=U.ph?(k==='PA'?'פנטהאוז 1':'פנטהאוז 2'):String(f)+k;return Object.assign({},U,{no:n,ti:(U.ph?'':'דירה ')+n,up:Math.round(6+f*3.6)})};
+function favInfo(id){const q=parseQ(id);if(!q)return null;const here=q.t===TWC;let D=here?snap(q.f,q.k):favD[id]||ujSnap(q.t,q.f,q.k);if(!D&&!here)loadUJ();
   let s='free',p=0,demo=false;
   if(here){s=stat(q.f,q.k);p=S.price(q.f,q.k);demo=!S.live}
   else{const L=S.all[q.t],u=L&&L[q.f+'-'+q.k];if(L){s=u&&u.s||'free';p=u&&u.p>0&&s!=='sold'?u.p:0}
@@ -250,19 +255,19 @@ function paintBar(){const inApt=where==='apt';bars.forEach(b=>{b.hidden=!inApt;i
 
 /* ---------- favourites and compare ---------- */
 function openFavs(){openDrawer('favs','הדירות ששמרתי · כל המגדלים','מועדפים');renderFavs()}
-function renderFavs(){const L=favs.map(favInfo).filter(Boolean),ok=new Set(L.filter(x=>x.D).map(x=>x.id));cmpSel=cmpSel.filter(x=>ok.has(x));if(!cmpInit&&favs.length){cmpInit=true;if(!cmpSel.length)cmpSel=favs.filter(x=>ok.has(x)).slice(0,3)}
+function renderFavs(){const L=favs.map(favInfo).filter(Boolean),ok=new Set(L.filter(x=>x.D).map(x=>x.id));/* facts of other towers still loading: keep the choice */if(UJ||L.every(x=>x.D))cmpSel=cmpSel.filter(x=>ok.has(x));if(!cmpInit&&favs.length){cmpInit=true;if(!cmpSel.length)cmpSel=favs.filter(x=>ok.has(x)).slice(0,3)}
   /* this tower's homes first, then the other towers */
-  L.sort((x,y)=>(y.here-x.here)||(x.t===y.t?0:x.t<y.t?-1:1));
+  L.sort((x,y)=>(y.here-x.here)||(TWO.indexOf(x.t)-TWO.indexOf(y.t)));
   const cmpTxt=()=>'השוואה בין '+(cmpSel.length<2?'2 או 3 דירות':nUnits(cmpSel.length));
   $('sdB').innerHTML=L.length?'<div class="sls">'+L.map(x=>{const D=x.D||{},num=D.no||(x.ph?(x.k==='PA'?'פנטהאוז 1':'פנטהאוז 2'):x.f+x.k),nm=(x.ph?'':'דירה ')+num;
       return '<div class="srow" data-q="'+esc(x.id)+'"><button class="srm" aria-label="'+esc(nm+', '+TWN[x.t]+(D.sh?', '+D.sh:'')+', '+favStN(x)+(x.here?'':', פתיחה בעמוד המגדל'))+'">'+
       rowH(D.th||TWI[x.t],num,twH(x.t)+(x.here?'':' ↗'),D.sh||'',D.int||0,x.s,favStN(x)+(x.demo?' (הדגמה)':''),D.face||'',x.p)+'</button>'+
       '<label class="scm"><input type="checkbox" data-act="cmp"'+(cmpSel.includes(x.id)?' checked':'')+(x.D?'':' disabled')+'><span>להשוואה</span></label><button class="sib" data-act="rm" aria-label="הסרת '+esc(nm)+' מהמועדפים">'+IC.x+'</button></div>'}).join('')+'</div>'+
     '<div class="sac"><button class="sbtn go" data-a="cmp"'+(cmpSel.length<2?' disabled':'')+'>'+cmpTxt()+'</button><button class="sbtn wa" data-a="share">'+IC.wa+'שליחת הרשימה בוואטסאפ</button></div><p class="sdn">המועדפים נשמרים רק במכשיר הזה, מכל המגדלים יחד. דירה ממגדל אחר נפתחת בעמוד של המגדל שלה. להשוואה מסמנים 2 או 3 דירות.</p>'
-    :'<p class="sem">עוד לא שמרתם דירות. לחיצה על הלב ליד דירה שומרת אותה כאן, ואז אפשר להשוות בין דירות ולשלוח את הרשימה בוואטסאפ.</p><div class="sac"><button class="sbtn go" data-a="find">חיפוש דירה ב-\u2068'+esc(TWNM)+'\u2069</button></div>';
+    :'<p class="sem">עוד לא שמרתם דירות. לחיצה על הלב ליד דירה שומרת אותה כאן, ואז אפשר להשוות בין דירות ולשלוח את הרשימה בוואטסאפ.</p><div class="sac"><button class="sbtn go" data-a="find">'+(where==='dist'?'בחירת מגדל':'חיפוש דירה ב-\u2068'+esc(TWNM)+'\u2069')+'</button></div>';
   $('sdB').onclick=e=>{const a=e.target.closest('[data-a]'),act=e.target.closest('[data-act]'),r=e.target.closest('[data-q]');
-    if(a){const x=a.dataset.a;if(x==='find')openList();else if(x==='cmp')openCompare();else if(x==='share'){const L2=favs.map(favInfo).filter(Boolean);
-      wa('הדירות ששמרתי ב-Serenia District:\n'+L2.map(u=>{const D=u.D||{};return '• '+TWN[u.t]+' · '+(D.ti||(u.f+u.k))+(D.sh?' · '+D.sh:'')+(D.int?' · '+D.int+' מ״ר':'')+(D.face?' · פונה ל'+D.face:'')}).join('\n')+'\n\nלצפייה ברשימה:\n'+link('',favs),false,'favs')}return}
+    if(a){const x=a.dataset.a;if(x==='find'){if(where==='dist')closeDrawer();else openList()}else if(x==='cmp')openCompare();else if(x==='share'){const L2=favs.map(favInfo).filter(Boolean).sort((x,y)=>TWO.indexOf(x.t)-TWO.indexOf(y.t)),many=new Set(L2.map(u=>u.t)).size>1;
+      wa('הדירות ששמרתי ב-Serenia District:\n'+L2.map(u=>{const D=u.D||{};return '• '+TWN[u.t]+' · '+(D.ti||(u.f+u.k))+(D.sh?' · '+D.sh:'')+(D.int?' · '+D.int+' מ״ר':'')+(D.face?' · פונה ל'+D.face:'')}).join('\n')+'\n\nלצפייה ברשימה:\n'+(many?towerLink('er4','#district',favs):link('',favs)),false,'favs')}return}
     if(!r)return;const id=r.dataset.q,x=favInfo(id);if(!x)return;
     if(act&&act.dataset.act==='rm'){rmFav(id);return}
     if(act&&act.dataset.act==='cmp'){if(act.checked){if(cmpSel.length>=3){act.checked=false;toast('אפשר להשוות עד 3 דירות.');return}cmpSel.push(id)}else cmpSel=cmpSel.filter(y=>y!==id);
@@ -355,8 +360,9 @@ S.openDrone=openDrone;
 S.lead=function(form,msg){const n=form.n.value.trim(),p=form.p.value.trim(),btn=form.querySelector('.go');
   if(!n){msg.textContent='נא למלא שם.';form.n.focus();return}if(!/^[0-9+()\-\s]{7,20}$/.test(p)||p.replace(/\D/g,'').length<7){msg.textContent='נא למלא מספר טלפון תקין.';form.p.focus();return}
   if(!form.c.checked){msg.textContent='כדי שנוכל לחזור אליכם צריך לסמן את האישור.';form.c.focus();return}
-  const inU=where==='apt'&&!pageMode,inF=!pageMode&&(inU||where==='flr'),dist=where==='dist'||where==='bld'||/^#site-/.test(location.hash),ctx=$('dlgCtx').textContent.trim(),
-    d={name:n.slice(0,80),phone:p,consent:true,tower:dist?'':TWNM,unit:inU?TWNM+' · '+no(floor,unit):'',floor:inF?floor:'',context:(dist||/Residence|Serenia/.test(ctx)?ctx:TWNM+' · '+ctx).slice(0,160),agent:agent,path:(location.pathname+location.search+location.hash).slice(0,200),utm:utm,favs:favs.slice(0,30).join(','),hp:form.w.value};
+  const inU=where==='apt'&&!pageMode,inF=!pageMode&&(inU||where==='flr'),dist=where==='dist'||where==='bld'||/^#site-/.test(location.hash),ctx=$('dlgCtx').textContent.replace(/[\u2066-\u2069]/g,'').trim(),
+    cL=pageMode==='cmp'?cmpSel.map(favInfo).filter(x=>x&&x.D).slice(0,3):[],cT=[...new Set(cL.map(x=>TWN[x.t]))],
+    d={name:n.slice(0,80),phone:p,consent:true,tower:cL.length?(cT.length===1?cT[0]:'Serenia District'):dist?'':TWNM,unit:inU?TWS[TWC]+' · '+no(floor,unit):'',floor:inF?floor:'',context:(cL.length||dist||/Residence|Serenia/.test(ctx)?ctx:TWNM+' · '+ctx).slice(0,160),agent:agent,path:(location.pathname+location.search+location.hash).slice(0,200),utm:utm,favs:favs.slice(0,30).join(','),hp:form.w.value};
   const done=mode=>{track('lead_submit',{mode,unit:d.unit,floor:String(d.floor)});form.reset()};
   if(form.w.value){msg.textContent='תודה! הפרטים התקבלו.';form.reset();return}
   if(!cfg.backend_url){msg.textContent='מצב הדגמה: הפרטים לא נשלחו.';done('demo');return}
@@ -401,7 +407,7 @@ function mkHeader(){const tabs=document.querySelector('.tabs');
   ['tRes','tPh','tArr'].forEach(i=>$(i).addEventListener('click',closeAll,true));
   const w=el('div','shx'),b=el('button','sfb');b.id='sFavBtn';b.innerHTML=IC.heart+'<b></b>';b.onclick=()=>{if(drawerMode==='favs')closeDrawer();else openFavs()};
   const cta=$('book');cta.parentNode.insertBefore(w,cta);w.appendChild(b);w.appendChild(cta);
-  cta.addEventListener('click',()=>{if(pageMode)$('dlgCtx').textContent=cfg.name});
+  cta.addEventListener('click',()=>{if(pageMode==='cmp'){const L=cmpSel.map(favInfo).filter(x=>x&&x.D).slice(0,3);if(L.length){$('dlgCtx').textContent='השוואה · '+L.map(x=>'\u2067'+TWS[x.t]+' '+x.D.no+'\u2069').join(' · ');return}}if(pageMode)$('dlgCtx').textContent=cfg.name});
   new MutationObserver(()=>{if(dlg.open)pushSp();else if(!drawerMode&&!pageMode)dropSp()}).observe(dlg,{attributes:true,attributeFilter:['open']});
   $('pill').addEventListener('click',()=>closeDrawer(),true)}
 

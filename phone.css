@@ -153,3 +153,8 @@ body[data-s=fly] .note{visibility:hidden}
   .rfoot p{margin:0;margin-inline-start:9px}
   body.tour .note{visibility:hidden}
 }
+/* the floor legend: the colour dots on one line, the demo note on its own line under them */
+.side .legend{flex-wrap:wrap;row-gap:3px}.side .legend .dm{flex:0 0 100%;white-space:nowrap}
+/* floor tags close together (West, 10 homes): the finger pads around them never overlap a neighbour's pad */
+@media (hover:none) and (max-width:380px){#flrStage .utag::before{inset:-9px -5px}}
+@media (hover:none) and (orientation:landscape) and (max-height:499px){#flrStage .utag{padding:4px 6px}#flrStage .utag::before{inset:-9px -1px}}

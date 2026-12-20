@@ -114,13 +114,6 @@ function doPost(e) {
   /* limits: per phone number (the same number written in different ways counts as one) and for the whole site */
   var cache = CacheService.getScriptCache(), rk = 'rl_' + digits.replace(/^(00)?972|^0/, '').slice(-12);
   var hk = 'all_' + Math.floor(Date.now() / 3600000);
-  var n = Number(cache.get(rk)) || 0, all = Number(cache.get(hk)) || 0;
-  if (n >= MAX_SAVED_PER_PHONE_PER_HOUR) return out_({ ok: false, error: 'rate' });   // far too many from one number: not saved
-  var repeat = n >= MAX_LEADS_PER_PHONE_PER_HOUR;                                       // saved, but marked for the sales team
-  if (all >= MAX_LEADS_PER_HOUR) return out_({ ok: false, error: 'busy' });           // flood guard: the site asks to try again
-  cache.put(rk, String(n + 1), 3600);
-  cache.put(hk, String(all + 1), 3700);
-
   var u = d.utm && typeof d.utm === 'object' ? d.utm : {};
   var now = new Date();
   /* everything a visitor typed goes through safe_ once, and only these cleaned values are used below */
@@ -129,11 +122,19 @@ function doPost(e) {
             campaign: safe_(u.campaign, 80), favs: safe_(d.favs, 400), context: safe_(d.context, 160) };
   /* which tower the lead came from: the tower field, or the start of the context (district screen = "Serenia District") */
   var where = L.tower || (/^(East Residence \d|West Residence|Serenia District)/.exec(L.context) || [''])[0] || 'Serenia District';
-  var row = [now, L.name, L.phone, L.unit, L.floor, L.agent, L.path, L.source, L.medium, L.campaign, L.favs, L.context, 'כן', where, repeat ? 'כן' : ''];
-  var lock = LockService.getScriptLock();
+  /* the limits are read, checked and raised inside the lock, and only after the row was really saved:
+     two leads at the same moment cannot both pass on the same count, and a lead that failed does not count */
+  var repeat = false, lock = LockService.getScriptLock();
   try {
     lock.waitLock(10000);
+    var n = Number(cache.get(rk)) || 0, all = Number(cache.get(hk)) || 0;
+    if (n >= MAX_SAVED_PER_PHONE_PER_HOUR) return out_({ ok: false, error: 'rate' });   // far too many from one number: not saved
+    repeat = n >= MAX_LEADS_PER_PHONE_PER_HOUR;                                         // saved, but marked for the sales team
+    if (all >= MAX_LEADS_PER_HOUR) return out_({ ok: false, error: 'busy' });           // flood guard: the site asks to try again
+    var row = [now, L.name, L.phone, L.unit, L.floor, L.agent, L.path, L.source, L.medium, L.campaign, L.favs, L.context, 'כן', where, repeat ? 'כן' : ''];
     ss_().getSheetByName('Leads').appendRow(row);
+    cache.put(rk, String(n + 1), 3600);
+    cache.put(hk, String(all + 1), 3700);
   } catch (x) {
     return out_({ ok: false, error: 'busy' });
   } finally {
