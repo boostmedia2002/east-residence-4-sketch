@@ -67,8 +67,8 @@ if(B==='er1')D=Object.assign(narrow({
   '05':['האופק','נוף לצפון ולמזרח (מגדלי JLT, East Residence 6 בבנייה והמדוז)']}),{home:'img/b_er1.jpg',
   EDGES:[['מערב','אגם Serenity ומגדלי השכונה',[45,3]],['צפון','מגדלי JLT ו-East Residence 6 בבנייה',[92,30]],['דרום','ג׳ומיירה איילנדס',[7,42]],['מזרח','המדוז',[88,90]]],
   PHN:[['האיים','נוף לדרום (האגמים והווילות של ג׳ומיירה איילנדס)'],['הכתר','נוף לצפון (מגדלי JLT ו-East Residence 6 בבנייה)']]});
-/* West Residence: 30 floors, 10 homes a floor (developer plan wph-24, north up). Homes 06, 08 and 10 are mirror twins of 05, 07 and 09
-   and face the same way, so their 360 rooms are the same pictures (D.AL). */
+/* West Residence: 30 floors, 10 homes a floor (developer plan wph-24, north up). Homes 06 and 08 are mirror twins of 05 and 07;
+   home 10 has the same layout as 09 in the same hand (bedroom west, living east, not mirrored), so it shows 09's cutaway and 360 rooms as they are (D.AL). */
 if(B==='west'){
  const R3=['living','kitchen','bedroom','bedroom2','bathroom','balcony'],R1=['living','kitchen','bedroom','bathroom','balcony'];
  const one=(name,view,int,ter,pos,hs,head)=>({name,face:'צפון',view,beds:'חדר שינה אחד',sh:'חדר שינה אחד',int,ter,head:head||0,pos,rooms:R1,hs,rn:{bedroom:['חדר שינה','ארון קיר ויציאה למרפסת']}});
@@ -90,7 +90,7 @@ if(B==='west'){
    '07':one('המרינה','נוף לצפון (מגדלי JLT והמרינה ברקע)',70,9,[44.5,30],{living:[36,40.7],kitchen:[24.4,87.2],bedroom:[70.9,40.7],bathroom:[73.3,79.1],balcony:[50,14]}),
    '08':one('המגדלים','נוף לצפון (מגדלי JLT והמרינה ברקע)',70,8,[54,30],{living:[64,40.7],kitchen:[75.6,87.2],bedroom:[29.1,40.7],bathroom:[26.7,79.1],balcony:[50,14]}),
    '09':one('העיר','נוף לצפון (מגדלי JLT והכביש הראשי)',71,6,[63.5,28],{living:[54.7,43],kitchen:[74.4,81.4],bedroom:[29.1,39.5],bathroom:[25.6,83.7],balcony:[60,16]}),
-   '10':one('האורות','נוף לצפון (מגדלי JLT והכביש הראשי)',73,8,[73,28],{living:[54.7,43],kitchen:[74.4,81.4],bedroom:[29.1,39.5],bathroom:[25.6,83.7],balcony:[60,16]})},
+   '10':Object.assign(one('האורות','נוף לצפון (מגדלי JLT והכביש הראשי)',73,8,[73,28],{living:[54.7,43],kitchen:[74.4,81.4],bedroom:[29.1,39.5],bathroom:[25.6,83.7],balcony:[60,16]}),{tw:'09'})},
   INFRA:[['מעליות',[50,51]],['לובי קומתי · מעליות ומדרגות',[50,45.5],1],['מדרגות',[29,54.5]],['מדרגות',[66,48.5]]],
   DOORS:{'01':[79.5,40],'02':[53,55.5],'03':[31,58],'04':[23,45],'05':[25,40],'06':[35,40],'07':[40.3,37.5],'08':[59.5,37.5],'09':[63,32.5],'10':[72.4,39.3]},
   ZN:{lob:[[24,40],[40,40],[40,36.5],[59,36.5],[59,40],[78,40],[78,52],[60,52],[60,54],[41,54],[41,58],[22,58],[22,51],[24,51]],
@@ -129,7 +129,7 @@ D.FIMG={ph:'floor_ph',top:'floor',mid:'floor',low:'floor_low'};D.lobSub='הדמ�
   rn={living:['הסלון הגדול',W?'סלון, פינת אוכל ומטבח פתוח עם אי':'סלון, פינת אוכל ומטבח פתוח עם אי · חדר משפחה נפרד בכנף החדרים'],kitchen:['המטבח','אי שיש מול פינת האוכל והבריכה'],bedroom:['סוויטת ההורים','אמבט וחדר ארונות'],bedroom2:['חדר שינה שני',null],bedroom3:['חדר שינה שלישי',null],bathroom:['חדר הרחצה של ההורים','אמבט עומד ומקלחון'],terrace:['מרפסת עם בריכה פרטית',null]},
   ph=(k,n,face,head,int,ter,pos,door,hs)=>({ph:1,name:n[0],face,view:n[1],beds:W?'סוויטת הורים ועוד 2 חדרי שינה · בריכה פרטית':'סוויטת הורים, חדר שינה נוסף וחדר משפחה · בריכה פרטית',sh:W?'3 חדרי שינה':'2 חדרי שינה',int,ter,head,pos,door,rooms:W?R7:R7.filter(r=>r!=='bedroom3'),hs,rn});
  D.PH=W?{PA:ph('PA',N[0],'מערב',270,496,58,[27,62],[40,46],{living:[27,47],kitchen:[45,58],bedroom:[29,73],bedroom2:[21,73],bedroom3:[28,37.6],bathroom:[36,32],terrace:[16,52]}),
-         PB:ph('PB',N[1],'מזרח',90,488,56,[72,62],[60,46],{living:[66,62],kitchen:[74,57],bedroom:[58,70],bedroom2:[75.8,31.2],bedroom3:[70.3,31.2],bathroom:[52.4,57.4],terrace:[82,50]})}
+         PB:ph('PB',N[1],'מזרח',90,488,56,[72,62],[60,46],{living:[66,62],kitchen:[74,57],bedroom:[58,70],bedroom2:[74.6,30.2],bedroom3:[69.1,30.2],bathroom:[52.4,57.4],terrace:[82,50]})}
        :{PA:ph('PA',N[0],'דרום',180,418,46,[30,60],[45.8,47],{living:[31,60],kitchen:[44.5,63],bedroom:[37.85,32.3],bedroom2:[43.5,31.65],bathroom:[36.65,40.35],terrace:[22,47]}),
          PB:ph('PB',N[1],'צפון',0,402,44,[68,62],[58.8,47],{living:[70,62],kitchen:[54,62],bedroom:[54.9,35.25],bedroom2:[65.4,35.25],bathroom:[70,50],terrace:[79,47]})};
  D.PHZ={INFRA:[['לובי מעליות',W?[50,45.5]:[51.5,45],1]],EDGES:D.EDGES,DIM:{PA:D.ZN.PB,PB:D.ZN.PA},size:W?'488 עד 496 מ״ר':'402 עד 418 מ״ר'}}
