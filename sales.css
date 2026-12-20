@@ -257,3 +257,5 @@ body.ck .sps{bottom:var(--ckh)}
 .stx>span{white-space:normal;text-wrap:balance}
 /* a drawer is open: no white floor outline left on the tower behind it */
 body.sdo #seg rect.sel{fill:rgba(255,255,255,0);stroke:rgba(255,255,255,0);filter:none}
+/* the QR card: the close button above the code, never on its quiet zone */
+.sqr>div{padding-top:68px}.sqr .sx{top:12px}
