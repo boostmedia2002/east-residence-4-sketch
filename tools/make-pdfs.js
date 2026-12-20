@@ -30,14 +30,16 @@ const B = process.argv[3] || '';   /* e.g. er3: writes pdf/ER3-*.pdf with that t
     /* the picture: an SVG so that, in a penthouse picture of the whole roof, the other penthouse can be dimmed exactly where the site dims it */
     const [W, H] = imgSize(d.ip[k]), dm = u.ph && d.dim[k];
     const pic = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="${u.ph ? 'xMidYMid meet' : 'xMidYMid slice'}" xmlns="http://www.w3.org/2000/svg"><image href="${(x => x.startsWith('data:') ? x : base + x)(pdfImg(d.ip[k]))}" width="${W}" height="${H}" preserveAspectRatio="none"/>` +
-      (dm ? [dm, ...(d.dx[k] || [])].map(a => `<polygon points="${a.map(q => (q[0] * W / 100).toFixed(1) + ',' + (q[1] * H / 100).toFixed(1)).join(' ')}" fill="rgba(12,12,16,.62)"/>`).join('') : '') + /* north arrow: the picture keeps its own orientation, the arrow and the key plan say where north is */ (() => { const r = H * .045, cx = r * 1.35, cy = r * 1.35; return `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})"><circle r="${r.toFixed(1)}" fill="rgba(14,14,16,.74)" stroke="#fff" stroke-width="${(r * .04).toFixed(1)}"/><g transform="rotate(${d.na[k] || 0}) scale(${(r / 24.5).toFixed(3)})"><path d="M0-23 7.5-10 0-13-7.5-10Z" fill="#f1ece2"/></g><text y="${(r * .06).toFixed(1)}" fill="#fff" font-size="${(r * .6).toFixed(1)}" font-weight="700" text-anchor="middle" dominant-baseline="central">צ</text></g>`; })() + '</svg>';
+      (dm ? [dm, ...(d.dx[k] || [])].map(a => `<polygon points="${a.map(q => (q[0] * W / 100).toFixed(1) + ',' + (q[1] * H / 100).toFixed(1)).join(' ')}" fill="rgba(12,12,16,.62)"/>`).join('') : '') + (u.ph ? `<g transform="translate(${(H * .06).toFixed(0)} ${(H * .06).toFixed(0)}) scale(${(H * .0016).toFixed(3)})"><circle r="24.5" fill="rgba(14,14,16,.78)" stroke="#fff" stroke-width="1"/><g transform="rotate(${d.na[k] || 0})"><path d="M0-23 7.5-10 0-13-7.5-10Z" fill="#f1ece2"/></g><text y="1.5" fill="#fff" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">צ</text></g>` : '') + '</svg>';
+    /* north arrow over the picture's top corner: the picture keeps its own orientation, the arrow and the key plan say where north is */
+    const na = `<svg class="na" viewBox="-26 -26 52 52"><circle r="24.5" fill="rgba(14,14,16,.78)" stroke="#fff" stroke-width="1"/><g transform="rotate(${d.na[k] || 0})"><path d="M0-23 7.5-10 0-13-7.5-10Z" fill="#f1ece2"/></g><text y="1.5" fill="#fff" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">צ</text></svg>`;
     const kp = u.ph ? '' : d.kps[k];
     const html = `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>${esc(d.cfg.name)} · ${ttl}</title><style>
 @page{size:A4 landscape;margin:0}*{box-sizing:border-box;margin:0;padding:0}
 body{width:297mm;height:210mm;font-family:Heebo,Arial,"Liberation Sans","DejaVu Sans",sans-serif;color:#151517;background:#f6f2ea;display:grid;grid-template-columns:1fr 92mm;grid-template-rows:auto 1fr auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;padding:11mm 13mm 6mm}
 header b{font-size:10pt;letter-spacing:.12em}header h1{font-size:25pt;line-height:1.1;margin-top:1.5mm}header span{font-size:10pt;color:#555}
-.pic{margin:0 13mm 0 5mm;border-radius:4mm;overflow:hidden;background:#222;min-height:0}.pic.ph{background:none;border-radius:0}.pic svg{display:block;width:100%;height:100%}
+.pic{margin:0 13mm 0 5mm;border-radius:4mm;overflow:hidden;background:#222;min-height:0}.pic.ph{background:none;border-radius:0}.pic{position:relative}.pic svg{display:block;width:100%;height:100%}.pic svg.na{position:absolute;top:4mm;left:4mm;width:11mm;height:11mm}
 .note{font-size:8.5pt;line-height:1.45;color:#444}
 aside{padding:0 0 0 13mm;display:flex;flex-direction:column;gap:4mm;min-height:0;overflow:hidden}
 ul{list-style:none}li{display:flex;justify-content:space-between;gap:6mm;padding:2mm 0;border-top:.2mm solid #cfc8b9;font-size:10pt}li span{color:#666;flex:none}li b{text-align:left}
@@ -51,10 +53,10 @@ h2{font-size:10pt;letter-spacing:.06em;color:#666;font-weight:600;margin-top:1mm
 footer{grid-column:1/-1;padding:4mm 13mm 8mm;font-size:8pt;color:#666;display:flex;justify-content:space-between;gap:10mm}
 </style></head><body>
 <header><div><b>${esc(d.cfg.name).toUpperCase()}</b><h1>${ttl} · ${esc(u.name)}</h1></div><span>${esc(u.beds)}</span></header>
-<div class="pic${u.ph ? ' ph' : ''}">${pic}</div>
+<div class="pic${u.ph ? ' ph' : ''}">${pic}${u.ph ? '' : na}</div>
 <aside><ul><li><span>חדרים</span><b>${esc(u.beds)}</b></li><li><span>שטח הדירה</span><b>${u.int} מ״ר</b></li><li><span>מרפסת</span><b>${u.ter} מ״ר</b></li><li><span>כיוון</span><b>${esc(u.face)}</b></li><li><span>נוף</span><b>${lat(u.view.replace('נוף ל', 'ל'))}</b></li><li><span>${u.ph ? 'קומה' : 'קומות'}</span><b>${u.ph ? d.top : '1 עד ' + (d.pht > 0 ? d.top - 1 : d.top)}</b></li></ul>
 ${u.ph ? '<h2>מיקום הפנטהאוז בקומה</h2><p class="note">' + (dm ? 'בתמונה כל הקומה העליונה: ' + ttl + ' מואר, הפנטהאוז השני מוחשך.' : 'הפנטהאוז תופס חצי מהקומה העליונה.') + '</p>' : ''}
-${kp ? '<h2>מיקום הדירה בקומה · ' + d.up[k] + ' (כמו בתמונה)</h2><div class="kp">' + kp + '</div>' : ''}
+${kp ? '<h2>מיקום הדירה בקומה · ' + d.up[k] + '</h2><div class="kp">' + kp + '</div>' : ''}
 <h2>מפרט טכני</h2><div class="sp">${(d.cfg.spec || []).map(g => '<b>' + esc(g.title) + ':</b> ' + (g.items || []).map(esc).join(' · ')).join('<br>')}</div></aside>
 <footer><span>${esc(d.cfg.spec_note || '')} התמונה היא הדמיה להמחשה בלבד${u.ph ? ' של איחוד דירות, לא מתוכניות היזם' : ''}.</span><span>סקיצת תרגול פרטית · לא מסמך רשמי של הפרויקט</span></footer>
 </body></html>`;
