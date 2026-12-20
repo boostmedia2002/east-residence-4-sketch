@@ -317,13 +317,13 @@ body.ph .side .kp,body.ph .side .kpn,body.ph #aptSide h5:last-of-type{display:no
 </style>
 <link rel="stylesheet" href="sales.css?v=4">
 <link rel="stylesheet" href="district.css?v=5">
-<link rel="stylesheet" href="phone.css?v=1">
+<link rel="stylesheet" href="phone.css?v=4">
 <script>/* which tower of the district this page shows: er4 (default) or er3 (?b=er3, same homes, own pictures) */
 window.BLD=(q=>['er3','er2','er1','west'].includes(q)?q:'er4')(new URLSearchParams(location.search).get('b'));window.BLDN={er3:'East Residence 3',er2:'East Residence 2',er1:'East Residence 1',west:'West Residence'}[BLD]||'East Residence 4';
 window.ER3F=new Set(['01','02','03','04','06','07','08','PB'].flatMap(k=>['img/apt_'+k+'.jpg','img/apt_'+k+'_n.jpg','img/th_'+k+'.jpg']).concat(['fly/ph.mp4','fly/floor.mp4','fly/mid.mp4','fly/low.mp4','fly/ph_m.mp4','fly/floor_m.mp4','fly/mid_m.mp4','fly/low_m.mp4','img/home.jpg','img/apt_PA.jpg','img/apt_PA_n.jpg','img/th_PA.jpg'].concat(['floor','floor_low','floor_mid','floor_ph'].flatMap(f=>['img/'+f+'.jpg','img/'+f+'_n.jpg']),'01_balcony 01_bedroom 01_bedroom2 01_kitchen 01_living 02_balcony 02_bedroom 02_bedroom2 02_kitchen 02_living 03_balcony 03_bedroom 03_bedroom2 03_kitchen 03_living 04_balcony 04_bedroom 04_bedroom2 04_kitchen 04_living 05_balcony 05_bedroom 05_kitchen 05_living 06_balcony 06_bedroom 06_kitchen 06_living 07_balcony 07_bedroom 07_bedroom2 07_kitchen 07_living 08_balcony 08_bedroom 08_bedroom2 08_kitchen 08_living PA_bedroom PA_bedroom2 PA_bedroom3 PA_kitchen PA_living PA_terrace PB_bedroom PB_bedroom2 PB_bedroom3 PB_kitchen PB_living PB_terrace'.split(' ').flatMap(k=>['pano/'+k+'_day.jpg','pano/'+k+'_night.jpg']))));
 window.IP=p=>{if(window.BD)return BD.ip(p);if(BLD==='er3'&&ER3F.has(p))p=p.replace(/^(img|pano|fly)\//,'$1/er3/');return p.replace(/\/apt_PA(_n)?\.jpg$/,'/floor_ph$1.jpg')};
 if(BLD!=='er4')document.title=BLDN+' · סקיצת תרגול';</script>
-<script src="bld.js?v=33"></script>
+<script src="bld.js?v=34"></script>
 </head>
 <body>
 
@@ -490,7 +490,8 @@ const rk=k=>UNITS[k].rooms||RK, rn=(k,r)=>(UNITS[k].rn&&UNITS[k].rn[r])||ROOMS[r
 const KY=BD?BD.KY:{'01_kitchen':-1.2,'02_kitchen':3.14,'03_kitchen':3.14,'04_kitchen':3.14,'05_kitchen':3.14,'06_kitchen':-2.6,'08_kitchen':-1.7}, NOWIN=['bathroom','study','balcony','terrace'];
 const pvu=(k,r)=>KY[k+'_'+r]!=null?(.5+KY[k+'_'+r]/6.2832+1)%1:(UNITS[k].ph||NOWIN.includes(r))?.5:.5+((WIN[k+'_'+r]||0)-.3)/6.2832;
 const TOP=BD?BD.TOP:20, PHT=BD?(BD.PH?TOP:-1):TOP, GEO=BD?BD.GEO:{x0:491.3,x1:863.4,yTop:200.6,yBot:727.4};
-const BH=(GEO.yBot-GEO.yTop)/TOP;
+/* GEO.n: how many storeys the picture really shows under the roof (West: 29); the penthouse floor above them sits on the roof (GEO.rf tall) */
+const NB=GEO.n||TOP,BH=(GEO.yBot-GEO.yTop)/NB,RF=GEO.rf||36,bY=f=>f>NB?GEO.yTop-RF:GEO.yBot-f*BH,bH=f=>f>NB?RF:BH,bC=f=>bY(f)+bH(f)/2;
 const INFRA=BD?BD.INFRA:[['מעליות',[59.5,39.6]],['מעליות',[60.3,51.6]],['לובי קומתי · מעליות ומדרגות',[52,45.6],1],['מדרגות',[45.7,46.5]],['מדרגות',[71,50.5]],['מסדרון',[33,48.5]]];
 /* key plan: traced by hand from the developer's typical-floor plate (schematic, north up) */
 const KP=BD?BD.KP:{u:{'05':['198,468 330,468 330,505 397,505 397,585 414,585 414,735 198,735',[305,625]],'06':['397,330 520,330 520,370 628,370 628,585 397,585',[512,470]],'07':['628,370 675,370 675,330 870,330 870,370 908,370 908,310 1005,310 1005,510 927,510 927,585 628,585',[800,455]],'08':['1005,312 1100,312 1100,347 1133,347 1133,312 1325,312 1325,347 1385,347 1385,558 1127,558 1127,585 1070,585 1070,510 1005,510',[1205,435]],'01':['1250,560 1425,560 1425,745 1458,745 1458,1030 1318,1030 1318,978 1250,978',[1352,800]],'02':['917,750 1250,750 1250,978 1188,978 1188,1032 1005,1032 1005,978 917,978',[1085,862]],'03':['577,795 877,795 877,803 915,803 915,1020 822,1020 822,1075 642,1075 642,1020 577,1020',[745,912]],'04':['165,735 582,735 582,795 577,795 577,958 443,958 443,1008 255,1008 255,958 165,958',[372,848]]},
@@ -538,8 +539,8 @@ addEventListener('pointerdown',e=>{lastPT=e.pointerType||'mouse';downF=floor},tr
 seg.style.touchAction='none';seg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||busy)return;const el=document.elementFromPoint(e.clientX,e.clientY),f=el&&el.dataset?+el.dataset.f:0;if(f&&f!==floor)pick(f)});
 for(let f=TOP;f>=1;f--){
   const r=document.createElementNS(NS,'rect');
-  r.setAttribute('x',GEO.x0+1.5);r.setAttribute('y',GEO.yBot-f*BH+1.5);r.setAttribute('width',GEO.x1-GEO.x0-3);r.setAttribute('height',BH-3);r.setAttribute('rx',4);
-  if(f===PHT){const RF=36;r.setAttribute('y',GEO.yTop-RF+1.5);r.setAttribute('height',BH+RF-3)} /* the roof terraces belong to the penthouse floor */
+  r.setAttribute('x',GEO.x0+1.5);r.setAttribute('y',bY(f)+1.5);r.setAttribute('width',GEO.x1-GEO.x0-3);r.setAttribute('height',bH(f)-3);r.setAttribute('rx',4);
+  if(f===PHT&&f<=NB){r.setAttribute('y',GEO.yTop-RF+1.5);r.setAttribute('height',BH+RF-3)} /* the roof terraces belong to the penthouse floor */
   r.dataset.f=f;r.setAttribute('tabindex','0');r.setAttribute('role','button');r.setAttribute('aria-label',f===PHT?'קומה '+TOP+', שני פנטהאוזים':'קומה '+f+', '+free(f)+' דירות פנויות מתוך '+NU);
   r.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pick(f)});
   r.addEventListener('focus',()=>pick(f));
@@ -554,7 +555,7 @@ function pick(f){if(busy||where!=='home')return;floor=f;try{getFly(band(f))}catc
   $('fcL2').textContent=f===PHT?(BD&&BD.PHZ?BD.PHZ.size:'388 עד 482 מ״ר')+' · בריכה פרטית לכל אחד':'בגובה '+up(f)+' מ׳ · '+(BD?BD.fcL2:'חדר שינה אחד או שניים');
   $('fcSt').textContent=(matchMedia('(hover:none)').matches?'הקישו כאן לכניסה לקומה':'לצפייה בקומה')+' ←';
   $('tRes').setAttribute('aria-selected',String(f!==PHT));$('tPh').setAttribute('aria-selected',String(f===PHT));
-  {let t=Math.max(31,Math.min(78,(GEO.yBot-(f-.5)*BH)/9));const c=$('fcard'),sr=$('homeStage').getBoundingClientRect(),h=c.getBoundingClientRect().height,z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z'))||1;
+  {let t=Math.max(31,Math.min(78,bC(f)/9));const c=$('fcard'),sr=$('homeStage').getBoundingClientRect(),h=c.getBoundingClientRect().height,z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z'))||1;
    if(!port.matches&&sr.height){const lo=(94*z+10+h/2-sr.top)/sr.height*100,hi=(innerHeight-34*z-h/2-sr.top)/sr.height*100;t=Math.min(Math.max(t,lo),Math.max(lo,hi))}
    c.style.top=t+'%';if(!port.matches)c.style.left=Math.max(59,GEO.x1/16+4)+'%';else c.style.left='';}
   new Image().src=IP('img/'+FIMG[band(f)]+'.jpg')}
@@ -573,7 +574,7 @@ addEventListener('load',()=>{setTimeout(()=>{if(where!=='dist')preFly();
   if(!SMALL){['img/floor.jpg','img/arrival.jpg'].forEach(u=>{new Image().src=IP(u)});loadTex('lobby_day')}},300)});
 /* each height band has its own filmed flight; the push-in below is only the fallback while a film is still loading */
 let busyT=0;
-function diveTo(f){const hs=$('homeStage'),cy=(GEO.yBot-(f-.5)*BH)/9,cx=(GEO.x0+GEO.x1)/32;
+function diveTo(f){const hs=$('homeStage'),cy=bC(f)/9,cx=(GEO.x0+GEO.x1)/32;
   hs.style.transformOrigin=cx+'% '+cy+'%';hs.classList.add('dive');
   setTimeout(()=>{if(where==='home'){$('home').classList.add('hold');floor=f;openFloor(1)}
     setTimeout(()=>{hs.classList.remove('dive');hs.style.transformOrigin='';$('home').classList.remove('hold','snap');busy=0},420)},640)}
@@ -851,13 +852,13 @@ function lay(){const H=document.querySelector('header').getBoundingClientRect();
 /* the tower picture on a phone: the whole tower between the header and the floor card (upright) or the bottom edge (sideways), centred */
 function homeFit(){const r=document.documentElement.style,W=innerWidth,Hh=innerHeight;if(!(port.matches||SH())){['--htx','--hty','--hs'].forEach(k=>r.removeProperty(k));return}
   const fW=Math.max(W,Hh*16/9),fH=fW*9/16,tb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tb'))||100,S=safe(),fc=$('fcard').getBoundingClientRect();
-  const bot=(port.matches?(fc.height&&fc.top>Hh/2?fc.top:Hh-200):Hh-S.b)-8,top=tb+8,y0=(GEO.yTop-36)/900,sp=GEO.yBot/900-y0,s=Math.min(1,(bot-top)/(sp*fH)),sw=fW*s,sh=fH*s;
+  const bot=(port.matches?(fc.height&&fc.top>Hh/2?fc.top:Hh-200):Hh-S.b)-8,top=tb+8,y0=(GEO.yTop-RF)/900,sp=GEO.yBot/900-y0,s=Math.min(1,(bot-top)/(sp*fH)),sw=fW*s,sh=fH*s;
   let Lx=W/2-(GEO.x0+GEO.x1)/3200*sw;Lx=sw>=W?Math.min(0,Math.max(W-sw,Lx)):(W-sw)/2;let Ly=top-y0*sh;if(!port.matches&&sh>=Hh)Ly=Math.min(0,Math.max(Hh-sh,Ly));
   r.setProperty('--htx',(Lx+sw/2-W/2).toFixed(1)+'px');r.setProperty('--hty',(Ly+sh/2-Hh/2).toFixed(1)+'px');r.setProperty('--hs',s.toFixed(4))}
 /* floor and penthouse pictures on a phone: zoom in on the floor plate (or on the penthouse's own rooms) so the tags and room points are far enough apart for a finger; the rest of the picture is cut off */
 const bnd=(pts,mx,my)=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;pts.forEach(([x,y])=>{a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)});return [Math.max(0,a-mx),Math.max(0,b-my),Math.min(100,c+mx),Math.min(100,d+my)]};
 const flrBox=()=>bnd((floor===PHT?ZN.PA.concat(ZN.PB):ZN.foot).concat(keys(floor).map(k=>UNITS[k].pos)),1.5,2.5);
-const aptBox=()=>UNITS[unit].ph?bnd(rk(unit).map(r=>UNITS[unit].hs[r]),9,13):null;
+const aptBox=()=>UNITS[unit].ph?bnd(rk(unit).map(r=>UNITS[unit].hs[r]),SH()?6:9,SH()?8:13):null;/* sideways: less room above and below, so a tighter frame keeps the points a finger apart */
 function kzoom(){const P=port.matches,S=SH();[[$('flrStage'),flrBox()],[$('aptStage'),aptBox()]].forEach(([st,b])=>{const y=st.style;['width','height','marginLeft','marginRight','marginTop','marginBottom','left','top','clipPath'].forEach(k=>y[k]='');st.classList.remove('kz');
   if(!(P||S)||!b)return;const r=st.getBoundingClientRect(),W=r.width,H=r.height;if(!W)return;
   const [x0,y0,x1,y1]=b,z=Math.min(2.2,100/(x1-x0),P?9:100/(y1-y0));if(z<1.04)return;
@@ -874,6 +875,6 @@ function goHash(){if(window.SALES&&SALES.spBack)return;const m=/^#f(\d+)(?:-(\w+
   popping=0}
 addEventListener('popstate',goHash);if(location.hash)goHash();
 </script>
-<script src="district.js?v=10"></script>
+<script src="district.js?v=11"></script>
 </body>
 </html>

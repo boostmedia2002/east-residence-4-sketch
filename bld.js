@@ -70,7 +70,7 @@ if(B==='west'){
  const R3=['living','kitchen','bedroom','bedroom2','bathroom','balcony'],R1=['living','kitchen','bedroom','bathroom','balcony'];
  const one=(name,view,int,ter,pos,hs,head)=>({name,face:'צפון',view,beds:'חדר שינה אחד',sh:'חדר שינה',int,ter,head:head||0,pos,rooms:R1,hs});
  D={TOP:30,ORDER:['04','05','06','07','08','09','10','01','02','03'],RX:{},KY:{},home:'img/b_west.jpg',
-  GEO:{x0:612,x1:993,yTop:152,yBot:715},
+  GEO:{x0:612,x1:993,yTop:161.7,yBot:715,n:29,rf:36.5},/* 29 storeys measured on the picture's slabs (45.8px each at 3840px); floor 30 = the roof penthouse level */
   sub:'דובאי · ג׳ומיירה איילנדס · 30 קומות · 10 דירות בקומה · 2 פנטהאוזים בקומה 30',
   fcL2:'1 עד 3 חדרי שינה',
   UNITS:{
