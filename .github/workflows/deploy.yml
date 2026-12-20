@@ -21,8 +21,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Collect the site files
         run: mkdir _site && cp -r index.html privacy.html phone.css robots.txt sales.js sales.css district.js district.css bld.js project.json units.json img pano fly pdf vendor _site/
-      - name: Leave out files the page never loads (keeps the site under the 1 GB Pages limit)
-        run: find _site/pano -name '*_night_m.jpg' -delete && du -sh _site
+      - name: Show the site size (must stay under the 1 GB Pages limit; night room previews are kept small, 768 px)
+        run: du -sh _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
