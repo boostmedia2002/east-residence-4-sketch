@@ -762,9 +762,9 @@ vec2 uv=vec2(0.5+lon/6.2831853,0.5-lat/3.14159265);gl_FragColor=mix(texture2D(d,
   ['d','n','mixv','yaw','pitch','tanf','asp'].forEach(k=>loc[k]=gl.getUniformLocation(prog,k));
 }
 const lowMem=matchMedia('(hover:none)').matches; /* phones and tablets: 4096 px copy, one room at a time */
-/* views per floor height: a room listed here gets a patch (only the landscape part of the picture) pasted over its normal panorama.
+/* views per floor height (ER3 shares ER4's view in these rooms at every height): a room listed here gets a patch (only the landscape part of the picture) pasted over its normal panorama.
    [last floor, tag, x, y] in 4096 px panorama coordinates; floors above the last band keep the normal (top floor) view */
-const VB0={"01_balcony":{"d":[[4,"b1",816,478],[8,"b3",816,478],[13,"b4",816,478]],"n":[[4,"n1",816,478],[8,"n3",816,478],[13,"n4",816,478]]},"02_balcony":{"d":[[3,"b1",880,520],[7,"b2",880,520],[13,"b5",880,520]],"n":[]},"03_balcony":{"d":[[4,"b1",864,518],[8,"b3",864,518],[13,"b4",864,518]],"n":[[5,"n1",864,518],[11,"n3",864,518]]},"04_balcony":{"d":[[5,"b1",1188,506],[11,"b3",1188,506]],"n":[[7,"n1",1188,506]]},"05_balcony":{"d":[[5,"b1",1190,566],[11,"b3",1190,566]],"n":[[8,"n1",1190,566]]}};
+const VB0={"01_balcony":{"d":[[4,"b1",826,488],[8,"b3",826,488],[13,"b4",826,488]],"n":[[4,"n1",826,488],[8,"n3",826,488],[13,"n4",826,488]]},"02_balcony":{"d":[[5,"b1",972,530],[11,"b2",972,530],[15,"b5",972,530]],"n":[]},"03_balcony":{"d":[[4,"b1",942,634],[10,"b3",942,634]],"n":[[4,"n1",942,634],[10,"n3",942,634]]},"04_balcony":{"d":[[5,"b1",1198,516],[11,"b3",1198,516]],"n":[[5,"n1",1198,516]]},"05_balcony":{"d":[[5,"b1",1422,576],[11,"b3",1422,576]],"n":[[5,"n1",1422,576]]}};
 const VB=BD?(BD.VB||{}):VB0;
 function vsx(k,r,dn){const a=VB[k+'_'+r];if(!a||UNITS[k].ph||!a[dn])return '';for(const [f,s,x,y] of a[dn])if(floor<=f)return '~'+s+'~'+x+'~'+y;return ''}
 function loadTex(key){
@@ -781,7 +781,7 @@ function loadTex(key){
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);t.ok=true;if(src.close)src.close()};
     if(src===im&&window.createImageBitmap)createImageBitmap(im).then(up,()=>up(im));else up(src);};
-  im.onload=()=>{if(!--n)go()};im.onerror=()=>{t.err=true}; im.src=IP('pano/'+pv[0]+'.jpg').replace(/\.jpg$/,'_l.jpg'); /* every tower loads the 4096 px copy: the site must stay under the 1 GB GitHub Pages limit */ return t;
+  im.onload=()=>{if(!--n)go()};im.onerror=()=>{t.err=true}; im.src=(BLD==='er3'&&VB[pv[0].replace(/_(day|night)$/,'')]?'pano/'+pv[0]+'.jpg':IP('pano/'+pv[0]+'.jpg')).replace(/\.jpg$/,'_l.jpg'); /* every tower loads the 4096 px copy: the site must stay under the 1 GB GitHub Pages limit */ return t;
 }
 /* full-size panoramas (5760 px) are heavy: keep only the open home's rooms in memory, and on phones load a room only when it is opened */
 function preload(u){Object.keys(tex).forEach(k=>{if(k.indexOf(u+'_')!==0&&tex[k]!==cur.d&&tex[k]!==cur.n){if(tex[k].gl&&gl)gl.deleteTexture(tex[k].gl);delete tex[k]}});
