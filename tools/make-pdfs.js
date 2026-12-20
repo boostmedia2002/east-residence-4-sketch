@@ -2,7 +2,8 @@
 /* Builds one PDF page per home type into pdf/ (the "download the unit page" button).
    Needs the site served locally and Playwright with Chrome:
      python3 -m http.server 8765 &      node tools/make-pdfs.js http://localhost:8765/
-   Run it again after an apartment picture, a unit's numbers or the spec in project.json change. */
+   Run it again after an apartment picture, a unit's numbers or the spec in project.json change.
+   All towers: for b in '' er3 er2 er1 west; do node tools/make-pdfs.js http://localhost:8765/ $b; done */
 const fs = require('fs'), path = require('path');
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const base = process.argv[2] || 'http://localhost:8765/';
@@ -10,24 +11,35 @@ const B = process.argv[3] || '';   /* e.g. er3: writes pdf/ER3-*.pdf with that t
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox'] });
   const p = await b.newPage();
+  /* the sheet's live data is not needed for the pages (no prices or status are printed): nothing leaves the local server */
+  await p.route(u => !String(u).startsWith(base), r => r.abort());
   await p.goto(base + 'index.html' + (B ? '?b=' + B : '')); await p.waitForFunction(() => window.SALES && SALES.cfg && SALES.cfg.pdf && Object.keys(SALES.cfg.pdf).length);
-  const d = await p.evaluate(() => { const h = document.createElement('div'); drawKP(h, null); const ip = {}; for (const k in UNITS) ip[k] = window.IP ? IP('img/apt_' + k + '.jpg') : 'img/apt_' + k + '.jpg'; return { U: UNITS, cfg: SALES.cfg, top: TOP, pht: PHT, kp: h.innerHTML, ip }; });
+  const d = await p.evaluate(() => { const h = document.createElement('div'); drawKP(h, null); const ip = {}; for (const k in UNITS) ip[k] = window.IP ? IP('img/apt_' + k + '.jpg') : 'img/apt_' + k + '.jpg'; return { U: UNITS, cfg: SALES.cfg, top: TOP, pht: PHT, kp: h.innerHTML, ip, dim: typeof DIM !== 'undefined' ? DIM : {} }; });
   /* the PDF embeds the picture as it is; a 2000 px copy keeps each page near 0.5 MB (the Pages site must stay under 1 GB) */
   const pdfImg = p => { const src = path.join(__dirname, '..', p), dst = path.join(require('os').tmpdir(), 'pdfimg', p);
     if (!fs.existsSync(src)) return p; fs.mkdirSync(path.dirname(dst), { recursive: true });
     require('child_process').execFileSync('convert', [src, '-resize', '2000x>', '-quality', '82', dst]); return 'data:image/jpeg;base64,' + fs.readFileSync(dst).toString('base64'); };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  /* Latin names inside Hebrew text: kept in one piece (no line break inside "East Residence 2") and in their own direction */
+  const lat = s => esc(s).replace(/[A-Za-z][A-Za-z0-9.'&;-]*(?:[ \u00a0][A-Za-z0-9][A-Za-z0-9.'&;-]*)*/g, m => '<bdi>' + m.replace(/ /g, '&nbsp;') + '</bdi>');
+  const imgSize = p => { const src = path.join(__dirname, '..', p); try { const o = require('child_process').execFileSync('identify', ['-format', '%w %h', src]).toString().split(' ').map(Number); return o[0] > 0 ? o : [16, 9]; } catch (e) { return [16, 9]; } };
   fs.mkdirSync(path.join(__dirname, '..', 'pdf'), { recursive: true });
   for (const k of Object.keys(d.cfg.pdf)) {
     const u = d.U[k]; if (!u) continue;
+    const ttl = u.ph ? (k === 'PA' ? 'פנטהאוז 1' : 'פנטהאוז 2') : 'דירה ' + k;
+    /* the picture: an SVG so that, in a penthouse picture of the whole roof, the other penthouse can be dimmed exactly where the site dims it */
+    const [W, H] = imgSize(d.ip[k]), dm = u.ph && d.dim[k];
+    const pic = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="${u.ph ? 'xMidYMid meet' : 'xMidYMid slice'}" xmlns="http://www.w3.org/2000/svg"><image href="${(x => x.startsWith('data:') ? x : base + x)(pdfImg(d.ip[k]))}" width="${W}" height="${H}" preserveAspectRatio="none"/>` +
+      (dm ? `<polygon points="${dm.map(q => (q[0] * W / 100).toFixed(1) + ',' + (q[1] * H / 100).toFixed(1)).join(' ')}" fill="rgba(12,12,16,.62)"/>` : '') + '</svg>';
     const kp = u.ph ? '' : d.kp.replace(new RegExp('class="ku"( points="[^"]*" data-k="' + k + '")'), 'class="ku cur"$1');
-    const html = `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>${esc(d.cfg.name)} · ${u.ph ? (k === 'PA' ? 'פנטהאוז 1' : 'פנטהאוז 2') : 'דירה מדגם ' + k}</title><style>
+    const html = `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>${esc(d.cfg.name)} · ${ttl}</title><style>
 @page{size:A4 landscape;margin:0}*{box-sizing:border-box;margin:0;padding:0}
 body{width:297mm;height:210mm;font-family:Heebo,Arial,"Liberation Sans","DejaVu Sans",sans-serif;color:#151517;background:#f6f2ea;display:grid;grid-template-columns:1fr 92mm;grid-template-rows:auto 1fr auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;padding:11mm 13mm 6mm}
 header b{font-size:10pt;letter-spacing:.12em}header h1{font-size:25pt;line-height:1.1;margin-top:1.5mm}header span{font-size:10pt;color:#555}
-.pic{margin:0 13mm 0 5mm;border-radius:4mm;overflow:hidden;background:#222 center/cover no-repeat;min-height:0}
-aside{padding:0 0 0 13mm;display:flex;flex-direction:column;gap:4mm;min-height:0}
+.pic{margin:0 13mm 0 5mm;border-radius:4mm;overflow:hidden;background:#222;min-height:0}.pic.ph{background:none;border-radius:0}.pic svg{display:block;width:100%;height:100%}
+.note{font-size:8.5pt;line-height:1.45;color:#444}
+aside{padding:0 0 0 13mm;display:flex;flex-direction:column;gap:4mm;min-height:0;overflow:hidden}
 ul{list-style:none}li{display:flex;justify-content:space-between;gap:6mm;padding:2mm 0;border-top:.2mm solid #cfc8b9;font-size:10pt}li span{color:#666;flex:none}li b{text-align:left}
 h2{font-size:10pt;letter-spacing:.06em;color:#666;font-weight:600;margin-top:1mm}
 .kp{background:#1b1b1e;border-radius:3mm;padding:2mm}.kp svg{display:block;width:100%;height:auto}
@@ -38,14 +50,20 @@ h2{font-size:10pt;letter-spacing:.06em;color:#666;font-weight:600;margin-top:1mm
 .sp{font-size:8.5pt;line-height:1.5;color:#333}.sp b{display:inline}
 footer{grid-column:1/-1;padding:4mm 13mm 8mm;font-size:8pt;color:#666;display:flex;justify-content:space-between;gap:10mm}
 </style></head><body>
-<header><div><b>${esc(d.cfg.name).toUpperCase()}</b><h1>${u.ph ? (k === 'PA' ? 'פנטהאוז 1' : 'פנטהאוז 2') : 'דירה מדגם ' + k} · ${esc(u.name)}</h1></div><span>${esc(u.beds)}</span></header>
-<div class="pic" style="background-image:url(${(x => x.startsWith('data:') ? x : base + x)(pdfImg(d.ip[k]))})"></div>
-<aside><ul><li><span>חדרים</span><b>${esc(u.beds)}</b></li><li><span>שטח הדירה</span><b>${u.int} מ״ר</b></li><li><span>מרפסת</span><b>${u.ter} מ״ר</b></li><li><span>כיוון</span><b>${esc(u.face)}</b></li><li><span>נוף</span><b>${esc(u.view.replace('נוף ל', 'ל'))}</b></li><li><span>קומות</span><b>${u.ph ? d.top : '1 עד ' + (d.pht > 0 ? d.top - 1 : d.top)}</b></li></ul>
+<header><div><b>${esc(d.cfg.name).toUpperCase()}</b><h1>${ttl} · ${esc(u.name)}</h1></div><span>${esc(u.beds)}</span></header>
+<div class="pic${u.ph ? ' ph' : ''}">${pic}</div>
+<aside><ul><li><span>חדרים</span><b>${esc(u.beds)}</b></li><li><span>שטח הדירה</span><b>${u.int} מ״ר</b></li><li><span>מרפסת</span><b>${u.ter} מ״ר</b></li><li><span>כיוון</span><b>${esc(u.face)}</b></li><li><span>נוף</span><b>${lat(u.view.replace('נוף ל', 'ל'))}</b></li><li><span>${u.ph ? 'קומה' : 'קומות'}</span><b>${u.ph ? d.top : '1 עד ' + (d.pht > 0 ? d.top - 1 : d.top)}</b></li></ul>
+${u.ph ? '<h2>מיקום הפנטהאוז בקומה</h2><p class="note">' + (dm ? 'בתמונה כל הקומה העליונה: ' + ttl + ' מואר, הפנטהאוז השני מוחשך.' : 'הפנטהאוז תופס חצי מהקומה העליונה.') + '</p>' : ''}
 ${kp ? '<h2>מיקום הדירה בקומה · ' + (B==='er2'||B==='er1'?'מערב למעלה':'צפון למעלה') + '</h2><div class="kp">' + kp + '</div>' : ''}
 <h2>מפרט טכני</h2><div class="sp">${(d.cfg.spec || []).map(g => '<b>' + esc(g.title) + ':</b> ' + (g.items || []).map(esc).join(' · ')).join('<br>')}</div></aside>
 <footer><span>${esc(d.cfg.spec_note || '')} התמונה היא הדמיה להמחשה בלבד${u.ph ? ' של איחוד דירות, לא מתוכניות היזם' : ''}.</span><span>סקיצת תרגול פרטית · לא מסמך רשמי של הפרויקט</span></footer>
 </body></html>`;
     const pg = await b.newPage(); await pg.setContent(html, { waitUntil: 'networkidle' });
+    /* the side column must end above the footer: make the spec text smaller until it fits */
+    const fit = await pg.evaluate(() => { const a = document.querySelector('aside'), sp = document.querySelector('.sp'); let f = 8.5;
+      while (a.scrollHeight > a.clientHeight + 1 && f > 6.4) { f -= 0.3; sp.style.fontSize = f + 'pt'; sp.style.lineHeight = '1.4'; }
+      return { over: a.scrollHeight - a.clientHeight, f }; });
+    if (fit.over > 1) console.warn('WARNING', k, 'side column still too long by', fit.over, 'px');
     const out = path.join(__dirname, '..', d.cfg.pdf[k]);
     await pg.pdf({ path: out, width: '297mm', height: '210mm', printBackground: true }); await pg.close();
     console.log(d.cfg.pdf[k], fs.statSync(out).size);
