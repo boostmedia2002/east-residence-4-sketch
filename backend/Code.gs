@@ -24,7 +24,8 @@ var TOWERS = {
   west: { tab: 'Units West', name: 'West Residence',   floors: 30, keys: keys_(10), top: ['PA', 'PB'] }
 };
 var CACHE_SECONDS = 30;                                      // how long the public answer is kept
-var MAX_LEADS_PER_PHONE_PER_HOUR = 3;
+var MAX_LEADS_PER_PHONE_PER_HOUR = 3;                        // more than this from one number in an hour: still saved, marked "פנייה חוזרת"
+var MAX_SAVED_PER_PHONE_PER_HOUR = 10;                       // beyond this a number is refused (the site says so honestly)
 var MAX_LEADS_PER_HOUR = 120;                               // for the whole site, against a flood
 var MAX_BODY_CHARS = 4000;                                   // a lead is small; anything bigger is refused
 
@@ -114,7 +115,8 @@ function doPost(e) {
   var cache = CacheService.getScriptCache(), rk = 'rl_' + digits.replace(/^(00)?972|^0/, '').slice(-12);
   var hk = 'all_' + Math.floor(Date.now() / 3600000);
   var n = Number(cache.get(rk)) || 0, all = Number(cache.get(hk)) || 0;
-  if (n >= MAX_LEADS_PER_PHONE_PER_HOUR) return out_({ ok: false, error: 'rate' });   // this number already wrote to us
+  if (n >= MAX_SAVED_PER_PHONE_PER_HOUR) return out_({ ok: false, error: 'rate' });   // far too many from one number: not saved
+  var repeat = n >= MAX_LEADS_PER_PHONE_PER_HOUR;                                       // saved, but marked for the sales team
   if (all >= MAX_LEADS_PER_HOUR) return out_({ ok: false, error: 'busy' });           // flood guard: the site asks to try again
   cache.put(rk, String(n + 1), 3600);
   cache.put(hk, String(all + 1), 3700);
@@ -122,10 +124,12 @@ function doPost(e) {
   var u = d.utm && typeof d.utm === 'object' ? d.utm : {};
   var now = new Date();
   /* everything a visitor typed goes through safe_ once, and only these cleaned values are used below */
-  var L = { name: safe_(name, 80), phone: safe_(phone, 20), unit: safe_(d.unit, 20), floor: safe_(d.floor, 4),
+  var L = { name: safe_(name, 80), phone: safe_(phone, 20), tower: safe_(d.tower, 40), unit: safe_(d.unit, 60), floor: safe_(d.floor, 4),
             agent: safe_(d.agent, 32), path: safe_(d.path, 200), source: safe_(u.source, 80), medium: safe_(u.medium, 80),
-            campaign: safe_(u.campaign, 80), favs: safe_(d.favs, 300), context: safe_(d.context, 120) };
-  var row = [now, L.name, L.phone, L.unit, L.floor, L.agent, L.path, L.source, L.medium, L.campaign, L.favs, L.context, 'כן'];
+            campaign: safe_(u.campaign, 80), favs: safe_(d.favs, 400), context: safe_(d.context, 160) };
+  /* which tower the lead came from: the tower field, or the start of the context (district screen = "Serenia District") */
+  var where = L.tower || (/^(East Residence \d|West Residence|Serenia District)/.exec(L.context) || [''])[0] || 'Serenia District';
+  var row = [now, L.name, L.phone, L.unit, L.floor, L.agent, L.path, L.source, L.medium, L.campaign, L.favs, L.context, 'כן', where, repeat ? 'כן' : ''];
   var lock = LockService.getScriptLock();
   try {
     lock.waitLock(10000);
@@ -140,8 +144,9 @@ function doPost(e) {
   if (cfg.sales_email) {
     try {
       var when = Utilities.formatDate(now, ss_().getSpreadsheetTimeZone(), 'dd/MM/yyyy HH:mm');
-      MailApp.sendEmail(cfg.sales_email, 'פנייה חדשה מהאתר' + (L.unit ? ' · דירה ' + L.unit : ''),
-        'שם: ' + L.name + '\nטלפון: ' + phone + '\nדירה: ' + (L.unit || '-') + '\nקומה: ' + (L.floor || '-') +
+      MailApp.sendEmail(cfg.sales_email, 'פנייה חדשה מהאתר · ' + (L.unit || L.context || where) + (repeat ? ' · פנייה חוזרת' : ''),
+        'שם: ' + L.name + '\nטלפון: ' + phone + '\nמגדל: ' + where + '\nדירה: ' + (L.unit || '-') + '\nקומה: ' + (L.floor || '-') +
+        '\nמה הלקוח ראה: ' + (L.context || '-') + (repeat ? '\nפנייה חוזרת מאותו מספר בשעה האחרונה' : '') +
         '\nאיש מכירות: ' + (L.agent || '-') + '\nעמוד: ' + (L.path || '-') + '\nמקור: ' + (L.source || '-') +
         '\nדירות שנשמרו: ' + (L.favs || '-') + '\nזמן: ' + when);
     } catch (x) {}
@@ -149,7 +154,7 @@ function doPost(e) {
   if (/^https:\/\//.test(cfg.crm_webhook_url || '')) {
     try {
       UrlFetchApp.fetch(cfg.crm_webhook_url, { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-        payload: JSON.stringify({ time: now.toISOString(), name: L.name, phone: phone, unit: L.unit, floor: L.floor,
+        payload: JSON.stringify({ time: now.toISOString(), name: L.name, phone: phone, tower: where, repeat: repeat, unit: L.unit, floor: L.floor,
           agent: L.agent, path: L.path, utm: { source: L.source, medium: L.medium, campaign: L.campaign },
           favourites: L.favs, context: L.context }) });
     } catch (x) {}
@@ -191,10 +196,11 @@ function setup() {
   unitsTab('Units', FLOORS, UNIT_KEYS, TOP_KEYS);   // tower 4
   Object.keys(TOWERS).forEach(function (t) { var T = TOWERS[t]; unitsTab(T.tab, T.floors, T.keys, T.top); });
 
-  var ls = tab('Leads', ['זמן', 'שם', 'טלפון', 'דירה', 'קומה', 'איש מכירות', 'עמוד', 'מקור', 'מדיום', 'קמפיין', 'דירות שנשמרו', 'הקשר', 'אישור לחזרה'],
-    [150, 140, 120, 80, 60, 110, 180, 100, 100, 120, 160, 180, 90]);
+  /* the tower and "repeat" columns are added at the end, so the rows that are already in the tab keep their columns */
+  var ls = tab('Leads', ['זמן', 'שם', 'טלפון', 'דירה', 'קומה', 'איש מכירות', 'עמוד', 'מקור', 'מדיום', 'קמפיין', 'דירות שנשמרו', 'הקשר', 'אישור לחזרה', 'מגדל', 'פנייה חוזרת'],
+    [150, 140, 120, 150, 60, 110, 220, 100, 100, 120, 200, 240, 90, 140, 90]);
   ls.getRange('A2:A').setNumberFormat('dd/MM/yyyy HH:mm');
-  ls.getRange('B2:M').setNumberFormat('@');
+  ls.getRange('B2:O').setNumberFormat('@');
 
   var ps = tab('POI', ['שם', 'סוג', 'קו רוחב (lat)', 'קו אורך (lng)'], [200, 160, 120, 120]);
 
@@ -211,20 +217,27 @@ function setup() {
 
   var ds = ss.getSheetByName('Dashboard') || ss.insertSheet('Dashboard');
   ds.setRightToLeft(true);
-  if (ds.getLastRow() < 1) {
-    ds.getRange('A1').setValue('מצב המלאי').setFontWeight('bold');
-    ds.getRange('A2:B5').setValues([['פנויות', ''], ['שמורות', ''], ['נמכרו', ''], ['סך הכול פניות', '']]);
-    ds.getRange('B2').setFormula('=COUNTIF(Units!C2:C,"פנויה")');
-    ds.getRange('B3').setFormula('=COUNTIF(Units!C2:C,"שמורה")');
-    ds.getRange('B4').setFormula('=COUNTIF(Units!C2:C,"נמכרה")');
-    ds.getRange('B5').setFormula('=COUNTA(Leads!A2:A)');
+  /* the stock block counts every tower's tab (rewritten on every run, so an older sheet that counted only tower 4 is corrected) */
+  var tabs = ['Units'].concat(Object.keys(TOWERS).map(function (t) { return TOWERS[t].tab; }));
+  var sumOf = function (word) { return '=' + tabs.map(function (t) { return 'COUNTIF(\'' + t + '\'!C2:C,"' + word + '")'; }).join('+'); };
+  ds.getRange('A1').setValue('מצב המלאי · כל המגדלים').setFontWeight('bold');
+  ds.getRange('A2:A5').setValues([['פנויות'], ['שמורות'], ['נמכרו'], ['סך הכול פניות']]);
+  ds.getRange('B2').setFormula(sumOf('פנויה'));
+  ds.getRange('B3').setFormula(sumOf('שמורה'));
+  ds.getRange('B4').setFormula(sumOf('נמכרה'));
+  ds.getRange('B5').setFormula('=COUNTA(Leads!A2:A)');
+  if (ds.getRange('D1').getValue() === '') {
     ds.getRange('D1').setValue('פניות לפי דירה').setFontWeight('bold');
-    ds.getRange('D2').setFormula('=IFERROR(QUERY(Leads!A2:M,"select D, count(A) where A is not null group by D order by count(A) desc label D \'דירה\', count(A) \'פניות\'",0),"אין פניות עדיין")');
+    ds.getRange('D2').setFormula('=IFERROR(QUERY(Leads!A2:O,"select D, count(A) where A is not null group by D order by count(A) desc label D \'דירה\', count(A) \'פניות\'",0),"אין פניות עדיין")');
     ds.getRange('G1').setValue('פניות לפי איש מכירות').setFontWeight('bold');
-    ds.getRange('G2').setFormula('=IFERROR(QUERY(Leads!A2:M,"select F, count(A) where A is not null group by F order by count(A) desc label F \'איש מכירות\', count(A) \'פניות\'",0),"אין פניות עדיין")');
+    ds.getRange('G2').setFormula('=IFERROR(QUERY(Leads!A2:O,"select F, count(A) where A is not null group by F order by count(A) desc label F \'איש מכירות\', count(A) \'פניות\'",0),"אין פניות עדיין")');
     ds.getRange('J1').setValue('פניות לפי יום').setFontWeight('bold');
-    ds.getRange('J2').setFormula('=IFERROR(QUERY(Leads!A2:M,"select toDate(A), count(B) where A is not null group by toDate(A) order by toDate(A) desc label toDate(A) \'יום\', count(B) \'פניות\'",0),"אין פניות עדיין")');
+    ds.getRange('J2').setFormula('=IFERROR(QUERY(Leads!A2:O,"select toDate(A), count(B) where A is not null group by toDate(A) order by toDate(A) desc label toDate(A) \'יום\', count(B) \'פניות\'",0),"אין פניות עדיין")');
     ds.setColumnWidths(1, 11, 120);
+  }
+  if (String(ds.getRange('M1').getValue()) === '') {
+    ds.getRange('M1').setValue('פניות לפי מגדל').setFontWeight('bold');
+    ds.getRange('M2').setFormula('=IFERROR(QUERY(Leads!A2:O,"select N, count(A) where A is not null group by N order by count(A) desc label N \'מגדל\', count(A) \'פניות\'",0),"אין פניות עדיין")');
   }
   if (String(ds.getRange('A8').getValue()) === '') {
     ds.getRange('A8:D8').setValues([['מגדל', 'פנויות', 'שמורות', 'נמכרו']]).setFontWeight('bold');
