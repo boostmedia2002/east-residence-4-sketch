@@ -14,7 +14,7 @@ const B = process.argv[3] || '';   /* e.g. er3: writes pdf/ER3-*.pdf with that t
   /* the sheet's live data is not needed for the pages (no prices or status are printed): nothing leaves the local server */
   await p.route(u => !String(u).startsWith(base), r => r.abort());
   await p.goto(base + 'index.html' + (B ? '?b=' + B : '')); await p.waitForFunction(() => window.SALES && SALES.cfg && SALES.cfg.pdf && Object.keys(SALES.cfg.pdf).length);
-  const d = await p.evaluate(() => { const h = document.createElement('div'); drawKP(h, null); const ip = {}; for (const k in UNITS) ip[k] = window.IP ? IP('img/apt_' + k + '.jpg') : 'img/apt_' + k + '.jpg'; return { U: UNITS, cfg: SALES.cfg, top: TOP, pht: PHT, kp: h.innerHTML, ip, dim: typeof DIM !== 'undefined' ? DIM : {} }; });
+  const d = await p.evaluate(() => { const h = document.createElement('div'); drawKP(h, null); const ip = {}; for (const k in UNITS) ip[k] = window.IP ? IP('img/apt_' + k + '.jpg') : 'img/apt_' + k + '.jpg'; return { U: UNITS, cfg: SALES.cfg, top: TOP, pht: PHT, kp: h.innerHTML, ip, dim: typeof DIM !== 'undefined' ? DIM : {}, dx: Object.fromEntries(Object.keys(UNITS).filter(k => UNITS[k].ph && typeof lobDim === 'function').map(k => [k, [lobDim(k), lobDim(k, 1)].filter(Boolean)])) }; });
   /* the PDF embeds the picture as it is; a 2000 px copy keeps each page near 0.5 MB (the Pages site must stay under 1 GB) */
   const pdfImg = p => { const src = path.join(__dirname, '..', p), dst = path.join(require('os').tmpdir(), 'pdfimg', p);
     if (!fs.existsSync(src)) return p; fs.mkdirSync(path.dirname(dst), { recursive: true });
@@ -30,7 +30,7 @@ const B = process.argv[3] || '';   /* e.g. er3: writes pdf/ER3-*.pdf with that t
     /* the picture: an SVG so that, in a penthouse picture of the whole roof, the other penthouse can be dimmed exactly where the site dims it */
     const [W, H] = imgSize(d.ip[k]), dm = u.ph && d.dim[k];
     const pic = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="${u.ph ? 'xMidYMid meet' : 'xMidYMid slice'}" xmlns="http://www.w3.org/2000/svg"><image href="${(x => x.startsWith('data:') ? x : base + x)(pdfImg(d.ip[k]))}" width="${W}" height="${H}" preserveAspectRatio="none"/>` +
-      (dm ? `<polygon points="${dm.map(q => (q[0] * W / 100).toFixed(1) + ',' + (q[1] * H / 100).toFixed(1)).join(' ')}" fill="rgba(12,12,16,.62)"/>` : '') + '</svg>';
+      (dm ? [dm, ...(d.dx[k] || [])].map(a => `<polygon points="${a.map(q => (q[0] * W / 100).toFixed(1) + ',' + (q[1] * H / 100).toFixed(1)).join(' ')}" fill="rgba(12,12,16,.62)"/>`).join('') : '') + '</svg>';
     const kp = u.ph ? '' : d.kp.replace(new RegExp('class="ku"( points="[^"]*" data-k="' + k + '")'), 'class="ku cur"$1');
     const html = `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>${esc(d.cfg.name)} · ${ttl}</title><style>
 @page{size:A4 landscape;margin:0}*{box-sizing:border-box;margin:0;padding:0}

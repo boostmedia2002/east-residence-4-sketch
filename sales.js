@@ -297,7 +297,7 @@ function towerCfg(){const nm=TWNM,ks=Object.keys(UNITS),R=ks.filter(k=>!UNITS[k]
   add(I('img/home.jpg'),'המגדל מהחזית');add(I('img/arrival.jpg'),'רחבת הכניסה');add(I('img/floor.jpg'),'קומה שלמה מלמעלה');
   [cand[0],cand[Math.floor(cand.length/2)]].forEach(k=>{if(k)add(I('img/apt_'+k+'.jpg'),'דירה '+k+' · '+UNITS[k].name)});
   if(P.length){if(window.BD)add(I('img/apt_PA.jpg'),'הפנטהאוזים · '+UNITS.PA.name+' ו'+UNITS.PB.name);
-    else{add(I('img/floor_ph.jpg'),'קומת הפנטהאוזים');add(I('img/apt_PB.jpg'),'פנטהאוז 2 · '+UNITS.PB.name)}}
+    else add(I('img/floor_ph.jpg'),'קומת הפנטהאוזים')}
   g.push({src:I('fly/floor.mp4'),type:'video',poster:I('img/floor.jpg'),cap:'סרטון: טיסה אל הקומה'});cfg.gallery=g}
 /* tower 4 (the settings file holds its texts): the views line also comes from the homes' data, so it can never disagree with them */
 function er4Cfg(){const a=cfg.about||{},vt=viewsText();if(vt&&a.paragraphs&&a.paragraphs.length)cfg.about=Object.assign({},a,{paragraphs:[vt].concat(a.paragraphs.slice(1))})}
@@ -439,7 +439,7 @@ function init(){
   addEventListener('popstate',()=>{if(S.spBack){setTimeout(flushQ,0);return}try{if(dlg.open)dlg.close()}catch(e){}closeLb();closeDrawer(1);closePage(1);
     const st=history.state;if(st&&st.sl){try{history.replaceState({sp:1},'')}catch(e){}openList();const y=+st.y||0;$('sdB').scrollTop=y;requestAnimationFrame(()=>{if(drawerMode==='list')$('sdB').scrollTop=y})}});
   if(kiosk)mkKiosk();
-  fetch('project.json?v=6',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})).then(j=>{Object.assign(cfg,j||{});if(window.BLD==='er3'){cfg.name='East Residence 3';const q={};for(const k in cfg.pdf||{})q[k]=String(cfg.pdf[k]).replace('ER4-','ER3-');cfg.pdf=q}if(window.BD){cfg.name=BLDN;const q={};Object.keys(UNITS).forEach(k=>{q[k]='pdf/'+BLD.toUpperCase()+'-'+k+'.pdf'});cfg.pdf=q}if(window.BLD&&BLD!=='er4')towerCfg();else er4Cfg();const o=qs.get('backend');if(o&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(o))cfg.backend_url=o;   /* local testing only */
+  fetch('project.json?v=7',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})).then(j=>{Object.assign(cfg,j||{});if(window.BLD==='er3'){cfg.name='East Residence 3';const q={};for(const k in cfg.pdf||{})q[k]=String(cfg.pdf[k]).replace('ER4-','ER3-');cfg.pdf=q}if(window.BD){cfg.name=BLDN;const q={};Object.keys(UNITS).forEach(k=>{q[k]='pdf/'+BLD.toUpperCase()+'-'+k+'.pdf'});cfg.pdf=q}if(window.BLD&&BLD!=='er4')towerCfg();else er4Cfg();const o=qs.get('backend');if(o&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(o))cfg.backend_url=o;   /* local testing only */
     if(S.live&&(!cfg.backend_url||!cache||cache.url!==cfg.backend_url)){S.live=false;S.inv={};S._sig='';refreshUI()}else if(S.live&&cache)useCfg(cache.config);
     paintCfg();consent();if(inc.length)openFavs();
     if(cfg.backend_url){pull();setInterval(pull,Math.max(20,+cfg.poll_seconds||60)*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})}})}

@@ -349,7 +349,7 @@ window.BLD=(q=>['er3','er2','er1','west'].includes(q)?q:'er4')(String(new URLSea
 try{const s=new URLSearchParams(location.search),q=s.get('b');if(q!==null&&q!==(BLD==='er4'?null:BLD)){if(BLD==='er4')s.delete('b');else s.set('b',BLD);const t=s.toString();history.replaceState(history.state,'',location.pathname+(t?'?'+t:'')+location.hash)}}catch(e){}
 window.BLDN={er3:'East Residence 3',er2:'East Residence 2',er1:'East Residence 1',west:'West Residence'}[BLD]||'East Residence 4';
 window.ER3F=new Set(['01','02','03','04','06','07','08','PB'].flatMap(k=>['img/apt_'+k+'.jpg','img/apt_'+k+'_n.jpg','img/th_'+k+'.jpg']).concat(['fly/ph.mp4','fly/floor.mp4','fly/mid.mp4','fly/low.mp4','fly/ph_m.mp4','fly/floor_m.mp4','fly/mid_m.mp4','fly/low_m.mp4','img/home.jpg','img/apt_PA.jpg','img/apt_PA_n.jpg','img/th_PA.jpg'].concat(['floor','floor_low','floor_mid','floor_ph'].flatMap(f=>['img/'+f+'.jpg','img/'+f+'_n.jpg']),'01_balcony 01_bedroom 01_bedroom2 01_kitchen 01_living 02_balcony 02_bedroom 02_bedroom2 02_kitchen 02_living 03_balcony 03_bedroom 03_bedroom2 03_kitchen 03_living 04_balcony 04_bedroom 04_bedroom2 04_kitchen 04_living 05_balcony 05_bedroom 05_kitchen 05_living 06_balcony 06_bedroom 06_kitchen 06_living 07_balcony 07_bedroom 07_bedroom2 07_kitchen 07_living 08_balcony 08_bedroom 08_bedroom2 08_kitchen 08_living PA_bedroom PA_bedroom2 PA_bedroom3 PA_kitchen PA_living PA_terrace PB_bedroom PB_bedroom2 PB_bedroom3 PB_kitchen PB_living PB_terrace'.split(' ').flatMap(k=>['pano/'+k+'_day.jpg','pano/'+k+'_night.jpg']))));
-window.IP=p=>{if(window.BD)return BD.ip(p);if(BLD==='er3'&&ER3F.has(p))p=p.replace(/^(img|pano|fly)\//,'$1/er3/');return p.replace(/\/apt_PA(_n)?\.jpg$/,'/floor_ph$1.jpg')};
+window.IP=p=>{if(window.BD)return BD.ip(p);if(BLD==='er3'&&ER3F.has(p))p=p.replace(/^(img|pano|fly)\//,'$1/er3/');return p.replace(/\/apt_P[AB](_n)?\.jpg$/,'/floor_ph$1.jpg')};
 if(BLD!=='er4')document.title=BLDN+' · סקיצת תרגול';</script>
 <script src="bld.js?v=38"></script>
 </head>
@@ -405,7 +405,7 @@ if(BLD!=='er4')document.title=BLDN+' · סקיצת תרגול';</script>
   <div class="stage" id="aptStage">
     <img id="aptD" alt="" width="3200" height="1800">
     <img id="aptN" class="n" alt="" width="3200" height="1800">
-    <svg id="aptDim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" hidden><g opacity=".62" fill="#0c0c10"><polygon id="aptDimP"/><polygon id="aptDimL"/></g></svg>
+    <svg id="aptDim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" hidden><g opacity=".62" fill="#0c0c10"><polygon id="aptDimP"/><polygon id="aptDimL"/><polygon id="aptDimW"/></g></svg>
   </div>
   <div class="shade"></div>
   <aside class="side" id="aptSide" aria-label="פרטי הדירה">
@@ -474,7 +474,7 @@ if(BLD!=='er4')document.title=BLDN+' · סקיצת תרגול';</script>
   </form>
 </dialog>
 
-<script src="sales.js?v=17"></script>
+<script src="sales.js?v=18"></script>
 <script>
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 /* touch screens never shrink the interface below its real size (text stays readable, buttons stay big enough for a finger) */
@@ -497,7 +497,7 @@ const PHK=BD?(BD.PH?['PA','PB']:[]):['PA','PB'];
 if(BD&&BD.PH)Object.assign(UNITS,BD.PH);
 if(!BD)Object.assign(UNITS,{
  PA:{ph:1,name:'הפנורמה',face:'דרום',view:'נוף לדרום (גן השכונה ואגם Serenity)',beds:'סוויטת הורים ועוד 2 חדרי שינה · בריכה פרטית',sh:'3 חדרי שינה',int:482,ter:54,head:180,pos:[49.3,53.2],door:[54.6,39],rooms:['living','bedroom','terrace'],hs:{living:[45.4,54],bedroom:[14.8,50.5],terrace:[48.5,72.5]},rn:{living:['הסלון הגדול','סלון, פינת אוכל ל-10 ומטבח פתוח עם אי'],bedroom:['סוויטת ההורים','אמבט וחדר ארונות'],terrace:['מרפסת עם בריכה פרטית',null]}},
- PB:{ph:1,name:'האורות',face:'צפון',view:'נוף לצפון (מגדלי JLT וקו הרקיע של המרינה)',beds:'סוויטת הורים ועוד 2 חדרי שינה · בריכה פרטית',sh:'3 חדרי שינה',int:388,ter:40,head:0,pos:[47.1,21.7],door:[51.2,30],rooms:['living','bedroom','terrace'],hs:{living:[56,58.6],bedroom:[25.7,66.6],terrace:[51.8,77.4]},rn:{living:['הסלון הגדול','סלון, פינת אוכל, מטבח עם אי ופינת משפחה'],bedroom:['סוויטת ההורים','אמבט מול החלון וחדר ארונות'],terrace:['מרפסת עם בריכה מול קו הרקיע',null]}}});
+ PB:{ph:1,name:'האורות',face:'צפון',view:'נוף לצפון (מגדלי JLT וקו הרקיע של המרינה)',beds:'סוויטת הורים ועוד 2 חדרי שינה · בריכה פרטית',sh:'3 חדרי שינה',int:388,ter:40,head:0,pos:[47.1,21.7],door:[51.2,30],rooms:['living','bedroom','terrace'],hs:{living:[44,18.5],bedroom:[71,14],terrace:[48,8]},rn:{living:['הסלון הגדול','סלון, פינת אוכל, מטבח עם אי ופינת משפחה'],bedroom:['סוויטת ההורים','אמבט מול החלון וחדר ארונות'],terrace:['מרפסת עם בריכה מול קו הרקיע',null]}}});
 /* tower 3 sees its own neighbours */
 if(window.BLD==='er3')Object.entries({'01':'נוף למזרח (המגדל התאום East Residence 4 ומגדלי השכונה)','02':'נוף לדרום (East Residence 2 ואגם Serenity)','03':'נוף לדרום (East Residence 2 ואגם Serenity)','04':'נוף לדרום-מערב (East Residence 2 ו-West Residence)','05':'נוף למערב (West Residence והמועדון)','08':'נוף לצפון-מזרח (המגדל התאום East Residence 4 ומגדלי JLT)',PA:'נוף לדרום (East Residence 2 ואגם Serenity)'}).forEach(([k,v])=>{if(UNITS[k])UNITS[k].view=v});
 /* Latin names (East Residence 3, JLT, Uptown) never break over two lines: non-breaking spaces inside them */
@@ -516,7 +516,7 @@ const RX=BD?BD.RX:{
  '07':{rooms:['living','kitchen','bedroom','bedroom2','study','bathroom','balcony'],hs:{kitchen:[87,55],bedroom2:[35,42],study:[59,85],balcony:[37,24]}},
  '08':{rooms:['living','kitchen','bedroom','bedroom2','bathroom','balcony'],hs:{kitchen:[12,56],bedroom2:[62,40],bathroom:[82,84],balcony:[50,24]},rn:{bathroom:['חדר רחצה הורים','שני כיורים ומקלחון']}},
  PA:{rooms:['living','kitchen','bedroom','bedroom2','bedroom3','bathroom','terrace'],hs:{kitchen:[69,50],bedroom2:[88,57],bedroom3:[83,38.5],bathroom:[29,43]},rn:{kitchen:['המטבח','אי שיש מול פינת האוכל והבריכה'],bedroom2:['חדר שינה שני',null],bedroom3:['חדר שינה שלישי',null],bathroom:['חדר הרחצה של ההורים','אמבט עומד, מקלחון וחדר ארונות']}},
- PB:{rooms:['living','kitchen','bedroom','bedroom2','bedroom3','bathroom','terrace'],hs:{kitchen:[36,59],bedroom2:[85.5,53],bedroom3:[79.3,38.5],bathroom:[15,67]},rn:{kitchen:['המטבח','אי שיש מול פינת האוכל והבריכה'],bedroom2:['חדר שינה שני',null],bedroom3:['חדר שינה שלישי',null],bathroom:['חדר הרחצה של ההורים','אמבט עומד מול החלון']}}};
+ PB:{rooms:['living','kitchen','bedroom','bedroom2','bedroom3','bathroom','terrace'],hs:{kitchen:[61,17.5],bedroom2:[19,24.5],bedroom3:[19,33.5],bathroom:[78,13]},rn:{kitchen:['המטבח','אי שיש מול פינת האוכל והבריכה'],bedroom2:['חדר שינה שני',null],bedroom3:['חדר שינה שלישי',null],bathroom:['חדר הרחצה של ההורים','אמבט עומד מול החלון']}}};
 Object.keys(RX).forEach(k=>{const U=UNITS[k],x=RX[k];U.rooms=x.rooms;Object.assign(U.hs,x.hs);if(x.rn)U.rn=Object.assign({},U.rn,x.rn)});
 const rk=k=>UNITS[k].rooms||RK, rn=(k,r)=>(UNITS[k].rn&&UNITS[k].rn[r])||ROOMS[r];
 /* panoramas where the room itself is not in the middle of the picture: the direction (radians) to open them at */
@@ -796,8 +796,9 @@ $('back').onclick=$('back2').onclick=()=>{const y=flrY;openFloor();if(port.match
 /* ---------- apartment (dollhouse) ---------- */
 const hsEls=[];
 /* in a penthouse picture the whole floor is shown; the neighbour home is dimmed */
-const DIM=BD&&BD.PHZ?BD.PHZ.DIM:{"PA":[[56.8,29.3],[56.7,23.8],[64.9,23.8],[65.2,29.3],[65.5,29.3],[65.8,35.0],[76.3,35.0],[75.6,27.3],[83.5,27.3],[81.7,12.6],[78.4,12.6],[78.1,10.3],[67.6,10.3],[67.8,12.6],[65.9,12.6],[65.8,10.3],[55.3,10.2],[55.4,14.1],[53.3,14.1],[53.2,11.5],[42.5,11.5],[42.4,14.1],[33.8,14.1],[34.0,11.5],[27.2,11.5],[26.1,23.4],[22.3,23.4],[22.5,20.8],[15.0,20.8],[12.4,40.9],[25.6,40.9],[25.9,37.3],[56.4,37.3],[56.2,29.3]],"PB":[[21.4,18.4],[21.8,14.9],[14.0,14.9],[11.1,35.4],[13.1,35.4],[11.1,50.6],[22.2,50.6],[23.0,42.2],[33.8,42.2],[34.0,31],[44.2,31],[44.2,38.2],[48.2,38.2],[48.2,39.8],[57,39.8],[57,36.8],[66.5,36.8],[66.5,39.8],[74.3,39.8],[74.0,36.2],[89.0,36.2],[86.7,19.8],[81.6,19.8],[81.2,16.3],[70.7,16.3],[70.9,19.8],[63.3,19.8],[63.1,15.5],[59.5,15.5],[59.3,11.9],[49.4,11.9],[49.4,15.5],[44.2,15.5],[44.2,18.4],[39.1,18.4],[39.2,14.7],[29.0,14.7],[28.7,18.4]]};
-function lobDim(k){const Z=window.BD&&BD.ZN||(typeof ZN!=='undefined'?ZN:null),o=k==='PA'?'PB':'PA',A=Z&&Z[o],B=DIM[k],P=Z&&Z.lobP;if(!A||!B||!P||A.length!==B.length)return null;
+/* tower 4 and 3: both penthouses are shown on the penthouse-floor picture itself (north up, like the floor screen); the other penthouse is dimmed */
+const DIM=BD&&BD.PHZ?BD.PHZ.DIM:{PA:ZN.PB,PB:ZN.PA};
+function lobDim(k,w){const Z=window.BD&&BD.ZN||(typeof ZN!=='undefined'?ZN:null),o=k==='PA'?'PB':'PA',A=Z&&Z[o],B=DIM[k],P=Z&&(w?Z[o+'p']:Z.lobP);if(!A||!B||!P||A.length!==B.length)return null;
   const n=A.length;let mx=0,my=0,ux=0,uy=0;A.forEach((p,i)=>{mx+=p[0];my+=p[1];ux+=B[i][0];uy+=B[i][1]});mx/=n;my/=n;ux/=n;uy/=n;
   let sxx=0,sxu=0,syy=0,syv=0;A.forEach((p,i)=>{sxx+=(p[0]-mx)**2;sxu+=(p[0]-mx)*(B[i][0]-ux);syy+=(p[1]-my)**2;syv+=(p[1]-my)*(B[i][1]-uy)});
   const ax=sxu/sxx,ay=syv/syy,T=p=>[+(ux+ax*(p[0]-mx)).toFixed(2),+(uy+ay*(p[1]-my)).toFixed(2)];
@@ -813,8 +814,8 @@ addEventListener('resize',()=>{if(where==='apt')requestAnimationFrame(spreadHS)}
 function setApt(k){$('apt').style.setProperty('--bg','url('+IP('img/apt_'+k+'.jpg')+')');$('aptD').src=IP('img/apt_'+k+'.jpg');$('aptN').src=IP('img/apt_'+k+'_n.jpg');
   $('aptD').alt='מבט מלמעלה על '+(UNITS[k].ph?'פנטהאוז ':'דירה מדגם '+k+', ')+UNITS[k].name;
   hsEls.splice(0).forEach(e=>e.remove());
-  /* one rule on every tower: the other penthouse and the floor lobby are dimmed (the lobby is moved into this picture with the same scale that maps the other penthouse onto it) */
-  {const p=DIM[k],q=lobDim(k),P=a=>a?a.map(v=>v[0]+','+v[1]).join(' '):'';$('aptDim').toggleAttribute('hidden',!p&&!q);$('aptDimP').setAttribute('points',P(p));$('aptDimL').setAttribute('points',P(q))}
+  /* one rule on every tower: the other penthouse (with its pool terrace) and the floor lobby are dimmed (the lobby is moved into this picture with the same scale that maps the other penthouse onto it) */
+  {const p=DIM[k],q=lobDim(k),w=lobDim(k,1),P=a=>a?a.map(v=>v[0]+','+v[1]).join(' '):'';$('aptDim').toggleAttribute('hidden',!p&&!q);$('aptDimP').setAttribute('points',P(p));$('aptDimL').setAttribute('points',P(q));$('aptDimW').setAttribute('points',P(w))}
   const ph=UNITS[k].ph;
   rk(k).forEach((r,i)=>{const [x,y]=UNITS[k].hs[r],b=document.createElement('button');b.className='hs'+(x>70?' left':'')+(y>72?' low':y<34?' hi':'');
     b.style.left=x+'%';b.style.top=y+'%';const n=String(i+1).padStart(2,'0');
