@@ -67,6 +67,10 @@ footer{grid-column:1/-1;padding:4mm 13mm 8mm;font-size:8pt;color:#666;display:fl
     await pg.evaluate(() => document.querySelectorAll('.kp svg text').forEach(t => { const m = t.getCTM(), s = t.ownerSVGElement.getCTM(); if (!m || !s) return;
       const a = Math.atan2(m.b, m.a) - Math.atan2(s.b, s.a), deg = Math.round(a * 180 / Math.PI); if (!deg) return;
       const x = t.getAttribute('x') || 0, y = t.getAttribute('y') || 0; t.setAttribute('transform', ((t.getAttribute('transform') || '') + ' rotate(' + (-deg) + ' ' + x + ' ' + y + ')').trim()); }));
+    /* a key plan turned to match the picture (east up) is tall and narrow: the picture steps down a little so the plan gets about twice the height */
+    await pg.evaluate(() => { const kp = document.querySelector('.blw .kp svg'), lc = document.querySelector('.lc'), pic = document.querySelector('.pic'); if (!kp || !lc || !pic) return;
+      const vb = kp.viewBox && kp.viewBox.baseVal, r = kp.getBoundingClientRect(), a = vb && vb.width ? vb.height / vb.width : r.height / r.width; if (!(a > 1.15)) return;
+      const H = lc.getBoundingClientRect().height, ph = H * 0.53; pic.style.width = (ph * 16 / 9) + 'px'; pic.style.alignSelf = 'flex-start'; });
     /* the side column must end above the footer: make the spec text smaller until it fits */
     const fit = await pg.evaluate(() => { const a = document.querySelector('aside'), sp = document.querySelector('.sp'); let f = 8.5;
       while (a.scrollHeight > a.clientHeight + 1 && f > 6.4) { f -= 0.3; sp.style.fontSize = f + 'pt'; sp.style.lineHeight = '1.4'; }
@@ -74,6 +78,8 @@ footer{grid-column:1/-1;padding:4mm 13mm 8mm;font-size:8pt;color:#666;display:fl
     if (fit.over > 1) console.warn('WARNING', k, 'side column still too long by', fit.over, 'px');
     const out = path.join(__dirname, '..', d.cfg.pdf[k]);
     await pg.pdf({ path: out, width: '297mm', height: '210mm', printBackground: true }); await pg.close();
+    /* neutral file properties (no tool name in the PDF reader's "Properties") */
+    require('child_process').execFileSync('python3', ['-I', '-c', "import sys,os\nfrom pypdf import PdfReader,PdfWriter\np=sys.argv[1];w=PdfWriter(clone_from=PdfReader(p));w.add_metadata({'/Creator':'Serenia District','/Producer':'Serenia District'})\nwith open(p+'.tmp','wb') as f: w.write(f)\nos.replace(p+'.tmp',p)", out]);
     console.log(d.cfg.pdf[k], fs.statSync(out).size);
   }
   await b.close();

@@ -126,7 +126,7 @@ function loadFavs(){if(kiosk)return [];let a=LS.get(FAVK);a=Array.isArray(a)?a.f
     o.forEach(x=>{if(typeof x==='string'&&/^\d{1,2}-\w{1,4}$/.test(x)){const q=t+':'+x;if(!a.includes(q)&&a.length<30)a.push(q)}});LS.del(key)});
   return a.slice(0,30)}
 let favs=loadFavs(),favD=kiosk?{}:(LS.get(FAVD)||{}),cmpSel=[],cmpInit=false;if(!favD||typeof favD!=='object'||Array.isArray(favD))favD={};
-const snap=(f,k)=>{const U=UNITS[k];return {no:no(f,k),ti:title(f,k),name:U.name,sh:U.sh,beds:U.beds,int:U.int,ter:U.ter,face:U.face,view:U.view,ph:U.ph?1:0,o:ORDER.indexOf(k),up:up(f),th:window.IP?IP('img/th_'+k+'.jpg'):'img/th_'+k+'.jpg'}};
+const snap=(f,k)=>{const U=UNITS[k];return {no:no(f,k),ti:title(f,k),name:U.name,sh:U.sh,beds:U.beds,int:U.int,ter:U.ter,face:U.face,view:U.view,ph:U.ph?1:0,tw:U.tw||undefined,o:ORDER.indexOf(k),up:up(f),th:window.IP?IP('img/th_'+k+'.jpg'):'img/th_'+k+'.jpg'}};
 const saveFav=()=>{if(kiosk)return;Object.keys(favD).forEach(x=>{if(!favs.includes(x))delete favD[x]});LS.set(FAVK,favs);LS.set(FAVD,favD)};
 const isFav=(f,k)=>favs.includes(qid(f,k));
 function toggleFav(f,k){const id=qid(f,k),i=favs.indexOf(id);if(i>=0)favs.splice(i,1);else{if(favs.length>=30){toast('אפשר לשמור עד 30 דירות.');return}favs.push(id);favD[id]=snap(f,k);track('favourite_add',{unit:no(f,k),tower:TWC})}
@@ -134,7 +134,7 @@ function toggleFav(f,k){const id=qid(f,k),i=favs.indexOf(id);if(i>=0)favs.splice
 function rmFav(id){const i=favs.indexOf(id);if(i<0)return;favs.splice(i,1);cmpSel=cmpSel.filter(x=>x!==id);saveFav();paintFav()}
 /* one saved home, from this tower's own data or from the copy kept with it (another tower) */
 /* homes of other towers with no copy saved on this device (they came in a shared link): their fixed facts from units.json */
-let UJ=null,UJp=null;function loadUJ(){if(UJ||UJp)return;UJp=fetch('units.json?v=1').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{UJ=j&&typeof j==='object'?j:{};if(drawerMode==='favs')renderFavs();if(pageMode==='cmp')openCompare()})}
+let UJ=null,UJp=null;function loadUJ(){if(UJ||UJp)return;UJp=fetch('units.json?v=2').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{UJ=j&&typeof j==='object'?j:{};if(drawerMode==='favs')renderFavs();if(pageMode==='cmp')openCompare()})}
 const ujSnap=(t,f,k)=>{const T=UJ&&UJ[t],U=T&&T.u&&T.u[k];if(!U||f<1||f>T.top||(!!U.ph)!==(f===T.top))return null;const n=U.ph?(k==='PA'?'פנטהאוז 1':'פנטהאוז 2'):String(f)+k;return Object.assign({},U,{no:n,ti:(U.ph?'':'דירה ')+n,up:Math.round(6+f*3.6)})};
 function favInfo(id){const q=parseQ(id);if(!q)return null;const here=q.t===TWC;let D=here?snap(q.f,q.k):favD[id]||ujSnap(q.t,q.f,q.k);if(!D&&!here)loadUJ();
   let s='free',p=0,demo=false;
@@ -170,7 +170,7 @@ S.closeAll=closeAll;
 /* from the district screen too: its screens are closed first */
 const offDist=()=>['dist','bld'].forEach(i=>{const e=$(i);if(e)e.classList.remove('on')});
 function goUnit(f,k){closeAll();offDist();stopFly();busy=0;clearTimeout(busyT);closePanel();floor=f;setFloor(f);unit=k;setApt(k);openApt()}
-function goHome(f){offDist();stopFly();busy=0;clearTimeout(busyT);if(where!=='home'){$('homeStage').classList.remove('dive','in');$('home').classList.remove('hold','snap');show('home')}pick(f||(floor===PHT?15:floor))}
+function goHome(f){offDist();stopFly();busy=0;clearTimeout(busyT);if(where!=='home'){$('homeStage').classList.remove('dive','in');$('home').classList.remove('hold','snap');show('home')}window.pick(f||(floor===PHT?15:floor))}/* the tower's floor picker (this file has its own local pick for the inventory) */
 
 /* ---------- all residences: list + filters ---------- */
 const F={st:new Set(),bd:new Set(),fc:new Set(),f0:1,f1:0,sz:0,pm:0,sort:'fd'};
@@ -278,7 +278,7 @@ function openPage(mode){closeDrawer(1);try{closePanel()}catch(e){}if($('tour').c
 function openCompare(){const L=cmpSel.map(favInfo).filter(x=>x&&x.D).slice(0,3);if(L.length<2)return;openPage('cmp');track('compare_open',{count:L.length});
   const anyP=L.some(x=>x.p),row=(t,fn)=>'<tr><th scope="row">'+t+'</th>'+L.map(x=>'<td>'+fn(x,x.D)+'</td>').join('')+'</tr>';
   $('spI').innerHTML='<div class="sph"><div><span class="eyebrow">מועדפים</span><h2>השוואת דירות</h2></div><button class="sbtn" data-a="back">חזרה למועדפים</button></div>'+
-    '<div class="sct" data-n="'+L.length+'"><table><thead><tr><td></td>'+L.map(x=>'<th scope="col"><i style="background-image:url('+esc(x.D.th)+')"></i><b>'+esc(x.D.no)+'</b><span>'+esc(x.D.name)+'</span><small>'+twH(x.t)+'</small></th>').join('')+'</tr></thead><tbody>'+
+    '<div class="sct" data-n="'+L.length+'"><table><thead><tr><td></td>'+L.map(x=>'<th scope="col"><i style="background-image:url('+esc(x.D.th)+')"></i><b>'+esc(x.D.no)+'</b><span>'+esc(x.D.name)+'</span><small>'+twH(x.t)+'</small>'+(x.D.tw?'<small class="ctw">תכנון: זהה לדירה '+esc(x.D.tw)+'</small>':'')+'</th>').join('')+'</tr></thead><tbody>'+
     row('מצב',x=>'<u class="sst'+stCls(x.s)+'"><i class="dot'+stCls(x.s)+'"></i>'+favStN(x)+(x.demo?' (הדגמה)':'')+'</u>')+(anyP?row('מחיר',x=>x.p?'<bdi>'+money(x.p)+'</bdi>':'לא מוצג'):'')+
     row('חדרים',(x,D)=>esc(D.beds))+row('שטח',(x,D)=>sqm(D.int))+row('מרפסת',(x,D)=>sqm(D.ter))+row('קומה',(x,D)=>x.f+' · בגובה '+D.up+' מ׳')+row('כיוון',(x,D)=>esc(D.face))+row('נוף',(x,D)=>esc(String(D.view||'').replace('נוף ל','ל')))+
     '<tr><td></td>'+L.map(x=>'<td><button class="sbtn go" data-go="'+esc(x.id)+'">כניסה לדירה</button>'+(x.here?'<button class="sbtn wa" data-wa="'+esc(x.id)+'">'+IC.wa+'שליחה</button>':'')+'</td>').join('')+'</tr></tbody></table></div><p class="sdn">התמונות הן הדמיות להמחשה בלבד.'+(L.some(x=>x.demo)?' הזמינות להדגמה בלבד.':'')+(cfg.site_note?' '+esc(cfg.site_note):'')+'</p>';
@@ -394,7 +394,7 @@ S.pull=pull;
 function refreshUI(){document.body.classList.toggle('live',S.live);if($('tour').classList.contains('on')){S._dirty=true;return}S._dirty=false;
   try{const f0=floor,po=$('panel').classList.contains('open');if(shownF){setFloor(shownF);floor=f0;if(po)$('panel').classList.add('open')}
   for(let f=1;f<=TOP;f++)if(f!==PHT)rects[f].setAttribute('aria-label','קומה '+f+', '+free(f)+' דירות פנויות מתוך '+NU);
-  if(where==='home'&&!busy)pick(floor);else if((where==='apt'||where==='flr')&&!pageMode){if(where==='apt'&&!UNITS[unit].ph){const li=$('asL').lastChild;if(li&&li.lastChild)li.lastChild.textContent=stT(floor,unit)}show(where)}}catch(e){}
+  if(where==='home'&&!busy)window.pick(floor);else if((where==='apt'||where==='flr')&&!pageMode){if(where==='apt'&&!UNITS[unit].ph){const li=$('asL').lastChild;if(li&&li.lastChild)li.lastChild.textContent=stT(floor,unit)}show(where)}}catch(e){}
   if(drawerMode==='list'){const hp=allUnits().some(u=>S.price(u.f,u.k));if(hp!==listP){const y=$('sdB').scrollTop;openList();$('sdB').scrollTop=y}else renderList()}
   paintMatch();if(drawerMode==='unit'&&where==='apt'&&cardSig!==fk(floor,unit)+stat(floor,unit)+S.price(floor,unit)+S.live){const y=$('sdB').scrollTop,o=[...$('sdB').querySelectorAll('details')].map(x=>x.open);openCard();$('sdB').querySelectorAll('details').forEach((x,i)=>{x.open=!!o[i]});$('sdB').scrollTop=y}
   if(drawerMode==='favs')renderFavs();if(pageMode==='cmp'){const y=$('spS').scrollTop;openCompare();$('spS').scrollTop=y}}
@@ -412,7 +412,7 @@ function mkHeader(){const tabs=document.querySelector('.tabs');
   ['tRes','tPh','tArr'].forEach(i=>$(i).addEventListener('click',closeAll,true));
   const w=el('div','shx'),b=el('button','sfb');b.id='sFavBtn';b.innerHTML=IC.heart+'<b></b>';b.onclick=()=>{if(drawerMode==='favs')closeDrawer();else openFavs()};
   const cta=$('book');cta.parentNode.insertBefore(w,cta);w.appendChild(b);w.appendChild(cta);
-  cta.addEventListener('click',()=>{if(pageMode==='cmp'){const L=cmpSel.map(favInfo).filter(x=>x&&x.D).slice(0,3);if(L.length){$('dlgCtx').textContent='השוואה · '+L.map(x=>'\u2067'+TWS[x.t]+' '+x.D.no+'\u2069').join(' · ');return}}if(pageMode)$('dlgCtx').textContent=cfg.name});
+  cta.addEventListener('click',()=>{if(pageMode==='cmp'){const L=cmpSel.map(favInfo).filter(x=>x&&x.D).slice(0,3);if(L.length){$('dlgCtx').textContent='השוואה · '+L.map(x=>x.D.no+' ב-\u2066'+String(TWN[x.t]||TWS[x.t]).replace(/ /g,'\u00a0')+'\u2069').join(' · ');return}}if(pageMode)$('dlgCtx').textContent=cfg.name});
   new MutationObserver(()=>{if(dlg.open)pushSp();else if(!drawerMode&&!pageMode)dropSp()}).observe(dlg,{attributes:true,attributeFilter:['open']});
   $('pill').addEventListener('click',()=>closeDrawer(),true)}
 
