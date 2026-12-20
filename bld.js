@@ -121,7 +121,7 @@ if(B!=='west'){const K=D.KP,[x0,y0,w,h]=K.vb.split(' ').map(Number),P=([x,y])=>[
   txt:K.txt.map(([x,y,t])=>[...P([x,y]),t]),door:dr,d:[[-(y0+h/2),x0+30],[-(y0+h/2),x0+w-10],[-y0-30,x0+w/2],[-(y0+h)+30,x0+w/2]],dt:['מערב ▲','מזרח ▼','צפון','דרום']};}
 /* tower 4's screens for this tower too: own floor pictures (regular floors share one picture, the top floor is the penthouse floor),
    four floor flights, own arrival picture and two penthouses on the top floor, whose 360 rooms are tower 4's penthouse rooms */
-D.FIMG={ph:'floor_ph',top:'floor',mid:'floor',low:'floor_low'};D.lobSub='הדמיה של לובי הכניסה של המגדל הזה · נוצרה בבינה מלאכותית על בסיס תוכנית הלובי של השכונה';D.FLY=1;D.ARR=1;
+D.FIMG={ph:'floor_ph',top:'floor',mid:'floor',low:'floor_low'};D.lobSub='הדמיית לובי הכניסה של '+String(window.BLDN||'').replace(/ /g,'\u00a0')+' · להמחשה בלבד';D.FLY=1;D.ARR=1;
 {const W=B==='west',N=D.PHN,R7=['living','kitchen','bedroom','bedroom2','bedroom3','bathroom','terrace'],
   rn={living:['הסלון הגדול','סלון, פינת אוכל ומטבח פתוח עם אי'],kitchen:['המטבח','אי שיש מול פינת האוכל והבריכה'],bedroom:['סוויטת ההורים','אמבט וחדר ארונות'],bedroom2:['חדר שינה שני',null],bedroom3:['חדר שינה שלישי',null],bathroom:['חדר הרחצה של ההורים','אמבט עומד ומקלחון'],terrace:['מרפסת עם בריכה פרטית',null]},
   ph=(k,n,face,head,int,ter,pos,door,hs)=>({ph:1,name:n[0],face,view:n[1],beds:W?'סוויטת הורים ועוד 2 חדרי שינה · בריכה פרטית':'סוויטת הורים, חדר שינה נוסף וחדר משפחה · בריכה פרטית',sh:W?'3 חדרי שינה':'2 חדרי שינה',int,ter,head,pos,door,rooms:W?R7:R7.filter(r=>r!=='bedroom3'),hs,rn});
