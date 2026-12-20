@@ -1,0 +1,102 @@
+/* Phones and tablets (touch screens). Loaded last, so it wins over the desktop rules above it.
+   Rules here: text at least 11 px, buttons at least 40 px for a finger, nothing under the phone's notch, rounded corners or home bar
+   (env(safe-area-inset-*)), nothing covers anything else, no sideways scrolling. Desktop (a mouse) is not touched by this file. */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+.itag .is{display:none}
+.utag small.fp{font-size:inherit}
+
+body.tour .pill,body.tour .panel{visibility:hidden}
+/* ---------- every touch screen ---------- */
+@media (hover:none){
+  .tabs button{min-height:40px}
+  .cta{min-height:40px}
+  .sfb{width:40px;height:40px}
+  .brand span,.dback{font-size:11px}
+  .note{font-size:11px}
+  .eyebrow,.rfoot .eyebrow{font-size:11px}
+  .fcard p,.status{font-size:11.5px}
+  .hs{width:40px;height:40px;margin:-20px 0 0 -20px;font-size:12px}
+  .hs .hn{font-size:11px}
+  .chip{min-height:40px;font-size:12px}.chip b{font-size:11px}
+  .compass span{font-size:11px}
+  .rfoot p{font-size:12px}
+  .pill{min-height:44px;font-size:12px}.pill b{font-size:11.5px}
+  .side h5,.kpn,.side .legend,#flrList button em,#roomList button em{font-size:11px}
+  .side ul li{font-size:12px}
+  .side .back{min-height:40px;font-size:12px}
+  .backf{min-height:40px;font-size:11.5px}
+  .dn{padding-block:2px}.dn input{height:40px}.dn output{font-size:11.5px}
+  .utag b{font-size:12px}.utag span,.utag em{font-size:11px}
+  .itag,.itag.main{font-size:11px}
+  .lg{font-size:11px}
+  #rClose{width:40px;height:40px}
+  .sbtn{min-height:40px}
+  .grp li button span{font-size:11px}.grp li button b{font-size:12px}.grp>button span{font-size:11px}
+  /* a finger-size touch area around the small floor tags (the tag itself stays small so it does not hide the home) */
+  #flrStage .utag::before{content:'';position:absolute;inset:-9px -7px}
+}
+
+/* ---------- held upright (phones and tablets) ---------- */
+@media (orientation:portrait){
+  :root{--stt:calc(var(--tb,110px) + 16px + 46px*var(--zs,1))}
+  header{padding-top:calc(14px + var(--sat));padding-left:max(16px,var(--sal));padding-right:max(16px,var(--sar))}
+  /* the floor / home picker sits under the tabs, never on them */
+  .pill{top:calc((var(--tb,110px) + 8px)/var(--zs,1))}
+  .panel{top:calc((var(--tb,110px) + 8px)/var(--zs,1) + 52px);max-height:calc((100vh - var(--tb,110px) - 24px - var(--sab))/var(--zs,1) - 52px)}
+  #flrStage,#aptStage{margin-top:var(--stt)}
+  body[data-s=flr] header::before,body[data-s=apt] header::before{height:var(--stt)}
+  /* the bottom bar keeps clear of the home bar */
+  #flr.on::after,#apt.on::after{height:calc(100px + var(--sab))}
+  body[data-s=flr] .dn,body[data-s=apt] .dn{bottom:calc(8px + var(--sab))}
+  body[data-s=flr] .note,body[data-s=apt] .note{bottom:calc(62px + var(--sab))}
+  .side{padding-bottom:calc(150px + var(--sab))}
+  .note{bottom:calc(8px + var(--sab))}
+  .fcard{bottom:calc(30px + var(--sab))}body:has(#sCk) .fcard{bottom:calc(92px + var(--sab))}
+  body[data-s=arr] .dn{bottom:calc(28px + var(--sab))}
+  /* the tower: whole, between the header and the floor card (homeFit() in index.html) */
+  #homeStage,#fly .stage.st0{transform:translate(-50%,-50%) translate(var(--htx,0px),var(--hty,0px)) scale(var(--hs,1));transform-origin:50% 50%}
+  #aptStage .hs{width:40px;height:40px;margin:-20px 0 0 -20px}
+  /* the arrival picture: all three places on the screen */
+  #arrStage{--ax:-58%}
+  .arrbar{top:calc(var(--stt) + 6px)}
+  /* the 360 card under the header, big */
+  #tour{place-items:start center}
+  .frame{margin-top:calc(var(--tb,110px) + 10px)}
+}
+@media (orientation:portrait) and (max-width:760px){
+  .frame{height:min(calc(100vh - var(--tb,110px) - 116px - var(--sab)),640px)}
+  /* floor picture: home number only (the floor is in the picker above), a bigger readable tag, the short lobby label */
+  #flrStage .utag{padding:4px 7px}#flrStage .utag b{font-size:12px}#flrStage .utag .fp{display:none}
+  #flrStage .itag.main{font-size:11px;padding:3px 8px}.itag .il{display:none}.itag .is{display:inline}
+  /* arrival: a smaller picture under the header, so the three places fit across the screen */
+  #arrStage{--ax:0px;--ay:0px;left:-106.6vw;top:var(--stt);width:270vw;height:151.875vw}
+  #arr{background:#121214}
+}
+@media (orientation:portrait) and (min-width:761px){
+  .frame{width:calc(100vw - 48px);aspect-ratio:auto;height:min(72vh,calc(100vh - var(--tb,110px) - 40px - var(--sab)));max-height:none;border-width:8px}
+}
+
+/* ---------- phone held sideways ---------- */
+@media (orientation:landscape) and (max-height:499px){
+  header{padding:4px max(16px,var(--sar)) 0 max(16px,var(--sal));column-gap:10px}
+  .tabs button{font-size:11px;padding:8px 10px}
+  /* the tower: top floor under the header, ground floor above the bottom edge */
+  #homeStage,#fly .stage.st0{transform:translate(-50%,-50%) translate(var(--htx,0px),var(--hty,0px)) scale(var(--hs,1));transform-origin:50% 50%}
+  /* floor and home: the picture fills the space between the header, the side column and the slider */
+  #flrStage,#aptStage{--aw:calc(100vw - var(--sal) - var(--sar) - 252px);--ah:calc(100vh - var(--tb,56px) - 66px - var(--sab));transform:none!important;width:min(var(--aw),calc(var(--ah)*1.7778));height:min(calc(var(--aw)*.5625),var(--ah));left:calc(var(--sal) + 12px + (var(--aw) - min(var(--aw),calc(var(--ah)*1.7778)))/2);top:calc(var(--tb,56px) + 6px)}
+  #flrStage>img,#aptStage>img{border-radius:10px}
+  .side{zoom:1;width:220px;right:calc(var(--sar) + 10px);top:calc(var(--tb,56px) + 56px);bottom:calc(var(--sab) + 32px);padding:10px}
+  .pill{zoom:1;width:220px;right:calc(var(--sar) + 10px);top:calc(var(--tb,56px) + 4px);padding:10px 14px}
+  .panel{zoom:1;right:calc(var(--sar) + 10px);top:calc(var(--tb,56px) + 54px);width:260px;max-height:calc(100vh - var(--tb,56px) - 62px - var(--sab))}
+  .dn{zoom:1;left:calc(var(--sal) + 12px);bottom:calc(var(--sab) + 6px)}
+  .note{zoom:1;left:auto;right:calc(var(--sar) + 14px);bottom:calc(var(--sab) + 9px)}
+  #flrStage .utag{padding:4px 8px}#flrStage .utag .fp{display:none}
+  .itag .il{display:none}.itag .is{display:inline}
+  /* the 360 card: under the header, the slider sits in the card's bottom strip, left of the button */
+  #tour{place-items:start center}
+  .frame{width:calc(100vw - var(--sal) - var(--sar) - 20px);height:calc(100vh - var(--tb,56px) - 12px - var(--sab));margin-top:calc(var(--tb,56px) + 6px)}
+  .rfoot{padding-left:290px}
+  /* arrival: the places sit on the picture, the three buttons at the bottom right */
+  .arrbar{left:auto;right:calc(var(--sar) + 12px);bottom:calc(var(--sab) + 40px)}.arrbar h2,.arrbar .eyebrow{display:none}.chip i{display:none}
+  body[data-s=arr] .note{bottom:calc(var(--sab) + 9px)}
+}
