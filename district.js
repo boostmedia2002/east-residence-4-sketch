@@ -94,7 +94,7 @@ if(BLD==='er4'){if(!location.hash||location.hash==='#district'||/^#(b|site)-/.te
   $('bname').textContent=BLDN.toUpperCase();
   if(window.BD&&BD.UP){const e=document.getElementById('lgReg');if(e)e.innerHTML=e.innerHTML.replace('צפון למעלה',BD.UP);document.querySelectorAll('.kpn').forEach(p=>{p.innerHTML=p.innerHTML.replace('צפון למעלה',BD.UP)})}
   if(window.BD&&BD.ARR){const st=document.createElement('style');st.textContent='.chip i{background-image:url('+IP('img/arrival.jpg')+')}';document.head.appendChild(st)}
-  if(window.BD){$('tPh').hidden=!BD.PH}$('sub').textContent=TSUB()})();
+  if(window.BD){$('tPh').hidden=!BD.PH}if(typeof where==='undefined'||where!=='apt')$('sub').textContent=TSUB()})();
 /* Light hints: one short line per screen telling what to do here and how to go back.
    Shown once per visit for each kind of screen, fades out by itself or at the first touch.
    A hidden live region also tells screen readers which screen opened. */
