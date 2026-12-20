@@ -227,7 +227,7 @@ dialog .row .no{border:1px solid var(--line)}
   .side{display:none}
   #flrStage,#aptStage{--w:min(max(100vw,177.78vh),114vw,213vh);width:var(--w);height:calc(var(--w)*.5625);left:50%;top:50%}
   /* a regular home: the whole picture sits between the top buttons and the bottom bar, nothing covers it */
-  #aptStage,#flr.fph #flrStage{--at:calc(122px*var(--z));--ab:calc(76px*var(--z));--ah:min(calc(100vh - var(--at) - var(--ab)),calc((100vw - 48px)*.5625));width:calc(var(--ah)*1.7778);height:var(--ah);top:calc(var(--at) + (100vh - var(--at) - var(--ab))/2)}
+  #aptStage,#flr.fph #flrStage{--at:max(calc(122px*var(--z)),calc(76px*var(--z) + max(46px,calc(40px*var(--z))) + 10px));--ab:calc(76px*var(--z));--ah:min(calc(100vh - var(--at) - var(--ab)),calc((100vw - 48px)*.5625));width:calc(var(--ah)*1.7778);height:var(--ah);top:calc(var(--at) + (100vh - var(--at) - var(--ab))/2)}
   #aptStage>img,#flr.fph #flrStage>img{border-radius:14px}#apt .shade,#flr.fph .shade{display:none}
   /* a regular home on a laptop: keep a margin on each side wide enough for the small key plan (where the home sits on the floor) */
   #aptStage{--ah:min(calc(100vh - var(--at) - var(--ab)),calc((100vw - 48px)*.5625),calc((100vw - 2*(max(26px,3.2vw) + 122px*var(--z) + 16px))*.5625))}
@@ -264,7 +264,7 @@ dialog .row .no{border:1px solid var(--line)}
   .note{bottom:10px}
   /* 360 card */
   #tour{padding-bottom:calc(70px*var(--z))}
-  .frame{width:min(86vw,calc((100vh - 250px*var(--z))*1.86));aspect-ratio:16/10.2;max-height:calc(100vh - 150px*var(--z));margin-top:calc(46px*var(--z));border-width:8px;border-radius:20px}
+  .frame{width:min(86vw,calc((100vh - 160px*var(--z) - max(46px,calc(40px*var(--z))) - 26px)*1.5686));aspect-ratio:16/10.2;max-height:calc(100vh - 160px*var(--z) - max(46px,calc(40px*var(--z))) - 10px);margin-top:calc(76px*var(--z) + max(46px,calc(40px*var(--z))) + 10px);border-width:8px;border-radius:20px}
   /* arrival: title and three places in one row at the bottom */
   .arrbar{left:auto;right:var(--pad);bottom:84px;direction:rtl;text-align:start;pointer-events:none}.chip{pointer-events:auto}
   .arrbar h2{font-size:26px;margin:4px 0 10px}
@@ -339,17 +339,46 @@ body.mixfade .stage>img.n{transition:opacity .6s ease}
 body:not(.armed) #flr::before,body:not(.armed) #apt::before{background:none}body:not(.armed) .chip i,body:not(.armed) .uc i,body:not(.armed) .pv i,body:not(.armed) #roomList i{background-image:none!important}
 @media (min-width:761px) and (orientation:landscape) and (min-height:500px){
   body[data-s=apt]:not(.tour):not(.sdo):not(.spg) .kpi:not([hidden]):not(.off){display:block}
-  .kpi{zoom:var(--z);position:fixed;z-index:24;left:var(--pad);top:128px;width:170px;padding:8px 8px 6px;border-radius:12px;background:rgba(18,18,20,.78);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-  .kpi .eyebrow{display:block;font-size:8.5px;margin:0 2px 5px}.kpi .kp{margin:0;padding:3px}.kpi .kpn{margin:4px 2px 0;font-size:8.5px}.kpi .kp text{font-size:70px}.kpi .kpph text{font-size:5px}
+  .kpi{zoom:var(--z);position:fixed;z-index:24;left:var(--pad);top:calc((76px*var(--z) + max(46px,calc(40px*var(--z))) + 14px)/var(--z));width:170px;padding:8px 8px 6px;border-radius:12px;background:rgba(18,18,20,.78);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .kpi .eyebrow{display:block;font-size:8.5px;margin:0 2px 5px}.kpi .kp{margin:0;padding:3px}.kpi .kpn{margin:4px 2px 0;font-size:8.5px}.kpi .kp text{font-size:70px}.kpi .kpph text{font-size:8px;font-weight:700}.kpi .eyebrow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   /* the details drawer opens beside the home picture, not over it */
   body.sdo[data-s=apt] #aptStage{--aw:calc(100vw - (400px + var(--pad))*var(--z) - 40px);--ah:min(calc(100vh - var(--at) - var(--ab)),calc(var(--aw)*.5625));left:calc(16px + var(--aw)/2)}
   #aptStage{transition:left .3s ease,width .3s ease,height .3s ease}
 }
+/* the back buttons: one group, side by side, on the left (district / tower / floor, only the ones that apply here) */
+.navg{position:fixed;z-index:47;display:flex;gap:8px;left:max(26px,3.2vw);top:calc(76px*var(--z))}
+.navg[hidden],.navg button[hidden]{display:none!important}
+.navg button{display:flex;align-items:center;gap:8px;height:max(46px,calc(40px*var(--z)));padding:0 18px 0 20px;border-radius:999px;background:rgba(16,16,18,.8);border:1.5px solid rgba(255,255,255,.6);color:#fff;font-size:max(15.5px,calc(13.5px*var(--z)));font-weight:600;letter-spacing:.01em;white-space:nowrap;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer}
+.navg button svg{width:11px;height:11px;flex:none}
+.navg button:hover,.navg button:focus-visible{background:var(--cream);color:#111;border-color:var(--cream)}
+.navg .ns{display:none}
+body[data-s=fly] .navg,body.spg .navg{display:none!important}
+.dback,#back2,#aptSide>#back,#bBack{display:none!important}
+@media (orientation:portrait){
+  .navg{left:max(16px,var(--sal,0px));top:calc(var(--hb,110px) + 8px);gap:6px}
+  .navg button{height:44px;padding:0 14px 0 15px;font-size:14.5px;gap:7px}
+}
+@media (orientation:portrait) and (max-width:760px){.navg .nl{display:none}.navg .ns{display:inline}}
+@media (orientation:portrait) and (max-width:380px){.navg button{padding:0 11px 0 12px;font-size:14px}}
+@media (orientation:portrait) and (min-width:761px){.navg button{height:48px;font-size:16px;padding:0 18px 0 20px}}
+@media (orientation:landscape) and (max-height:499px){
+  .navg{top:auto;left:calc(var(--sal,0px) + 12px);bottom:calc(var(--sab,0px) + 6px);gap:6px}
+  .navg button{height:40px;padding:0 12px 0 13px;font-size:13px;gap:6px}.navg button svg{width:9px;height:9px}
+  .navg .nl{display:none}.navg .ns{display:inline}
+}
+/* phone held sideways: the tower name reads from its start (Latin name inside a right-to-left header) and fits */
+@media (orientation:landscape) and (max-height:499px){#bname{direction:ltr;unicode-bidi:isolate;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.05em}}
+/* phone held sideways: a compact slider, the back buttons right after it, the arrival places as a short column on the right, the 360 caption starts after the buttons */
+@media (orientation:landscape) and (max-height:499px){
+  .dn{gap:8px;padding-inline:11px}.dn output{display:none}.dn input{width:92px}
+  .arrbar .chips{flex-direction:column!important;align-items:stretch}.arrbar{bottom:calc(var(--sab,0px) + 54px)}
+  body.tour .rfoot{padding-left:calc(var(--ngr,290px) - 4px)}
+}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
 <link rel="stylesheet" href="sales.css?v=7">
-<link rel="stylesheet" href="district.css?v=8">
-<link rel="stylesheet" href="phone.css?v=6">
+<link rel="stylesheet" href="district.css?v=9">
+<link rel="stylesheet" href="phone.css?v=7">
 <script>/* which tower of the district this page shows: er4 (default) or er3 (?b=er3, same homes, own pictures) */
 window.BLD=(q=>['er3','er2','er1','west'].includes(q)?q:'er4')(String(new URLSearchParams(location.search).get('b')||'').trim().toLowerCase());
 /* a tower link with capitals (?b=ER2) or an unknown tower (?b=er5) gets the address of the page that really opens */
@@ -441,6 +470,7 @@ if(BLD!=='er4')document.title=BLDN+' · סקיצת תרגול';</script>
 </section>
 
 <button class="backf" id="back2" hidden><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" width="9" height="9"><path d="M3 1l4 4-4 4"/></svg><span id="backT2">חזרה לקומה</span></button>
+<nav class="navg" id="navg" aria-label="חזרה" hidden><button type="button" id="nvD"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg><span class="nl">כל השכונה</span><span class="ns">לשכונה</span></button><button type="button" id="nvT"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg><span class="nl">חזרה למגדל</span><span class="ns">למגדל</span></button><button type="button" id="nvF"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg><span class="nl" id="nvFl">חזרה לקומה</span><span class="ns" id="nvFs">לקומה</span></button></nav>
 <div class="lg" id="lg" hidden><i class="zn"></i><span id="lgT">לובי קומתי</span> <span id="lgReg"><i class="dot"></i>דירה פנויה <i class="dot hold"></i>שמורה <i class="dot sold"></i>נמכרה<span class="dm"> (הדגמה)</span> · <span id="lgUp">צפון למעלה</span></span><span id="lgPh" hidden>· הדמיה של איחוד דירות, לא מתוכניות היזם</span></div>
 <div class="kpi" id="kpI" hidden></div>
 <button class="pill" id="pill" hidden aria-haspopup="true" aria-expanded="false"><span id="pillT">בחירת קומה</span> <b id="pillNo">15</b>
@@ -482,7 +512,7 @@ if(BLD!=='er4')document.title=BLDN+' · סקיצת תרגול';</script>
   </form>
 </dialog>
 
-<script src="sales.js?v=19"></script>
+<script src="sales.js?v=20"></script>
 <script>
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 /* touch screens never shrink the interface below its real size (text stays readable, buttons stay big enough for a finger) */
@@ -604,7 +634,7 @@ function show(id){if(id==='apt')requestAnimationFrame(()=>requestAnimationFrame(
   $('pillT').textContent=inApt?(floor===PHT?'בחירת פנטהאוז':'בחירת דירה'):'בחירת קומה';
   $('pillNo').textContent=inArr?'לובי':inApt?no(floor,unit):'קומה '+floor;
   $('backT').textContent=$('backT2').textContent='חזרה לקומה '+floor;$('back2').hidden=!inApt;$('lg').hidden=!inFlr;$('lgPh').hidden=floor!==PHT;$('lgT').textContent=floor===PHT?'לובי מעליות':'לובי קומתי';if(inFlr)$('lgReg').innerHTML=(known()?LEG(floor)+'<span class="dm"> (הדגמה)</span> · ':'')+'<span id="lgUp">'+(BD&&BD.UP||'צפון למעלה')+'</span>';document.body.classList.toggle('ph',floor===PHT&&deep); markCur();
-  if(id!=='fly'&&!popping){const h=hashOf();if(h!==location.hash){const u=h||location.pathname+location.search;if(window.hPush)hPush(null,u);else try{history.pushState(null,'',u)}catch(e){}}}
+  if(window.navUpd)navUpd();if(id!=='fly'&&!popping){const h=hashOf();if(h!==location.hash){const u=h||location.pathname+location.search;if(window.hPush)hPush(null,u);else try{history.pushState(null,'',u)}catch(e){}}}
 }
 
 /* ---------- home: one band per floor ---------- */
@@ -643,7 +673,7 @@ const fv=$('flyv');
 /* phones get the lighter 720p films only when held sideways; held upright the film is cropped and enlarged, so they get the 1080p film (sharp) */
 /* which flight film: the light 720p copy (_m, ER4/ER3) only where the screen shows the film with no more than about 960 device pixels
    from top to bottom (720p then needs no visible enlarging); otherwise the 1080p film. Decided again when the phone is turned. */
-const SMALL=matchMedia('(hover:none)').matches&&Math.max(screen.width,screen.height)<1100, FXf=()=>SMALL&&(innerHeight>innerWidth?innerHeight:Math.max(innerHeight,innerWidth*9/16))*(devicePixelRatio||1)<=960?'_m.mp4':'.mp4';
+const SMALL=matchMedia('(hover:none)').matches&&Math.max(screen.width,screen.height)<1100, FXf=()=>SMALL&&(innerHeight>innerWidth?innerWidth*(devicePixelRatio||1)<=1290:Math.max(innerHeight,innerWidth*9/16)*(devicePixelRatio||1)<=960)?'_m.mp4':'.mp4';/* held upright the film is cut to a narrow strip of its middle: a phone (up to 1290 device pixels across) gets the light 720p copy, not about 20 MB of 1080p film per tower */
 const FV=n=>IP(('fly/'+n+'.mp4').replace(/\.mp4$/,FXf()))+(window.BD?'':'?v=57'), FLY=BD&&!BD.FLY?{}:{ph:FV('ph'),top:FV('floor'),mid:FV('mid'),low:FV('low')}, flyB={};
 function getFly(k){if(!FLY[k]||flyB[k]!==undefined)return Promise.resolve();flyB[k]=null;return fetch(FLY[k]).then(r=>r.ok?r.blob():null).then(b=>{if(b)flyB[k]=URL.createObjectURL(b);else delete flyB[k]}).catch(()=>{delete flyB[k]})}
 /* only the film of the height band the buyer points at is fetched (never all four at load); on a data-saving or mobile connection none is fetched ahead, the film streams on the click */
@@ -696,13 +726,15 @@ function slotGlide(){const a=fv.parentNode.getBoundingClientRect(),b=$('flrStage
 function land(auto){if(where!=='fly'||landing)return;const fs=fv.parentNode,st=$('flrStage');st.style.transition='none';st.style.transform='';$('flr').classList.remove('zoom');$('flr').scrollTop=0;
   const a=fs.getBoundingClientRect(),b=st.getBoundingClientRect(),rem=fv.duration?fv.duration-fv.currentTime:0,early=!auto&&rem>.6,same=Math.abs(a.width-b.width)<3&&Math.abs(a.left-b.left)<3&&Math.abs(a.top-b.top)<3;
   if(reduce||!b.width||(same&&!early)){openFloor();return}
+  /* skip: the film stops at once and fades out fast over the floor picture (no glide, no double picture) */
+  if(early)fv.pause();
   $('home').classList.remove('under');$('fly').classList.remove('start');
   const fade=auto&&portraitFly();landing=1;const S=fs.style,E=' '+(auto&&rem>.6?Math.max(.5,rem-(window.BD?.4:.1)).toFixed(2):'.5')+(window.BD&&auto?'s cubic-bezier(.4,0,.6,1)':'s cubic-bezier(.45,0,.25,1)');S.transition='none';S.transform='none';S.left=a.left+'px';S.top=a.top+'px';S.width=a.width+'px';S.height=a.height+'px';
   $('flr').classList.add('under');$('fly').classList.add('land');fs.offsetWidth;
-  const done=e=>{if(e&&(e.target!==fs||e.propertyName!==(same||fade?'opacity':'width')))return;fs.removeEventListener('transitionend',done);clearTimeout(landT);if(!landing)return;if(where==='fly')openFloor();else endLand()};
+  const done=e=>{if(e&&(e.target!==fs||e.propertyName!==(same||fade||early?'opacity':'width')))return;fs.removeEventListener('transitionend',done);clearTimeout(landT);if(!landing)return;if(where==='fly')openFloor();else endLand()};
   /* the floor screen is painted underneath first (two frames), so the glide itself is not held up and always runs to its end */
   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!landing)return;fs.addEventListener('transitionend',done);clearTimeout(landT);landT=setTimeout(done,2000);
-    if(fade){S.transition='opacity .45s ease';S.opacity=0;return}S.transition='left'+E+',top'+E+',width'+E+',height'+E+',border-radius'+E+(early?',opacity'+E:'');if(early)S.opacity=0;if(same)return;S.left=b.left+'px';S.top=b.top+'px';S.width=b.width+'px';S.height=b.height+'px';S.borderRadius=getComputedStyle(st.querySelector('img')||st).borderRadius}))}
+    if(fade){S.transition='opacity .45s ease';S.opacity=0;return}if(early){S.transition='opacity .16s ease';S.opacity=0;return}S.transition='left'+E+',top'+E+',width'+E+',height'+E+',border-radius'+E+(early?',opacity'+E:'');if(early)S.opacity=0;if(same)return;S.left=b.left+'px';S.top=b.top+'px';S.width=b.width+'px';S.height=b.height+'px';S.borderRadius=getComputedStyle(st.querySelector('img')||st).borderRadius}))}
 function endLand(){landing=0;clearTimeout(landT);const S=fv.parentNode.style;S.transition='none';S.left=S.top=S.width=S.height=S.transform=S.borderRadius=S.opacity='';$('flr').classList.remove('under');$('fly').classList.remove('land')}
 fv.onended=()=>{if(where==='fly'&&!landing)land()};
 /* a click or tap anywhere on the film (or the skip button, Enter, Esc) jumps to the landing; the landing glide stays */
@@ -752,7 +784,8 @@ function placeCard(b){const c=b.querySelector('.uc');if(!c||port.matches||innerH
   c.style.cssText='';const T=b.getBoundingClientRect(),C=c.getBoundingClientRect(),z=parseFloat(getComputedStyle(b).zoom)||1,W=C.width,H=C.height,g=10*z;
   const av=[],door=doorEls[b.dataset.k];if(door&&!door.hidden){const d=door.getBoundingClientRect();av.push([d.left-8,d.top-8,d.right+8,d.bottom+8,1000])}
   {const S=$('flrStage').getBoundingClientRect();[floor===PHT?ZN[b.dataset.k]:ZN.u&&ZN.u[b.dataset.k],floor===PHT?ZN.lobP:ZN.lob].forEach(P=>{if(P){const xs=P.map(q=>S.left+q[0]/100*S.width),ys=P.map(q=>S.top+q[1]/100*S.height);av.push([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys),1])}})}
-  ['pill','lg','dn','hint','sCk'].forEach(id=>{const e=$(id);const cs=e&&getComputedStyle(e);if(e&&!e.hidden&&cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity>0){const r=e.getBoundingClientRect();if(r.width)av.push([r.left-6,r.top-6,r.right+6,r.bottom+6,400])}});
+  /* the other homes' tags stay readable under the card */document.querySelectorAll('#flrStage .utag').forEach(e=>{if(e===b||!e.offsetParent||getComputedStyle(e).display==='none')return;const r=e.getBoundingClientRect();if(r.width)av.push([r.left-4,r.top-4,r.right+4,r.bottom+4,300])});
+  ['pill','lg','dn','hint','sCk','navg'].forEach(id=>{const e=$(id);const cs=e&&getComputedStyle(e);if(e&&!e.hidden&&cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity>0){const r=e.getBoundingClientRect();if(r.width)av.push([r.left-6,r.top-6,r.right+6,r.bottom+6,400])}});
   document.querySelectorAll('#flrStage .itag.main').forEach(e=>{if(e.offsetParent&&getComputedStyle(e).display!=='none'){const r=e.getBoundingClientRect();av.push([r.left,r.top,r.right,r.bottom,200])}});
   const top=$('tRes').getBoundingClientRect().bottom+6,bot=innerHeight-62*z,cx=(T.left+T.right)/2,cy=(T.top+T.bottom)/2;
   const cand=[['L',T.left-g-W,cy-H/2],['R',T.right+g,cy-H/2],['Ld',T.left-g-W,T.top-8*z],['Rd',T.right+g,T.top-8*z],['Lu',T.left-g-W,T.bottom+8*z-H],['Ru',T.right+g,T.bottom+8*z-H],['A',cx-W/2,T.top-g-H],['B',cx-W/2,T.bottom+g]];
@@ -796,7 +829,7 @@ function drawPKP(host,cur){const Y=.5625,pts=a=>a.map(([x,y])=>(+x).toFixed(1)+'
   host.innerHTML=h+'</svg>';host.querySelectorAll('.ku').forEach(e=>{const go=()=>{if(e.dataset.k!==cur||where!=='apt')openUnit(e.dataset.k)};e.onclick=go;e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}}})}
 /* desktop: a small key plan beside the home picture, in the free margin, never over the picture */
 function kpInset(){const I=$('kpI');if(!I)return;const on=where==='apt'&&!port.matches&&innerHeight>=500&&innerWidth>760;I.hidden=!on;if(!on)return;
-  const k=unit,ph=!!UNITS[k].ph;if(I.dataset.k!==floor+'-'+k){I.dataset.k=floor+'-'+k;I.innerHTML='<span class="eyebrow">'+(ph?'מיקום הפנטהאוז בקומה':'מיקום הדירה בקומה')+'</span><div class="kp"></div><p class="kpn">'+upOf(naOf(k))+'</p>';if(ph)drawPKP(I.querySelector('.kp'),k);else drawKP(I.querySelector('.kp'),k,naOf(k)-KPN)}
+  const k=unit,ph=!!UNITS[k].ph;if(I.dataset.k!==floor+'-'+k){I.dataset.k=floor+'-'+k;I.innerHTML='<span class="eyebrow">'+(ph?'הפנטהאוז בקומה':'מיקום הדירה בקומה')+'</span><div class="kp"></div><p class="kpn">'+upOf(naOf(k))+'</p>';if(ph)drawPKP(I.querySelector('.kp'),k);else drawKP(I.querySelector('.kp'),k,naOf(k)-KPN)}
   I.style.width='';I.classList.remove('off');const a=$('aptStage').getBoundingClientRect(),z=parseFloat(getComputedStyle(I).zoom)||1,gap=Math.min(a.left,innerWidth-a.right)-28;
   if(gap<110){I.classList.add('off');return}I.style.width=Math.min(190,gap)/z+'px';
   /* keep a clear gap between the key plan and the picture (measure the real box, zoom and padding included) */
@@ -836,7 +869,7 @@ function lobDim(k,w){const Z=window.BD&&BD.ZN||(typeof ZN!=='undefined'?ZN:null)
   if(A.some((p,i)=>{const t=T(p);return Math.abs(t[0]-B[i][0])>.6||Math.abs(t[1]-B[i][1])>.6}))return null;return P.map(T)}
 /* room markers that sit closer than one marker apart (small pictures on a phone) are pushed apart, so no number hides another */
 function spreadHS(){const E=hsEls.filter(e=>e.isConnected);E.forEach(e=>e.style.translate='');const S=$('aptStage');if(!E.length||!E[0].offsetWidth||!S.offsetWidth)return;
-  const d=E[0].offsetWidth,R=E.map(e=>({x:e.offsetLeft+d/2,y:e.offsetTop+d/2})),O=R.map(()=>({x:0,y:0})),need=d+4,m=d/2+2,W=S.offsetWidth,H=S.offsetHeight;
+  const d=E[0].offsetWidth,R=E.map(e=>({x:e.offsetLeft+d/2,y:e.offsetTop+d/2})),O=R.map(()=>({x:0,y:0})),need=d+(matchMedia('(hover:none)').matches?10:4)/* a finger needs a clear gap between two points */,m=d/2+2,W=S.offsetWidth,H=S.offsetHeight;
   for(let it=0;it<40;it++){let moved=0;for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++){let dx=R[j].x+O[j].x-R[i].x-O[i].x,dy=R[j].y+O[j].y-R[i].y-O[i].y,dd=Math.hypot(dx,dy);
     if(dd<need){if(dd<.01){dx=1;dy=0;dd=1}const p=(need-dd)/2+.5;O[i].x-=dx/dd*p;O[i].y-=dy/dd*p;O[j].x+=dx/dd*p;O[j].y+=dy/dd*p;moved=1}}
     O.forEach((o,i)=>{o.x=Math.min(W-m-R[i].x,Math.max(m-R[i].x,o.x));o.y=Math.min(H-m-R[i].y,Math.max(m-R[i].y,o.y))});if(!moved)break}
@@ -859,7 +892,7 @@ function setApt(k){$('apt').style.setProperty('--bg','url('+IP('img/apt_'+k+'.jp
     b.setAttribute('aria-label',n+' '+rn(k,r)[0]);
     const u=pvu(k,r);
     /* the small preview follows the hour: the night picture when the slider is past the middle */
-    const pvD=IP('pano/'+k+'_'+r+'_day.jpg').replace(/\.jpg$/,'_m.jpg'),pvN=IP('pano/'+k+'_'+r+'_night.jpg').replace(/\.jpg$/,'_m.jpg');
+    const pvD=IP('pano/'+k+'_'+r+'_day.jpg').replace(/\.jpg$/,'_m.jpg'),pvN=IP('pano/'+k+'_'+r+'_night.jpg').replace(/\.jpg$/,'_s.jpg')/* small night copy: the deploy leaves out *_night_m.jpg */;
     b.dataset.r=r;b.innerHTML=n+'<em class="hn">'+rn(k,r)[0]+'</em><span class="pv"><i data-d="'+pvD+'" data-n="'+pvN+'" style="background-image:url('+(mixv>.5?pvN:pvD)+');background-size:752px 376px;background-repeat:repeat-x;background-position:'+(-(u*752-96))+'px '+(r==='bathroom'?-205:-135)+'px'+(MIR(k)?';transform:scaleX(-1)':'')+'"></i><b>'+n+' · '+rn(k,r)[0]+'</b><span>'+(rn(k,r)[1]||UNITS[k].view)+'</span><em>לחצו לכניסה · תצוגת ⁦360°⁩</em></span>';
     b.onclick=()=>openRoom(r);$('aptStage').appendChild(b);hsEls.push(b)});requestAnimationFrame(spreadHS);
   const U=UNITS[k],sd=sold(floor,k);$('asE').textContent=(ph?'פנטהאוז · ':'דירה · ')+U.name;$('rmH').textContent=ph?'החדרים בפנטהאוז · לחצו כדי להיכנס':'החדרים בדירה · לחצו כדי להיכנס';$('asT').textContent=no(floor,k);
@@ -906,18 +939,22 @@ function zoomArr(i){spot=(spot===i)?-1:i;const st=$('arrStage');
   if(spot>=0){const [x,y]=SPOTS[spot][1];st.style.transformOrigin=x+'% '+y+'%'}arrFit();
   document.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('cur',j===spot));document.querySelectorAll('#arrStage .hs').forEach((h,j)=>h.classList.toggle('hot',j===spot&&!!port.matches))}
 /* the arrival picture (zoomed on a place or not) is moved just enough that all three points stay on the screen, clear of the header, the slider and the phone's rounded corners */
-function arrFit(){const st=$('arrStage'),cs=getComputedStyle(st),w=st.offsetWidth,h=st.offsetHeight;if(!w)return;
+function arrFit(again){const st=$('arrStage'),cs=getComputedStyle(st),w=st.offsetWidth,h=st.offsetHeight;if(!w)return;if(!again)st.querySelectorAll('.hs.fl').forEach(e=>e.classList.remove('left','fl'));
   const pc=(v,b)=>/%$/.test(v.trim())?parseFloat(v)/100*b:parseFloat(v)||0,L0=st.offsetLeft+pc(cs.getPropertyValue('--ax')||'-50%',w),T0=st.offsetTop+pc(cs.getPropertyValue('--ay')||'-50%',h);
   const o=spot>=0?SPOTS[spot][1]:[50,50],ox=L0+o[0]/100*w,oy=T0+o[1]/100*h,S=safe(),tb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tb'))||90;
   const R=sc=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;document.querySelectorAll('#arrStage .hs').forEach((e,i)=>{const p=SPOTS[i][1],cx=ox+sc*(L0+p[0]/100*w-ox),cy=oy+sc*(T0+p[1]/100*h-oy),r=e.getBoundingClientRect(),q=e.querySelector('.hn'),n=q&&getComputedStyle(q).display!=='none'?q.getBoundingClientRect():null,ecx=(r.left+r.right)/2,ecy=(r.top+r.bottom)/2,
     x0=Math.min(r.left,n?n.left:1e9)-ecx,x1=Math.max(r.right,n?n.right:-1e9)-ecx,y0=r.top-ecy,y1=r.bottom-ecy;a=Math.min(a,cx+x0);b=Math.max(b,cx+x1);c=Math.min(c,cy+y0);d=Math.max(d,cy+y1)});return [a,b,c,d]};
   let sc=spot>=0&&!port.matches?1.3:1,[a,b,c,d]=R(sc);
   const dn=$('dn').getBoundingClientRect(),dnOn=!$('dn').hidden&&dn.height,lim=innerHeight-S.b-8,ck=$('sCk'),kb=ck&&!ck.hidden&&getComputedStyle(ck).display!=='none'?ck.getBoundingClientRect():null,
-    lft=S.l+8,top=tb+8,ab=document.querySelector('.arrbar').getBoundingClientRect();
+    lft=S.l+8,ab=document.querySelector('.arrbar').getBoundingClientRect(),ng=$('navg'),gb=ng&&!ng.hidden&&getComputedStyle(ng).display!=='none'?ng.getBoundingClientRect():null,gT=gb&&gb.height&&gb.top<innerHeight/2?gb:null,gB=gb&&gb.height&&gb.top>=innerHeight/2?gb:null;let top=tb+8;
   /* zoom in 1.3x on the chosen point, less if the points would not all fit: clear of the title and list on the right, the slider and the cookie card below */
-  let dx=0,bot=lim;for(;;){const rgt=ab.width&&ab.left>innerWidth/2&&d>ab.top&&c<ab.bottom?Math.min(innerWidth-S.r-8,ab.left-8):innerWidth-S.r-8;
-    dx=a<lft?lft-a:b>rgt?rgt-b:0;const A=a+dx,B=b+dx;bot=Math.min(dnOn&&A<dn.right&&B>dn.left?Math.min(lim,dn.top-8):lim,kb&&kb.height&&A<kb.right&&B>kb.left?kb.top-8:1e9);
-    if(sc<=1||(d-c<=bot-top&&b-a<=rgt-lft))break;sc=Math.max(1,sc-.05);[a,b,c,d]=R(sc)}
+  let dx=0,bot=lim,rgtL=innerWidth;for(;;){const rgt=ab.width&&ab.left>innerWidth/2&&d>ab.top&&c<ab.bottom?Math.min(innerWidth-S.r-8,ab.left-8):innerWidth-S.r-8;
+    dx=a<lft?lft-a:b>rgt?rgt-b:0;const A=a+dx,B=b+dx;bot=Math.min(dnOn&&A<dn.right&&B>dn.left?Math.min(lim,dn.top-8):lim,kb&&kb.height&&A<kb.right&&B>kb.left?kb.top-8:1e9,gB&&A<gB.right+8&&B>gB.left-8?gB.top-8:1e9);top=gT&&A<gT.right+8&&B>gT.left-8?Math.max(tb,gT.bottom)+8:tb+8;
+    rgtL=rgt;if(sc<=1||(d-c<=bot-top&&b-a<=rgt-lft))break;sc=Math.max(1,sc-.05);[a,b,c,d]=R(sc)}
+  /* the picture always covers the screen sideways (no black band at an edge): a point label that would then run under the title turns to the other side */
+  if(!port.matches){const Lp=ox+sc*(L0-ox),Rp=ox+sc*(L0+w-ox);if(Rp-Lp>=innerWidth-1){const dc=Math.min(-Lp,Math.max(innerWidth-Rp,dx));
+    if(dc-dx>1&&!again){let f=0;st.querySelectorAll('.hs').forEach((e,i)=>{const q=e.querySelector('.hn');if(e.classList.contains('left')||!q||getComputedStyle(q).display==='none')return;const p=SPOTS[i][1],r=e.getBoundingClientRect(),n=q.getBoundingClientRect();if(ox+sc*(L0+p[0]/100*w-ox)+dc+n.right-(r.left+r.right)/2>rgtL){e.classList.add('left','fl');f=1}});if(f){arrFit(1);return}}
+    dx=dc}}
   const dy=c<top?top-c:d>bot?bot-d:0;st.style.setProperty('--tx',Math.round(dx)+'px');st.style.setProperty('--ty',Math.round(dy)+'px');st.style.setProperty('--as',sc)}
 SPOTS.forEach(([name,[x,y],lob],i)=>{const n=String(i+1).padStart(2,'0');const act=()=>lob?enterLobby():zoomArr(i);
   const c=document.createElement('button');c.className='chip';c.innerHTML='<i style="background-image:url('+IP('img/arrival.jpg')+');background-position:'+(-(x/100*320-27))+'px '+(-(y/100*180-19))+'px"></i><b>'+n+'</b>'+name;if(lob){c.classList.add('go');c.firstChild.style.cssText='background:url('+IP('img/lobby_th.jpg')+') center/cover'}c.onclick=act;$('chips').appendChild(c);
@@ -1025,7 +1062,7 @@ $('dlgForm').onsubmit=e=>{e.preventDefault();if(window.SALES&&SALES.lead)SALES.l
 /* ---------- phones and tablets: fit the pictures to the screen ---------- */
 const SH=()=>!port.matches&&innerHeight<500&&innerWidth>innerHeight; /* phone held sideways */
 let probe=null;function safe(){if(!probe){probe=document.createElement('i');probe.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';document.body.appendChild(probe)}const c=getComputedStyle(probe);return {t:parseFloat(c.paddingTop)||0,r:parseFloat(c.paddingRight)||0,b:parseFloat(c.paddingBottom)||0,l:parseFloat(c.paddingLeft)||0}}
-function lay(){try{const m={ph:'ph',top:'floor',mid:'mid',low:'low'};for(const k in m)if(FLY[k]&&flyB[k]===undefined)FLY[k]=FV(m[k])}catch(e){}const H=document.querySelector('header').getBoundingClientRect();document.documentElement.style.setProperty('--tb',Math.round(H.bottom)+'px');homeFit();kzoom();if(where==='arr')arrFit();
+function lay(){try{const m={ph:'ph',top:'floor',mid:'mid',low:'low'};for(const k in m)if(FLY[k]&&flyB[k]===undefined)FLY[k]=FV(m[k])}catch(e){}const H=document.querySelector('header').getBoundingClientRect(),R=document.documentElement.style;R.setProperty('--hb',Math.round(H.bottom)+'px');{/* upright: the back buttons are a row under the header, everything below starts under them */let tb=H.bottom;const g=$('navg');if(port.matches&&g&&!g.hidden&&getComputedStyle(g).display!=='none'){const b=g.getBoundingClientRect();if(b.height)tb=Math.max(tb,b.bottom)}R.setProperty('--tb',Math.round(tb)+'px')}homeFit();kzoom();if(where==='arr')arrFit();
   /* the floor card is placed against the tower picture: again once the picture has finished moving to its new size (turning the phone) */
   clearTimeout(lay.t);lay.t=setTimeout(()=>{if(where==='home'&&!busy){homeFit();pick(floor)}},520)}
 /* the tower picture on a phone: the whole tower between the header and the floor card (upright) or the bottom edge (sideways), centred */
@@ -1046,6 +1083,28 @@ function kzoom(){const P=port.matches,S=SH();NAV=null;[[$('flrStage'),flrBox()],
   if(st.id==='aptStage')NAV=[kx,ky,W,Hv];y.width=W2+'px';y.height=H2+'px';y.clipPath='inset('+ky.toFixed(1)+'px '+(W2-kx-W).toFixed(1)+'px '+(H2-ky-Hv).toFixed(1)+'px '+kx.toFixed(1)+'px)';st.classList.add('kz');
   if(P){y.marginRight=-(W2-kx-W).toFixed(1)+'px';/* the page reads right to left: the wide picture hangs off the left edge */y.marginTop='calc(var(--stt) - '+ky.toFixed(1)+'px)';y.marginBottom=-(H2-ky-Hv).toFixed(1)+'px'}else{y.left=(r.left-kx)+'px';y.top=(r.top-ky)+'px'}});placeNA()}
 new ResizeObserver(()=>lay()).observe(document.querySelector('header'));new MutationObserver(()=>{if(where==='arr')arrFit()}).observe(document.body,{childList:true});/* the cookie card comes and goes */addEventListener('load',()=>lay());window.KZ=1;
+/* the header's second line never ends cut: when it does not fit, the least needed parts step out (place name first, then from the end); the whole line stays as the tooltip */
+(function(){const e=$('sub');let mine=null;const fit=()=>{const full=e.dataset.full;if(full==null)return;e.textContent=full;let seg=full.split(' · ');const pre=['דובאי','ג׳ומיירה איילנדס'];
+  while(seg.length>1&&e.scrollWidth>e.clientWidth+1){const i=seg.findIndex(x=>pre.includes(x));if(i>=0)seg.splice(i,1);else seg.pop();e.textContent=seg.join(' · ')}mine=e.textContent;e.title=mine!==full?full:''};
+  new MutationObserver(()=>{if(e.textContent===mine)return;e.dataset.full=e.textContent;fit()}).observe(e,{childList:true,characterData:true,subtree:true});addEventListener('resize',fit);addEventListener('load',fit)})();
+/* ---------- the back buttons: district, tower, floor (only the ones that apply on this screen), side by side on the left ---------- */
+var navK='';
+function navPos(){const g=$('navg'),R=document.documentElement.style;if(!g)return;if(!SH()||g.hidden){g.style.left=g.style.top=g.style.bottom='';R.removeProperty('--ngr');return}
+  /* phone held sideways: in the bottom row, right after the day/night slider */
+  const d=$('dn'),r=!d.hidden&&getComputedStyle(d).display!=='none'?d.getBoundingClientRect():null;
+  if(r&&r.width){g.style.bottom='auto';g.style.left=Math.round(r.right+8)+'px';g.style.top=Math.round(r.top+(r.height-g.offsetHeight)/2)+'px'}else{g.style.left=g.style.top='';g.style.bottom=document.body.classList.contains('ck')?'calc(var(--ckh,0px) + 6px)':''}
+  R.setProperty('--ngr',Math.round(g.getBoundingClientRect().right)+'px')}
+function navUpd(){const g=$('navg');if(!g)return;const s=document.body.dataset.s||where,T=$('tour').classList.contains('on'),site=T&&!!window.SITE360;
+  const D=s!=='fly'&&(s!=='dist'||site),Tw=s==='flr'||s==='apt'||s==='arr',F=s==='apt';
+  $('nvD').hidden=!D;$('nvT').hidden=!Tw;$('nvF').hidden=!F;g.hidden=!(D||Tw||F);
+  if(F){$('nvFl').textContent='חזרה לקומה '+floor;$('nvFs').textContent='לקומה '+floor;$('nvF').setAttribute('aria-label','חזרה לקומה '+floor)}
+  const k=[g.hidden,D,Tw,F,floor,getComputedStyle(g).display].join();if(k!==navK){navK=k;if(port.matches)lay()}navPos()}
+$('nvD').onclick=()=>{if($('tour').classList.contains('on')&&window.SITE360){closeRoom();return}const b=$('dback');if(b)b.click()};
+$('nvT').onclick=()=>{stopFly();busy=0;$('homeStage').classList.remove('dive','in');show('home');pick(floor)};
+$('nvF').onclick=()=>$('back').onclick();
+$('nvT').setAttribute('aria-label','חזרה למגדל');$('nvD').setAttribute('aria-label','כל השכונה');
+new MutationObserver(navUpd).observe(document.body,{attributes:true,attributeFilter:['data-s','class']});new MutationObserver(navUpd).observe($('tour'),{attributes:true,attributeFilter:['class']});
+addEventListener('resize',navPos);addEventListener('load',navUpd);
 /* ---------- the browser's Back button and refresh keep the place ---------- */
 function goHash(){if(window.SALES&&SALES.spBack)return;const m=/^#f(\d+)(?:-(\w+))?$/.exec(location.hash);popping=1;stopFly();busy=0;clearTimeout(busyT);closePanel();if(dlg.open)dlg.close();
   if(window.DIST&&DIST.route()){popping=0;return}
@@ -1070,6 +1129,6 @@ setTimeout(()=>{if(window.SALES&&SALES.live)return;if($('tour').classList.contai
 /* every screen that is not the district opening screen loads its pictures at once */
 if(!(BLD==='er4'&&(!location.hash||location.hash==='#district'||/^#(b|site)-/.test(location.hash))))arm();
 </script>
-<script src="district.js?v=15"></script>
+<script src="district.js?v=16"></script>
 </body>
 </html>

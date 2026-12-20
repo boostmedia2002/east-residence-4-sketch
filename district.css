@@ -77,3 +77,8 @@ body[data-s=dist] .brand .bd{overflow:visible!important;max-width:none!important
 @media (orientation:portrait){#dist>.shade{position:fixed}.dhead{margin:0}}
 /* the construction-site 360 has its own night picture: the day/night slider shows while it is open */
 body[data-s=dist].tour .dn{display:flex!important}
+
+/* fix-w13: the scroll arrow at the end of the strip is dim; tablets held upright show the tower tags' second line too */
+body[data-s=dist] .dnav.end{opacity:.3}
+@media (orientation:portrait) and (min-width:761px){.dtag span{display:block}}
+#hint.nor{display:none}

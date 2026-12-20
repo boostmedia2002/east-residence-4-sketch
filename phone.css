@@ -195,3 +195,15 @@ body[data-s=fly] .note{visibility:hidden}
 }
 /* upright: while a 360 is open the slider takes the bottom row, the small print steps aside */
 @media (orientation:portrait){body.tour .note{visibility:hidden}}
+
+/* ===== fix-w13 ===== */
+/* upright: the arrival chips sit under the picker at the top; the cookie strip at the bottom does not push them up */
+@media (orientation:portrait){body.ck .arrbar{translate:none}}
+/* phone held sideways: while the cookie question is open, the district title card steps aside so every tower tag can be seen and tapped */
+@media (orientation:landscape) and (max-height:499px){body.ck[data-s=dist] .dhead{visibility:hidden}}
+/* floor and home pages never slide sideways under a finger */
+@media (hover:none){#flr,#apt{overflow-x:clip}}
+/* tablets held upright: floor tags as readable as on a phone */
+@media (hover:none) and (orientation:portrait) and (min-width:761px){#flrStage .utag b{font-size:11.5px}#flrStage .utag{padding:6px 10px}}
+/* touch screens: the search drawer's small print, its number chips and the room cards' small line are big enough to read and tap */
+@media (hover:none){.sfc .sdn{font-size:11px}.sch button{min-width:40px}.pv em{font-size:11px}}

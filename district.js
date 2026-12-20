@@ -32,6 +32,8 @@ dist.innerHTML='<div class="stage" id="distStage"><img data-src="img/district.jp
   '<div class="dhead"><span class="eyebrow">Serenia District · ג׳ומיירה איילנדס, דובאי</span><h1>בחרו מגדל</h1><p>שבעה מגדלים של אותו יזם לאורך אגם Serenity</p><p class="dswipe">החליקו לצדדים כדי לראות את כל המגדלים</p></div>';
 ['l','r'].forEach(d=>{const b=document.createElement('button');b.className='dnav d'+d;b.setAttribute('aria-label',d==='l'?'עוד מגדלים משמאל':'עוד מגדלים מימין');b.textContent=d==='l'?'❮':'❯';
   b.addEventListener('click',()=>dist.scrollBy({left:(d==='l'?-1:1)*innerWidth*0.7,behavior:'smooth'}));dist.appendChild(b)});
+/* the scroll arrows go dim at the end of the strip (the page reads right to left: scrollLeft runs from 0 to minus the width) */
+{const ends=()=>{const m=dist.scrollWidth-dist.clientWidth,x=Math.abs(dist.scrollLeft);dist.querySelectorAll('.dnav').forEach(b=>{const e=m<4||(b.classList.contains('dl')?x>=m-3:x<=3);b.classList.toggle('end',e);b.setAttribute('aria-disabled',String(e))})};dist.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);setTimeout(ends,600)}
 const bld=document.createElement('section');bld.className='screen';bld.id='bld';bld.setAttribute('aria-label','מגדל');
 bld.innerHTML='<div class="stage"><img id="bldI" alt="" width="3840" height="2160"></div><div class="shade"></div>'+
   '<aside class="bcard"><span class="eyebrow" id="bE">מגדל בשכונה</span><h2 id="bN"></h2><ul id="bF"></ul><p class="soon">תוכניות הדירות וסיור \u2066360°\u2069 במגדל הזה: <b>בקרוב</b></p>'+
@@ -61,7 +63,7 @@ function showDist(){hideMain();where='dist';{const i=dist.querySelector('img');i
 function showBld(k){const t=T[k];hideMain();where='bld';document.body.dataset.s='bld';$('bldI').src=t.img;$('bldI').alt=t.n+' בשכונת Serenia District';
   $('bN').textContent=t.n;BN.textContent=t.n.toUpperCase();SB.textContent='Serenia District · '+t.h;$('bF').innerHTML=t.f.map(s=>'<li>'+s+'</li>').join('');bld.dataset.k=k;bld.classList.add('on');push('#b-'+k)}
 function openPano(k){const t=T[k];if(!window.SALES||!SALES.openDrone)return;const c=SALES.cfg,old=c.drone;
-  c.drone={key:t.pano+'_day',night:t.pano+'_night',title:'אתר הבנייה · '+String(t.n).replace(/ /g,'\u00a0'),sub:'גררו כדי להסתובב · המגדל בבנייה',hotspots:[]};
+  c.drone={key:t.pano+'_day',night:t.pano+'_night',title:'אתר הבנייה · \u2066'+String(innerHeight<500&&innerWidth>innerHeight?t.n.replace('East Residence','ER'):t.n).replace(/ /g,'\u00a0')+'\u2069'/* phone held sideways: the short name, so the one-line caption is never cut */,sub:'גררו כדי להסתובב · המגדל בבנייה',hotspots:[]};
   SALES.openDrone();c.drone=old;const cap=$('rCap');if(cap)cap.textContent='Serenia District · '+t.n;
   /* the site 360 has a day and a night picture: the day/night slider is there too, at the hour the buyer chose; the visit form knows which site */
   window.SITE360=t.n;try{$('dn').hidden=false;if(wantMix!==mixv)setMix(wantMix,1)}catch(e){}
@@ -111,10 +113,10 @@ const touch=()=>matchMedia('(hover:none)').matches,tap=()=>touch()?'הקישו':
   port=()=>matchMedia('(orientation:portrait)').matches,side=()=>!port()&&innerHeight<500,eb=()=>document.querySelector('#fcard .eyebrow');
 const H={
   dist:()=>touch()?'הקישו על מגדל כדי להיכנס אליו':'לחצו על מגדל כדי להיכנס אליו',
-  home:()=>sm()?'החליקו אצבע על המגדל ובחרו קומה':(touch()?'החליקו אצבע על המגדל ובחרו קומה':'עברו עם העכבר על המגדל ולחצו על קומה')+' · חזרה: ״כל השכונה״',
-  flr:()=>{const ph=typeof floor!=='undefined'&&floor===PHT,w=ph?' על פנטהאוז כדי לראות אותו':' על דירה כדי לראות אותה';return sm()?'הקישו'+w:tap()+w+' · חזרה למגדל: ״דירות״'},
+  home:()=>sm()?'החליקו אצבע על המגדל ובחרו קומה':(touch()?'החליקו אצבע על המגדל ובחרו קומה':'עברו עם העכבר על המגדל ולחצו על קומה')+' · חזרה: ״כל השכונה״ משמאל למעלה',
+  flr:()=>{const ph=typeof floor!=='undefined'&&floor===PHT,w=ph?' על פנטהאוז כדי לראות אותו':' על דירה כדי לראות אותה';return sm()?'הקישו'+w:tap()+w+' · חזרה: ״חזרה למגדל״'},
   apt:()=>sm()?'הקישו על מספר כדי להיכנס לחדר':tap()+' על מספר בתמונה כדי להיכנס לחדר ב-'+T360+' · חזרה: ״חזרה לקומה״',
-  arr:()=>sm()?'הקישו על נקודה כדי להיכנס אליה':tap()+' על נקודה כדי להיכנס אליה ב-'+T360+' · חזרה למגדל: ״דירות״',
+  arr:()=>sm()?'הקישו על נקודה כדי להיכנס אליה':tap()+' על נקודה כדי להיכנס אליה ב-'+T360+' · חזרה: ״חזרה למגדל״',
   tour:()=>touch()?'לסגירה הקישו על ✕ למעלה':'✕ או Esc סוגרים את התצוגה'
 };
 const hint=document.createElement('div');hint.id='hint';hint.setAttribute('aria-hidden','true');body.appendChild(hint);
@@ -130,7 +132,7 @@ const NAME={dist:()=>'השכונה, בחירת מגדל',home:()=>txt($('bname')
    - desktop: under the header (tower screen: at the bottom, under the tower)
    - held upright: in the bottom bar above the slider, in place of the small print (floor, home), above the picture (arrival)
    - held sideways: in the bottom row, between the slider and the small print */
-function place(k){let top=0;const z=parseFloat(getComputedStyle(hint).zoom)||1,l=innerWidth/2-150,r=innerWidth/2+150,hh=()=>hint.getBoundingClientRect().height,vis=e=>{if(!e||e.hidden)return false;const cs=getComputedStyle(e);return cs.display!=='none'&&cs.visibility!=='hidden'};
+function place(k){hint.classList.remove('nor');let top=0;const z=parseFloat(getComputedStyle(hint).zoom)||1,l=innerWidth/2-150,r=innerWidth/2+150,hh=()=>hint.getBoundingClientRect().height,vis=e=>{if(!e||e.hidden)return false;const cs=getComputedStyle(e);return cs.display!=='none'&&cs.visibility!=='hidden'};
   const set=(t,x)=>{hint.style.top=(t/z)+'px';hint.style.left=x==null?'':(x/z)+'px'};hint.style.top='0px';hint.style.left='';
   const safeB=()=>{const p=document.createElement('i');p.style.cssText='position:fixed;bottom:0;height:env(safe-area-inset-bottom,0px)';body.appendChild(p);const v=p.getBoundingClientRect().height;p.remove();return v};
   if(k==='tour'){const c=$('gl'),b=c?c.getBoundingClientRect():null,f=document.querySelector('.rfoot'),bk=$('rBook'),w=hint.getBoundingClientRect().width;
@@ -145,7 +147,9 @@ function place(k){let top=0;const z=parseFloat(getComputedStyle(hint).zoom)||1,l
   if(side()){const d=$('dn').getBoundingClientRect(),n=document.querySelector('.note').getBoundingClientRect(),w=hint.getBoundingClientRect().width;
     if(k==='home'){set(innerHeight-safeB()-10-hh());return}
     if(k==='arr'){const h=document.querySelector('header').getBoundingClientRect();set(h.bottom+8);return}
-    const sd=[...document.querySelectorAll('.side')].filter(vis).map(e=>e.getBoundingClientRect()).filter(b=>b.width&&b.bottom>innerHeight-90)[0],x0=d.width&&vis($('dn'))?d.right+10:20,x1=Math.min(n.width?n.left-10:innerWidth-20,sd?sd.left-10:1e9);set((d.height?d.top+d.height/2:innerHeight-30)-hh()/2,Math.max(x0,(x0+x1)/2-w/2)+w/2);return}
+    const sd=[...document.querySelectorAll('.side')].filter(vis).map(e=>e.getBoundingClientRect()).filter(b=>b.width&&b.bottom>innerHeight-90)[0],ng=$('navg'),gr=ng&&vis(ng)?ng.getBoundingClientRect():null,x0=Math.max(d.width&&vis($('dn'))?d.right+10:20,gr&&gr.width&&gr.top>innerHeight/2?gr.right+10:0),x1=Math.min(n.width?n.left-10:innerWidth-20,sd?sd.left-10:1e9);if(x1-x0>=w){set((d.height?d.top+d.height/2:innerHeight-30)-hh()/2,(x0+x1)/2);return}
+    /* no room in the bottom row (the back buttons are there): no hint, it would lie on the picture's points (the screen reader line still says it) */
+    hint.classList.add('nor');return}
   if(k==='home'){const c=document.querySelector('.schip:not([hidden])'),cb=c&&vis(c)?c.getBoundingClientRect():null;set((cb&&cb.height?cb.top-8:innerHeight-22*z)-hh());return}
   [document.querySelector('header'),$('pill'),$('back2')].forEach(e=>{if(!vis(e))return;
     const b=e.getBoundingClientRect();if(b.height&&b.top<innerHeight/3&&b.right>l&&b.left<r)top=Math.max(top,b.bottom)});set(top+12)}
