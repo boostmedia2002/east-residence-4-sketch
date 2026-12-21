@@ -54,7 +54,7 @@ Object.entries(T).forEach(([k,t])=>{
   /* pointing at tower 4 starts loading its picture, so it is ready when it opens */
   if(t.go==='er4'&&BLD==='er4')[g,tag].forEach(e=>e.addEventListener('pointerenter',()=>{const i=document.querySelector('#homeStage>img');if(i&&!i.getAttribute('src')&&!i._pre){i._pre=1;new Image().src=i.dataset.src}}));tag.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
   const hv=on=>{g.classList.toggle('hv',on);tag.classList.toggle('hv',on)};
-  [g,tag].forEach(e=>{e.addEventListener('pointerenter',()=>hv(true));e.addEventListener('pointerleave',()=>hv(false))})});
+  [g,tag].forEach(e=>{e.addEventListener('pointerenter',()=>hv(true));e.addEventListener('pointerleave',()=>hv(false));e.addEventListener('focus',()=>hv(true));e.addEventListener('blur',()=>hv(false))})});
 
 function hideMain(){if($('tour').classList.contains('on'))closeRoom();try{stopFly()}catch(e){}try{closePanel()}catch(e){}
   ['home','fly','flr','apt','arr','dist','bld'].forEach(s=>$(s).classList.remove('on'))}

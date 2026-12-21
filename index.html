@@ -375,7 +375,7 @@ body[data-s=fly]:not(.spg) .navg{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
 <link rel="stylesheet" href="sales.css?v=8">
-<link rel="stylesheet" href="district.css?v=9">
+<link rel="stylesheet" href="district.css?v=10">
 <link rel="stylesheet" href="phone.css?v=7">
 <script>/* which tower of the district this page shows: er4 (default) or er3 (?b=er3, same homes, own pictures) */
 window.BLD=(q=>['er3','er2','er1','west'].includes(q)?q:'er4')(String(new URLSearchParams(location.search).get('b')||'').trim().toLowerCase());
@@ -510,7 +510,7 @@ if(BLD!=='er4')document.title=BLDN+' · סקיצת תרגול';</script>
   </form>
 </dialog>
 
-<script src="sales.js?v=21"></script>
+<script src="sales.js?v=22"></script>
 <script>
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 /* touch screens never shrink the interface below its real size (text stays readable, buttons stay big enough for a finger) */
@@ -705,7 +705,7 @@ function startFly(f){if(busy)return;
 function playFly(f,bk){
   const fs=fv.parentNode;fs.style.transition='none';fs.classList.add('st0');fs.offsetWidth;fv.src=flyB[bk]||FLY[bk];fv.defaultPlaybackRate=fv.playbackRate=1;
   const hs=$('homeStage');let ready=0,zoomed=0;
-  const cut=()=>{if(!ready||!zoomed)return;if(where!=='home'){hs.classList.remove('in');busy=0;return}$('home').classList.add('snap','under');$('fly').classList.add('start');show('fly');flyAt=Date.now();$('fly').classList.remove('sk');setTimeout(()=>{if(where==='fly'&&!landing)$('fly').classList.add('sk')},700);clearTimeout(flyT);flyT=setTimeout(()=>{if(where==='fly')openFloor()},7000);requestAnimationFrame(()=>requestAnimationFrame(()=>{fs.style.transition='transform .7s ease-out';fs.classList.remove('st0')}));const p=fv.play();if(p&&p.catch)p.catch(()=>openFloor());const tick=()=>{if(where!=='fly'||landing)return;if(fv.duration&&fv.duration-fv.currentTime<(window.BD?(portraitFly()?.6:slotGlide()?1.0:.42):(portraitFly()?.3:slotGlide()?1.3:.12))){land(1);return}requestAnimationFrame(tick)};requestAnimationFrame(tick);setTimeout(()=>{$('home').classList.remove('snap','under');$('fly').classList.remove('start');hs.classList.remove('in')},400)};
+  const cut=()=>{if(!ready||!zoomed)return;if(where!=='home'){hs.classList.remove('in');busy=0;return}$('home').classList.add('snap','under');$('fly').classList.add('start');show('fly');flyAt=Date.now();$('fly').classList.remove('sk');setTimeout(()=>{if(where==='fly'&&!landing)$('fly').classList.add('sk')},700);clearTimeout(flyT);flyT=setTimeout(()=>{if(where==='fly')openFloor()},7000);requestAnimationFrame(()=>requestAnimationFrame(()=>{fs.style.transition='transform .7s ease-out';fs.classList.remove('st0')}));const p=fv.play();if(p&&p.catch)p.catch(()=>openFloor());phG=floor===PHT&&!portraitFly()&&slotGlide();const tick=()=>{if(where!=='fly'||landing)return;if(fv.duration&&fv.duration-fv.currentTime<(phG?PHG0:window.BD?(portraitFly()?.6:slotGlide()?1.0:.42):(portraitFly()?.3:slotGlide()?1.3:.12))){land(1);return}requestAnimationFrame(tick)};requestAnimationFrame(tick);setTimeout(()=>{$('home').classList.remove('snap','under');$('fly').classList.remove('start');hs.classList.remove('in')},400)};
   zoomed=1;
   const go=()=>{fv.removeEventListener('loadeddata',go);clearTimeout(slowT);ready=1;cut()};
   /* a slow connection: after 2.6 s without a first frame the tower dives into the floor instead */
@@ -714,7 +714,11 @@ function playFly(f,bk){
 /* tower 4 and 3 films: the swap to the floor plate happens inside the motion blur 0.5 s before the end, the plate settles sharp 0.1 s before the end
    (the last 5 frames are the floor picture itself), so the cut to the floor screen comes 0.12 s before the end; other towers keep their own timings */
 /* landing: where the floor picture is not full-screen (floor 20 in its frame, phones), the last still of the film glides into the picture's place instead of jumping */
-let landing=0,landT=0;
+let landing=0,landT=0,phG=0;
+/* penthouse floor (picture in a smaller frame): the film shrinks into the frame while the camera still rushes at the roof (PHG0 s before the end)
+   and is in place before the plate shows sharp (PHG1 s before the end); the last frames, which are the floor picture itself, then play in the frame
+   and the floor screen replaces the last one exactly, with no shrink of the plate */
+const PHG0=1.6,PHG1=.32;
 /* when the floor picture sits in a smaller frame (phone, desktop floor 20) the film starts gliding into that frame
    during the dive, while the camera still rushes forward, so the landing never reads as a pull-back */
 /* phone held upright: the film fills the screen and the floor picture is a thin strip, so any glide reads as a pull-back;
@@ -727,9 +731,9 @@ function land(auto){if(where!=='fly'||landing)return;const fs=fv.parentNode,st=$
   /* skip: the film stops at once and fades out fast over the floor picture (no glide, no double picture) */
   if(early)fv.pause();
   $('home').classList.remove('under');$('fly').classList.remove('start');
-  const fade=auto&&portraitFly();landing=1;const S=fs.style,E=' '+(auto&&rem>.6?Math.max(.5,rem-(window.BD?.4:.1)).toFixed(2):'.5')+(window.BD&&auto?'s cubic-bezier(.4,0,.6,1)':'s cubic-bezier(.45,0,.25,1)');S.transition='none';S.transform='none';S.left=a.left+'px';S.top=a.top+'px';S.width=a.width+'px';S.height=a.height+'px';
+  const fade=auto&&portraitFly(),ph=auto&&phG&&!fade&&rem>PHG1+.3;landing=1;const S=fs.style,E=' '+(ph?(rem-PHG1).toFixed(2):auto&&rem>.6?Math.max(.5,rem-(window.BD?.4:.1)).toFixed(2):'.5')+(ph?'s cubic-bezier(.3,0,.2,1)':window.BD&&auto?'s cubic-bezier(.4,0,.6,1)':'s cubic-bezier(.45,0,.25,1)');S.transition='none';S.transform='none';S.left=a.left+'px';S.top=a.top+'px';S.width=a.width+'px';S.height=a.height+'px';
   $('flr').classList.add('under');$('fly').classList.add('land');fs.offsetWidth;
-  const done=e=>{if(e&&(e.target!==fs||e.propertyName!==(same||fade||early?'opacity':'width')))return;fs.removeEventListener('transitionend',done);clearTimeout(landT);if(!landing)return;if(where==='fly')openFloor();else endLand()};
+  const done=e=>{if(e&&(e.target!==fs||e.propertyName!==(same||fade||early?'opacity':'width')))return;fs.removeEventListener('transitionend',done);clearTimeout(landT);if(!landing)return;if(ph&&where==='fly'&&!fv.ended&&!fv.paused&&fv.duration-fv.currentTime>.03){requestAnimationFrame(()=>done());return}if(where==='fly')openFloor();else endLand()};
   /* the floor screen is painted underneath first (two frames), so the glide itself is not held up and always runs to its end */
   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!landing)return;fs.addEventListener('transitionend',done);clearTimeout(landT);landT=setTimeout(done,2000);
     if(fade){S.transition='opacity .45s ease';S.opacity=0;return}if(early){S.transition='opacity .16s ease';S.opacity=0;return}S.transition='left'+E+',top'+E+',width'+E+',height'+E+',border-radius'+E+(early?',opacity'+E:'');if(early)S.opacity=0;if(same)return;S.left=b.left+'px';S.top=b.top+'px';S.width=b.width+'px';S.height=b.height+'px';S.borderRadius=getComputedStyle(st.querySelector('img')||st).borderRadius}))}
@@ -789,20 +793,25 @@ function placeCard(b){const c=b.querySelector('.uc');if(!c||port.matches||innerH
   const av=[],door=doorEls[k];if(door&&!door.hidden){const d=door.getBoundingClientRect();av.push([d.left-8,d.top-8,d.right+8,d.bottom+8,1000])}
   /* the other homes' tags stay readable under the card */document.querySelectorAll('#flrStage .utag').forEach(e=>{if(e===b||!e.offsetParent||getComputedStyle(e).display==='none')return;const r=e.getBoundingClientRect();if(r.width)av.push([r.left-4,r.top-4,r.right+4,r.bottom+4,300])});
   ['pill','lg','dn','hint','sCk','navg'].forEach(id=>{const e=$(id);const cs=e&&getComputedStyle(e);if(e&&!e.hidden&&cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity>0){const r=e.getBoundingClientRect();if(r.width)av.push([r.left-6,r.top-6,r.right+6,r.bottom+6,400])}});
-  document.querySelectorAll('#flrStage .itag.main').forEach(e=>{if(e.offsetParent&&getComputedStyle(e).display!=='none'){const r=e.getBoundingClientRect();av.push([r.left,r.top,r.right,r.bottom,200])}});
+  /* the lobby label and the other floor labels stay readable too */document.querySelectorAll('#flrStage .itag').forEach(e=>{if(e.offsetParent&&getComputedStyle(e).display!=='none'&&+getComputedStyle(e).opacity>0){const r=e.getBoundingClientRect();if(r.width)av.push([r.left-4,r.top-4,r.right+4,r.bottom+4,300])}});
   const top=$('tRes').getBoundingClientRect().bottom+6,bot=innerHeight-62*z,xs=[].concat(...own.map(P=>P.map(q=>q[0]))),ys=[].concat(...own.map(P=>P.map(q=>q[1])));
   const hb=xs.length?[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]:[T.left,T.top,T.right,T.bottom];
-  /* tried places: beside the tag, beside the home's outer box on every side, and a fine grid over the whole screen as the last resort */
-  const cand=[[T.left-g-W,(T.top+T.bottom)/2-H/2],[T.right+g,(T.top+T.bottom)/2-H/2]];
-  for(let f=0;f<=1;f+=.25){cand.push([hb[0]-g-W,hb[1]+f*(hb[3]-hb[1])-f*H],[hb[2]+g,hb[1]+f*(hb[3]-hb[1])-f*H],[hb[0]+f*(hb[2]-hb[0])-f*W,hb[1]-g-H],[hb[0]+f*(hb[2]-hb[0])-f*W,hb[3]+g])}
+  const ownP=own.length?own:[[[T.left,T.top],[T.right,T.top],[T.right,T.bottom],[T.left,T.bottom]]];
+  /* gap between a box and the home's own outline (0 when they touch or cross) */
+  const sd=(px,py,a,b2)=>{const vx=b2[0]-a[0],vy=b2[1]-a[1],L=vx*vx+vy*vy,t=L?Math.max(0,Math.min(1,((px-a[0])*vx+(py-a[1])*vy)/L)):0;return Math.hypot(px-a[0]-t*vx,py-a[1]-t*vy)};
+  const gap=r=>{let m=1e9;ownP.forEach(P=>{const n=P.length;for(let j=0;j<n;j++){const a=P[j],c=P[(j+1)%n];
+      const dx=Math.max(0,r[0]-a[0],a[0]-r[2]),dy=Math.max(0,r[1]-a[1],a[1]-r[3]);m=Math.min(m,Math.hypot(dx,dy));
+      [[r[0],r[1]],[r[2],r[1]],[r[2],r[3]],[r[0],r[3]]].forEach(q=>{m=Math.min(m,sd(q[0],q[1],a,c))})}});return m};
+  /* tried places: every spot around the home (fine step) and a coarse grid over the whole screen as the last resort */
+  const cand=[];for(let x=hb[0]-W-30;x<=hb[2]+30;x+=6)for(let y=hb[1]-H-30;y<=hb[3]+30;y+=6)cand.push([x,y]);
   for(let x=8;x+W<=innerWidth-8;x+=24)for(let y=top;y+H<=bot;y+=24)cand.push([x,y]);
+  /* order of rules: on screen and off the buttons > never on its own home > touching distance (8-24 px) > off the other tags and labels > on free space > close */
   let best=null,bs=1e18;cand.forEach(([x,y])=>{const r=[x,y,x+W,y+H];
-    let sc=(Math.max(0,8-r[0])+Math.max(0,r[2]-innerWidth+8)+Math.max(0,top-r[1])+Math.max(0,r[3]-bot))*1e7;
-    own.forEach(P=>{sc+=polyIn(P,r[0]-4,r[1]-4,r[2]+4,r[3]+4)*1e4});if(sc>=bs)return;
-    av.forEach(([a,b2,cc,d,w])=>{const ox=Math.max(0,Math.min(cc,r[2])-Math.max(a,r[0])),oy=Math.max(0,Math.min(d,r[3])-Math.max(b2,r[1]));sc+=ox*oy*w});if(sc>=bs)return;
-    /* toward free space: off the other homes and the lobby where it can, and close to the home */
+    let sc=(Math.max(0,8-r[0])+Math.max(0,r[2]-innerWidth+8)+Math.max(0,top-r[1])+Math.max(0,r[3]-bot))*1e9;
+    own.forEach(P=>{sc+=polyIn(P,r[0]-6,r[1]-6,r[2]+6,r[3]+6)*1e6});if(sc>=bs)return;
+    const d=gap(r);sc+=d<8?(8-d)*1e6:d>24?(d-24)*1e6:Math.abs(d-14)*20;if(sc>=bs)return;
+    av.forEach(([a,b2,cc,dd,w])=>{const ox=Math.max(0,Math.min(cc,r[2])-Math.max(a,r[0])),oy=Math.max(0,Math.min(dd,r[3])-Math.max(b2,r[1]));sc+=ox*oy*(w>=1000?1e5:w>=400?1e8:w)});if(sc>=bs)return;
     oth.forEach(P=>{sc+=polyIn(P,r[0],r[1],r[2],r[3])*1.2});if(lob)sc+=polyIn(lob,r[0],r[1],r[2],r[3]);
-    const dx=Math.max(0,hb[0]-r[2],r[0]-hb[2]),dy=Math.max(0,hb[1]-r[3],r[1]-hb[3]);sc+=Math.hypot(dx,dy)*120;
     if(sc<bs){bs=sc;best=[x,y]}});
   c.style.cssText='left:'+((best[0]-T.left)/z).toFixed(1)+'px;top:'+((best[1]-T.top)/z).toFixed(1)+'px;right:auto;bottom:auto;transform:none'}
 ['pointerover','pointerout','focusin','focusout'].forEach(t=>document.addEventListener(t,e=>{const el=e.target.closest&&e.target.closest('[data-k]');if(el)hot(el.dataset.k,t==='pointerover'||t==='focusin')}));
@@ -1144,6 +1153,6 @@ setTimeout(()=>{if(window.SALES&&SALES.live)return;if($('tour').classList.contai
 /* every screen that is not the district opening screen loads its pictures at once */
 if(!(BLD==='er4'&&(!location.hash||location.hash==='#district'||/^#(b|site)-/.test(location.hash))))arm();
 </script>
-<script src="district.js?v=16"></script>
+<script src="district.js?v=17"></script>
 </body>
 </html>

@@ -3,8 +3,8 @@
 #dseg{position:absolute;inset:0;width:100%;height:100%}
 #dseg .dt{cursor:pointer;outline:none}
 #dseg polygon{fill:rgba(241,236,226,0);stroke:rgba(241,236,226,0);stroke-width:2;transition:fill .2s,stroke .2s;vector-effect:non-scaling-stroke}
-#dseg .dt.hv polygon,#dseg .dt:focus-visible polygon{fill:rgba(241,236,226,.16);stroke:rgba(241,236,226,.95)}
-#dseg .dt.build.hv polygon{fill:rgba(255,190,90,.14);stroke:rgba(255,200,120,.95)}
+/* owner rule: a hover outline must be 100% exact or not drawn: the tower shapes stay invisible hit areas, the tag lights up instead */
+#dseg .dt polygon,#dseg .dt.hv polygon,#dseg .dt:focus-visible polygon{fill:rgba(0,0,0,0);stroke:none}
 .dtag{position:absolute;transform:translate(-50%,calc(-100% - 10px));zoom:var(--z);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px;border-radius:12px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap;transition:background .2s,color .2s}
 .dtag b{font-size:11px;font-weight:700;letter-spacing:.03em}.dtag span{font-size:9.5px;color:var(--mute)}
 .dtag.open b::after{content:'';display:inline-block;width:6px;height:6px;margin-inline-start:6px;border-radius:50%;background:#7fd18b;vertical-align:1px}

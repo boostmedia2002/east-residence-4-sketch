@@ -308,7 +308,7 @@ function towerCfg(){const nm=TWNM,ks=Object.keys(UNITS),R=ks.filter(k=>!UNITS[k]
   [cand[0],cand[Math.floor(cand.length/2)]].forEach(k=>{if(k)add(I('img/apt_'+k+'.jpg'),'דירה '+k+' · '+UNITS[k].name)});
   if(P.length){if(window.BD)add(I('img/apt_PA.jpg'),'הפנטהאוזים · '+UNITS.PA.name+' ו'+UNITS.PB.name);
     else add(I('img/floor_ph.jpg'),'קומת הפנטהאוזים')}
-  g.push({src:I('fly/floor.mp4'),type:'video',poster:(TWC==='er4'?'img/':'img/'+TWC+'/')+'fly_poster.jpg',cap:'סרטון: טיסה אל הקומה'});/* a frame of the film, not the floor picture next to it */cfg.gallery=g}
+  /* each tower's own film, also where a floor click has no flight (D.FLY=0) */g.push({src:window.BD&&!/^fly\/\w+\//.test(I('fly/floor.mp4'))?'fly/'+TWC+'/floor.mp4?v=61':I('fly/floor.mp4'),type:'video',poster:(TWC==='er4'?'img/':'img/'+TWC+'/')+'fly_poster.jpg',cap:'סרטון: טיסה אל הקומה'});/* a frame of the film, not the floor picture next to it */cfg.gallery=g}
 /* tower 4 (the settings file holds its texts): the views line also comes from the homes' data, so it can never disagree with them */
 function er4Cfg(){const a=cfg.about||{},vt=viewsText();if(vt&&a.paragraphs&&a.paragraphs.length)cfg.about=Object.assign({},a,{paragraphs:[vt].concat(a.paragraphs.slice(1))})}
 let mapObj=null,leafP=null;
