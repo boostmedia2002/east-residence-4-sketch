@@ -399,7 +399,7 @@ document.documentElement.dataset.b=BLD;window.BLDN={er3:'East Residence 3',er2:'
 window.ER3F=new Set(['01','02','03','04','05','06','07','08','PB'].flatMap(k=>['img/apt_'+k+'.jpg','img/apt_'+k+'_n.jpg','img/th_'+k+'.jpg']).concat(['fly/ph.mp4','fly/floor.mp4','fly/mid.mp4','fly/low.mp4','fly/ph_m.mp4','fly/floor_m.mp4','fly/mid_m.mp4','fly/low_m.mp4','img/home.jpg','img/apt_PA.jpg','img/apt_PA_n.jpg','img/th_PA.jpg','img/arrival.jpg','img/arrival_n.jpg','img/lobby_th.jpg','pano/lobby_day.jpg','pano/lobby_night.jpg'].concat(['floor','floor_low','floor_mid','floor_ph'].flatMap(f=>['img/'+f+'.jpg','img/'+f+'_n.jpg']),'01_balcony 01_bedroom 01_bedroom2 01_kitchen 01_living 02_balcony 02_bedroom 02_bedroom2 02_kitchen 02_living 03_balcony 03_bedroom 03_bedroom2 03_kitchen 03_living 04_balcony 04_bedroom 04_bedroom2 04_kitchen 04_living 05_balcony 05_bedroom 05_kitchen 05_living 06_balcony 06_bedroom 06_kitchen 06_living 07_balcony 07_bedroom 07_bedroom2 07_kitchen 07_living 08_balcony 08_bedroom 08_bedroom2 08_kitchen 08_living PA_bedroom PA_bedroom2 PA_bedroom3 PA_kitchen PA_living PA_terrace PB_bedroom PB_bedroom2 PB_bedroom3 PB_kitchen PB_living PB_terrace'.split(' ').flatMap(k=>['pano/'+k+'_day.jpg','pano/'+k+'_night.jpg']))));
 window.IP=p=>{if(window.BD)return BD.ip(p);if(BLD==='er3'&&ER3F.has(p))p=p.replace(/^(img|pano|fly)\//,'$1/er3/');return p.replace(/\/apt_P[AB](_n)?\.jpg$/,'/floor_ph$1.jpg')};
 if(BLD!=='er4')document.title=BLDN+' · סקיצת תרגול';</script>
-<script src="bld.js?v=57"></script>
+<script src="bld.js?v=58"></script>
 </head>
 <body>
 
@@ -576,6 +576,7 @@ const KY=BD?BD.KY:{'01_kitchen':-1.2,'02_kitchen':3.14,'03_kitchen':3.14,'04_kit
 /* every panorama has the window (on a balcony: the middle of the view) in the middle of the picture, except these (radians from the middle, by picture file; measured on the pictures) */
 const WINF={'06_balcony':1.07,'er3/06_balcony':1.07,'west/09_balcony':-1.07};
 if(!window.BD&&UNITS['01'])UNITS['01'].rh=Object.assign({},UNITS['01'].rh,{balcony:180}); /* ER4/ER3 home 01: balcony deck runs along the south side */
+if(!window.BD){const BV={'01':[180,'נוף לדרום ולמזרח (אתרי הבנייה של השכונה ואגם קטן בין הווילות)'],'05':[0,'נוף לצפון (מגדלי JLT וקו הרקיע של המרינה)']};Object.entries(BV).forEach(([k,[h,v]])=>{if(!UNITS[k])return;UNITS[k].rh=Object.assign({},UNITS[k].rh,{balcony:h});UNITS[k].rn=Object.assign({},UNITS[k].rn,{balcony:['מרפסת',v]})})} /* ER4/ER3 balconies of 01 (south deck) and 05 (north strip): compass and caption follow the plan and the picture */
 /* the other towers' kitchens are the same rooms as tower 4's (matched picture by picture): they open on the kitchen like tower 4's; ER2/ER1 master bedroom 03 opens on the bed */
 const OPENF={'er2/01_kitchen':-1.2,'er1/01_kitchen':-1.2,'west/01_kitchen':-1.2,'er2/02_kitchen':3.14,'er1/02_kitchen':3.14,'west/05_kitchen':3.14,'er2/03_kitchen':3.14,'er1/03_kitchen':3.14,'west/04_kitchen':3.14,
  'er2/04_kitchen':-1.95,'er1/04_kitchen':-1.95,'west/02_kitchen':-1.95,'west/07_kitchen':-1.95,'er2/05_kitchen':-1.7,'er1/05_kitchen':-1.7,'west/03_kitchen':-1.7,'west/09_kitchen':-2.6,'er2/03_bedroom':3.0,'er1/03_bedroom':3.0};
