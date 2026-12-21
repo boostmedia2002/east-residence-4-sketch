@@ -247,16 +247,23 @@ dialog .row .no{border:1px solid var(--line)}
   .utag b{font-size:12px}
   .utag:hover,.utag.hot,.utag:focus-visible{z-index:8}
   #flrStage:has(.utag:hover) .utag:not(:hover),#flrStage:has(.utag:hover) .itag,#flrStage:has(.utag.hot) .utag:not(.hot):not(:hover),#flrStage:has(.utag.hot) .itag{opacity:.25}.utag,.itag{transition:opacity .15s}
-  .utag .uc{display:block;position:absolute;right:calc(100% + 10px);top:50%;width:214px;transform:translateY(-50%) translateX(6px);padding:8px;border-radius:13px;background:rgba(14,14,16,.98);border:1px solid var(--line);color:#fff;text-decoration:none;text-align:start;white-space:normal;opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+  .utag .uc{display:block;position:absolute;zoom:calc(1/var(--z));right:calc(100% + 10px);top:50%;width:244px;transform:translateY(-50%) translateX(6px);padding:9px;border-radius:13px;background:rgba(14,14,16,.98);border:1px solid var(--line);color:#fff;text-decoration:none;text-align:start;white-space:normal;opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;box-shadow:0 14px 40px rgba(0,0,0,.5)}
   .utag.lt .uc{right:auto;left:calc(100% + 10px);transform:translateY(-50%) translateX(-6px)}
   .utag.up .uc{top:auto;bottom:-8px;transform:translateX(6px)}.utag.up.lt .uc{transform:translateX(-6px)}
   .utag:hover .uc,.utag:focus-visible .uc,.utag.hot .uc{opacity:1;transform:translateY(-50%)}.utag.up:hover .uc,.utag.up:focus-visible .uc,.utag.up.hot .uc{transform:none}
-  .uc i{display:block;height:108px;border-radius:8px;background:#222 center/cover no-repeat}
-  .utag .uc b{display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:#fff}
-  .utag .uc span{display:block;margin-top:3px;font-size:11px;font-weight:400;color:rgba(255,255,255,.82)!important}
-  .utag .uc em{display:block;margin-top:7px;font-style:normal;font-size:10px;color:rgba(255,255,255,.7)!important}
+  .uc i{display:block;height:96px;border-radius:8px;background:#222 center/cover no-repeat}
+  .utag .uc b{display:block;margin-top:8px;font-size:15px;font-weight:700;color:#fff}
+  .utag .uc span{display:block;margin-top:3px;font-size:13px;line-height:1.35;font-weight:400;color:rgba(255,255,255,.9)!important}
+  .utag .uc em{display:block;margin-top:6px;font-style:normal;font-size:13px;color:rgba(255,255,255,.74)!important}
   .utag.dw .uc{top:-8px;transform:translateX(6px)}.utag.dw.lt .uc{transform:translateX(-6px)}.utag.dw:hover .uc,.utag.dw:focus-visible .uc,.utag.dw.hot .uc{transform:none}
-  .utag .uc.hz{width:300px;min-height:92px;padding-right:113px}.uc.hz i{position:absolute;right:8px;top:8px;width:96px;height:76px}.utag .uc.hz b{margin-top:0}.utag .uc.hz em{margin-top:5px}
+  /* smaller forms of the card: picture beside the text, a smaller picture, no picture (the text never shrinks) */
+  .utag .uc.hz{width:350px;min-height:96px;padding-right:126px}.uc.hz i{position:absolute;right:9px;top:9px;width:108px;height:80px}.utag .uc.hz b{margin-top:0}
+  .uc.np i,.uc.ln i{display:none}.utag .uc.np b,.utag .uc.ln b{margin-top:0}.utag .uc.np{width:300px}
+  .utag .uc.ln{width:400px;padding:7px 10px}.utag .uc.ln b,.utag .uc.ln b+span{display:inline}.utag .uc.ln b+span:before{content:' · '}.utag .uc.ln span{line-height:1.3;margin-top:2px}.utag .uc.ln em{margin-top:3px}
+  /* the hovered home: its tag gets a gold ring, and a thin gold line runs from the card to it */
+  #flrStage .utag.hot{box-shadow:0 0 0 2px #d9b56a,0 0 0 5px rgba(217,181,106,.28),0 6px 22px rgba(0,0,0,.5)}
+  #hlink{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:7;opacity:0;transition:opacity .16s}#hlink.on{opacity:1}
+  #hlink line{stroke:#e2c27f;stroke-width:1.75;stroke-linecap:round}#hlink .hb{stroke:rgba(0,0,0,.45);stroke-width:3.5}#hlink circle{fill:#e2c27f;stroke:rgba(0,0,0,.5);stroke-width:1}
   /* apartment: numbers only, the name shows in the hover card */
   .hs .hn{display:none}#arrStage .hs .hn{display:block}
   /* day and night in the middle of the bottom edge, the hour above the handle */
@@ -367,6 +374,8 @@ body[data-s=fly]:not(.spg) .navg{display:none!important}
   .navg.tg{gap:4px}.navg.tg button{padding:0 8px 0 9px;font-size:12px;gap:4px}
 }
 /* phone held sideways: the tower name reads from its start (Latin name inside a right-to-left header) and fits */
+/* phone held sideways: the home's save heart sits in the title row of the facts card, so the short card never cuts it */
+@media (orientation:landscape) and (max-height:499px){#aptSide #asT,#aptSide #asE{margin-left:42px}#aptSide .sub.ins .fv{position:absolute;left:10px;top:9px;width:32px;height:32px;padding:0;flex:none}#aptSide .sub.ins .fv span{display:none}}
 @media (orientation:landscape) and (max-height:499px){#bname{direction:ltr;unicode-bidi:isolate;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.05em}}
 /* phone held sideways: a compact slider, the back buttons right after it, the arrival places as a short column on the right, the 360 caption starts after the buttons */
 @media (orientation:landscape) and (max-height:499px){
@@ -515,7 +524,7 @@ if(BLD!=='er4')document.title=BLDN+' · סקיצת תרגול';</script>
   </form>
 </dialog>
 
-<script src="sales.js?v=22"></script>
+<script src="sales.js?v=23"></script>
 <script>
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 /* touch screens never shrink the interface below its real size (text stays readable, buttons stay big enough for a finger) */
@@ -544,7 +553,7 @@ if(!BD)Object.assign(UNITS,{
 const V4=Object.fromEntries(Object.entries(UNITS).map(([k,u])=>[k,(u.view||'').replace('East Residence 3','East Residence 4')]));
 if(window.BLD==='er3')Object.entries({'01':'נוף למזרח (המגדל התאום East Residence 4, אתרי הבנייה ואגם Serenity)','02':'נוף לדרום (האגמים של ג׳ומיירה איילנדס ו-East Residence 2)','03':'נוף לדרום (האגמים של ג׳ומיירה איילנדס ו-East Residence 2)','04':'נוף לדרום-מערב (East Residence 2, West Residence והמועדון)','05':'נוף למערב (West Residence, המועדון ומגדל אלמס)','08':'נוף לצפון-מזרח (המגדל התאום East Residence 4 ומגדלי JLT)',PA:'נוף לדרום (האגמים של ג׳ומיירה איילנדס ו-East Residence 2)'}).forEach(([k,v])=>{if(UNITS[k])UNITS[k].view=v});
 /* Latin names (East Residence 3, JLT, Uptown) never break over two lines: non-breaking spaces inside them */
-const NBL=s=>String(s).replace(/[A-Za-z0-9][A-Za-z0-9.'’-]*(?: [A-Za-z0-9][A-Za-z0-9.'’-]*)+/g,m=>m.replace(/ /g,'\u00a0')), BLDNB=NBL(BLDN);
+const NBL=s=>String(s).replace(/[A-Za-z0-9][A-Za-z0-9.'’-]*(?: [A-Za-z0-9][A-Za-z0-9.'’-]*)+/g,m=>m.replace(/ /g,'\u00a0')), BLDNB=NBL(BLDN), /* Latin names inside a Hebrew line, isolated so brackets and numbers stay on their side */ BDI=s=>NBL(s).replace(/(\d) (ו-\d)/g,'$1\u00a0$2').replace(/[A-Za-z][A-Za-z0-9\u00a0.'’-]*[A-Za-z0-9]/g,'<bdi>$&</bdi>');
 Object.values(UNITS).forEach(u=>['view','name'].forEach(p=>{if(u[p])u[p]=NBL(u[p])}));
 const ROOMS={living:['סלון',null],kitchen:['מטבח','מטבח פתוח לסלון ולפינת האוכל'],bedroom:['חדר שינה הורים','ארונות קיר ויציאה למרפסת'],bedroom2:['חדר שינה שני','ארון קיר וחלון מהרצפה עד התקרה'],bedroom3:['חדר שינה שלישי',null],bedroom4:['חדר שינה רביעי',null],study:['חדר עבודה','חדר פנימי עם ספרייה'],bathroom:['חדר רחצה','חיפוי אבן וזכוכית'],balcony:['מרפסת',null],terrace:['מרפסת',null]};
 const RK=['living','bedroom','bathroom'];
@@ -783,41 +792,73 @@ const ZN=BD?BD.ZN:{lob:[[27,40.5],[55.8,40.5],[55.8,35.8],[65.6,35.8],[65.6,40.5
 function unitAt(ev){const r=$('flrStage').getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*100,y=(ev.clientY-r.top)/r.height*100;
   if(floor===PHT)return pip(ZN.lobP,x,y)?null:pip(ZN.PB,x,y)||pip(ZN.PBp,x,y)?'PB':pip(ZN.PA,x,y)||pip(ZN.PAp,x,y)?'PA':null;
   if(!pip(ZN.foot,x,y)||pip(ZN.lob,x,y))return null;for(const k of ORDER)if(pip(ZN.u[k],x,y))return k;let best=null,bd=1e9;ORDER.forEach(k=>{const[px,py]=UNITS[k].pos,d=Math.hypot((px-x)*16/9,py-y);if(d<bd){bd=d;best=k}});return best}
-{const st=$('flrStage');let hk=null;const setH=k=>{if(k===hk)return;if(hk)hot(hk,false);hk=k;if(k)hot(k,true);st.style.cursor=k?'pointer':''};
-  st.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const t=e.target.closest('.utag');setH(where==='flr'&&!busy&&!$('flr').classList.contains('zoom')?(t?t.dataset.k:unitAt(e)):null)});
+{const st=$('flrStage');let hk=null,offT=0;
+  /* one home stays lit while the pointer is anywhere on it (its tag or its area); a short grace before it goes off, so moving between tag and area or between two homes never flickers */
+  const setH=(k,now)=>{clearTimeout(offT);if(k===hk){if(k&&tagEls[k]&&!tagEls[k].classList.contains('hot'))hot(k,true);return}
+    if(!k&&!now&&hk){offT=setTimeout(()=>setH(null,1),200);return}
+    if(hk)hot(hk,false);hk=k;if(k)hot(k,true);st.style.cursor=k?'pointer':''};
+  st.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const t=e.target.closest('.utag');setH(where==='flr'&&!busy&&!$('flr').classList.contains('zoom')?(t?t.dataset.k:unitAt(e)):null,where!=='flr')});
   st.addEventListener('pointerleave',()=>setH(null));
-  st.addEventListener('click',e=>{if(where!=='flr'||busy||$('flr').classList.contains('zoom')||e.target.closest('.utag,button,a'))return;const k=unitAt(e);if(k){setH(null);openUnit(k)}})}
+  st.addEventListener('click',e=>{if(where!=='flr'||busy||$('flr').classList.contains('zoom')||e.target.closest('.utag,button,a'))return;const k=unitAt(e);if(k){setH(null,1);openUnit(k)}});
+  st.addEventListener('click',e=>{if(e.target.closest('.utag'))setH(null,1)},true)}
 /* phone held upright: the dark bottom bar is a real catcher, so a tap on it never lands on a key-plan cell scrolled under it (or snaps to one just above) */
 ['flr','apt'].forEach(id=>{const d=document.createElement('div');d.className='tbar';d.setAttribute('aria-hidden','true');d.addEventListener('click',e=>{e.stopPropagation();e.preventDefault()});$(id).appendChild(d)});
 function tbh(){['flr','apt'].forEach(id=>{const h=getComputedStyle($(id),'::after').height;if(h&&/px$/.test(h))$(id).style.setProperty('--tbh',h)})}
 ['touchstart','pointerdown'].forEach(t=>addEventListener(t,tbh,{capture:true,passive:true}));/* the cookie strip closing makes the bar shorter */addEventListener('click',()=>setTimeout(tbh,60),true);addEventListener('hashchange',()=>setTimeout(tbh,60));addEventListener('resize',tbh);setTimeout(tbh,500);
 /* hovering a residence anywhere (picture, map, list) lights it up everywhere */
 function hot(k,on){document.querySelectorAll('[data-k="'+k+'"]').forEach(e=>e.classList.toggle('hot',on));
-  /* its card opens in a free spot of the screen, off every home, tag, label and button */
-  if(on&&tagEls[k])placeCard(tagEls[k])}
-/* the card never lies on the floor drawing: it opens in one free spot of the screen, off every home, every tag, the lobby and every button (the same spot for every home of the floor); the hovered home's tag lights up as the link */
-function placeCard(b){const c=b.querySelector('.uc');if(!c||port.matches||innerHeight<500||!b.offsetParent)return;
-  c.style.cssText='';c.classList.remove('hz');const T=b.getBoundingClientRect(),z=parseFloat(getComputedStyle(b).zoom)||1,S=$('flrStage').getBoundingClientRect(),VW=innerWidth,VH=innerHeight;
-  /* keep-out mask, 4 px cells: all homes (+10 px), the lobby, the floor slab, every tag and label, every door and every button on screen */
-  const Q=4,GW=Math.ceil(VW/Q),GH=Math.ceil(VH/Q),cv=placeCard.cv||(placeCard.cv=document.createElement('canvas'));cv.width=GW;cv.height=GH;const x=cv.getContext('2d');x.fillStyle='#000';x.strokeStyle='#000';x.lineJoin='round';x.lineWidth=20/Q;
-  const okP=P=>P&&P.length>2&&P.some(q=>q[0]||q[1]),poly=P=>{x.beginPath();P.forEach((q,i)=>x[i?'lineTo':'moveTo']((S.left+q[0]/100*S.width)/Q,(S.top+q[1]/100*S.height)/Q));x.closePath();x.fill();x.stroke()};
-  const zs=floor===PHT?[].concat(...PHK.map(o=>[ZN[o],ZN[o+'p']]),[ZN.lobP]):[ZN.foot,ZN.lob,...ORDER.map(o=>ZN.u&&ZN.u[o])];zs.filter(okP).forEach(poly);
-  const box=(e,m)=>{const r=e.getBoundingClientRect();if(r.width&&r.height)x.fillRect((r.left-m)/Q,(r.top-m)/Q,(r.width+2*m)/Q,(r.height+2*m)/Q)},vis=e=>{if(!e||e.hidden||!e.getClientRects().length)return false;const cs=getComputedStyle(e);return cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity>0};
+  /* its card opens in the floor's one free spot of the screen, off every home, tag, label and button, with a thin line to the home's tag */
+  if(on&&tagEls[k])placeCard(tagEls[k]);else if(!on&&hlink.k===k)hlink.off()}
+const hlink=(()=>{const N='http://www.w3.org/2000/svg',g=document.createElementNS(N,'svg');g.id='hlink';g.setAttribute('aria-hidden','true');g.style.cssText='position:absolute;pointer-events:none';
+  g.innerHTML='<line class="hb"/><line class="hl"/><circle r="3.5"/>';$('flrStage').appendChild(g);
+  const L=g.querySelectorAll('line'),C=g.querySelector('circle'),o={k:null,off(){o.k=null;g.classList.remove('on')}};
+  o.draw=(k,b,c)=>{const S=$('flrStage').getBoundingClientRect(),T=b.getBoundingClientRect(),R=c.getBoundingClientRect();if(!S.width||!R.width){o.off();return}
+    g.setAttribute('viewBox','0 0 '+S.width.toFixed(1)+' '+S.height.toFixed(1));g.setAttribute('preserveAspectRatio','none');
+    const tx=T.left+T.width/2,ty=T.top+T.height/2,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ax=cl(tx,R.left,R.right),ay=cl(ty,R.top,R.bottom);
+    /* the line ends on the tag's edge (a small dot there), not under it */
+    const dx=ax-tx,dy=ay-ty,hw=T.width/2+3,hh=T.height/2+3,f=Math.min(dx?hw/Math.abs(dx):1e9,dy?hh/Math.abs(dy):1e9,1),bx=tx+dx*f,by=ty+dy*f;
+    L.forEach(l=>{l.setAttribute('x1',(ax-S.left).toFixed(1));l.setAttribute('y1',(ay-S.top).toFixed(1));l.setAttribute('x2',(bx-S.left).toFixed(1));l.setAttribute('y2',(by-S.top).toFixed(1))});
+    C.setAttribute('cx',(bx-S.left).toFixed(1));C.setAttribute('cy',(by-S.top).toFixed(1));o.k=k;g.classList.add('on')};
+  return o})();
+/* the card never lies on the floor drawing: it opens in ONE free spot of the screen per floor (worked out once from all the homes, tags, the lobby and every button of that floor, then kept), off every home, every tag, the lobby and every button; a gold line joins it to the hovered home's tag */
+function placeCard(b){const c=b.querySelector('.uc');if(!c||port.matches||innerHeight<500||!b.offsetParent){hlink.off();return}
+  const S=$('flrStage').getBoundingClientRect(),VW=innerWidth,VH=innerHeight,FM=['','hz','np','ln'];
+  const key=[BLD,floor,VW,VH,Math.round(S.left),Math.round(S.top),Math.round(S.width),Math.round(S.height)].join('|');
+  let P=placeCard.P&&placeCard.P.key===key?placeCard.P:null;
+  if(!P){P=placeCard.P={key,none:1};
+  /* card forms, largest first: upright, wide (picture beside the text), no picture, one wide flat card; only if none fits anywhere, the flat card is scaled down */
+  /* each form is sized for the largest card of the floor, so every home's card fits the same spot */
+  const dim=FM.map(()=>[0,0]);document.querySelectorAll('#flrStage .utag .uc').forEach(u=>{if(!u.parentNode.offsetParent)return;const st=u.style.cssText,cn=u.className;u.style.cssText='transition:none';
+    FM.forEach((f,i)=>{u.className='uc'+(f?' '+f:'');const r=u.getBoundingClientRect();dim[i][0]=Math.max(dim[i][0],r.width);dim[i][1]=Math.max(dim[i][1],r.height)});u.className=cn;u.style.cssText=st});
+  const full=FM.map((f,i)=>[f,1,dim[i][0],dim[i][1]]),small=[.9,.8,.7,.6,.5].map(s=>['ln',s,dim[3][0]*s,dim[3][1]*s]);
+  const mk=FMg=>{
+  /* keep-out mask, 4 px cells: the floor slab (+30 px, so the card keeps clear of the glass rails drawn outside it; +20 px where nothing fits otherwise), all homes and the lobby (+10 px), every tag and label, every door and every button on screen */
+  const Q=4,GW=Math.ceil(VW/Q),GH=Math.ceil(VH/Q),cv=placeCard.cv||(placeCard.cv=document.createElement('canvas'));cv.width=GW;cv.height=GH;const x=cv.getContext('2d');x.fillStyle='#000';x.strokeStyle='#000';x.lineJoin='round';
+  const okP=P=>P&&P.length>2&&P.some(q=>q[0]||q[1]),poly=(P,m)=>{x.lineWidth=2*m/Q;x.beginPath();P.forEach((q,i)=>x[i?'lineTo':'moveTo']((S.left+q[0]/100*S.width)/Q,(S.top+q[1]/100*S.height)/Q));x.closePath();x.fill();x.stroke()};
+  (floor===PHT?[].concat(...PHK.map(o=>[ZN[o],ZN[o+'p']])):[ZN.foot]).filter(okP).forEach(P=>poly(P,FMg));
+  (floor===PHT?[ZN.lobP]:[ZN.lob,...ORDER.map(o=>ZN.u&&ZN.u[o])]).filter(okP).forEach(P=>poly(P,10));
+  const box=(e,m)=>{const r=e.getBoundingClientRect();if(r.width&&r.height)x.fillRect((r.left-m)/Q,(r.top-m)/Q,(r.width+2*m)/Q,(r.height+2*m)/Q)},
+    vis=e=>{if(!e||e.hidden||!e.getClientRects().length)return false;const cs=getComputedStyle(e);return cs.display!=='none'&&cs.visibility!=='hidden'};
+  /* faded items (the hint, a tag dimmed by the hover) count too, so the spot never changes when they come and go */
   document.querySelectorAll('#flrStage .utag,#flrStage .itag,#flrStage .door').forEach(e=>{if(vis(e))box(e,8)});
   document.querySelectorAll('header,#navg,#pill,#lg,#dn,#hint,#sCk,.note,#flr .kp,#kp,#flrList').forEach(e=>{if(vis(e)&&!e.closest('#flrStage'))box(e,8)});
   const D=x.getImageData(0,0,GW,GH).data,I=new Int32Array((GW+1)*(GH+1));for(let j=0;j<GH;j++){let s=0;for(let i=0;i<GW;i++){s+=D[(j*GW+i)*4+3]>0?1:0;I[(j+1)*(GW+1)+i+1]=I[j*(GW+1)+i+1]+s}}
   const busyAt=(x0,y0,x1,y1)=>{x0=Math.max(0,Math.floor(x0/Q));y0=Math.max(0,Math.floor(y0/Q));x1=Math.min(GW,Math.ceil(x1/Q));y1=Math.min(GH,Math.ceil(y1/Q));return I[y1*(GW+1)+x1]-I[y0*(GW+1)+x1]-I[y1*(GW+1)+x0]+I[y0*(GW+1)+x0]};
-  /* card forms, largest first: upright, then wide (picture beside the text), then smaller; the first form that fits a free spot wins */
-  /* sized for the largest card of the floor, so every home's card takes the same spot */
-  let w0=0,h0=0,w1=0,h1=0;document.querySelectorAll('#flrStage .utag .uc').forEach(u=>{if(!u.parentNode.offsetParent)return;const st=u.style.cssText,hz=u.classList.contains('hz');u.style.cssText='';u.classList.remove('hz');let r=u.getBoundingClientRect();w0=Math.max(w0,r.width);h0=Math.max(h0,r.height);u.classList.add('hz');r=u.getBoundingClientRect();w1=Math.max(w1,r.width);h1=Math.max(h1,r.height);u.classList.toggle('hz',hz);u.style.cssText=st});
-  const forms=[];[1,.9,.85,.8,.75,.7,.6,.5].forEach(s=>{forms.push([0,s,w0*s,h0*s]);forms.push([1,s,w1*s,h1*s])});
-  for(const [hz,s,W,H] of forms){let best=null,bs=1e18;
+  return busyAt};
+  const fit=(busyAt,forms)=>{for(const [f,s,W,H] of forms){let best=null,bs=1e18;
     for(let y=8;y+H<=VH-8;y+=4)for(let xx=8;xx+W<=VW-8;xx+=4){if(busyAt(xx,y,xx+W,y+H))continue;
       /* fixed preference: next to the floor drawing, then left, then high */const dx=Math.max(0,S.left-xx-W,xx-S.right),sc=dx*4+xx+y*.6;if(sc<bs){bs=sc;best=[xx,y]}}
-    if(best){if(hz)c.classList.add('hz');c.style.cssText='left:'+((best[0]-T.left)/z).toFixed(1)+'px;top:'+((best[1]-T.top)/z).toFixed(1)+'px;right:auto;bottom:auto;transform:'+(s<1?'scale('+s+')':'none')+';transform-origin:0 0';return}}
+    if(best)return {key,f,s,x:best[0],y:best[1]}}return null};
+  /* the text never shrinks while any full-size form fits, even with the smaller margin round the slab */
+  const b30=mk(30),b20=mk(20);P=placeCard.P=fit(b30,full)||fit(b20,full)||fit(b20,small)||P}
   /* nowhere free at all (tiny window): no card, the tag and the list still name the home */
-  c.style.cssText='display:none'}
-['pointerover','pointerout','focusin','focusout'].forEach(t=>document.addEventListener(t,e=>{const el=e.target.closest&&e.target.closest('[data-k]');if(el)hot(el.dataset.k,t==='pointerover'||t==='focusin')}));
+  if(P.none){c.style.cssText='display:none';hlink.off();return}
+  c.className='uc'+(P.f?' '+P.f:'');c.style.cssText='left:0;top:0;right:auto;bottom:auto;transform:'+(P.s<1?'scale('+P.s+')':'none')+';transform-origin:0 0;transition:opacity .16s';
+  let r=c.getBoundingClientRect();c.style.left=(P.x-r.left).toFixed(1)+'px';c.style.top=(P.y-r.top).toFixed(1)+'px';
+  r=c.getBoundingClientRect();if(Math.abs(r.left-P.x)>.5||Math.abs(r.top-P.y)>.5){c.style.left=(parseFloat(c.style.left)+P.x-r.left).toFixed(1)+'px';c.style.top=(parseFloat(c.style.top)+P.y-r.top).toFixed(1)+'px'}
+  hlink.draw(b.dataset.k,b,c)}
+addEventListener('resize',()=>{placeCard.P=null;hlink.off()});
+['pointerover','pointerout','focusin','focusout'].forEach(t=>document.addEventListener(t,e=>{const el=e.target.closest&&e.target.closest('[data-k]');if(el&&t[0]==='p'&&el.closest('#flrStage')&&e.pointerType!=='touch')return;if(el)hot(el.dataset.k,t==='pointerover'||t==='focusin')}));
 if(KP.svc)document.querySelectorAll('.kpn').forEach(p=>{p.innerHTML=p.innerHTML.replace('</i> מעליות','</i> מעליות · <i class="lf lv"></i> '+(KP.svc.length>1?'מעליות שירות':'מעלית שירות'))});
 /* home screen: the key plan is turned to the home picture's own orientation (NA: where north points on that picture, KPN: on the floor key plan) */
 const NA=BD?(BD.NA||{}):{'01':-90,'05':-90},KPN=BD&&BD.KPN||0,naOf=k=>NA[k]||0,m360=a=>((a%360)+360)%360,DIRN=['צפון','מזרח','דרום','מערב'],
@@ -862,12 +903,12 @@ function setFloor(f){floor=f;shownF=f;$('flr').classList.toggle('fph',f===PHT);c
   Object.keys(tagEls).forEach(k=>{const on=keys(f).includes(k);tagEls[k].hidden=!on;doorEls[k].hidden=!on});
   const sx=k=>known()&&stat(f,k)!=='free';
   keys(f).forEach(k=>{const u=UNITS[k],b=tagEls[k];doorEls[k].title='כניסה ל'+(u.ph?'':'דירה ')+no(f,k);
-  b.innerHTML='<b>'+(u.ph?no(f,k):'<small class="fp">'+f+'</small>'+k)+'</b>'+dotH(f,k)+'<u class="uc"><i style="background-image:url('+IP('img/th_'+k+'.jpg')+')"></i><b>'+no(f,k)+' · '+u.beds+'</b><span>'+u.int+' מ״ר + מרפסת '+u.ter+' מ״ר</span><span>'+u.view+'</span><em>'+(sx(k)?stT(f,k)+' · ':'')+(u.ph?'הדמיה, לא מתוכניות היזם · לחצו לכניסה':'לחצו לכניסה לדירה')+'</em></u>';b.classList.toggle('lt',u.pos[0]<=50);b.classList.toggle('up',u.pos[1]>55);b.classList.toggle('dw',u.pos[1]<36);
+  b.innerHTML='<b>'+(u.ph?no(f,k):'<small class="fp">'+f+'</small>'+k)+'</b>'+dotH(f,k)+'<u class="uc"><i style="background-image:url('+IP('img/th_'+k+'.jpg')+')"></i><b>'+no(f,k)+' · '+u.beds+'</b><span>'+u.int+' מ״ר + מרפסת '+u.ter+' מ״ר</span><span>'+BDI(u.view)+'</span><em>'+(sx(k)?stT(f,k)+' · ':'')+(u.ph?'הדמיה, לא מתוכניות היזם · לחצו לכניסה':'לחצו לכניסה לדירה')+'</em></u>';b.classList.toggle('lt',u.pos[0]<=50);b.classList.toggle('up',u.pos[1]>55);b.classList.toggle('dw',u.pos[1]<36);
   b.setAttribute('aria-label',(u.ph?'':'דירה ')+no(f,k)+', '+u.beds+', '+u.int+' מ״ר ומרפסת '+u.ter+' מ״ר, פונה ל'+u.face+(sx(k)?', '+stW(f,k):''))});
   $('fsT').textContent='קומה '+f;$('fsS').textContent=(f===PHT?'2 פנטהאוזים':NU+' דירות בקומה')+(known()?' · '+freeT(f):'')+' · בגובה '+up(f)+' מ׳'+(f===PHT?' · '+AI:'');$('flrH').textContent=f===PHT?'שני הפנטהאוזים · לחצו לבחירה':NU+' הדירות בקומה · לחצו לבחירה';
   $('fsLg').hidden=!known();$('fsLg').innerHTML=LEG(f)+'<span class="dm">הזמינות להדגמה בלבד</span>';if(f===PHT)drawPKP($('kpF'),null);else drawKP($('kpF'),null);$('kpnS').textContent=f===PHT?'מפה סכמטית של קומת הפנטהאוזים (הדמיה)':'מפה סכמטית לפי תוכנית היזם';
   const L=$('flrList');L.textContent='';
-  lkeys(f).forEach(k=>{const u=UNITS[k],b=document.createElement('button');b.innerHTML='<b>'+no(f,k)+'</b><span>'+u.beds+'</span>'+dotH(f,k)+'<em>'+u.int+' מ״ר + מרפסת '+u.ter+' מ״ר · '+u.view+(sx(k)?' · '+stT(f,k):'')+(u.ph?' · הדמיה, לא מתוכניות היזם':'')+'</em>';b.dataset.k=k;b.onclick=()=>openUnit(k);L.appendChild(b)});
+  lkeys(f).forEach(k=>{const u=UNITS[k],b=document.createElement('button');b.innerHTML='<b>'+no(f,k)+'</b><span>'+u.beds+'</span>'+dotH(f,k)+'<em>'+u.int+' מ״ר + מרפסת '+u.ter+' מ״ר · '+BDI(u.view)+(sx(k)?' · '+stT(f,k):'')+(u.ph?' · הדמיה, לא מתוכניות היזם':'')+'</em>';b.dataset.k=k;b.onclick=()=>openUnit(k);L.appendChild(b)});
   buildPanel();if(window.KZ)kzoom()}
 function openFloor(soft){fv.pause();busy=0;const st=$('flrStage');st.style.transition='none';st.style.transform='';st.style.transformOrigin='';$('flr').classList.remove('zoom');
   if(!soft)$('flr').classList.add('snap');show('flr');endLand();$('flr').scrollTop=0;st.classList.add('still');
@@ -916,12 +957,12 @@ function setApt(k){$('apt').style.setProperty('--bg','url('+IP('img/apt_'+k+'.jp
     const u=pvu(k,r);
     /* the small preview follows the hour: the night picture when the slider is past the middle */
     const pvD=IP('pano/'+k+'_'+r+'_day.jpg').replace(/\.jpg$/,'_m.jpg'),pvN=IP('pano/'+k+'_'+r+'_night.jpg').replace(/\.jpg$/,'_m.jpg');
-    b.dataset.r=r;b.innerHTML=n+'<em class="hn">'+rn(k,r)[0]+'</em><span class="pv"><i data-d="'+pvD+'" data-n="'+pvN+'" style="background-image:url('+(mixv>.5?pvN:pvD)+');background-size:752px 376px;background-repeat:repeat-x;background-position:'+(-(u*752-96))+'px '+(r==='bathroom'?-205:-135)+'px'+(MIR(k)?';transform:scaleX(-1)':'')+'"></i><b>'+n+' · '+rn(k,r)[0]+'</b><span>'+(rn(k,r)[1]||UNITS[k].view)+'</span><em>לחצו לכניסה · תצוגת ⁦360°⁩</em></span>';
+    b.dataset.r=r;b.innerHTML=n+'<em class="hn">'+rn(k,r)[0]+'</em><span class="pv"><i data-d="'+pvD+'" data-n="'+pvN+'" style="background-image:url('+(mixv>.5?pvN:pvD)+');background-size:752px 376px;background-repeat:repeat-x;background-position:'+(-(u*752-96))+'px '+(r==='bathroom'?-205:-135)+'px'+(MIR(k)?';transform:scaleX(-1)':'')+'"></i><b>'+n+' · '+rn(k,r)[0]+'</b><span>'+BDI(rn(k,r)[1]||UNITS[k].view)+'</span><em>לחצו לכניסה · תצוגת ⁦360°⁩</em></span>';
     b.onclick=()=>openRoom(r);$('aptStage').appendChild(b);hsEls.push(b)});requestAnimationFrame(spreadHS);
   const U=UNITS[k],sd=sold(floor,k);$('asE').textContent=(ph?'פנטהאוז · ':'דירה · ')+U.name;$('rmH').textContent=ph?'החדרים בפנטהאוז · לחצו כדי להיכנס':'החדרים בדירה · לחצו כדי להיכנס';$('asT').textContent=no(floor,k);
-  $('asL').innerHTML='<li><span>חדרים</span><b>'+U.beds+'</b></li><li><span>שטח</span><b>'+U.int+' מ״ר + מרפסת '+U.ter+' מ״ר</b></li><li><span>כיוון</span><b>'+U.face+'</b></li><li><span>נוף</span><b>'+U.view.replace('נוף ל','ל')+'</b></li>'+(U.tw?'<li><span>תכנון</span><b>זהה לדירה '+U.tw+' (אותה הדמיה)</b></li>':'')+'<li><span>מצב</span><b>'+stT(floor,k)+'</b></li>';$('asN').hidden=!ph;
+  $('asL').innerHTML='<li><span>חדרים</span><b>'+U.beds+'</b></li><li><span>שטח</span><b>'+U.int+' מ״ר + מרפסת '+U.ter+' מ״ר</b></li><li><span>כיוון</span><b>'+U.face+'</b></li><li><span>נוף</span><b>'+BDI(U.view.replace('נוף ל','ל'))+'</b></li>'+(U.tw?'<li><span>תכנון</span><b>זהה לדירה '+U.tw+' (אותה הדמיה)</b></li>':'')+'<li><span>מצב</span><b>'+stT(floor,k)+'</b></li>';$('asN').hidden=!ph;
   const RL=$('roomList');RL.textContent='';rk(k).forEach((r,i)=>{const n=String(i+1).padStart(2,'0'),b=document.createElement('button'),u=pvu(k,r);
-    b.innerHTML='<i style="background-image:url('+IP('pano/'+k+'_'+r+'_day.jpg').replace(/\.jpg$/,'_m.jpg')+');background-size:232px 116px;background-repeat:repeat-x;background-position:'+(-(u*232-29))+'px '+(r==='bathroom'?-58:-38)+'px'+(MIR(k)?';transform:scaleX(-1)':'')+'"></i><b>'+n+'</b><span>'+rn(k,r)[0]+'</span><em>'+(rn(k,r)[1]||U.view)+' · תצוגת ⁦360°⁩</em>';
+    b.innerHTML='<i style="background-image:url('+IP('pano/'+k+'_'+r+'_day.jpg').replace(/\.jpg$/,'_m.jpg')+');background-size:232px 116px;background-repeat:repeat-x;background-position:'+(-(u*232-29))+'px '+(r==='bathroom'?-58:-38)+'px'+(MIR(k)?';transform:scaleX(-1)':'')+'"></i><b>'+n+'</b><span>'+rn(k,r)[0]+'</span><em>'+BDI(rn(k,r)[1]||U.view)+' · תצוגת ⁦360°⁩</em>';
     b.onclick=()=>openRoom(r);const h=hsEls[i];b.onpointerenter=()=>h.classList.add('hot');b.onpointerleave=()=>h.classList.remove('hot');h.addEventListener('pointerenter',()=>b.classList.add('hot'));h.addEventListener('pointerleave',()=>b.classList.remove('hot'));RL.appendChild(b)});
   if(ph)drawPKP($('kpA'),k);else drawKP($('kpA'),k,naOf(k)-KPN);$('apt').querySelector('.upT').textContent=upOf(naOf(k));setNA(k);$('kpAh').textContent=ph?'מיקום הפנטהאוז בקומה '+TOP:'מיקום הדירה בקומה';
   preload(k);if(window.KZ)kzoom()}
@@ -1045,7 +1086,7 @@ function preload(u){Object.keys(tex).forEach(k=>{if(k.indexOf(u+'_')!==0&&tex[k]
 let preT=0;
 function openRoom(r){room=r;Object.keys(tex).forEach(k=>{if(k.indexOf(unit+'_'+r+'_')!==0&&Object.keys(tex).length>4){if(tex[k].gl&&gl)gl.deleteTexture(tex[k].gl);delete tex[k]}});cur.d=loadTex(unit+'_'+r+'_day'+vsx(unit,r,'d'));cur.n=loadTex(unit+'_'+r+'_night'+vsx(unit,r,'n'));const u=UNITS[unit];
   $('rCap').textContent=BLDNB+' · '+no(floor,unit)+' · '+u.name+' · '+String(rk(unit).indexOf(r)+1).padStart(2,'0')+(u.ph?' · הדמיה, לא מתוכניות היזם':'');
-  $('rName').textContent=rn(unit,r)[0];$('rSub').textContent=rn(unit,r)[1]||(window.BLD==='er3'&&!BD&&V4[unit]?NBL(V4[unit]):u.view);
+  $('rName').textContent=rn(unit,r)[0];$('rSub').innerHTML=BDI(rn(unit,r)[1]||(window.BLD==='er3'&&!BD&&V4[unit]?V4[unit]:u.view));
   $('tour').classList.remove('lob');$('tour').classList.toggle('nodir',NODIR(unit,r));flipv=MIR(unit)?1:0;win=(flipv?-1:1)*winOf(unit,r);yaw=(flipv?-1:1)*openOf(unit,r); /* West mirror-twin homes 06/08 show the 05/07 rooms mirrored (left and right swapped, like their cutaway); the compass follows the mirrored room */pitch=(!BD&&!u.ph&&r==='bathroom')?(['02','03','06','07'].includes(unit)?-.3:0):0;auto=false; /* opens facing the window: the compass reads the home's own direction; no turning by itself */$('tour').classList.add('on');document.body.classList.add('tour');cancelAnimationFrame(raf);loop();$('rClose').focus();if(window.SALES&&SALES.pushSp&&!popping)SALES.pushSp()}
 function closeRoom(){flipv=0;const wasOn=$('tour').classList.contains('on');$('tour').classList.remove('on');if(wasOn&&!popping&&window.SALES&&SALES.dropSp&&!$('dlg').open&&!document.body.classList.contains('sdo')&&!document.body.classList.contains('spg'))SALES.dropSp();document.body.classList.remove('tour');cancelAnimationFrame(raf);if(room==='lobby'){if(spot>=0)zoomArr(spot);return}const h=hsEls[rk(unit).indexOf(room)];if(h){/* focus goes back to the point, but its hover card stays closed until the mouse or the Tab key asks for it */h.classList.add('ret');h.addEventListener('blur',()=>h.classList.remove('ret'),{once:true});h.focus({preventScroll:true})}}
 $('rClose').onclick=closeRoom; $('tour').addEventListener('pointerdown',e=>{if(e.target!==$('tour'))return;closeRoom();/* a click on a button behind the card also does what that button does */const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest('header button,#pill,#back2');if(b)setTimeout(()=>b.click(),0)});
@@ -1161,6 +1202,6 @@ setTimeout(()=>{if(window.SALES&&SALES.live)return;if($('tour').classList.contai
 /* every screen that is not the district opening screen loads its pictures at once */
 if(!(BLD==='er4'&&(!location.hash||location.hash==='#district'||/^#(b|site)-/.test(location.hash))))arm();
 </script>
-<script src="district.js?v=18"></script>
+<script src="district.js?v=19"></script>
 </body>
 </html>

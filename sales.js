@@ -8,6 +8,8 @@ const qs=new URLSearchParams(location.search);
 const S=window.SALES={live:false,inv:{},cfg:{},log:[],ts:0};
 let cfg=S.cfg={name:'East Residence 4',currency:'AED',backend_url:'',ga4_id:'',sales_whatsapp:'',privacy_url:'',poll_seconds:60,poi:[],gallery:[],spec:[],pdf:{}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Latin names inside a Hebrew line, isolated so brackets stay on their side */
+const bdi=s=>String(s==null?'':s).split(/([A-Za-z][A-Za-z0-9 .'’-]*[A-Za-z0-9])/).map((p,i)=>i%2?'<bdi>'+esc(p).replace(/ /g,'\u00a0')+'</bdi>':esc(p)).join('');
 
 /* ---------- availability (used by the page's own code through SALES.status) ---------- */
 /* only the three known states and plain numbers ever leave this function, whatever the sheet or the saved copy holds */
@@ -238,7 +240,7 @@ let cardSig='';
 function openCard(){const f=floor,k=unit,U=UNITS[k],s=stat(f,k),p=S.price(f,k),pdf=kiosk?null:(cfg.pdf||{})[k],id=qid(f,k),on=favs.includes(id);cardSig=fk(f,k)+s+p+S.live;
   openDrawer('unit',(U.ph?'פנטהאוז · ':'דירה · ')+U.name,no(f,k));
   $('sdB').innerHTML='<div class="scs"><u class="sst big'+stCls(s)+'"><i class="dot'+stCls(s)+'"></i>'+stN(k,s)+(S.live?'':' (הדגמה)')+'</u>'+(p?'<b class="spr">'+money(p)+'</b>':'')+'</div>'+
-    '<ul class="sfx"><li><span>חדרים</span><b>'+U.beds+'</b></li><li><span>שטח</span><b>'+U.int+' מ״ר + מרפסת '+U.ter+' מ״ר</b></li><li><span>קומה</span><b>'+f+' מתוך '+TOP+' · בגובה '+up(f)+' מ׳</b></li><li><span>כיוון</span><b>'+U.face+'</b></li><li><span>נוף</span><b>'+U.view.replace('נוף ל','ל')+'</b></li>'+(U.tw?'<li><span>תכנון</span><b>זהה לדירה '+U.tw+' (אותה הדמיה)</b></li>':'')+'</ul>'+
+    '<ul class="sfx"><li><span>חדרים</span><b>'+U.beds+'</b></li><li><span>שטח</span><b>'+U.int+' מ״ר + מרפסת '+U.ter+' מ״ר</b></li><li><span>קומה</span><b>'+f+' מתוך '+TOP+' · בגובה '+up(f)+' מ׳</b></li><li><span>כיוון</span><b>'+U.face+'</b></li><li><span>נוף</span><b>'+bdi(U.view.replace('נוף ל','ל'))+'</b></li>'+(U.tw?'<li><span>תכנון</span><b>זהה לדירה '+U.tw+' (אותה הדמיה)</b></li>':'')+'</ul>'+
     (U.ph?'<p class="sdn">הדמיה של איחוד דירות, לא מתוכניות היזם.</p>':'')+
     '<div class="sac"><button class="sbtn wa" data-a="share">'+IC.wa+'שליחת הדירה בוואטסאפ</button><button class="sbtn" data-a="talk">'+IC.wa+'דברו איתנו בוואטסאפ</button><button class="sbtn go" data-a="book">תיאום ביקור</button>'+
     '<button class="sbtn fv'+(on?' on':'')+'" data-a="fav" data-fav="'+id+'" aria-pressed="'+on+'">'+IC.heart+'<span class="t0">שמירה במועדפים</span><span class="t1">נשמרה במועדפים</span></button>'+
@@ -280,7 +282,7 @@ function openCompare(){const L=cmpSel.map(favInfo).filter(x=>x&&x.D).slice(0,3);
   $('spI').innerHTML='<div class="sph"><div><span class="eyebrow">מועדפים</span><h2>השוואת דירות</h2></div><button class="sbtn" data-a="back">חזרה למועדפים</button></div>'+
     '<div class="sct" data-n="'+L.length+'"><table><thead><tr><td></td>'+L.map(x=>'<th scope="col"><i style="background-image:url('+esc(x.D.th)+')"></i><b>'+esc(x.D.no)+'</b><span>'+esc(x.D.name)+'</span><small>'+twH(x.t)+'</small>'+(x.D.tw?'<small class="ctw">תכנון: זהה לדירה '+esc(x.D.tw)+'</small>':'')+'</th>').join('')+'</tr></thead><tbody>'+
     row('מצב',x=>'<u class="sst'+stCls(x.s)+'"><i class="dot'+stCls(x.s)+'"></i>'+favStN(x)+(x.demo?' (הדגמה)':'')+'</u>')+(anyP?row('מחיר',x=>x.p?'<bdi>'+money(x.p)+'</bdi>':'לא מוצג'):'')+
-    row('חדרים',(x,D)=>esc(D.beds))+row('שטח',(x,D)=>sqm(D.int))+row('מרפסת',(x,D)=>sqm(D.ter))+row('קומה',(x,D)=>x.f+' · בגובה '+D.up+' מ׳')+row('כיוון',(x,D)=>esc(D.face))+row('נוף',(x,D)=>esc(String(D.view||'').replace('נוף ל','ל')))+
+    row('חדרים',(x,D)=>esc(D.beds))+row('שטח',(x,D)=>sqm(D.int))+row('מרפסת',(x,D)=>sqm(D.ter))+row('קומה',(x,D)=>x.f+' · בגובה '+D.up+' מ׳')+row('כיוון',(x,D)=>esc(D.face))+row('נוף',(x,D)=>bdi(String(D.view||'').replace('נוף ל','ל')))+
     '<tr><td></td>'+L.map(x=>'<td><button class="sbtn go" data-go="'+esc(x.id)+'">כניסה לדירה</button>'+(x.here?'<button class="sbtn wa" data-wa="'+esc(x.id)+'">'+IC.wa+'שליחה</button>':'')+'</td>').join('')+'</tr></tbody></table></div><p class="sdn">התמונות הן הדמיות להמחשה בלבד.'+(L.some(x=>x.demo)?' הזמינות להדגמה בלבד.':'')+(cfg.site_note?' '+esc(cfg.site_note):'')+'</p>';
   $('spI').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='back'){closePage();openFavs();return}const x=favInfo(b.dataset.go||b.dataset.wa);if(!x)return;if(b.dataset.go)openFav(x);else if(x.here)shareUnit(x.f,x.k,'compare')}}
 

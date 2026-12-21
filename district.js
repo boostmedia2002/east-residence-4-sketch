@@ -163,7 +163,7 @@ function on(){const k=state();if(k===last)return;last=k;clearTimeout(tShow);hide
   tShow=setTimeout(function go(){if(state()!==k||busy())return;/* the cookie strip is open: wait for the answer, so the hint is never under or over it */if(body.classList.contains('ck')){tShow=setTimeout(go,600);return}mark(k);
     /* phone held upright, tower screen: the hint takes the floor card's small title, so nothing covers the tower */
     if(k==='home'&&port()&&touch()){const e=eb();if(e){e.dataset.t=e.textContent;e.textContent=H[k]();e.classList.add('hint');tHide=setTimeout(hide,8000)}return}
-    hint.textContent=H[k]();place(k);hint.classList.add('on');tHide=setTimeout(hide,6500)},k==='tour'?1200:900)}
+    hint.textContent=H[k]();place(k);hint.classList.add('on');/* phone held upright, home screen: the hint sits in the bottom bar right under the room list, so it goes sooner */tHide=setTimeout(hide,k==='apt'&&port()?3000:6500)},k==='tour'?1200:900)}
 new MutationObserver(on).observe(body,{attributes:true,attributeFilter:['data-s']});
 if($('tour'))new MutationObserver(on).observe($('tour'),{attributes:true,attributeFilter:['class']});
 ['pointerdown','keydown','wheel','scroll'].forEach(e=>addEventListener(e,()=>{if(hint.classList.contains('on')||body.classList.contains('hon'))hide()},{capture:true,passive:true}));
