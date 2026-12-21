@@ -256,6 +256,7 @@ dialog .row .no{border:1px solid var(--line)}
   .utag .uc span{display:block;margin-top:3px;font-size:11px;font-weight:400;color:rgba(255,255,255,.82)!important}
   .utag .uc em{display:block;margin-top:7px;font-style:normal;font-size:10px;color:rgba(255,255,255,.7)!important}
   .utag.dw .uc{top:-8px;transform:translateX(6px)}.utag.dw.lt .uc{transform:translateX(-6px)}.utag.dw:hover .uc,.utag.dw:focus-visible .uc,.utag.dw.hot .uc{transform:none}
+  .utag .uc.hz{width:300px;min-height:92px;padding-right:113px}.uc.hz i{position:absolute;right:8px;top:8px;width:96px;height:76px}.utag .uc.hz b{margin-top:0}.utag .uc.hz em{margin-top:5px}
   /* apartment: numbers only, the name shows in the hover card */
   .hs .hn{display:none}#arrStage .hs .hn{display:block}
   /* day and night in the middle of the bottom edge, the hour above the handle */
@@ -363,6 +364,7 @@ body[data-s=fly]:not(.spg) .navg{display:none!important}
   .navg{top:auto;left:calc(var(--sal,0px) + 12px);bottom:calc(var(--sab,0px) + 6px);gap:6px}
   .navg button{height:40px;padding:0 12px 0 13px;font-size:13px;gap:6px}.navg button svg{width:9px;height:9px}
   .navg .nl{display:none}.navg .ns{display:inline}
+  .navg.tg{gap:4px}.navg.tg button{padding:0 8px 0 9px;font-size:12px;gap:4px}
 }
 /* phone held sideways: the tower name reads from its start (Latin name inside a right-to-left header) and fits */
 @media (orientation:landscape) and (max-height:499px){#bname{direction:ltr;unicode-bidi:isolate;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.05em}}
@@ -788,45 +790,33 @@ function unitAt(ev){const r=$('flrStage').getBoundingClientRect(),x=(ev.clientX-
 /* phone held upright: the dark bottom bar is a real catcher, so a tap on it never lands on a key-plan cell scrolled under it (or snaps to one just above) */
 ['flr','apt'].forEach(id=>{const d=document.createElement('div');d.className='tbar';d.setAttribute('aria-hidden','true');d.addEventListener('click',e=>{e.stopPropagation();e.preventDefault()});$(id).appendChild(d)});
 function tbh(){['flr','apt'].forEach(id=>{const h=getComputedStyle($(id),'::after').height;if(h&&/px$/.test(h))$(id).style.setProperty('--tbh',h)})}
-['touchstart','pointerdown'].forEach(t=>addEventListener(t,tbh,{capture:true,passive:true}));addEventListener('resize',tbh);setTimeout(tbh,500);
+['touchstart','pointerdown'].forEach(t=>addEventListener(t,tbh,{capture:true,passive:true}));/* the cookie strip closing makes the bar shorter */addEventListener('click',()=>setTimeout(tbh,60),true);addEventListener('hashchange',()=>setTimeout(tbh,60));addEventListener('resize',tbh);setTimeout(tbh,500);
 /* hovering a residence anywhere (picture, map, list) lights it up everywhere */
 function hot(k,on){document.querySelectorAll('[data-k="'+k+'"]').forEach(e=>e.classList.toggle('hot',on));
-  /* its card opens beside the home, off the home itself, its door and the lobby */
+  /* its card opens in a free spot of the screen, off every home, tag, label and button */
   if(on&&tagEls[k])placeCard(tagEls[k])}
-/* area of a polygon (screen px) inside a box: the card may never lie on the home it describes */
-function polyIn(P,x0,y0,x1,y1){const cl=(p,i,v,lo)=>{const o=[];for(let j=0;j<p.length;j++){const a=p[j],c=p[(j+1)%p.length],ia=lo?a[i]<=v:a[i]>=v,ic=lo?c[i]<=v:c[i]>=v;if(ia)o.push(a);if(ia!==ic){const t=(v-a[i])/(c[i]-a[i]);o.push([a[0]+t*(c[0]-a[0]),a[1]+t*(c[1]-a[1])])}}return o};
-  let q=cl(cl(cl(cl(P,0,x0,0),0,x1,1),1,y0,0),1,y1,1),A=0;for(let j=0;j<q.length;j++){const a=q[j],c=q[(j+1)%q.length];A+=a[0]*c[1]-c[0]*a[1]}return Math.abs(A/2)}
+/* the card never lies on the floor drawing: it opens in one free spot of the screen, off every home, every tag, the lobby and every button (the same spot for every home of the floor); the hovered home's tag lights up as the link */
 function placeCard(b){const c=b.querySelector('.uc');if(!c||port.matches||innerHeight<500||!b.offsetParent)return;
-  c.style.cssText='';const T=b.getBoundingClientRect(),C=c.getBoundingClientRect(),z=parseFloat(getComputedStyle(b).zoom)||1,W=C.width,H=C.height,g=10*z,k=b.dataset.k,S=$('flrStage').getBoundingClientRect();
-  const scr=P=>P.map(q=>[S.left+q[0]/100*S.width,S.top+q[1]/100*S.height]),okP=P=>P&&P.length>2&&P.some(q=>q[0]||q[1]);
-  /* the home itself (all its parts), the other homes and the lobby, in screen px */
-  const own=(floor===PHT?[ZN[k],ZN[k+'p']]:[ZN.u&&ZN.u[k]]).filter(okP).map(scr),oth=[];
-  (floor===PHT?PHK:ORDER).forEach(o=>{if(o!==k)(floor===PHT?[ZN[o],ZN[o+'p']]:[ZN.u&&ZN.u[o]]).filter(okP).forEach(P=>oth.push(scr(P)))});
-  const lob=okP(floor===PHT?ZN.lobP:ZN.lob)?scr(floor===PHT?ZN.lobP:ZN.lob):null;
-  const av=[],door=doorEls[k];if(door&&!door.hidden){const d=door.getBoundingClientRect();av.push([d.left-8,d.top-8,d.right+8,d.bottom+8,1000])}
-  /* the other homes' tags stay readable under the card */document.querySelectorAll('#flrStage .utag').forEach(e=>{if(e===b||!e.offsetParent||getComputedStyle(e).display==='none')return;const r=e.getBoundingClientRect();if(r.width)av.push([r.left-4,r.top-4,r.right+4,r.bottom+4,300])});
-  ['pill','lg','dn','hint','sCk','navg'].forEach(id=>{const e=$(id);const cs=e&&getComputedStyle(e);if(e&&!e.hidden&&cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity>0){const r=e.getBoundingClientRect();if(r.width)av.push([r.left-6,r.top-6,r.right+6,r.bottom+6,400])}});
-  /* the lobby label and the other floor labels stay readable too */document.querySelectorAll('#flrStage .itag').forEach(e=>{if(e.offsetParent&&getComputedStyle(e).display!=='none'&&+getComputedStyle(e).opacity>0){const r=e.getBoundingClientRect();if(r.width)av.push([r.left-4,r.top-4,r.right+4,r.bottom+4,300])}});
-  const top=$('tRes').getBoundingClientRect().bottom+6,bot=innerHeight-62*z,xs=[].concat(...own.map(P=>P.map(q=>q[0]))),ys=[].concat(...own.map(P=>P.map(q=>q[1])));
-  const hb=xs.length?[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]:[T.left,T.top,T.right,T.bottom];
-  const ownP=own.length?own:[[[T.left,T.top],[T.right,T.top],[T.right,T.bottom],[T.left,T.bottom]]];
-  /* gap between a box and the home's own outline (0 when they touch or cross) */
-  const sd=(px,py,a,b2)=>{const vx=b2[0]-a[0],vy=b2[1]-a[1],L=vx*vx+vy*vy,t=L?Math.max(0,Math.min(1,((px-a[0])*vx+(py-a[1])*vy)/L)):0;return Math.hypot(px-a[0]-t*vx,py-a[1]-t*vy)};
-  const gap=r=>{let m=1e9;ownP.forEach(P=>{const n=P.length;for(let j=0;j<n;j++){const a=P[j],c=P[(j+1)%n];
-      const dx=Math.max(0,r[0]-a[0],a[0]-r[2]),dy=Math.max(0,r[1]-a[1],a[1]-r[3]);m=Math.min(m,Math.hypot(dx,dy));
-      [[r[0],r[1]],[r[2],r[1]],[r[2],r[3]],[r[0],r[3]]].forEach(q=>{m=Math.min(m,sd(q[0],q[1],a,c))})}});return m};
-  /* tried places: every spot around the home (fine step) and a coarse grid over the whole screen as the last resort */
-  const cand=[];for(let x=hb[0]-W-30;x<=hb[2]+30;x+=6)for(let y=hb[1]-H-30;y<=hb[3]+30;y+=6)cand.push([x,y]);
-  for(let x=8;x+W<=innerWidth-8;x+=24)for(let y=top;y+H<=bot;y+=24)cand.push([x,y]);
-  /* order of rules: on screen and off the buttons > never on its own home > touching distance (8-24 px) > off the other tags and labels > on free space > close */
-  let best=null,bs=1e18;cand.forEach(([x,y])=>{const r=[x,y,x+W,y+H];
-    let sc=(Math.max(0,8-r[0])+Math.max(0,r[2]-innerWidth+8)+Math.max(0,top-r[1])+Math.max(0,r[3]-bot))*1e9;
-    own.forEach(P=>{sc+=polyIn(P,r[0]-6,r[1]-6,r[2]+6,r[3]+6)*1e6});if(sc>=bs)return;
-    const d=gap(r);sc+=d<8?(8-d)*1e6:d>24?(d-24)*1e6:Math.abs(d-14)*20;if(sc>=bs)return;
-    av.forEach(([a,b2,cc,dd,w])=>{const ox=Math.max(0,Math.min(cc,r[2])-Math.max(a,r[0])),oy=Math.max(0,Math.min(dd,r[3])-Math.max(b2,r[1]));sc+=ox*oy*(w>=1000?1e5:w>=400?1e8:w)});if(sc>=bs)return;
-    oth.forEach(P=>{sc+=polyIn(P,r[0],r[1],r[2],r[3])*1.2});if(lob)sc+=polyIn(lob,r[0],r[1],r[2],r[3]);
-    if(sc<bs){bs=sc;best=[x,y]}});
-  c.style.cssText='left:'+((best[0]-T.left)/z).toFixed(1)+'px;top:'+((best[1]-T.top)/z).toFixed(1)+'px;right:auto;bottom:auto;transform:none'}
+  c.style.cssText='';c.classList.remove('hz');const T=b.getBoundingClientRect(),z=parseFloat(getComputedStyle(b).zoom)||1,S=$('flrStage').getBoundingClientRect(),VW=innerWidth,VH=innerHeight;
+  /* keep-out mask, 4 px cells: all homes (+10 px), the lobby, the floor slab, every tag and label, every door and every button on screen */
+  const Q=4,GW=Math.ceil(VW/Q),GH=Math.ceil(VH/Q),cv=placeCard.cv||(placeCard.cv=document.createElement('canvas'));cv.width=GW;cv.height=GH;const x=cv.getContext('2d');x.fillStyle='#000';x.strokeStyle='#000';x.lineJoin='round';x.lineWidth=20/Q;
+  const okP=P=>P&&P.length>2&&P.some(q=>q[0]||q[1]),poly=P=>{x.beginPath();P.forEach((q,i)=>x[i?'lineTo':'moveTo']((S.left+q[0]/100*S.width)/Q,(S.top+q[1]/100*S.height)/Q));x.closePath();x.fill();x.stroke()};
+  const zs=floor===PHT?[].concat(...PHK.map(o=>[ZN[o],ZN[o+'p']]),[ZN.lobP]):[ZN.foot,ZN.lob,...ORDER.map(o=>ZN.u&&ZN.u[o])];zs.filter(okP).forEach(poly);
+  const box=(e,m)=>{const r=e.getBoundingClientRect();if(r.width&&r.height)x.fillRect((r.left-m)/Q,(r.top-m)/Q,(r.width+2*m)/Q,(r.height+2*m)/Q)},vis=e=>{if(!e||e.hidden||!e.getClientRects().length)return false;const cs=getComputedStyle(e);return cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity>0};
+  document.querySelectorAll('#flrStage .utag,#flrStage .itag,#flrStage .door').forEach(e=>{if(vis(e))box(e,8)});
+  document.querySelectorAll('header,#navg,#pill,#lg,#dn,#hint,#sCk,.note,#flr .kp,#kp,#flrList').forEach(e=>{if(vis(e)&&!e.closest('#flrStage'))box(e,8)});
+  const D=x.getImageData(0,0,GW,GH).data,I=new Int32Array((GW+1)*(GH+1));for(let j=0;j<GH;j++){let s=0;for(let i=0;i<GW;i++){s+=D[(j*GW+i)*4+3]>0?1:0;I[(j+1)*(GW+1)+i+1]=I[j*(GW+1)+i+1]+s}}
+  const busyAt=(x0,y0,x1,y1)=>{x0=Math.max(0,Math.floor(x0/Q));y0=Math.max(0,Math.floor(y0/Q));x1=Math.min(GW,Math.ceil(x1/Q));y1=Math.min(GH,Math.ceil(y1/Q));return I[y1*(GW+1)+x1]-I[y0*(GW+1)+x1]-I[y1*(GW+1)+x0]+I[y0*(GW+1)+x0]};
+  /* card forms, largest first: upright, then wide (picture beside the text), then smaller; the first form that fits a free spot wins */
+  /* sized for the largest card of the floor, so every home's card takes the same spot */
+  let w0=0,h0=0,w1=0,h1=0;document.querySelectorAll('#flrStage .utag .uc').forEach(u=>{if(!u.parentNode.offsetParent)return;const st=u.style.cssText,hz=u.classList.contains('hz');u.style.cssText='';u.classList.remove('hz');let r=u.getBoundingClientRect();w0=Math.max(w0,r.width);h0=Math.max(h0,r.height);u.classList.add('hz');r=u.getBoundingClientRect();w1=Math.max(w1,r.width);h1=Math.max(h1,r.height);u.classList.toggle('hz',hz);u.style.cssText=st});
+  const forms=[];[1,.9,.85,.8,.75,.7,.6,.5].forEach(s=>{forms.push([0,s,w0*s,h0*s]);forms.push([1,s,w1*s,h1*s])});
+  for(const [hz,s,W,H] of forms){let best=null,bs=1e18;
+    for(let y=8;y+H<=VH-8;y+=4)for(let xx=8;xx+W<=VW-8;xx+=4){if(busyAt(xx,y,xx+W,y+H))continue;
+      /* fixed preference: next to the floor drawing, then left, then high */const dx=Math.max(0,S.left-xx-W,xx-S.right),sc=dx*4+xx+y*.6;if(sc<bs){bs=sc;best=[xx,y]}}
+    if(best){if(hz)c.classList.add('hz');c.style.cssText='left:'+((best[0]-T.left)/z).toFixed(1)+'px;top:'+((best[1]-T.top)/z).toFixed(1)+'px;right:auto;bottom:auto;transform:'+(s<1?'scale('+s+')':'none')+';transform-origin:0 0';return}}
+  /* nowhere free at all (tiny window): no card, the tag and the list still name the home */
+  c.style.cssText='display:none'}
 ['pointerover','pointerout','focusin','focusout'].forEach(t=>document.addEventListener(t,e=>{const el=e.target.closest&&e.target.closest('[data-k]');if(el)hot(el.dataset.k,t==='pointerover'||t==='focusin')}));
 if(KP.svc)document.querySelectorAll('.kpn').forEach(p=>{p.innerHTML=p.innerHTML.replace('</i> מעליות','</i> מעליות · <i class="lf lv"></i> '+(KP.svc.length>1?'מעליות שירות':'מעלית שירות'))});
 /* home screen: the key plan is turned to the home picture's own orientation (NA: where north points on that picture, KPN: on the floor key plan) */
@@ -1111,7 +1101,7 @@ const flrBox=()=>bnd((floor===PHT?ZN.PA.concat(ZN.PB):ZN.foot).concat(keys(floor
 const aptBox=()=>UNITS[unit].ph?bnd(rk(unit).map(r=>UNITS[unit].hs[r]),SH()?6:9,SH()?8:13):null;/* sideways: less room above and below, so a tighter frame keeps the points a finger apart */
 function kzoom(){const P=port.matches,S=SH();NAV=null;[[$('flrStage'),flrBox()],[$('aptStage'),aptBox()]].forEach(([st,b])=>{const y=st.style;['width','height','marginLeft','marginRight','marginTop','marginBottom','left','top','clipPath'].forEach(k=>y[k]='');st.classList.remove('kz');
   if(!(P||S)||!b)return;const r=st.getBoundingClientRect(),W=r.width,H=r.height;if(!W)return;
-  const [x0,y0,x1,y1]=b,z=Math.min(2.2,100/(x1-x0),P?9:100/(y1-y0));if(z<1.04)return;
+  const [x0,y0,x1,y1]=b;let z=Math.min(2.2,100/(x1-x0),P?9:100/(y1-y0));/* phone held upright: a tall home picture (the penthouses) is shown a bit smaller, so its facts and the three buttons stay above the bottom bar */if(P&&st.id==='aptStage'){const hb=(y1-y0)/100*H;if(hb*z>W*.7)z=Math.max(1,W*.7/hb)}if(z<1.04)return;
   const W2=W*z,H2=H*z,cl=(v,a,c)=>Math.max(a,Math.min(c,v)),kx=cl((x0+x1)/200*W2-W/2,0,W2-W),Hv=P?cl((y1-y0)/100*H2,H,H2):H,ky=cl((y0+y1)/200*H2-Hv/2,0,H2-Hv);
   if(st.id==='aptStage')NAV=[kx,ky,W,Hv];y.width=W2+'px';y.height=H2+'px';y.clipPath='inset('+ky.toFixed(1)+'px '+(W2-kx-W).toFixed(1)+'px '+(H2-ky-Hv).toFixed(1)+'px '+kx.toFixed(1)+'px)';st.classList.add('kz');
   if(P){y.marginRight=-(W2-kx-W).toFixed(1)+'px';/* the page reads right to left: the wide picture hangs off the left edge */y.marginTop='calc(var(--stt) - '+ky.toFixed(1)+'px)';y.marginBottom=-(H2-ky-Hv).toFixed(1)+'px'}else{y.left=(r.left-kx)+'px';y.top=(r.top-ky)+'px'}});placeNA()}
@@ -1124,10 +1114,15 @@ new ResizeObserver(()=>lay()).observe(document.querySelector('header'));new Muta
 var navK='';
 /* the project page scrolls below the back buttons, never under them */
 function spPad(){const g=$('navg'),p=$('spS');if(!g||!p)return;p.style.removeProperty('top');p.style.removeProperty('bottom');if(document.body.classList.contains('spg')&&!g.hidden){const r=g.getBoundingClientRect();if(r.height){if(r.top<innerHeight/2)p.style.setProperty('top',Math.round(r.bottom+8)+'px','important');else p.style.setProperty('bottom',Math.round(innerHeight-r.top+6)+'px','important')}}}
-function navPos(){const g=$('navg'),R=document.documentElement.style;if(!g)return;if(!SH()||g.hidden){g.style.left=g.style.top=g.style.bottom='';R.removeProperty('--ngr');return}
+function navPos(){const g=$('navg'),R=document.documentElement.style;if(!g)return;g.classList.remove('tg');document.querySelectorAll('.side').forEach(e=>e.style.removeProperty('bottom'));if(!SH()||g.hidden){g.style.left=g.style.top=g.style.bottom='';R.removeProperty('--ngr');return}navPos2(g,R)}
+function navPos2(g,R){
   /* phone held sideways: in the bottom row, right after the day/night slider */
   const d=$('dn'),r=!d.hidden&&getComputedStyle(d).display!=='none'?d.getBoundingClientRect():null;
   if(r&&r.width){g.style.bottom='auto';g.style.left=Math.round(r.right+8)+'px';g.style.top=Math.round(r.top+(r.height-g.offsetHeight)/2)+'px'}else{g.style.left=g.style.top='';g.style.bottom=document.body.classList.contains('ck')?'calc(var(--ckh,0px) + 6px)':''}
+  /* the back row never runs under the side card or its small print: first tighter buttons, then the side card ends above the row */
+  const sd=[...document.querySelectorAll('.side')].find(e=>e.getClientRects().length&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'),nt=document.querySelector('.note'),
+    hit=()=>{const b=g.getBoundingClientRect();return [sd,nt].some(e=>{if(!e||!e.getClientRects().length||getComputedStyle(e).visibility==='hidden')return false;const q=e.getBoundingClientRect();return q.width&&b.right+6>q.left&&b.left<q.right&&b.bottom>q.top&&b.top<q.bottom+2})};
+  if(hit()){g.classList.add('tg');if(r&&r.width)g.style.left=Math.round(r.right+4)+'px';if(hit()&&sd){const b=g.getBoundingClientRect();sd.style.bottom=Math.round(innerHeight-b.top+6)+'px'}}
   R.setProperty('--ngr',Math.round(g.getBoundingClientRect().right)+'px')}
 function navUpd(){const g=$('navg');if(!g)return;const s=document.body.dataset.s||where,T=$('tour').classList.contains('on'),site=T&&!!window.SITE360,pg=document.body.classList.contains('spg');
   /* the project page: "all the district" and, inside a tower, "back to the tower" */
