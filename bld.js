@@ -183,7 +183,7 @@ D.PA=B==='west'?{'01_bathroom':'01_bathroom','02_bathroom':'02_bathroom','03_bat
  :{'01':{living:[73,63],kitchen:[72,22],bedroom:[18,72],bedroom2:[55,70],bedroom3:[38,60],bathroom:[38,35],balcony:[77,84]},
   '02':{living:[25,62],kitchen:[42,42],bedroom:[25,20],bedroom2:[25,40],bedroom3:[66,72],bedroom4:[78,72],bathroom:[40,15],balcony:[22,81.4]},
   '03':{living:[23,40],kitchen:[75,52],bedroom:[44,42],bedroom2:[57,42],bedroom3:[58,58],bathroom:[53,72],balcony:[26,26.5]},
-  '04':{living:[51,45],kitchen:[43,52],bedroom:[30,45],bedroom2:[70,47],bathroom:[33,72],balcony:[29,32]},
+  '04':{living:[51,45],kitchen:[43,52],bedroom:[30,45],bedroom2:[70,47],bathroom:[33,72],balcony:[47,26.6]},
   '05':{living:[57,47],kitchen:[52.6,44],bedroom:[60,22],bedroom2:[60,75],bathroom:[34,22],balcony:[60,86]}};
  D.NA=D.NA||{};Object.keys(H).forEach(k=>{if(D.UNITS[k]){D.UNITS[k].hs=H[k];D.NA[k]=W?0:90;delete D.UNITS[k].tw}});
  /* only the rooms that the floor picture really draws get a marker (narrow towers: 01 has a family room, 03 a dressing room, 04 no balcony) */
