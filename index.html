@@ -372,11 +372,14 @@ body[data-s=fly]:not(.spg) .navg{display:none!important}
   .arrbar .chips{flex-direction:column!important;align-items:stretch}.arrbar{bottom:calc(var(--sab,0px) + 54px)}
   body.tour .rfoot{padding-left:calc(var(--ngr,290px) - 4px)}
 }
+img.ie{visibility:hidden}
+.tbar{display:none}
+@media (orientation:portrait){#flr.on>.tbar,#apt.on>.tbar{display:block;position:fixed;left:0;right:0;bottom:0;height:var(--tbh,96px);z-index:41}body.spg .tbar{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
-<link rel="stylesheet" href="sales.css?v=8">
+<link rel="stylesheet" href="sales.css?v=10">
 <link rel="stylesheet" href="district.css?v=10">
-<link rel="stylesheet" href="phone.css?v=7">
+<link rel="stylesheet" href="phone.css?v=10">
 <script>/* which tower of the district this page shows: er4 (default) or er3 (?b=er3, same homes, own pictures) */
 window.BLD=(q=>['er3','er2','er1','west'].includes(q)?q:'er4')(String(new URLSearchParams(location.search).get('b')||'').trim().toLowerCase());
 /* a tower link with capitals (?b=ER2) or an unknown tower (?b=er5) gets the address of the page that really opens */
@@ -440,7 +443,7 @@ if(BLD!=='er4')document.title=BLDN+' · סקיצת תרגול';</script>
     <img id="aptD" alt="" width="3200" height="1800">
     <img id="aptN" class="n" alt="" width="3200" height="1800">
     <div id="aptNA" role="img" aria-label="חץ צפון"></div>
-    <svg id="aptDim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" hidden><g opacity=".62" fill="#0c0c10"><polygon id="aptDimP"/><polygon id="aptDimL"/><polygon id="aptDimW"/></g></svg>
+    <svg id="aptDim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" hidden><g opacity=".76" fill="#0c0c10"><polygon id="aptDimP"/><polygon id="aptDimL"/><polygon id="aptDimW"/></g></svg>
   </div>
   <div class="shade"></div>
   <aside class="side" id="aptSide" aria-label="פרטי הדירה">
@@ -612,6 +615,12 @@ const TSUB=()=>(innerWidth<=760?'':'דובאי · ג׳ומיירה איילנד�
 let armed=0;
 function arm(){if(armed)return;armed=1;document.body.classList.add('armed');document.querySelectorAll('img[data-src]').forEach(i=>{if(!i.getAttribute('src'))i.src=i.dataset.src})}
 function setImg(i,u){i.dataset.src=u;if(armed&&i.getAttribute('src')!==u)i.src=u}
+/* a picture that fails to load (a passing server error) is asked again twice, and its alt text never shows meanwhile */
+{const rb=u=>(u||'').replace(/[?&]rt=\d+$/,'');
+  document.addEventListener('error',e=>{const i=e.target;if(!(i instanceof HTMLImageElement))return;const b=rb(i.getAttribute('src'));if(!b||/^(data|blob):/.test(b))return;
+    if(i.dataset.rtb!==b){i.dataset.rtb=b;i.dataset.rt=0}const n=+i.dataset.rt;i.classList.add('ie');if(n>=2)return;i.dataset.rt=n+1;
+    setTimeout(()=>{if(rb(i.getAttribute('src'))===b)i.src=b+(b.includes('?')?'&':'?')+'rt='+(n+1)},700*(n+1))},true);
+  document.addEventListener('load',e=>{const i=e.target;if(i instanceof HTMLImageElement&&i.classList.contains('ie'))i.classList.remove('ie')},true)}
 document.querySelectorAll('img[data-src]').forEach(i=>{i.dataset.src=IP(i.dataset.src)});
 
 let shownF=0;
@@ -776,6 +785,10 @@ function unitAt(ev){const r=$('flrStage').getBoundingClientRect(),x=(ev.clientX-
   st.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const t=e.target.closest('.utag');setH(where==='flr'&&!busy&&!$('flr').classList.contains('zoom')?(t?t.dataset.k:unitAt(e)):null)});
   st.addEventListener('pointerleave',()=>setH(null));
   st.addEventListener('click',e=>{if(where!=='flr'||busy||$('flr').classList.contains('zoom')||e.target.closest('.utag,button,a'))return;const k=unitAt(e);if(k){setH(null);openUnit(k)}})}
+/* phone held upright: the dark bottom bar is a real catcher, so a tap on it never lands on a key-plan cell scrolled under it (or snaps to one just above) */
+['flr','apt'].forEach(id=>{const d=document.createElement('div');d.className='tbar';d.setAttribute('aria-hidden','true');d.addEventListener('click',e=>{e.stopPropagation();e.preventDefault()});$(id).appendChild(d)});
+function tbh(){['flr','apt'].forEach(id=>{const h=getComputedStyle($(id),'::after').height;if(h&&/px$/.test(h))$(id).style.setProperty('--tbh',h)})}
+['touchstart','pointerdown'].forEach(t=>addEventListener(t,tbh,{capture:true,passive:true}));addEventListener('resize',tbh);setTimeout(tbh,500);
 /* hovering a residence anywhere (picture, map, list) lights it up everywhere */
 function hot(k,on){document.querySelectorAll('[data-k="'+k+'"]').forEach(e=>e.classList.toggle('hot',on));
   /* its card opens beside the home, off the home itself, its door and the lobby */
@@ -1153,6 +1166,6 @@ setTimeout(()=>{if(window.SALES&&SALES.live)return;if($('tour').classList.contai
 /* every screen that is not the district opening screen loads its pictures at once */
 if(!(BLD==='er4'&&(!location.hash||location.hash==='#district'||/^#(b|site)-/.test(location.hash))))arm();
 </script>
-<script src="district.js?v=17"></script>
+<script src="district.js?v=18"></script>
 </body>
 </html>

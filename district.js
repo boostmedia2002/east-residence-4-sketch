@@ -151,8 +151,10 @@ function place(k){hint.classList.remove('nor');let top=0;const z=parseFloat(getC
     /* no room in the bottom row (the back buttons are there): no hint, it would lie on the picture's points (the screen reader line still says it) */
     hint.classList.add('nor');return}
   if(k==='home'){const c=document.querySelector('.schip:not([hidden])'),cb=c&&vis(c)?c.getBoundingClientRect():null;set((cb&&cb.height?cb.top-8:innerHeight-22*z)-hh());return}
-  [document.querySelector('header'),$('pill'),$('back2')].forEach(e=>{if(!vis(e))return;
-    const b=e.getBoundingClientRect();if(b.height&&b.top<innerHeight/3&&b.right>l&&b.left<r)top=Math.max(top,b.bottom)});set(top+12)}
+  /* under every top row it would touch at its real width (the back buttons too: tablets held sideways) */
+  const hw=hint.getBoundingClientRect().width||300,L=Math.min(l,innerWidth/2-hw/2-8),R=Math.max(r,innerWidth/2+hw/2+8);
+  [document.querySelector('header'),$('pill'),$('back2'),$('navg')].forEach(e=>{if(!vis(e))return;
+    const b=e.getBoundingClientRect();if(b.height&&b.top<innerHeight/3&&b.right>L&&b.left<R)top=Math.max(top,b.bottom)});set(top+12)}
 let tShow=0,tHide=0,last='';
 function hide(){clearTimeout(tHide);hint.classList.remove('on');body.classList.remove('hon');const e=eb();if(e&&e.dataset.t){e.textContent=e.dataset.t;delete e.dataset.t;e.classList.remove('hint')}}
 function on(){const k=state();if(k===last)return;last=k;clearTimeout(tShow);hide();

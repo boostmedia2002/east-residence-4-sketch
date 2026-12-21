@@ -207,3 +207,33 @@ body[data-s=fly] .note{visibility:hidden}
 @media (hover:none) and (orientation:portrait) and (min-width:761px){#flrStage .utag b{font-size:11.5px}#flrStage .utag{padding:6px 10px}}
 /* touch screens: the search drawer's small print, its number chips and the room cards' small line are big enough to read and tap */
 @media (hover:none){.sfc .sdn{font-size:11px}.sch button{min-width:40px}.pv em{font-size:11px}}
+
+/* ===== fix-w15 (round 3 audit) ===== */
+/* phone held sideways, the 360: the room name and the view caption get their own line above the bottom row (slider, back buttons, booking),
+   full width and up to two lines, so they are never under the back buttons or cut */
+@media (orientation:landscape) and (max-height:499px){
+  body.tour .rfoot{flex-wrap:wrap;row-gap:4px;padding-left:16px;padding-top:6px}
+  body.tour .rfoot>div{flex:0 0 100%;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.25}
+  body.tour .rfoot h3{font-size:16px}
+  body.tour #rBook{margin-inline-start:0}
+}
+/* phone held sideways, home screen: the facts card is compact, so all its rows (the status row too) show above the fade without scrolling */
+@media (orientation:landscape) and (max-height:499px){
+  #aptSide .sh{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+  #aptSide .sh .eyebrow{order:2}#aptSide .sh h2{order:1;font-size:21px;margin-top:0}#aptSide .sh ul,#aptSide .sh .kpn{order:3;flex:0 0 100%}
+  #aptSide .sh ul{margin-top:5px}#aptSide .sh ul li{padding:3px 0;line-height:1.25}
+}
+/* phone held upright, home screen: the three home buttons on one row and a compact facts card, so the buttons show above the bottom bar on the first screen */
+@media (orientation:portrait) and (max-width:760px){
+  #aptSide .sh{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+  #aptSide .sh .eyebrow{order:2}#aptSide .sh h2{order:1;font-size:23px;margin-top:0}#aptSide .sh ul,#aptSide .sh .kpn{order:3;flex:0 0 100%}
+  #aptSide .sh ul{margin-top:5px}#aptSide .sh ul li{padding:3px 0;line-height:1.25}
+  #aptSide .sub.ins{flex-wrap:nowrap;gap:8px;margin-top:10px;font-size:12px}
+  #aptSide .sub.ins .sbtn{flex:1 1 auto;min-width:0;padding:.75em .9em;gap:.45em}
+  #aptSide .sub.ins .sbtn.fv{flex:0 0 auto;width:44px;padding:0}#aptSide .sub.ins .sbtn.fv span{display:none}
+}
+/* touch screens: the small key-plan card on the home screen never drops under 11 px (tablets held sideways shrink the page) */
+@media (hover:none){
+  .kpi .eyebrow,.kpi .kpn{font-size:calc(11px / min(var(--z,1),1))}
+  .kpi .eyebrow{white-space:normal;letter-spacing:.04em}.kpi .kpph text{font-size:9px}
+}

@@ -259,3 +259,16 @@ body.ck .sps{bottom:var(--ckh)}
 body.sdo #seg rect.sel{fill:rgba(255,255,255,0);stroke:rgba(255,255,255,0);filter:none}
 /* the QR card: the close button above the code, never on its quiet zone */
 .sqr>div{padding-top:68px}.sqr .sx{top:12px}
+
+/* ===== fix-w15: phone held sideways, search drawer: compact filters, so the result count, "show on the building" and the first homes are on the first screen ===== */
+@media (orientation:landscape) and (max-height:499px){
+  .sdh{padding-top:max(.5em,env(safe-area-inset-top));padding-bottom:.5em}.sdh h2{font-size:20px}
+  .sfs{display:flex;flex-wrap:wrap;column-gap:1.6em;row-gap:.35em}
+  .sfr{margin-bottom:0}.sfr>span{width:auto}.sfr:nth-child(3){flex:0 0 100%}
+  .sch button{padding:.35em .8em;min-height:34px}
+  .sfg{flex:0 0 100%;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:.5em;gap:.4em .6em}.sfl select{min-width:0}
+  .sfl{flex-direction:row;align-items:center;gap:.4em}.sfl>span{flex:none}.sfl select{padding:.4em .5em;min-height:34px}
+  .sfc{margin-top:.5em;padding-block:.4em}
+}
+/* touch screens: the search chip's "change"/"clear" links at the chip's own size (never under 11 px) */
+@media (hover:none){.schip .slk{font-size:max(1em,11px);padding:.5em .4em}}
