@@ -260,10 +260,10 @@ dialog .row .no{border:1px solid var(--line)}
   .utag .uc.hz{width:350px;min-height:96px;padding-right:126px}.uc.hz i{position:absolute;right:9px;top:9px;width:108px;height:80px}.utag .uc.hz b{margin-top:0}
   .uc.np i,.uc.ln i{display:none}.utag .uc.np b,.utag .uc.ln b{margin-top:0}.utag .uc.np{width:300px}
   .utag .uc.ln{width:400px;padding:7px 10px}.utag .uc.ln b,.utag .uc.ln b+span{display:inline}.utag .uc.ln b+span:before{content:' · '}.utag .uc.ln span{line-height:1.3;margin-top:2px}.utag .uc.ln em{margin-top:3px}
-  /* the hovered home: its tag gets a gold ring, and a thin gold line runs from the card to it */
+  /* one flat card with the home's picture at its start side */
+  .utag .uc.lp{width:560px;min-height:84px;padding:7px 122px 7px 10px}.uc.lp i{position:absolute;right:8px;top:8px;bottom:8px;width:104px;height:auto}.utag .uc.lp b,.utag .uc.lp b+span{display:inline}.utag .uc.lp b+span:before{content:' · '}.utag .uc.lp b{margin-top:0}.utag .uc.lp span{line-height:1.3;margin-top:2px}.utag .uc.lp em{margin-top:3px}
+  /* the hovered home: its tag gets a gold ring */
   #flrStage .utag.hot{box-shadow:0 0 0 2px #d9b56a,0 0 0 5px rgba(217,181,106,.28),0 6px 22px rgba(0,0,0,.5)}
-  #hlink{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:7;opacity:0;transition:opacity .16s}#hlink.on{opacity:1}
-  #hlink line{stroke:#e2c27f;stroke-width:1.75;stroke-linecap:round}#hlink .hb{stroke:rgba(0,0,0,.45);stroke-width:3.5}#hlink circle{fill:#e2c27f;stroke:rgba(0,0,0,.5);stroke-width:1}
   /* apartment: numbers only, the name shows in the hover card */
   .hs .hn{display:none}#arrStage .hs .hn{display:block}
   /* day and night in the middle of the bottom edge, the hour above the handle */
@@ -335,6 +335,8 @@ dialog .row .no{border:1px solid var(--line)}
 /* the floor lobby colour follows the hour: warm gold by day, a dim amber glow at night */
 .zone:not(.gap) polygon{fill:rgb(226,160,74);fill-opacity:calc(.36 - .2*var(--mix));stroke-opacity:calc(1 - .4*var(--mix))}
 body.mixfade .stage>img.n{transition:opacity .6s ease}
+/* no coloured lobby area on the floor picture (owner 2026-12-21): the lobby keeps only its name tag */
+.zone:not(.gap){display:none!important}.lg .zn,#lgT{display:none}
 /* no outline on the floor picture for the home under the mouse (owner: exact or none); its tag lights up and the other tags dim */
 /* key plan of the penthouse floor */
 .kpph .ku{stroke-width:.35}.kpph .kl{stroke-width:.25}.kpph .kd{stroke-width:.35}.kpph text{font-size:4.6px}
@@ -810,30 +812,18 @@ function tbh(){['flr','apt'].forEach(id=>{const h=getComputedStyle($(id),'::afte
 ['touchstart','pointerdown'].forEach(t=>addEventListener(t,tbh,{capture:true,passive:true}));/* the cookie strip closing makes the bar shorter */addEventListener('click',()=>setTimeout(tbh,60),true);addEventListener('hashchange',()=>setTimeout(tbh,60));addEventListener('resize',tbh);setTimeout(tbh,500);
 /* hovering a residence anywhere (picture, map, list) lights it up everywhere */
 function hot(k,on){document.querySelectorAll('[data-k="'+k+'"]').forEach(e=>e.classList.toggle('hot',on));
-  /* its card opens in the floor's one free spot of the screen, off every home, tag, label and button, with a thin line to the home's tag */
-  if(on&&tagEls[k])placeCard(tagEls[k]);else if(!on&&hlink.k===k)hlink.off()}
-const hlink=(()=>{const N='http://www.w3.org/2000/svg',g=document.createElementNS(N,'svg');g.id='hlink';g.setAttribute('aria-hidden','true');g.style.cssText='position:absolute;pointer-events:none';
-  g.innerHTML='<line class="hb"/><line class="hl"/><circle r="3.5"/>';$('flrStage').appendChild(g);
-  const L=g.querySelectorAll('line'),C=g.querySelector('circle'),o={k:null,off(){o.k=null;g.classList.remove('on')}};
-  o.draw=(k,b,c)=>{const S=$('flrStage').getBoundingClientRect(),T=b.getBoundingClientRect(),R=c.getBoundingClientRect();if(!S.width||!R.width){o.off();return}
-    g.setAttribute('viewBox','0 0 '+S.width.toFixed(1)+' '+S.height.toFixed(1));g.setAttribute('preserveAspectRatio','none');
-    const tx=T.left+T.width/2,ty=T.top+T.height/2,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ax=cl(tx,R.left,R.right),ay=cl(ty,R.top,R.bottom);
-    /* the line ends on the tag's edge (a small dot there), not under it */
-    const dx=ax-tx,dy=ay-ty,hw=T.width/2+3,hh=T.height/2+3,f=Math.min(dx?hw/Math.abs(dx):1e9,dy?hh/Math.abs(dy):1e9,1),bx=tx+dx*f,by=ty+dy*f;
-    L.forEach(l=>{l.setAttribute('x1',(ax-S.left).toFixed(1));l.setAttribute('y1',(ay-S.top).toFixed(1));l.setAttribute('x2',(bx-S.left).toFixed(1));l.setAttribute('y2',(by-S.top).toFixed(1))});
-    C.setAttribute('cx',(bx-S.left).toFixed(1));C.setAttribute('cy',(by-S.top).toFixed(1));o.k=k;g.classList.add('on')};
-  return o})();
-/* the card never lies on the floor drawing: it opens in ONE free spot of the screen per floor (worked out once from all the homes, tags, the lobby and every button of that floor, then kept), off every home, every tag, the lobby and every button; a gold line joins it to the hovered home's tag */
-function placeCard(b){const c=b.querySelector('.uc');if(!c||port.matches||innerHeight<500||!b.offsetParent){hlink.off();return}
-  const S=$('flrStage').getBoundingClientRect(),VW=innerWidth,VH=innerHeight,FM=['','hz','np','ln'];
+  /* its card opens right beside that home, on the outer side of the floor drawing: never over a home, the lobby, a tag or a button */
+  if(on&&tagEls[k])placeCard(tagEls[k])}
+/* the card never lies on the floor drawing. Per home: the free spot outside the floor closest to that home's tag, worked out once per floor and screen size, then kept.
+   Card forms with the home's picture come first (upright, picture beside the text, one flat line with the picture); a card without the picture only where none of those fits anywhere */
+function placeCard(b){const c=b.querySelector('.uc');if(!c||port.matches||innerHeight<500||!b.offsetParent)return;
+  const S=$('flrStage').getBoundingClientRect(),VW=innerWidth,VH=innerHeight,FM=['','hz','lp','np','ln'],k=b.dataset.k;
   const key=[BLD,floor,VW,VH,Math.round(S.left),Math.round(S.top),Math.round(S.width),Math.round(S.height)].join('|');
-  let P=placeCard.P&&placeCard.P.key===key?placeCard.P:null;
-  if(!P){P=placeCard.P={key,none:1};
-  /* card forms, largest first: upright, wide (picture beside the text), no picture, one wide flat card; only if none fits anywhere, the flat card is scaled down */
-  /* each form is sized for the largest card of the floor, so every home's card fits the same spot */
+  let M=placeCard.M&&placeCard.M.key===key?placeCard.M:null;
+  if(!M){
+  /* each form is sized for the largest card of the floor, so every card of that floor has the same size */
   const dim=FM.map(()=>[0,0]);document.querySelectorAll('#flrStage .utag .uc').forEach(u=>{if(!u.parentNode.offsetParent)return;const st=u.style.cssText,cn=u.className;u.style.cssText='transition:none';
     FM.forEach((f,i)=>{u.className='uc'+(f?' '+f:'');const r=u.getBoundingClientRect();dim[i][0]=Math.max(dim[i][0],r.width);dim[i][1]=Math.max(dim[i][1],r.height)});u.className=cn;u.style.cssText=st});
-  const full=FM.map((f,i)=>[f,1,dim[i][0],dim[i][1]]),small=[.9,.8,.7,.6,.5].map(s=>['ln',s,dim[3][0]*s,dim[3][1]*s]);
   const mk=FMg=>{
   /* keep-out mask, 4 px cells: the floor slab (+30 px, so the card keeps clear of the glass rails drawn outside it; +20 px where nothing fits otherwise), all homes and the lobby (+10 px), every tag and label, every door and every button on screen */
   const Q=4,GW=Math.ceil(VW/Q),GH=Math.ceil(VH/Q),cv=placeCard.cv||(placeCard.cv=document.createElement('canvas'));cv.width=GW;cv.height=GH;const x=cv.getContext('2d');x.fillStyle='#000';x.strokeStyle='#000';x.lineJoin='round';
@@ -848,19 +838,20 @@ function placeCard(b){const c=b.querySelector('.uc');if(!c||port.matches||innerH
   const D=x.getImageData(0,0,GW,GH).data,I=new Int32Array((GW+1)*(GH+1));for(let j=0;j<GH;j++){let s=0;for(let i=0;i<GW;i++){s+=D[(j*GW+i)*4+3]>0?1:0;I[(j+1)*(GW+1)+i+1]=I[j*(GW+1)+i+1]+s}}
   const busyAt=(x0,y0,x1,y1)=>{x0=Math.max(0,Math.floor(x0/Q));y0=Math.max(0,Math.floor(y0/Q));x1=Math.min(GW,Math.ceil(x1/Q));y1=Math.min(GH,Math.ceil(y1/Q));return I[y1*(GW+1)+x1]-I[y0*(GW+1)+x1]-I[y1*(GW+1)+x0]+I[y0*(GW+1)+x0]};
   return busyAt};
-  const fit=(busyAt,forms)=>{for(const [f,s,W,H] of forms){let best=null,bs=1e18;
-    for(let y=8;y+H<=VH-8;y+=4)for(let xx=8;xx+W<=VW-8;xx+=4){if(busyAt(xx,y,xx+W,y+H))continue;
-      /* fixed preference: next to the floor drawing, then left, then high */const dx=Math.max(0,S.left-xx-W,xx-S.right),sc=dx*4+xx+y*.6;if(sc<bs){bs=sc;best=[xx,y]}}
-    if(best)return {key,f,s,x:best[0],y:best[1]}}return null};
-  /* the text never shrinks while any full-size form fits, even with the smaller margin round the slab */
-  const b30=mk(30),b20=mk(20);P=placeCard.P=fit(b30,full)||fit(b20,full)||fit(b20,small)||P}
+  const F=FM.map((f,i)=>[f,1,dim[i][0],dim[i][1]]);
+  M=placeCard.M={key,C:{},b30:mk(30),b20:mk(20),pic:F.slice(0,3),txt:F.slice(3),small:[.9,.8,.7,.6,.5].map(s=>['ln',s,dim[4][0]*s,dim[4][1]*s])}}
+  let P=M.C[k];
+  if(!P){const T=b.getBoundingClientRect(),tx=T.left+T.width/2,ty=T.top+T.height/2;
+  /* closest spot to the tag (distance from the tag's centre to the card's nearest edge); a larger form wins when it is almost as close */
+  const near=(busyAt,forms)=>{let best=null,bs=1e18;forms.forEach(([f,s,W,H],fi)=>{
+    for(let y=8;y+H<=VH-8;y+=4)for(let xx=8;xx+W<=VW-8;xx+=4){const dx=Math.max(0,xx-tx,tx-xx-W),dy=Math.max(0,y-ty,ty-y-H),sc=dx*dx+dy*dy+(fi*40)**2;if(sc>=bs||busyAt(xx,y,xx+W,y+H))continue;bs=sc;best={f,s,x:xx,y}}});return best};
+  P=M.C[k]=near(M.b30,M.pic)||near(M.b20,M.pic)||near(M.b30,M.txt)||near(M.b20,M.txt)||near(M.b20,M.small)||{none:1}}
   /* nowhere free at all (tiny window): no card, the tag and the list still name the home */
-  if(P.none){c.style.cssText='display:none';hlink.off();return}
+  if(P.none){c.style.cssText='display:none';return}
   c.className='uc'+(P.f?' '+P.f:'');c.style.cssText='left:0;top:0;right:auto;bottom:auto;transform:'+(P.s<1?'scale('+P.s+')':'none')+';transform-origin:0 0;transition:opacity .16s';
   let r=c.getBoundingClientRect();c.style.left=(P.x-r.left).toFixed(1)+'px';c.style.top=(P.y-r.top).toFixed(1)+'px';
-  r=c.getBoundingClientRect();if(Math.abs(r.left-P.x)>.5||Math.abs(r.top-P.y)>.5){c.style.left=(parseFloat(c.style.left)+P.x-r.left).toFixed(1)+'px';c.style.top=(parseFloat(c.style.top)+P.y-r.top).toFixed(1)+'px'}
-  hlink.draw(b.dataset.k,b,c)}
-addEventListener('resize',()=>{placeCard.P=null;hlink.off()});
+  r=c.getBoundingClientRect();if(Math.abs(r.left-P.x)>.5||Math.abs(r.top-P.y)>.5){c.style.left=(parseFloat(c.style.left)+P.x-r.left).toFixed(1)+'px';c.style.top=(parseFloat(c.style.top)+P.y-r.top).toFixed(1)+'px'}}
+addEventListener('resize',()=>{placeCard.M=null});
 ['pointerover','pointerout','focusin','focusout'].forEach(t=>document.addEventListener(t,e=>{const el=e.target.closest&&e.target.closest('[data-k]');if(el&&t[0]==='p'&&el.closest('#flrStage')&&e.pointerType!=='touch')return;if(el)hot(el.dataset.k,t==='pointerover'||t==='focusin')}));
 if(KP.svc)document.querySelectorAll('.kpn').forEach(p=>{p.innerHTML=p.innerHTML.replace('</i> מעליות','</i> מעליות · <i class="lf lv"></i> '+(KP.svc.length>1?'מעליות שירות':'מעלית שירות'))});
 /* home screen: the key plan is turned to the home picture's own orientation (NA: where north points on that picture, KPN: on the floor key plan) */
