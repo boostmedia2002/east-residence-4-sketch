@@ -8,15 +8,15 @@ const $=id=>document.getElementById(id);
 const SV='http://www.w3.org/2000/svg';
 /* tower outlines in the 1600x900 picture (checked on img/district.jpg) */
 const T={
-  west:{n:'West Residence',h:'10 דירות בקומה',s:'open',go:'?b=west',poly:'190,343 215,328 322,320 403,332 404,343 410,545 412,599 408,626 328,647 211,645 204,620 203,603 198,508 191,364',
+  west:{n:'West Residence',h:'10 דירות בקומה',s:'open',go:'?b=west',poly:'197,341 197,339 209,338 210,329 253,328 253,326 268,326 268,320 362,320 362,325 376,325 377,327 402,327 405,338 411,339 410,420 410,600 411,618 402,626 400,639 212,639 210,620 202,617 200,480 199,400',ta:[292.8,320],
         img:'img/b_west.jpg',f:['המגדל הגבוה בשכונה, 30 קומות','10 דירות בקומה: 1 עד 3 חדרי שינה','מועדון דיירים עגול וחזית לאגם']},
-  er2:{n:'East Residence 2',h:'5 דירות בקומה',s:'open',go:'?b=er2',poly:'464,473 473,459 501,444 576,450 578,494 580,611 581,642 574,680 543,705 475,696 470,669 465,483',
+  er2:{n:'East Residence 2',h:'5 דירות בקומה',s:'open',go:'?b=er2',poly:'460,467 460,459 466,459 467,449 477,448 478,450 494,450 494,437 518,437 518,434 524,434 524,437 549,437 550,447 574,447 576,456 576,640 573,652 569,669 560,669 556,689 552,693 500,693 500,686 467,686 466,662 461,655',ta:[523.3,444],
         img:'img/b_er2.jpg',f:['מגדל צר, 20 קומות','5 דירות בקומה: שתיים עם 2 חדרי שינה, שתיים עם 3 ואחת עם 4','פונה לאגם Serenity']},
-  er3:{n:'East Residence 3',h:'8 דירות בקומה',s:'open',poly:'622,419 625,411 673,398 752,404 758,412 758,519 758,570 756,604 702,617 629,614 624,583 622,448',go:'?b=er3'},
-  er4:{n:'East Residence 4',h:'8 דירות בקומה',s:'open',poly:'789,404 790,396 834,383 908,390 917,401 918,406 917,423 917,458 917,501 916,544 916,569 863,593 792,590 789,526',go:'er4'},
-  er5:{n:'East Residence 5',h:'בבנייה',s:'build',poly:'967,367 1133,367 1133,417 1095,433 1093,597 967,597',pano:'site_er5'},
-  er6:{n:'East Residence 6',h:'בבנייה',s:'build',poly:'1133,462 1237,462 1238,607 1133,607',pano:'site_er6'},
-  er1:{n:'East Residence 1',h:'5 דירות בקומה',s:'open',go:'?b=er1',poly:'1297,421 1417,421 1417,675 1297,675',
+  er3:{n:'East Residence 3',h:'8 דירות בקומה',s:'open',poly:'619,407 621,401 667,400 667,390 713,390 713,400 750,399 753,407 754,588 750,601 660,601 655,598 627,597 625,592 619,592',ta:[689.9,398],go:'?b=er3'},
+  er4:{n:'East Residence 4',h:'8 דירות בקומה',s:'open',poly:'779,400 781,398 787,397 789,391 795,391 797,397 803,396 803,392 822,392 822,385 864,385 864,392 902,391 905,399 906,560 905,582 784,582 784,563 780,561',ta:[870.2,383],go:'er4'},
+  er5:{n:'East Residence 5',h:'בבנייה',s:'build',poly:'970,447 1005,445 1006,432 1050,432 1051,445 1092,446 1090,520 1088,596 973,596 972,520 970,470',ta:[1064.7,367],pano:'site_er5'},
+  er6:{n:'East Residence 6',h:'בבנייה',s:'build',poly:'1137,490 1157,500 1166,497 1166,475 1184,473 1198,476 1205,480 1207,497 1229,500 1230,604 1176,604 1174,600 1152,600 1149,596 1146,589 1141,580 1137,576',ta:[1185.2,462],pano:'site_er6'},
+  er1:{n:'East Residence 1',h:'5 דירות בקומה',s:'open',go:'?b=er1',poly:'1298,437 1300,433 1325,432 1325,423 1381,423 1382,432 1396,434 1398,441 1401,446 1411,448 1412,452 1412,662 1400,664 1400,671 1362,671 1361,663 1322,663 1309,646 1299,641',ta:[1357.0,421],
         img:'img/b_er1.jpg',f:['מגדל צר, 20 קומות','5 דירות בקומה, כמו East Residence 2','בצד המזרחי של האגם']}
 };
 const ST={open:'לצפייה בדירות ←',soon:'הדירות: בקרוב',build:'אתר הבנייה ב-\u2066360°\u2069 ←'};
@@ -46,7 +46,8 @@ const svg=$('dseg');
 Object.entries(T).forEach(([k,t])=>{
   const g=document.createElementNS(SV,'g');g.setAttribute('class','dt '+t.s);g.dataset.k=k;g.setAttribute('role','button');g.setAttribute('tabindex','0');g.setAttribute('aria-label',t.n+' · '+ST[t.s]);
   const p=document.createElementNS(SV,'polygon');p.setAttribute('points',t.poly);g.appendChild(p);svg.appendChild(g);
-  const pts=t.poly.split(' ').map(s=>s.split(',').map(Number)),x=pts.reduce((a,b)=>a+b[0],0)/pts.length,y=Math.min(...pts.map(b=>b[1]));
+  /* ta = tag anchor (kept where the tags always stood); poly = the tower's exact outline, traced on img/district.jpg */
+  const [x,y]=t.ta;
   const tag=document.createElement('button');tag.className='dtag '+t.s;tag.dataset.k=k;tag.style.left=(x/16)+'%';tag.style.top=(y/9)+'%';
   tag.innerHTML='<b>'+t.n.replace('East Residence','ER').replace('West Residence','West')+'</b><span>'+(t.s==='open'?t.h:ST[t.s].replace(' ←',''))+'</span>';
   tag.setAttribute('aria-hidden','true');tag.tabIndex=-1;$('distStage').appendChild(tag);
