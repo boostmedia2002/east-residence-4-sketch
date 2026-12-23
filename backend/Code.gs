@@ -188,7 +188,7 @@ function doPost(e) {
     if (n >= MAX_SAVED_PER_PHONE_PER_HOUR) return out_({ ok: false, error: 'rate' });   // far too many from one number: not saved
     repeat = n >= MAX_LEADS_PER_PHONE_PER_HOUR;                                         // saved, but marked for the sales team
     if (all >= MAX_LEADS_PER_HOUR) return out_({ ok: false, error: 'busy' });           // flood guard: the site asks to try again
-    var row = [now, L.name, L.phone, L.unit, L.floor, L.agent, L.path, L.source, L.medium, L.campaign, L.favs, L.context, 'כן', where, repeat ? 'כן' : ''];
+    var row = [now, L.name, L.phone, L.unit, L.floor, L.agent, L.path, L.source, L.medium, L.campaign, L.favs, L.context, 'כן', where, repeat ? 'כן' : '', 'חדש'];   // the last cell = the sales team's "טיפול" column
     sheet_(TABS.leads).appendRow(row);
     cache.put(rk, String(n + 1), 3600);
     cache.put(hk, String(all + 1), 3700);
@@ -451,7 +451,7 @@ function dashTab_(ds) {
   ds.setTabColor(C.ink);
   ds.setHiddenGridlines(true);
   ds.getRange(1, 1, ds.getMaxRows(), 12).setFontFamily(C.font).setFontSize(10).setVerticalAlignment('middle').setBackground(C.paper);
-  [150, 84, 84, 84, 84, 92, 170, 190, 90, 24, 300, 24].forEach(function (w, i) { ds.setColumnWidth(i + 1, w); });
+  [150, 104, 104, 104, 104, 92, 170, 190, 90, 24, 300, 24].forEach(function (w, i) { ds.setColumnWidth(i + 1, w); });
 
   var towers = Object.keys(TOWERS), L = "'" + TABS.leads.tab + "'";
   var col = function (t, c) { return "'" + TOWERS[t].tab + "'!" + c + (HEAD + 1) + ':' + c; };
@@ -508,7 +508,7 @@ function dashTab_(ds) {
   ds.getRange(r0, 1).setValue('הפניות האחרונות').setFontSize(13).setFontWeight('bold').setFontColor(C.ink);
   ds.getRange(r0 + 1, 1, 1, 6).setValues([['זמן', 'שם', 'טלפון', 'מגדל', 'דירה', 'טיפול']]).setBackground(C.ink2).setFontColor('#ffffff').setFontWeight('bold').setHorizontalAlignment('center');
   ds.getRange(r0 + 2, 1).setFormula('=IFERROR(QUERY(' + L + '!A2:P,"select A, B, C, N, D, P where A is not null order by A desc limit 8",0),"אין פניות עדיין")');
-  ds.getRange(r0 + 2, 1, 8, 6).setBackground('#ffffff').setHorizontalAlignment('center').setBorder(true, true, true, true, null, true, C.line, SpreadsheetApp.BorderStyle.SOLID);
+  ds.getRange(r0 + 2, 1, 8, 6).setFontSize(9).setWrap(true).setBackground('#ffffff').setHorizontalAlignment('center').setBorder(true, true, true, true, null, true, C.line, SpreadsheetApp.BorderStyle.SOLID);
   ds.getRange(r0 + 2, 1, 8, 1).setNumberFormat('dd/MM HH:mm');
   ds.getRange(r0 + 2, 3, 8, 1).setNumberFormat('@');
   var r1 = r0 + 11;
@@ -532,10 +532,11 @@ function dashTab_(ds) {
     ['7. פניות מהאתר נכנסות ללשונית "פניות". בעמודה "טיפול" מסמנים מה נעשה.'],
     ['8. קומה, דירה והעמודות האפורות הן מידע קבוע: לא משנים אותן.'],
     ['9. שורה בכתום בלשונית "פניות" = אותו מספר שלח כמה פניות בשעה.']];
-  ds.getRange(4, 11, help.length, 1).setValues(help).setWrap(true).setBackground('#ffffff').setFontColor(C.ink).setVerticalAlignment('top');
-  ds.getRange(4, 11).setFontWeight('bold').setFontSize(12).setBackground(C.gold).setFontColor(C.ink);
-  ds.getRange(4, 11, help.length, 1).setBorder(true, true, true, true, null, null, C.line, SpreadsheetApp.BorderStyle.SOLID);
-  ds.getRange(4 + help.length, 11).setFormula('=HYPERLINK("https://boostmedia2002.github.io/east-residence-4-sketch/","פתיחת האתר ›")').setFontWeight('bold');
+  var hr = 7;
+  ds.getRange(hr, 11, help.length, 1).setValues(help).setWrap(true).setBackground('#ffffff').setFontColor(C.ink).setVerticalAlignment('top');
+  ds.getRange(hr, 11).setFontWeight('bold').setFontSize(12).setBackground(C.gold).setFontColor(C.ink);
+  ds.getRange(hr, 11, help.length, 1).setBorder(true, true, true, true, null, null, C.line, SpreadsheetApp.BorderStyle.SOLID);
+  ds.getRange(hr + help.length, 11).setFormula('=HYPERLINK("https://boostmedia2002.github.io/east-residence-4-sketch/","פתיחת האתר ›")').setFontWeight('bold');
   ds.setFrozenRows(2);
   return ds;
 }
