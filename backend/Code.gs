@@ -121,7 +121,7 @@ function readUnits_(us) {
     var word = String(r[c.status] == null ? '' : r[c.status]).trim().toLowerCase();
     var st = Object.prototype.hasOwnProperty.call(STATUS, word) ? STATUS[word] : 'free';
     var u = { s: st }, price = c.price == null ? 0 : Number(r[c.price]), sh = c.show == null ? false : r[c.show];
-    if ((sh === true || String(sh).toUpperCase() === 'TRUE') && price > 0) u.p = price;
+    if ((sh === true || String(sh).toUpperCase() === 'TRUE') && price > 0 && st !== 'sold') u.p = price;   // a sold home's price never leaves the sheet
     units[f + '-' + k] = u; n++;                    // the notes column is never sent to the site
   });
   return n ? units : null;
@@ -333,7 +333,7 @@ function towerTab_(t) {
     [1, 2, 'פנויות', '=COUNTIF(' + st + ',"פנויה")', C.freeTx, C.freeBg, '0'],
     [3, 1, 'שמורות', '=COUNTIF(' + st + ',"שמורה")', C.holdTx, C.holdBg, '0'],
     [4, 2, 'נמכרו', '=COUNTIF(' + st + ',"נמכרה")', C.soldTx, C.soldBg, '0'],
-    [6, 1, 'נמכר מתוך הכול', '=IFERROR(COUNTIF(' + st + ',"נמכרה")/COUNTA(B' + first + ':B' + last + '),0)', C.ink, C.paper, '0%'],
+    [6, 1, 'נמכר מתוך הכול', '=IFERROR(COUNTIF(' + st + ',"נמכרה")/COUNTA(B' + first + ':B' + last + '),0)', C.ink, C.paper, '0.0%'],
     [7, 1, 'סך הכול דירות', '=COUNTA(B' + first + ':B' + last + ')', C.ink, C.paper, '0'],
     [8, 1, 'מה האתר מציג', '=IF(COUNTIF(' + st + ',"שמורה")+COUNTIF(' + st + ',"נמכרה")+COUNTIFS(D' + first + ':D' + last + ',">0",E' + first + ':E' + last + ',TRUE)>0,"✓ את הגיליון הזה","מצב הדגמה: סטטוסים לדוגמה, עד שתשנו לפחות דירה אחת")', C.ink, C.paper, '@'],
     [9, 4, 'עדכון אחרון', '=IF(MAX(L' + first + ':L' + last + ')=0,"עוד לא עודכן",MAX(L' + first + ':L' + last + '))', C.ink, C.paper, 'dd/MM/yyyy HH:mm']];
@@ -468,7 +468,7 @@ function dashTab_(ds) {
     ['A', 'A', 'פנויות', sum('פנויה'), C.freeTx, C.freeBg, '0'],
     ['B', 'C', 'שמורות', sum('שמורה'), C.holdTx, C.holdBg, '0'],
     ['D', 'E', 'נמכרו', sum('נמכרה'), C.soldTx, C.soldBg, '0'],
-    ['F', 'F', 'נמכר מתוך הכול', '=IFERROR((' + sum('נמכרה').slice(1) + ')/' + tot + ',0)', C.ink, '#ffffff', '0%'],
+    ['F', 'F', 'נמכר מתוך הכול', '=IFERROR((' + sum('נמכרה').slice(1) + ')/' + tot + ',0)', C.ink, '#ffffff', '0.0%'],
     ['G', 'G', 'פניות מהאתר (סך הכול)', '=COUNTA(' + L + '!A2:A)', C.ink, '#ffffff', '0'],
     ['H', 'I', 'פניות ב-7 הימים האחרונים', '=COUNTIF(' + L + '!A2:A,">="&(TODAY()-7))', C.ink, '#ffffff', '0']];
   tiles.forEach(function (x) {
@@ -499,7 +499,7 @@ function dashTab_(ds) {
   ds.getRange(9, 3, towers.length, 1).setFontColor(C.freeTx).setFontWeight('bold');
   ds.getRange(9, 4, towers.length, 1).setFontColor(C.holdTx).setFontWeight('bold');
   ds.getRange(9, 5, towers.length, 1).setFontColor(C.soldTx).setFontWeight('bold');
-  ds.getRange(9, 6, towers.length, 1).setNumberFormat('0%');
+  ds.getRange(9, 6, towers.length, 1).setNumberFormat('0.0%');
   ds.getRange(9, 8, towers.length, 1).setFontSize(9).setWrap(true);
   ds.getRange(9 + towers.length, 7).setValue('אדום = נמכרו · כתום = שמורות · ריק = פנויות').setFontSize(8).setFontColor(C.soft).setHorizontalAlignment('center');
 
