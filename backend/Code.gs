@@ -1,7 +1,7 @@
 /**
  * Sales back end for the building site: one Google Sheet + this script.
- * The sheet is the developer's admin panel. Sales staff edit each tower's Units tab (Units, Units ER3, Units ER2, Units ER1, Units West), the site reads it.
- * Leads from the site's form are written to the "Leads" tab.
+ * The sheet is the developer's admin panel. Sales staff edit each tower's tab (מגדל ER4, מגדל ER3, מגדל ER2, מגדל ER1, מגדל West), the site reads it.
+ * Leads from the site's form are written to the "פניות" tab. setup() builds and designs every tab (older names such as Units / Leads are still read).
  *
  * First time: run setup() once from the editor, then Deploy > New deployment > Web app
  * (Execute as: Me, Who has access: Anyone) and put the web app URL in the site's project.json (backend_url).
@@ -272,23 +272,27 @@ function towerTab_(t) {
   /* 1. read what is already there (any layout), and keep a hidden copy */
   if (sh) {
     var c = cols_(sh);
+    if (!c && sh.getLastRow() > 1) throw new Error('בלשונית "' + sh.getName() + '" לא נמצאה שורת הכותרות (קומה / דירה / סטטוס). מחזירים את הכותרות ומריצים שוב. שום דבר לא שונה.');
     if (c && sh.getLastRow() > c.row) {
       sh.getRange(c.row + 1, 1, sh.getLastRow() - c.row, c.width).getValues().forEach(function (r) {
         var f = parseInt(r[c.floor], 10), k = unitKey_(r[c.unit]);
         if (!f || !k) return;
-        keep[f + '-' + k] = { s: String(r[c.status] || '').trim(), p: c.price == null ? '' : r[c.price], sh: c.show == null ? false : r[c.show] === true,
+        keep[f + '-' + k] = { s: String(r[c.status] || '').trim(), p: c.price == null ? '' : r[c.price], sh: c.show == null ? false : (r[c.show] === true || String(r[c.show]).toUpperCase() === 'TRUE'),
                               n: c.notes == null ? '' : r[c.notes], d: c.stamp == null ? '' : r[c.stamp] };
       });
     }
-    var bname = 'גיבוי ' + T.name, old = ss.getSheetByName(bname);
-    if (old) ss.deleteSheet(old);
+    /* a dated hidden copy; the 3 newest copies of each tower are kept */
+    var pre = 'גיבוי ' + T.name, bname = pre + ' ' + Utilities.formatDate(new Date(), ss.getSpreadsheetTimeZone(), 'dd.MM.yy HH:mm');
+    var olds = ss.getSheets().filter(function (x) { return x.getName().indexOf(pre) === 0; }).sort(function (a, b) { return a.getIndex() - b.getIndex(); });
+    var dup = ss.getSheetByName(bname); if (dup) ss.deleteSheet(dup);
+    while (olds.length >= 3) { var o = olds.shift(); if (o.getName() !== bname) ss.deleteSheet(o); }
     sh.copyTo(ss).setName(bname).hideSheet();
     sh.getFilter() && sh.getFilter().remove();
     sh.getProtections(SpreadsheetApp.ProtectionType.RANGE).forEach(function (p) { if (p.canEdit()) p.remove(); });
     sh.getBandings().forEach(function (b) { b.remove(); });
     sh.setConditionalFormatRules([]);
     sh.setFrozenRows(0); sh.setFrozenColumns(0);
-    sh.getRange(1, 1, sh.getMaxRows(), sh.getMaxColumns()).breakApart().clear().clearDataValidations();
+    sh.getRange(1, 1, sh.getMaxRows(), Math.min(sh.getMaxColumns(), UCOLS.length + 1)).breakApart().clear().clearDataValidations();   // columns added after these are left as they are
     if (sh.getName() !== T.tab) sh.setName(T.tab);
   } else {
     sh = ss.insertSheet(T.tab);
@@ -314,9 +318,8 @@ function towerTab_(t) {
   var W = UCOLS.length, N = rows.length, need = HEAD + N + 20;
   if (sh.getMaxRows() < need) sh.insertRowsAfter(sh.getMaxRows(), need - sh.getMaxRows());
   if (sh.getMaxColumns() < W) sh.insertColumnsAfter(sh.getMaxColumns(), W - sh.getMaxColumns());
-  if (sh.getMaxColumns() > W + 1) sh.deleteColumns(W + 2, sh.getMaxColumns() - W - 1);
   if (sh.getMaxRows() > need + 40) sh.deleteRows(need + 1, sh.getMaxRows() - need);
-  var all = sh.getRange(1, 1, sh.getMaxRows(), sh.getMaxColumns());
+  var all = sh.getRange(1, 1, sh.getMaxRows(), W + 1);
   all.setFontFamily(C.font).setFontSize(10).setVerticalAlignment('middle').setFontColor('#202124');
   UCOLS.forEach(function (x, i) { sh.setColumnWidth(i + 1, x[1]); });
   sh.setColumnWidth(W + 1, 24);
@@ -325,7 +328,7 @@ function towerTab_(t) {
   var first = HEAD + 1, last = HEAD + N, st = 'C' + first + ':C' + last;
   sh.getRange(1, 1, 1, W).merge().setValue(T.name + '  ·  מלאי דירות').setBackground(C.ink).setFontColor('#ffffff')
     .setFontSize(18).setFontWeight('bold').setHorizontalAlignment('right');
-  sh.getRange(2, 1, 1, W).merge().setValue('איך מעדכנים: בוחרים סטטוס מהרשימה  ·  כותבים מחיר ומסמנים ✓ ב"להציג מחיר באתר" כדי שיופיע באתר  ·  האתר מתעדכן לבד תוך כדקה  ·  העמודות האפורות הן מידע על הדירה ולא משנים אותן')
+  sh.getRange(2, 1, 1, W).merge().setValue('איך מעדכנים: בוחרים סטטוס מהרשימה  ·  כותבים מחיר ומסמנים ✓ ב"להציג מחיר באתר" כדי שיופיע באתר  ·  האתר מתעדכן לבד תוך כדקה  ·  העמודות עם הכותרת האפורה הן מידע על הדירה ולא משנים אותן')
     .setBackground(C.ink).setFontColor('#c9d1dc').setFontSize(10).setHorizontalAlignment('right').setWrap(true);
   sh.getRange(1, 1, 2, W).setBorder(null, null, true, null, null, null, C.gold, SpreadsheetApp.BorderStyle.SOLID_THICK);
   sh.setRowHeight(1, 48); sh.setRowHeight(2, 30); sh.setRowHeight(3, 22); sh.setRowHeight(4, 40); sh.setRowHeight(HEAD, 40);
@@ -335,7 +338,7 @@ function towerTab_(t) {
     [4, 2, 'נמכרו', '=COUNTIF(' + st + ',"נמכרה")', C.soldTx, C.soldBg, '0'],
     [6, 1, 'נמכר מתוך הכול', '=IFERROR(COUNTIF(' + st + ',"נמכרה")/COUNTA(B' + first + ':B' + last + '),0)', C.ink, C.paper, '0.0%'],
     [7, 1, 'סך הכול דירות', '=COUNTA(B' + first + ':B' + last + ')', C.ink, C.paper, '0'],
-    [8, 1, 'מה האתר מציג', '=IF(COUNTIF(' + st + ',"שמורה")+COUNTIF(' + st + ',"נמכרה")+COUNTIFS(D' + first + ':D' + last + ',">0",E' + first + ':E' + last + ',TRUE)>0,"✓ את הגיליון הזה","מצב הדגמה: סטטוסים לדוגמה, עד שתשנו לפחות דירה אחת")', C.ink, C.paper, '@'],
+    [8, 1, 'מה האתר מציג', '=IF(COUNTIF(' + st + ',"שמורה")+COUNTIF(' + st + ',"נמכרה")+COUNTIFS(D' + first + ':D' + last + ',">0",E' + first + ':E' + last + ',TRUE)>0,"✓ האתר מציג את הגיליון","מצב הדגמה: סטטוסים לדוגמה, עד שתשנו לפחות דירה אחת")', C.ink, C.paper, '@'],
     [9, 4, 'עדכון אחרון', '=IF(MAX(L' + first + ':L' + last + ')=0,"עוד לא עודכן",MAX(L' + first + ':L' + last + '))', C.ink, C.paper, 'dd/MM/yyyy HH:mm']];
   tiles.forEach(function (x) {
     var lab = sh.getRange(3, x[0], 1, x[1]), val = sh.getRange(4, x[0], 1, x[1]);
@@ -349,7 +352,7 @@ function towerTab_(t) {
   /* 4. header row and the homes */
   sh.getRange(HEAD, 1, 1, W).setValues([UCOLS.map(function (x) { return x[0]; })]).setBackground(C.ink2).setFontColor('#ffffff')
     .setFontWeight('bold').setHorizontalAlignment('center').setWrap(true);
-  sh.getRange(HEAD, 6, 1, 6).setBackground('#3a475e');                       // information columns: a lighter header
+  sh.getRange(HEAD, 6, 1, 6).setBackground('#8a9099');                       // information columns: a lighter header
   sh.getRange(first, 2, N, 1).setNumberFormat('@');
   sh.getRange(first, 6, N, 1).setNumberFormat('@');
   sh.getRange(first, 1, N, W).setValues(rows);
@@ -364,7 +367,7 @@ function towerTab_(t) {
   sh.getRange(first, 3, N, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(ST_WORDS, true)
     .setAllowInvalid(false).setHelpText('בוחרים: פנויה / שמורה / נמכרה').build());
   sh.getRange(first, 4, N, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireNumberGreaterThanOrEqualTo(0)
-    .setAllowInvalid(false).setHelpText('מחיר במספרים בלבד, בלי פסיקים ובלי AED. לדוגמה 2450000').build());
+    .setAllowInvalid(false).setHelpText('כותבים רק מספר, לדוגמה 2450000. הפסיקים מופיעים לבד').build());
   sh.getRange(first, 5, N, 1).insertCheckboxes();
   var vals = rows.map(function (r) { return [r[4] === true]; });
   sh.getRange(first, 5, N, 1).setValues(vals);
@@ -383,6 +386,7 @@ function towerTab_(t) {
   /* 6. frozen header, filter, and a gentle warning on the columns that must not change */
   sh.setFrozenRows(HEAD);
   sh.getRange(HEAD, 1, N + 1, W).createFilter();
+  sh.getRange(1, 1, HEAD, W).protect().setDescription('כותרות הלשונית: האתר מוצא את העמודות לפי השמות האלה').setWarningOnly(true);
   [sh.getRange(first, 1, N, 2), sh.getRange(first, 6, N, 6)].forEach(function (r) {
     r.protect().setDescription('מידע קבוע על הדירה: האתר מזהה את הדירה לפי הקומה ומספר הדירה').setWarningOnly(true);
   });
@@ -393,8 +397,8 @@ function leadsTab_() {
   var sh = plainTab_(TABS.leads, ['זמן', 'שם', 'טלפון', 'דירה', 'קומה', 'איש מכירות', 'עמוד', 'מקור', 'מדיום', 'קמפיין', 'דירות שנשמרו', 'הקשר', 'אישור לחזרה', 'מגדל', 'פנייה חוזרת', 'טיפול', 'הערות מכירות'],
     [128, 130, 112, 130, 56, 100, 200, 90, 90, 110, 160, 220, 80, 130, 80, 120, 240]);
   sh.setTabColor('#4f7cac');
-  var n = Math.max(sh.getMaxRows() - 1, 999);
-  if (sh.getMaxRows() < 1000) sh.insertRowsAfter(sh.getMaxRows(), 1000 - sh.getMaxRows());
+  if (sh.getMaxRows() < 5000) sh.insertRowsAfter(sh.getMaxRows(), 5000 - sh.getMaxRows());
+  var n = sh.getMaxRows() - 1;
   sh.getRange('A2:A').setNumberFormat('dd/MM/yyyy HH:mm');
   sh.getRange('B2:O').setNumberFormat('@');
   sh.getRange(1, 16, 1, 2).setBackground(C.gold).setFontColor(C.ink);        // the two columns the sales team fills in
@@ -530,7 +534,7 @@ function dashTab_(ds) {
     ['5. כל שינוי מופיע באתר לבד, תוך כדקה.'],
     ['6. "עודכן לאחרונה" נכתב לבד כשמשנים סטטוס או מחיר.'],
     ['7. פניות מהאתר נכנסות ללשונית "פניות". בעמודה "טיפול" מסמנים מה נעשה.'],
-    ['8. קומה, דירה והעמודות האפורות הן מידע קבוע: לא משנים אותן.'],
+    ['8. קומה, דירה והעמודות עם הכותרת האפורה הן מידע קבוע: לא משנים אותן.'],
     ['9. שורה בכתום בלשונית "פניות" = אותו מספר שלח כמה פניות בשעה.']];
   var hr = 7;
   ds.getRange(hr, 11, help.length, 1).setValues(help).setWrap(true).setBackground('#ffffff').setFontColor(C.ink).setVerticalAlignment('top');
@@ -538,5 +542,7 @@ function dashTab_(ds) {
   ds.getRange(hr, 11, help.length, 1).setBorder(true, true, true, true, null, null, C.line, SpreadsheetApp.BorderStyle.SOLID);
   ds.getRange(hr + help.length, 11).setFormula('=HYPERLINK("https://boostmedia2002.github.io/east-residence-4-sketch/","פתיחת האתר ›")').setFontWeight('bold');
   ds.setFrozenRows(2);
+  ds.getProtections(SpreadsheetApp.ProtectionType.SHEET).forEach(function (p) { if (p.canEdit()) p.remove(); });
+  ds.protect().setDescription('לוח הבקרה מתעדכן לבד').setWarningOnly(true);
   return ds;
 }

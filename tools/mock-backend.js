@@ -53,7 +53,7 @@ const cache = {
 };
 const mails = [], hooks = [];
 const ctx = {
-  SpreadsheetApp: { getActiveSpreadsheet: () => ss, newDataValidation: chain, newConditionalFormatRule: chain, ProtectionType: { RANGE: 'RANGE' }, BorderStyle: { SOLID: 1, SOLID_THICK: 2 } },
+  SpreadsheetApp: { getActiveSpreadsheet: () => ss, newDataValidation: chain, newConditionalFormatRule: chain, ProtectionType: { RANGE: 'RANGE', SHEET: 'SHEET' }, BorderStyle: { SOLID: 1, SOLID_THICK: 2 } },
   CacheService: { getScriptCache: () => cache },
   LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
   ContentService: { MimeType: { JSON: 'json' }, createTextOutput: t => ({ text: t, setMimeType() { return this; } }) },
