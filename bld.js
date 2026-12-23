@@ -71,7 +71,7 @@ if(B==='er1')D=Object.assign(narrow({
    home 10 has the same layout as 09 in the same hand (bedroom west, living east, not mirrored), so it shows 09's cutaway and 360 rooms as they are (D.AL). */
 if(B==='west'){
  const R3=['living','kitchen','bedroom','bedroom2','bathroom','balcony'],R1=['living','kitchen','bedroom','bathroom','balcony'];
- const one=(name,view,int,ter,pos,hs,head)=>({name,face:'צפון',view,beds:'חדר שינה אחד',sh:'חדר שינה אחד',int,ter,head:head||0,pos,rooms:R1,hs,rn:{bedroom:['חדר שינה','ארון קיר ויציאה למרפסת']}});
+ const one=(name,view,int,ter,pos,hs,head)=>({name,face:'צפון',view,beds:'חדר שינה אחד',sh:'חדר שינה אחד',int,ter,head:head||0,pos,rooms:R1,hs,rn:{bedroom:['חדר שינה','ארון קיר וחלון מהרצפה עד התקרה']}});
  D={TOP:30,ORDER:['04','05','06','07','08','09','10','01','02','03'],RX:{},KY:{},home:'img/b_west.jpg',
   GEO:{x0:612,x1:993,yTop:161.7,yBot:715,n:29,rf:36.5},/* 29 storeys measured on the picture's slabs (45.8px each at 3840px); floor 30 = the roof penthouse level */
   sub:'דובאי · ג׳ומיירה איילנדס · 30 קומות · 10 דירות בקומה · 2 פנטהאוזים בקומה 30',

@@ -557,7 +557,7 @@ if(window.BLD==='er3')Object.entries({'01':'נוף למזרח (המגדל התא
 /* Latin names (East Residence 3, JLT, Uptown) never break over two lines: non-breaking spaces inside them */
 const NBL=s=>String(s).replace(/[A-Za-z0-9][A-Za-z0-9.'’-]*(?: [A-Za-z0-9][A-Za-z0-9.'’-]*)+/g,m=>m.replace(/ /g,'\u00a0')), BLDNB=NBL(BLDN), /* Latin names inside a Hebrew line, isolated so brackets and numbers stay on their side */ BDI=s=>NBL(s).replace(/(\d) (ו-\d)/g,'$1\u00a0$2').replace(/[A-Za-z][A-Za-z0-9\u00a0.'’-]*[A-Za-z0-9]/g,'<bdi>$&</bdi>');
 Object.values(UNITS).forEach(u=>['view','name'].forEach(p=>{if(u[p])u[p]=NBL(u[p])}));
-const ROOMS={living:['סלון',null],kitchen:['מטבח','מטבח פתוח לסלון ולפינת האוכל'],bedroom:['חדר שינה הורים','ארונות קיר ויציאה למרפסת'],bedroom2:['חדר שינה שני','ארון קיר וחלון מהרצפה עד התקרה'],bedroom3:['חדר שינה שלישי',null],bedroom4:['חדר שינה רביעי',null],study:['חדר עבודה','חדר פנימי עם ספרייה'],bathroom:['חדר רחצה','חיפוי אבן וזכוכית'],balcony:['מרפסת',null],terrace:['מרפסת',null]};
+const ROOMS={living:['סלון',null],kitchen:['מטבח','מטבח פתוח לסלון ולפינת האוכל'],bedroom:['חדר שינה הורים','ארונות קיר וחלון מהרצפה עד התקרה'],bedroom2:['חדר שינה שני','ארון קיר וחלון מהרצפה עד התקרה'],bedroom3:['חדר שינה שלישי',null],bedroom4:['חדר שינה רביעי',null],study:['חדר עבודה','חדר פנימי עם ספרייה'],bathroom:['חדר רחצה','חיפוי אבן וזכוכית'],balcony:['מרפסת',null],terrace:['מרפסת',null]};
 const RK=['living','bedroom','bathroom'];
 /* every main part of each home has its own 360 view: room order, and where each number sits on the home picture (percent) */
 const RX=BD?BD.RX:{
