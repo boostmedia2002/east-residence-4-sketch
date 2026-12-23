@@ -170,7 +170,7 @@ D.PA=B==='west'?{'01_bathroom':'01_bathroom','02_bathroom':'02_bathroom','03_bat
    two penthouses on the top floor (D.PH, D.PHZ) */
 /* every home picture is now the home cut straight out of this tower's own floor picture (img/<t>/apt_KK = floor crop, the rest of the floor dimmed),
    so the home that opens is exactly the home seen on the floor; same orientation as the floor, so north is the floor's north; room markers re-placed on it */
-{const W=B==='west',H=W?{'01':{living:[66,52],kitchen:[28,62],bedroom:[45,70],bedroom2:[53,70],bedroom3:[65,30],bathroom:[48,60],balcony:[70,80]},
+{const W=B==='west',H=W?{'01':{living:[66,52],kitchen:[67,36],bedroom:[45,70],bedroom2:[55,70],bedroom3:[31,66],bathroom:[48,60],balcony:[70,80]},
   '02':{living:[32,62],kitchen:[33,23],bedroom:[48,62],bedroom2:[73.4,66.2],bathroom:[53,23],balcony:[57,87.5]},
   '03':{living:[72,62],kitchen:[65,30],bedroom:[27,58],bedroom2:[45,58],bathroom:[43,28],balcony:[51.4,85]},
   '04':{living:[33,58],kitchen:[42,65],bedroom:[33,22],bedroom2:[30,45],bathroom:[39,36],balcony:[20,83]},
@@ -182,9 +182,9 @@ D.PA=B==='west'?{'01_bathroom':'01_bathroom','02_bathroom':'02_bathroom','03_bat
   '10':{living:[58,38],kitchen:[57.8,50.2],bedroom:[38,35],bathroom:[62,62],balcony:[41.5,23.5]}}
  :{'01':{living:[73,63],kitchen:[72,22],bedroom:[18,72],bedroom2:[55,70],bedroom3:[38,60],bathroom:[38,35],balcony:[77,84]},
   '02':{living:[25,62],kitchen:[42,42],bedroom:[25,20],bedroom2:[25,40],bedroom3:[66,72],bedroom4:[78,72],bathroom:[40,15],balcony:[22,81.4]},
-  '03':{living:[23,40],kitchen:[75,52],bedroom:[44,42],bedroom2:[57,42],bedroom3:[58,58],bathroom:[53,72],balcony:[26,26.5]},
-  '04':{living:[51,45],kitchen:[43,52],bedroom:[30,45],bedroom2:[70,47],bathroom:[33,72],balcony:[55,24.5]},
-  '05':{living:[57,47],kitchen:[52.6,44],bedroom:[60,22],bedroom2:[60,75],bathroom:[34,22],balcony:[60,86]}};
+  '03':{living:[23,40],kitchen:[31,47],bedroom:[44,42],bedroom2:[57,42],bedroom3:[58,58],bathroom:[53,72],balcony:[26,26.5]},
+  '04':{living:[65,45],kitchen:[68,57],bedroom:[30,45],bedroom2:[46,48],bathroom:[33,72],balcony:[55,24.5]},
+  '05':{living:[62,73],kitchen:[55,57],bedroom:[60,22],bedroom2:[57,47],bathroom:[34,22],balcony:[60,86]}};
  D.NA=D.NA||{};Object.keys(H).forEach(k=>{if(D.UNITS[k]){D.UNITS[k].hs=H[k];D.NA[k]=W?0:90;delete D.UNITS[k].tw}});
  /* only the rooms that the floor picture really draws get a marker (narrow towers: 01 has a family room, 03 a dressing room, 04 no balcony) */
  if(!W){const U=D.UNITS;U['01'].rooms=U['01'].rooms.filter(r=>r!=='bedroom3');U['01'].beds='2 חדרי שינה + חדר משפחה';U['01'].sh='2 חדרי שינה';
