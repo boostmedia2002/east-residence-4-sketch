@@ -97,13 +97,9 @@ function cols_(us) {
     var c = {};
     v[i].forEach(function (x, j) {
       var h = String(x == null ? '' : x).trim();
-      if (h === 'קומה') c.floor = j;
-      else if (h === 'דירה') c.unit = j;
-      else if (h === 'סטטוס') c.status = j;
-      else if (/^להציג מחיר/.test(h)) c.show = j;
-      else if (/^מחיר/.test(h)) c.price = j;
-      else if (/^עודכן/.test(h)) c.stamp = j;
-      else if (/^הערות/.test(h)) c.notes = j;
+      var key = h === 'קומה' ? 'floor' : h === 'דירה' ? 'unit' : h === 'סטטוס' ? 'status' : /^להציג מחיר/.test(h) ? 'show' :
+                /^מחיר/.test(h) ? 'price' : /^עודכן/.test(h) ? 'stamp' : /^הערות/.test(h) ? 'notes' : '';
+      if (key && c[key] == null) c[key] = j;        // the first column with that header wins (a column added later never takes over)
     });
     if (c.floor != null && c.unit != null && c.status != null) { c.row = i + 1; c.width = lc; return c; }
   }
@@ -241,6 +237,11 @@ var LEAD_STAGES = ['חדש', 'בטיפול', 'נקבעה פגישה', 'נסגר�
 
 function setup() {
   var ss = ss_();
+  /* first make sure every tower's tab can be read, before anything is changed */
+  Object.keys(TOWERS).forEach(function (t) {
+    var sh = sheet_(TOWERS[t]);
+    if (sh && sh.getLastRow() > 0 && !cols_(sh)) throw new Error('בלשונית "' + sh.getName() + '" לא נמצאה שורת הכותרות (קומה / דירה / סטטוס). מחזירים את הכותרות ומריצים שוב. שום דבר לא שונה.');
+  });
   var order = [];
   var dash = sheet_(TABS.dash) || ss.insertSheet(TABS.dash.tab);
   Object.keys(TOWERS).forEach(function (t) { order.push(towerTab_(t)); });
@@ -268,11 +269,11 @@ function plainTab_(def, headers, widths) {
 }
 
 function towerTab_(t) {
-  var T = TOWERS[t], ss = ss_(), sh = sheet_(T), keep = {}, extra = [];
+  var T = TOWERS[t], ss = ss_(), sh = sheet_(T), keep = {}, extra = [], added = {}, addW = 0;
   /* 1. read what is already there (any layout), and keep a hidden copy */
   if (sh) {
     var c = cols_(sh);
-    if (!c && sh.getLastRow() > 1) throw new Error('בלשונית "' + sh.getName() + '" לא נמצאה שורת הכותרות (קומה / דירה / סטטוס). מחזירים את הכותרות ומריצים שוב. שום דבר לא שונה.');
+    if (!c && sh.getLastRow() > 0) throw new Error('בלשונית "' + sh.getName() + '" לא נמצאה שורת הכותרות (קומה / דירה / סטטוס). מחזירים את הכותרות ומריצים שוב. שום דבר לא שונה.');
     if (c && sh.getLastRow() > c.row) {
       sh.getRange(c.row + 1, 1, sh.getLastRow() - c.row, c.width).getValues().forEach(function (r) {
         var f = parseInt(r[c.floor], 10), k = unitKey_(r[c.unit]);
@@ -280,9 +281,15 @@ function towerTab_(t) {
         keep[f + '-' + k] = { s: String(r[c.status] || '').trim(), p: c.price == null ? '' : r[c.price], sh: c.show == null ? false : (r[c.show] === true || String(r[c.show]).toUpperCase() === 'TRUE'),
                               n: c.notes == null ? '' : r[c.notes], d: c.stamp == null ? '' : r[c.stamp] };
       });
+      /* columns the team added after the designed ones: their values move with their home when the rows are written again */
+      addW = c.row === HEAD ? sh.getLastColumn() - (UCOLS.length + 1) : 0;
+      if (addW > 0) {
+        var cv = sh.getRange(c.row + 1, 1, sh.getLastRow() - c.row, 2).getValues(), av = sh.getRange(c.row + 1, UCOLS.length + 2, sh.getLastRow() - c.row, addW).getValues();
+        cv.forEach(function (r, i) { var f = parseInt(r[0], 10), k = unitKey_(r[1]); if (f && k) added[f + '-' + k] = av[i]; });
+      }
     }
     /* a dated hidden copy; the 3 newest copies of each tower are kept */
-    var pre = 'גיבוי ' + T.name, bname = pre + ' ' + Utilities.formatDate(new Date(), ss.getSpreadsheetTimeZone(), 'dd.MM.yy HH:mm');
+    var pre = 'גיבוי ' + T.name, bname = pre + ' ' + Utilities.formatDate(new Date(), ss.getSpreadsheetTimeZone(), 'dd.MM.yy HH:mm:ss');
     var olds = ss.getSheets().filter(function (x) { return x.getName().indexOf(pre) === 0; }).sort(function (a, b) { return a.getIndex() - b.getIndex(); });
     var dup = ss.getSheetByName(bname); if (dup) ss.deleteSheet(dup);
     while (olds.length >= 3) { var o = olds.shift(); if (o.getName() !== bname) ss.deleteSheet(o); }
@@ -371,6 +378,10 @@ function towerTab_(t) {
   sh.getRange(first, 5, N, 1).insertCheckboxes();
   var vals = rows.map(function (r) { return [r[4] === true]; });
   sh.getRange(first, 5, N, 1).setValues(vals);
+  if (addW > 0) {
+    var blank = []; for (var b = 0; b < addW; b++) blank.push('');
+    sh.getRange(first, W + 2, N, addW).setValues(rows.map(function (r) { return added[r[0] + '-' + r[1]] || blank; }));
+  }
 
   /* 5. colours: status chip, sold rows grey, every other floor lightly shaded, a ✓ with no price in red */
   var R = function (a1) { return sh.getRange(a1); }, rowR = R('A' + first + ':M' + last), stR = R(st);

@@ -32,7 +32,7 @@ function mkSheet(name) {
     getLastColumn: () => rows.reduce((m, r) => Math.max(m, (r || []).length), 0),
     getMaxRows: () => Math.max(1000, rows.length), getMaxColumns: () => 26,
     getName: () => sh._name, setName(n) { delete sheets[sh._name]; sh._name = n; sheets[n] = proxy; return proxy; },
-    getSheetId: () => 1, getFilter: () => null, getProtections: () => [], getBandings: () => [],
+    getSheetId: () => 1, getIndex: () => Object.keys(sheets).indexOf(sh._name) + 1, getFilter: () => null, getProtections: () => [], getBandings: () => [],
     copyTo() { return mkSheet('_copy' + Math.random()); }
   };
   const proxy = new Proxy(sh, { get: (t, p, rcv) => (p in t ? t[p] : () => rcv) });
