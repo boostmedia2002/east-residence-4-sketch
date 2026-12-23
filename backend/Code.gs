@@ -240,7 +240,11 @@ function setup() {
   /* first make sure every tower's tab can be read, before anything is changed */
   Object.keys(TOWERS).forEach(function (t) {
     var sh = sheet_(TOWERS[t]);
-    if (sh && sh.getLastRow() > 0 && !cols_(sh)) throw new Error('בלשונית "' + sh.getName() + '" לא נמצאה שורת הכותרות (קומה / דירה / סטטוס). מחזירים את הכותרות ומריצים שוב. שום דבר לא שונה.');
+    var c = sh && sh.getLastRow() > 0 ? cols_(sh) : null;
+    if (sh && sh.getLastRow() > 0 && !c) throw new Error('בלשונית "' + sh.getName() + '" לא נמצאה שורת הכותרות (קומה / דירה / סטטוס). מחזירים את הכותרות ומריצים שוב. שום דבר לא שונה.');
+    /* a designed tab whose columns moved (a column was inserted inside the table): stop, so nothing the team typed is lost */
+    if (c && c.row === HEAD && (c.floor !== 0 || c.unit !== 1 || c.status !== 2 || c.price !== 3 || c.show !== 4 || c.stamp !== 11 || c.notes !== 12))
+      throw new Error('בלשונית "' + sh.getName() + '" נוספה או זזה עמודה בתוך הטבלה. מעבירים אותה אחרי עמודת ההערות ומריצים שוב. שום דבר לא שונה.');
   });
   var order = [];
   var dash = sheet_(TABS.dash) || ss.insertSheet(TABS.dash.tab);
@@ -284,7 +288,7 @@ function towerTab_(t) {
       /* columns the team added after the designed ones: their values move with their home when the rows are written again */
       addW = c.row === HEAD ? sh.getLastColumn() - (UCOLS.length + 1) : 0;
       if (addW > 0) {
-        var cv = sh.getRange(c.row + 1, 1, sh.getLastRow() - c.row, 2).getValues(), av = sh.getRange(c.row + 1, UCOLS.length + 2, sh.getLastRow() - c.row, addW).getValues();
+        var cv = sh.getRange(c.row + 1, 1, sh.getLastRow() - c.row, c.width).getValues().map(function (r) { return [r[c.floor], r[c.unit]]; }), av = sh.getRange(c.row + 1, UCOLS.length + 2, sh.getLastRow() - c.row, addW).getValues();
         cv.forEach(function (r, i) { var f = parseInt(r[0], 10), k = unitKey_(r[1]); if (f && k) added[f + '-' + k] = av[i]; });
       }
     }
@@ -396,7 +400,7 @@ function towerTab_(t) {
 
   /* 6. frozen header, filter, and a gentle warning on the columns that must not change */
   sh.setFrozenRows(HEAD);
-  sh.getRange(HEAD, 1, N + 1, W).createFilter();
+  sh.getRange(HEAD, 1, N + 1, addW > 0 ? W + 1 + addW : W).createFilter();   // sorting moves added columns with their home too
   sh.getRange(1, 1, HEAD, W).protect().setDescription('כותרות הלשונית: האתר מוצא את העמודות לפי השמות האלה').setWarningOnly(true);
   [sh.getRange(first, 1, N, 2), sh.getRange(first, 6, N, 6)].forEach(function (r) {
     r.protect().setDescription('מידע קבוע על הדירה: האתר מזהה את הדירה לפי הקומה ומספר הדירה').setWarningOnly(true);
