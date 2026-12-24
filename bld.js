@@ -187,7 +187,7 @@ D.PA=B==='west'?{'01_bathroom':'01_bathroom','02_bathroom':'02_bathroom','03_bat
   '05':{living:[62,73],kitchen:[55,57],bedroom:[60,22],bedroom2:[57,47],bathroom:[34,22],balcony:[60,86]}};
  D.NA=D.NA||{};Object.keys(H).forEach(k=>{if(D.UNITS[k]){D.UNITS[k].hs=H[k];D.NA[k]=W?0:90;delete D.UNITS[k].tw}});
  /* only the rooms that the floor picture really draws get a marker (narrow towers: 01 has a family room, 03 a dressing room, 04 no balcony) */
- if(!W){const U=D.UNITS;U['01'].rooms=U['01'].rooms.filter(r=>r!=='bedroom3');U['01'].beds='2 חדרי שינה + חדר משפחה';U['01'].sh='2 חדרי שינה';
+ if(!W){const U=D.UNITS;/* 01: the middle room is a family room with its own 360 (2026-12-23 360-vs-plan round 2) */U['01'].rn=Object.assign({},U['01'].rn,{bedroom3:['חדר משפחה','ספה, פינת ישיבה ויציאה למרפסת']});U['01'].hs.bedroom3=[38,64];U['01'].beds='2 חדרי שינה + חדר משפחה';U['01'].sh='2 חדרי שינה';
   U['03'].rooms=U['03'].rooms.filter(r=>r!=='bedroom3');U['03'].beds='2 חדרי שינה + חדר ארונות';U['03'].sh='2 חדרי שינה';}} /* 04 keeps its balcony 360: the real plan has an 11 m2 balcony */
 D.ip=p=>{/* low floors show the low-floor picture, so their homes are cut from it too */
   {const q=/^img\/(apt|th)_(\d\d)(_n)?\.jpg$/.exec(p);if(q&&typeof band==='function'&&typeof floor!=='undefined'&&band(floor)==='low')return 'img/'+B+'/'+q[1]+'_'+q[2]+'_low'+(q[3]||'')+'.jpg';}
