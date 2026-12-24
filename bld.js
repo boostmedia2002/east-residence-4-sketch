@@ -128,7 +128,7 @@ D.FIMG={ph:'floor_ph',top:'floor',mid:'floor',low:'floor_low'};D.lobSub='הדמ�
 {const W=B==='west',N=D.PHN,R7=['living','kitchen','bedroom','bedroom2','bedroom3','bathroom','terrace'],
   rn={living:['הסלון הגדול',W?'סלון, פינת אוכל ומטבח פתוח עם אי':'סלון, פינת אוכל ומטבח פתוח עם אי · חדר משפחה נפרד בכנף החדרים'],kitchen:['המטבח','אי שיש מול פינת האוכל והבריכה'],bedroom:['סוויטת ההורים','אמבט וחדר ארונות'],bedroom2:['חדר שינה שני',null],bedroom3:['חדר שינה שלישי',null],bathroom:['חדר הרחצה של ההורים','אמבט עומד ומקלחון'],terrace:['מרפסת עם בריכה פרטית',null]},
   ph=(k,n,face,head,int,ter,pos,door,hs)=>({ph:1,name:n[0],face,view:n[1],beds:W?'סוויטת הורים ועוד 2 חדרי שינה · בריכה פרטית':'סוויטת הורים, חדר שינה נוסף וחדר משפחה · בריכה פרטית',sh:W?'3 חדרי שינה':'2 חדרי שינה',int,ter,head,pos,door,rooms:W?R7:R7.filter(r=>r!=='bedroom3'),hs,rn});
- D.PH=W?{PA:ph('PA',N[0],'מערב',270,496,58,[27,62],[40,46],{living:[27,47],kitchen:[45,58],bedroom:[29,73],bedroom2:[21,73],bedroom3:[28,37.6],bathroom:[36,32],terrace:[16,52]}),
+ D.PH=W?{PA:ph('PA',N[0],'מערב',270,496,58,[27,62],[40,46],{living:[27,47],kitchen:[35.4,46],bedroom:[29,73],bedroom2:[21,73],bedroom3:[28,37.6],bathroom:[36,32],terrace:[16,52]}),
          PB:ph('PB',N[1],'מזרח',90,488,56,[72,62],[60,46],{living:[66,62],kitchen:[74,57],bedroom:[58,70],bedroom2:[74.6,30.2],bedroom3:[69.1,30.2],bathroom:[52.4,57.4],terrace:[82,50]})}
        :{PA:ph('PA',N[0],'דרום',180,418,46,[30,60],[45.8,47],{living:[31,60],kitchen:[44.5,63],bedroom:[37.85,32.3],bedroom2:[43.5,31.65],bathroom:[36.65,40.35],terrace:[22,47]}),
          PB:ph('PB',N[1],'צפון',0,402,44,[68,62],[58.8,47],{living:[70,62],kitchen:[54,62],bedroom:[54.9,35.25],bedroom2:[65.4,35.25],bathroom:[70,50],terrace:[79,47]})};
