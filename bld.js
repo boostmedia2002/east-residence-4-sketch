@@ -130,7 +130,7 @@ D.FIMG={ph:'floor_ph',top:'floor',mid:'floor',low:'floor_low'};D.lobSub='הדמ�
   ph=(k,n,face,head,int,ter,pos,door,hs)=>({ph:1,name:n[0],face,view:n[1],beds:W?'סוויטת הורים ועוד 2 חדרי שינה · בריכה פרטית':'סוויטת הורים, חדר שינה נוסף וחדר משפחה · בריכה פרטית',sh:W?'3 חדרי שינה':'2 חדרי שינה',int,ter,head,pos,door,rooms:W?R7:R7.filter(r=>r!=='bedroom3'),hs,rn});
  D.PH=W?{PA:ph('PA',N[0],'מערב',270,496,58,[27,62],[40,46],{living:[27,47],kitchen:[35.4,46],bedroom:[29,73],bedroom2:[21,73],bedroom3:[28,37.6],bathroom:[36,32],terrace:[16,52]}),
          PB:ph('PB',N[1],'מזרח',90,488,56,[72,62],[60,46],{living:[66,62],kitchen:[74,57],bedroom:[58,70],bedroom2:[74.6,30.2],bedroom3:[69.1,30.2],bathroom:[52.4,57.4],terrace:[82,50]})}
-       :{PA:ph('PA',N[0],'דרום',180,418,46,[30,60],[45.8,47],{living:[31,60],kitchen:[44.5,63],bedroom:[31.4,36.5],bedroom2:[43.5,31.65],bathroom:[36.65,40.35],terrace:[22,47]}),
+       :{PA:ph('PA',N[0],'דרום',180,418,46,[30,60],[45.8,47],{living:[31,60],kitchen:[44.5,63],bedroom:[30.95,31.65],bedroom2:[43.5,31.65],bathroom:[28.85,45.8],terrace:[22,47]}),
          PB:ph('PB',N[1],'צפון',0,402,44,[68,62],[58.8,47],{living:[70,62],kitchen:[54,62],bedroom:[54.9,35.25],bedroom2:[65.4,35.25],bathroom:[70,50],terrace:[79,47]})};
  D.PHZ={INFRA:[['לובי מעליות',W?[50,45.5]:[51.5,45],1]],EDGES:D.EDGES,DIM:{PA:D.ZN.PB,PB:D.ZN.PA},size:W?'488 עד 496 מ״ר':'402 עד 418 מ״ר'}}
 /* narrow towers: the floor pictures are framed like tower 4 (box 5.8,8.4,88 % of the original picture: the whole floor with a margin, under the header): move every floor-picture point into that frame */
@@ -172,17 +172,17 @@ D.PA=B==='west'?{'01_bathroom':'01_bathroom','02_bathroom':'02_bathroom','03_bat
    so the home that opens is exactly the home seen on the floor; same orientation as the floor, so north is the floor's north; room markers re-placed on it */
 {const W=B==='west',H=W?{'01':{living:[66,52],kitchen:[67,36],bedroom:[45,70],bedroom2:[55,70],bedroom3:[31,66],bathroom:[48,60],balcony:[70,80]},
   '02':{living:[32,62],kitchen:[33,23],bedroom:[48,62],bedroom2:[73.4,66.2],bathroom:[53,23],balcony:[57,87.5]},
-  '03':{living:[72,62],kitchen:[65,30],bedroom:[27,58],bedroom2:[45,58],bathroom:[43,28],balcony:[51.4,85]},
+  '03':{living:[72,62],kitchen:[65,30],bedroom:[27,58],bedroom2:[45,58],bathroom:[33,25],balcony:[51.4,85]},
   '04':{living:[33,58],kitchen:[42,65],bedroom:[33,22],bedroom2:[30,45],bathroom:[39,36],balcony:[20,83]},
   '05':{living:[37,48],kitchen:[35,72],bedroom:[63,45],bathroom:[62,65],balcony:[47,30]},
   '06':{living:[55,45],kitchen:[62.5,73.7],bedroom:[35,45],bathroom:[33,68],balcony:[59.4,29.5]},
   '07':{living:[38,45],kitchen:[38,70],bedroom:[63,45],bathroom:[62,68],balcony:[64.5,28]},
   '08':{living:[60,45],kitchen:[62,70],bedroom:[35,45],bathroom:[40,68],balcony:[38,28]},
   '09':{living:[58,40],kitchen:[60,57],bedroom:[37,38],bathroom:[37,55],balcony:[56,27]},
-  '10':{living:[58,38],kitchen:[57.8,50.2],bedroom:[38,35],bathroom:[62,62],balcony:[41.5,23.5]}}
+  '10':{living:[58,38],kitchen:[57.8,50.2],bedroom:[38,35],bathroom:[39.8,51.4],balcony:[41.5,23.5]}}
  :{'01':{living:[73,63],kitchen:[72,22],bedroom:[18,72],bedroom2:[55,70],bedroom3:[38,60],bathroom:[38,35],balcony:[77,84]},
   '02':{living:[25,62],kitchen:[42,42],bedroom:[25,20],bedroom2:[25,40],bedroom3:[66,72],bedroom4:[78,72],bathroom:[40,15],balcony:[22,81.4]},
-  '03':{living:[23,40],kitchen:[31,47],bedroom:[44,42],bedroom2:[57,42],bedroom3:[58,58],bathroom:[53,72],balcony:[26,26.5]},
+  '03':{living:[23,40],kitchen:[24,58],bedroom:[44,42],bedroom2:[57,42],bedroom3:[58,58],bathroom:[53,72],balcony:[26,26.5]},
   '04':{living:[65,45],kitchen:[68,57],bedroom:[30,45],bedroom2:[46,48],bathroom:[33,72],balcony:[55,24.5]},
   '05':{living:[62,73],kitchen:[55,57],bedroom:[60,22],bedroom2:[57,47],bathroom:[34,22],balcony:[60,86]}};
  D.NA=D.NA||{};Object.keys(H).forEach(k=>{if(D.UNITS[k]){D.UNITS[k].hs=H[k];D.NA[k]=W?0:90;delete D.UNITS[k].tw}});
