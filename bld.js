@@ -179,7 +179,7 @@ D.PA=B==='west'?{'01_bathroom':'01_bathroom','02_bathroom':'02_bathroom','03_bat
   '07':{living:[38,45],kitchen:[38,70],bedroom:[63,45],bathroom:[62,68],balcony:[64.5,28]},
   '08':{living:[60,45],kitchen:[62,70],bedroom:[35,45],bathroom:[40,68],balcony:[38,28]},
   '09':{living:[58,40],kitchen:[60,57],bedroom:[37,38],bathroom:[37,55],balcony:[56,27]},
-  '10':{living:[58,38],kitchen:[57.8,50.2],bedroom:[38,35],bathroom:[39.8,51.4],balcony:[41.5,23.5]}}
+  '10':{living:[58,38],kitchen:[60,51],bedroom:[38,35],bathroom:[39.8,51.4],balcony:[54,22]}}
  :{'01':{living:[73,63],kitchen:[72,22],bedroom:[18,72],bedroom2:[55,70],bedroom3:[38,60],bathroom:[38,35],balcony:[77,84]},
   '02':{living:[25,62],kitchen:[42,42],bedroom:[25,20],bedroom2:[25,40],bedroom3:[66,72],bedroom4:[78,72],bathroom:[40,15],balcony:[22,81.4]},
   '03':{living:[23,40],kitchen:[24,58],bedroom:[44,42],bedroom2:[57,42],bedroom3:[58,58],bathroom:[53,72],balcony:[26,26.5]},
