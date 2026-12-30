@@ -11,7 +11,7 @@ function narrow(V){
     rooms:R5,hs:{living:[55,65],kitchen:[53,84],bedroom:[59,13],bedroom2:[60,34],bedroom3:[60,45],bathroom:[45,12],balcony:[72,40]}},
   '02':{name:V['02'][0],face:'דרום-מזרח',view:V['02'][1],beds:'4 חדרי שינה + חדר עזרה',sh:'4 חדרי שינה',int:231,ter:32,head:180,rh:{living:90,kitchen:90,bedroom:90,bedroom2:90,bedroom3:90,bedroom4:90},rn:{bedroom3:['חדר שינה שלישי',V['01'][1]],bedroom4:['חדר שינה רביעי',V['01'][1]]},pos:[30,60],
     rooms:['living','kitchen','bedroom','bedroom2','bedroom3','bedroom4','bathroom','balcony'],hs:{living:[52,72],kitchen:[27,75],bedroom:[63,13],bedroom2:[65,28],bedroom3:[65,40],bedroom4:[66,52],bathroom:[53,15],balcony:[50,91]}},
-  '03':{name:V['03'][0],face:'דרום-מערב',view:V['03'][1],beds:'3 חדרי שינה + חדר עזרה',sh:'3 חדרי שינה',int:197,ter:17,head:225,pos:[39,33],rn:{bedroom:['חדר שינה הורים','חדר ארונות וחדר רחצה צמוד']},
+  '03':{name:V['03'][0],face:'דרום-מערב',view:V['03'][1],beds:'3 חדרי שינה + חדר עזרה',sh:'3 חדרי שינה',int:197,ter:17,head:225,rh:{bedroom:315,bedroom2:315},pos:[39,33],rn:{bedroom:['חדר שינה הורים','חדר ארונות וחדר רחצה צמוד']},
     rooms:R5,hs:{living:[37,72],kitchen:[66,75],bedroom:[37,17],bedroom2:[35,32],bedroom3:[35,49],bathroom:[50,13],balcony:[22,82]}},
   '04':{name:V['04'][0],face:'מערב',view:V['04'][1],beds:'2 חדרי שינה',sh:'2 חדרי שינה',int:114,ter:11,head:270,pos:[60,33],rn:{bedroom:['חדר שינה הורים','חדר ארונות וחדר רחצה צמוד']},
     rooms:['living','kitchen','bedroom','bedroom2','bathroom','balcony'],hs:{living:[38,85],kitchen:[79.7,69.6],bedroom:[44.3,11.4],bedroom2:[41.8,31.6],bathroom:[77.2,21.5],balcony:[17.7,59.5]}},
@@ -133,7 +133,7 @@ D.FIMG={ph:'floor_ph',top:'floor',mid:'floor',low:'floor_low'};D.lobSub='הדמ�
        :{PA:ph('PA',N[0],'דרום',180,418,46,[30,60],[45.8,47],{living:[37,58],kitchen:[44.5,63],bedroom:[30.95,31.65],bedroom2:[43.5,31.65],bathroom:[28.85,45.8],terrace:[22,47]}),
          PB:ph('PB',N[1],'צפון',0,402,44,[68,62],[58.8,47],{living:[58.7,65.1],kitchen:[72.4,60.8],bedroom:[54.9,35.25],bedroom2:[65.4,35.25],bathroom:[70,50],terrace:[79,47]})};
  if(W){D.PH.PA.rn=Object.assign({},D.PH.PA.rn,{bedroom2:['חדר שינה שני','חלון לדרום'],bedroom3:['חדר שינה שלישי','חלון לצפון']});}
-if(W){D.PH.PA.rh=Object.assign({},D.PH.PA.rh,{kitchen:0});}
+if(W){D.PH.PA.rh=Object.assign({},D.PH.PA.rh,{kitchen:270});}
  if(W){D.PH.PB.rn=Object.assign({},D.PH.PB.rn,{bedroom3:['חדר שינה שלישי','ארון קיר, שולחן עבודה ודלת למרפסת']});}
 if(!W){D.PH.PB.rh=Object.assign({},D.PH.PB.rh,{living:90,kitchen:90,terrace:90});}
  D.PHZ={INFRA:[['לובי מעליות',W?[50,45.5]:[51.5,45],1]],EDGES:D.EDGES,DIM:{PA:D.ZN.PB,PB:D.ZN.PA},size:W?'488 עד 496 מ״ר':'402 עד 418 מ״ר'}}
