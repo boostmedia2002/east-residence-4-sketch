@@ -7,7 +7,7 @@ const R5=['living','kitchen','bedroom','bedroom2','bedroom3','bathroom','balcony
 /* narrow tower: one plate for ER2 and ER1 (booklet even floor). Key plan KP: north up; floor and penthouse pictures: seen from the east, west up */
 function narrow(V){
  const U={
-  '01':{name:V['01'][0],face:'מזרח',view:V['01'][1],beds:'3 חדרי שינה + חדר עזרה',sh:'3 חדרי שינה',int:189,ter:20,head:90,pos:[64,70],rn:{bedroom:['חדר שינה הורים','חדר ארונות וחדר רחצה צמוד']},
+  '01':{name:V['01'][0],face:'מזרח',view:V['01'][1],beds:'3 חדרי שינה + חדר עזרה',sh:'3 חדרי שינה',int:189,ter:20,head:90,rh:{kitchen:0},pos:[64,70],rn:{bedroom:['חדר שינה הורים','חדר ארונות וחדר רחצה צמוד']},
     rooms:R5,hs:{living:[55,65],kitchen:[53,84],bedroom:[59,13],bedroom2:[60,34],bedroom3:[60,45],bathroom:[45,12],balcony:[72,40]}},
   '02':{name:V['02'][0],face:'דרום-מזרח',view:V['02'][1],beds:'4 חדרי שינה + חדר עזרה',sh:'4 חדרי שינה',int:231,ter:32,head:180,rh:{living:90,kitchen:90,bedroom:90,bedroom2:90,bedroom3:90,bedroom4:90},rn:{bedroom3:['חדר שינה שלישי',V['01'][1]],bedroom4:['חדר שינה רביעי',V['01'][1]]},pos:[30,60],
     rooms:['living','kitchen','bedroom','bedroom2','bedroom3','bedroom4','bathroom','balcony'],hs:{living:[52,72],kitchen:[27,75],bedroom:[63,13],bedroom2:[65,28],bedroom3:[65,40],bedroom4:[66,52],bathroom:[53,15],balcony:[50,91]}},
@@ -173,9 +173,9 @@ D.PA=B==='west'?{'01_bathroom':'01_bathroom','02_bathroom':'02_bathroom','03_bat
 /* every home picture is now the home cut straight out of this tower's own floor picture (img/<t>/apt_KK = floor crop, the rest of the floor dimmed),
    so the home that opens is exactly the home seen on the floor; same orientation as the floor, so north is the floor's north; room markers re-placed on it */
 {const W=B==='west',H=W?{'01':{living:[67.5,45],kitchen:[61.5,39],bedroom:[45,70],bedroom2:[55,70],bedroom3:[31,66],bathroom:[48,60],balcony:[74.8,45.2]},
-  '02':{living:[32,62],kitchen:[33,23],bedroom:[48,62],bedroom2:[73.4,66.2],bathroom:[53,23],balcony:[57,87.5]},
+  '02':{living:[32,62],kitchen:[33,23],bedroom:[48,62],bedroom2:[73.4,66.2],bathroom:[53,23],balcony:[50,87.5]},
   '03':{living:[72,62],kitchen:[65,30],bedroom:[27,58],bedroom2:[45,58],bathroom:[33,25],balcony:[51.4,85]},
-  '04':{living:[40,63],kitchen:[31,57],bedroom:[33,22],bedroom2:[30,39],bathroom:[39,36],balcony:[20.1,45.7]},
+  '04':{living:[40,63],kitchen:[31,57],bedroom:[33,22],bedroom2:[30,39],bathroom:[39,36],balcony:[19.3,58.9]},
   '05':{living:[37,48],kitchen:[35,72],bedroom:[63,45],bathroom:[62,65],balcony:[47,30]},
   '06':{living:[55,45],kitchen:[62.5,73.7],bedroom:[35,45],bathroom:[33,68],balcony:[59.4,29.5]},
   '07':{living:[38,45],kitchen:[38,70],bedroom:[63,45],bathroom:[62,68],balcony:[64.5,28]},
