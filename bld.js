@@ -133,6 +133,7 @@ D.FIMG={ph:'floor_ph',top:'floor',mid:'floor',low:'floor_low'};D.lobSub='הדמ�
        :{PA:ph('PA',N[0],'דרום',180,418,46,[30,60],[45.8,47],{living:[37,58],kitchen:[44.5,63],bedroom:[30.95,31.65],bedroom2:[43.5,31.65],bathroom:[28.85,45.8],terrace:[22,47]}),
          PB:ph('PB',N[1],'צפון',0,402,44,[68,62],[58.8,47],{living:[58.7,65.1],kitchen:[72.4,60.8],bedroom:[54.9,35.25],bedroom2:[65.4,35.25],bathroom:[70,50],terrace:[79,47]})};
  if(W){D.PH.PA.rn=Object.assign({},D.PH.PA.rn,{bedroom2:['חדר שינה שני','חלון לדרום'],bedroom3:['חדר שינה שלישי','חלון לצפון']});}
+if(W){D.PH.PA.rh=Object.assign({},D.PH.PA.rh,{kitchen:0});}
  if(W){D.PH.PB.rn=Object.assign({},D.PH.PB.rn,{bedroom3:['חדר שינה שלישי','ארון קיר, שולחן עבודה ודלת למרפסת']});}
 if(!W){D.PH.PB.rh=Object.assign({},D.PH.PB.rh,{living:90,kitchen:90,terrace:90});}
  D.PHZ={INFRA:[['לובי מעליות',W?[50,45.5]:[51.5,45],1]],EDGES:D.EDGES,DIM:{PA:D.ZN.PB,PB:D.ZN.PA},size:W?'488 עד 496 מ״ר':'402 עד 418 מ״ר'}}
