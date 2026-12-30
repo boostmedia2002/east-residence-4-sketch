@@ -132,6 +132,7 @@ D.FIMG={ph:'floor_ph',top:'floor',mid:'floor',low:'floor_low'};D.lobSub='הדמ�
          PB:ph('PB',N[1],'מזרח',90,488,56,[72,62],[60,46],{living:[66,62],kitchen:[74,57],bedroom:[58,70],bedroom2:[74.6,30.2],bedroom3:[69.1,30.2],bathroom:[52.4,57.4],terrace:[82,50]})}
        :{PA:ph('PA',N[0],'דרום',180,418,46,[30,60],[45.8,47],{living:[37,58],kitchen:[44.5,63],bedroom:[30.95,31.65],bedroom2:[43.5,31.65],bathroom:[28.85,45.8],terrace:[22,47]}),
          PB:ph('PB',N[1],'צפון',0,402,44,[68,62],[58.8,47],{living:[58.7,65.1],kitchen:[72.4,60.8],bedroom:[54.9,35.25],bedroom2:[65.4,35.25],bathroom:[70,50],terrace:[79,47]})};
+ if(W){D.PH.PB.rn=Object.assign({},D.PH.PB.rn,{bedroom3:['חדר שינה שלישי','ארון קיר, שולחן עבודה ודלת למרפסת']});}
  D.PHZ={INFRA:[['לובי מעליות',W?[50,45.5]:[51.5,45],1]],EDGES:D.EDGES,DIM:{PA:D.ZN.PB,PB:D.ZN.PA},size:W?'488 עד 496 מ״ר':'402 עד 418 מ״ר'}}
 /* narrow towers: the floor pictures are framed like tower 4 (box 5.8,8.4,88 % of the original picture: the whole floor with a margin, under the header): move every floor-picture point into that frame */
 if(B!=='west'){const G=([x,y])=>[+((x-5.8)/.88).toFixed(1),+((y-8.4)/.88).toFixed(1)],Gc=q=>G(q).map(v=>Math.min(96,Math.max(4,v))),GP=a=>a.map(G);
